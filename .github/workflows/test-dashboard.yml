@@ -3,6 +3,10 @@ on:
   push:
     paths:
       - 'index.html'
+      - 'cfd-feed.js'
+      - 'quant-panel.js'
+      - 'cfd-gateway/**'
+      - 'scripts/backtest_decision_engine.py'
       - 'tests/**'
       - 'data/**'
       - '.github/workflows/test-dashboard.yml'
@@ -20,4 +24,7 @@ jobs:
       - name: Install DOM runtime for test
         run: npm install --no-save --ignore-scripts jsdom@26.1.0
       - name: Render dashboard and verify quote/history/VIX with mocked API
-        run: node tests/dashboard-smoke.cjs
+        run: |
+          node tests/dashboard-smoke.cjs
+          node tests/cfd-feed.cjs
+          python -m py_compile scripts/backtest_decision_engine.py
