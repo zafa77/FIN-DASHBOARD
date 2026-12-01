@@ -11,9 +11,9 @@ w.fetch=async input=>{
 };
 w.eval(fs.readFileSync('global-intelligence.js','utf8'));
 (async()=>{for(let i=0;i<20&&!w.document.querySelector('.zgi-card[data-state=ready]');i++)await new Promise(r=>setTimeout(r,5));
- assert.equal(w.document.querySelectorAll('.zgi-card').length,8);
+ assert.equal(w.document.querySelectorAll('.zgi-card').length,10);
  assert.equal(w.document.querySelectorAll('.zgi-active').length,2);
- assert.equal(w.document.querySelectorAll('.zgi-card[data-state=missing]').length,6);
+ assert.equal(w.document.querySelectorAll('.zgi-card[data-state=missing]').length,8);
  assert.ok(w.document.querySelector('.zgi-updated').textContent.includes('nu evenimente noi'));
  const node=w.document.querySelector('[data-agent=attention]');node.dispatchEvent(new w.Event('pointerenter'));assert.equal(w.document.querySelector('.zgi-tooltip').hidden,false);assert.ok(w.document.querySelector('.zgi-tooltip strong').textContent.includes('ATTENTION'));node.dispatchEvent(new w.Event('pointerleave'));assert.equal(w.document.querySelector('.zgi-tooltip').hidden,true);
  w.close();console.log('Global Intelligence missing and valid data rendering passed');
