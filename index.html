@@ -440,14 +440,14 @@ body .private-feed,body #contributie,body .nav a[href="#contributie"]{display:no
   <div><h2 class="section-title">Quant Monitor · Nasdaq</h2><p class="section-sub">Unde se află piața față de distribuția sa istorică — fără semnale de intrare.</p></div>
   <div class="zq-tools"><label for="zq-mode" class="zq-caption">Sesiune</label><select id="zq-mode"><option value="auto">Automat</option><option value="extended">Overnight + NY (21:00–16:00)</option><option value="rth">NY RTH (09:30–16:00)</option></select></div>
  </div>
- <div class="zq-source"><span class="zq-state" id="zq-state" role="status">Istoric disponibil · conectează MT5</span><div class="zq-tools"><button id="zq-connect" type="button">Conectează fișier MT5</button><button id="zq-stop" type="button">Deconectează</button><input id="zq-file" type="file" accept=".json,application/json" hidden></div></div>
+ <div class="zq-source"><span class="zq-state" id="zq-state" role="status">Se verifică feedul automat NQ</span><button id="zq-connect" type="button">Verifică acum</button></div>
  <div class="zq-legend"><span><i style="background:#526d93"></i>Bandă P10–P90</span><span><i style="background:#7eafff"></i>Mediană P50</span><span><i style="background:#f7c46c"></i>Sesiunea curentă</span><span id="zq-basis"></span></div>
  <div id="zq-charts" class="zq-charts">
   <article class="zq-panel"><div class="zq-chart-header"><span class="zq-label">1 · Statistical Price Position</span><strong id="zq-ret-value" class="zq-number">—</strong></div><canvas class="zq-chart" id="zq-ret-chart" role="img" aria-label="Randament curent și percentile P10–P90 pentru aceeași oră"></canvas><p class="zq-caption" id="zq-ret-desc">Compară deplasarea față de deschidere cu aceeași oră din trecut.</p></article>
   <article class="zq-panel"><div class="zq-chart-header"><span class="zq-label">2 · Range Expansion</span><strong id="zq-range-value" class="zq-number">—</strong></div><canvas class="zq-chart" id="zq-range-chart" role="img" aria-label="Range acumulat și distribuția sa istorică"></canvas><p class="zq-caption" id="zq-range-desc">Măsoară amplitudinea deja parcursă; nu este o limită garantată.</p></article>
-  <article class="zq-panel zq-prob"><div class="zq-chart-header"><span class="zq-label">3 · First-Passage Probability <span class="zq-caption">±0,25% · RTH</span></span><select id="zq-horizon" aria-label="Orizont istoric"><option value="30">30 min</option><option value="60" selected>60 min</option></select></div><div class="zq-prob-bars" id="zq-prob-bars"></div><p class="zq-caption" id="zq-prob-note">Necesită date M1 recente, în sesiunea NY. Probabilități istorice din 472 de sesiuni de validare 2025–2026.</p></article>
+  <article class="zq-panel zq-prob"><div class="zq-chart-header"><span class="zq-label">3 · First-Passage Probability <span class="zq-caption">±0,25% · RTH</span></span><select id="zq-horizon" aria-label="Orizont istoric" disabled><option value="30">30 min</option><option value="60" selected>60 min</option></select></div><div class="zq-prob-bars" id="zq-prob-bars"></div><p class="zq-caption" id="zq-prob-note">Suspendat până la calibrarea pe futures NQ.</p></article>
  </div>
- <details class="zq-setup"><summary>Conectare actualizare automată MT5 · gratuit · doar local</summary><p>Pe Windows, cu MT5 deschis și US100.cash disponibil: descarcă <a href="./quant_mt5_live.py" download>quant_mt5_live.py</a>. Instalează dependențele în terminal cu <code>py -m pip install MetaTrader5 tzdata</code>, apoi pornește <code>py quant_mt5_live.py</code> din folderul scriptului. Alege fișierul <code>zafa_quant_live.json</code> prin butonul de mai sus. Browserul Chromium compatibil îl recitește la 10 secunde cât timp pagina este deschisă. Alte browsere permit doar import manual.</p><p>Fișierul rămâne pe calculator, nu se transmite în rețea. Se folosesc lumânări M1 închise, nu tick-uri individuale. Convenția orei serverului presupune NY + 7 ore, conform istoricului exportat; trebuie verificată la prima conectare. Dacă datele sunt vechi sau incomplete, nu se afișează ca live.</p><p>Statistică pe CFD US100.cash, nu CME. P10–P90 acoperă 80% din distribuția istorică la fiecare checkpoint, nu probabilitatea de a rămâne în bandă pe toată ziua. Range = (max–min)/open. Activitatea relativă folosește tick count, nu volum real. Overnight folosește fereastra 21:00–16:00 NY, nu întregul program 23/5. După schimbarea programului Nasdaq, referința rămâne pre-schimbare până la recalibrare. Fără inferențe cauzale sau semnale garantate.</p></details>
+ <details class="zq-setup"><summary>Surse și limitări Quant Monitor</summary><p>Actualizare automată prin GitHub Actions, fără MT5 sau calculator pornit. NQ=F Yahoo Finance: checkpointuri de cercetare la 5 minute din bare M1 închise; feed întârziat, publicare programată la 15–30 minute, fără garanție de latență. Banda istorică 2022–2024 provine din CFD US100.cash. Comparație orientativă între instrumente, nu probabilitate calibrată NQ. First-Passage rămâne suspendat până la recalibrare. Fără semnale sau limite garantate.</p></details>
 </section>
 
 <section class="section" id="heatmap">
@@ -1600,7 +1600,7 @@ setInterval(()=>{if(lastFetched&&Date.now()-lastFetched.getTime()>60*60*1000){do
      $("macro-fed-value").textContent=fmt(f.lower)+"–"+fmt(f.upper)+"%";
      const fedDiff=f.deltaUpper12mPp;
      $("macro-fed-delta").textContent=(Number.isFinite(fedDiff)?((fedDiff>0?"+":"")+fmt(fedDiff)+" pp vs acum 12 luni · "):"")+"Ultima modificare: "+shortDate(f.lastPolicyChange);
-     $("macro-fed-date").textContent="Interval-țintă Fed · la "+shortDate(f.asOf)+" · FRED";
+     $("macro-fed-date").textContent="Interval-țintă Fed · la "+shortDate(f.asOf)+" · "+(f.source||"FRED");
      drawChart("macro-fed-chart",f.changes2y,{range:true});
      const d=data.dxy;
      if(d&&Array.isArray(d.history)&&d.history.length>=10&&Number.isFinite(Number(d.value))&&/^\d{4}-\d{2}-\d{2}$/.test(d.asOf)){
@@ -1913,6 +1913,6 @@ setInterval(()=>{if(lastFetched&&Date.now()-lastFetched.getTime()>60*60*1000){do
 </script>
 <script src="./quant-baseline.js?v=1"></script>
 <script src="./quant-curves.js?v=2"></script>
-<script src="./quant-panel.js?v=2"></script>
+<script src="./quant-panel.js?v=3"></script>
 </body>
 </html>
