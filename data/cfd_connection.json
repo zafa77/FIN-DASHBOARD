@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "checkedAt": "2026-12-01T18:32:32.947998+00:00",
+  "provider": "Capital.com DEMO",
+  "connected": true,
+  "delivery": "private_only",
+  "status": "authenticated_and_m5_validated"
+}
