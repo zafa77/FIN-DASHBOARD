@@ -3,6 +3,10 @@ on:
   push:
     paths:
       - 'index.html'
+      - 'terminal.js'
+      - 'terminal.css'
+      - 'market-agents.js'
+      - 'scripts/market_agents.py'
       - 'cfd-feed.js'
       - 'global-intelligence.js'
       - 'global-intelligence.css'
@@ -31,5 +35,7 @@ jobs:
           node tests/dashboard-smoke.cjs
           node tests/cfd-feed.cjs
           node tests/global-intelligence.cjs
+          node tests/terminal.cjs
+          python -m py_compile scripts/market_agents.py
           python -m py_compile scripts/update_intelligence.py
           python -m py_compile scripts/backtest_decision_engine.py
