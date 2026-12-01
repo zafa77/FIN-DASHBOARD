@@ -4,6 +4,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.request import Request,urlopen
+from urllib.error import HTTPError
 D=Path("data")
 def read(name):
     try:return json.loads((D/name).read_text())
@@ -103,13 +104,16 @@ def choose(agent,key):
     notes=agent["notes"]
     if not key or not notes:return agent
     try:
-        payload={"model":"openai/gpt-oss-20b","messages":[{"role":"system","content":"Choose up to two most relevant candidate interpretation IDs for a Nasdaq context report. Return JSON object {ids: [string]}. Do not generate any prose. Only use IDs provided."},{"role":"user","content":json.dumps({"facts":[f for f in agent["facts"] if f["usable"]],"candidates":notes},ensure_ascii=False)}],"response_format":{"type":"json_object"},"max_completion_tokens":256}
+        payload={"model":"openai/gpt-oss-20b","messages":[{"role":"system","content":"Choose up to two most relevant candidate interpretation IDs for a Nasdaq context report. Return JSON object {ids: [string]}. Do not generate any prose. Only use IDs provided."},{"role":"user","content":json.dumps({"facts":[f for f in agent["facts"] if f["usable"]],"candidates":notes},ensure_ascii=False)}],"response_format":{"type":"json_object"},"reasoning_effort":"low","max_completion_tokens":768}
         req=Request("https://api.groq.com/openai/v1/chat/completions",data=json.dumps(payload).encode(),headers={"Authorization":"Bearer "+key,"Content-Type":"application/json"})
         with urlopen(req,timeout=25) as r:j=json.load(r)
         ids=json.loads(j["choices"][0]["message"]["content"])["ids"]
         if not isinstance(ids,list) or not 1<=len(ids)<=2 or len(set(ids))!=len(ids) or not set(ids)<=set(n["id"] for n in notes):raise ValueError("Invalid selection")
         agent["notes"]=[n for n in notes if n["id"] in ids];agent["mode"]="llm_selected"
-    except Exception:agent["mode"]="rules_fallback"
+    except HTTPError as e:
+        agent["mode"]="rules_fallback";agent["aiError"]="HTTP "+str(e.code)
+    except Exception as e:
+        agent["mode"]="rules_fallback";agent["aiError"]=type(e).__name__
     return agent
 def run():
     key=os.environ.get("GROQ_API_KEY","")
@@ -127,7 +131,7 @@ def run():
     ready=sum(a["status"]=="ready" for a in agents)
     core_ready=sum(a["status"]=="ready" for a in agents if a["id"] in ("macro","position","market","risk"))
     summary="Date insuficiente pentru context robust." if core_ready<3 else "Context mixt; există factori favorabili și nefavorabili." if positive and negative else "Context parțial favorabil riscului." if positive else "Context parțial nefavorabil riscului." if negative else "Context fără direcție clară."
-    report=dict(version=1,correlations=correlations(),generatedAt=datetime.now(timezone.utc).isoformat(),agents=agents,supervisor=dict(summary=summary,positive=positive,negative=negative,ready=ready,total=len(agents),execution="Fără confirmare CFD live. Nu este semnal de intrare și nu reprezintă probabilitate predictivă."),mode="hybrid" if any(a["mode"]=="llm_selected" for a in agents) else "rules",model="openai/gpt-oss-20b" if any(a["mode"]=="llm_selected" for a in agents) else None)
+    report=dict(version=1,aiConfigured=bool(key),correlations=correlations(),generatedAt=datetime.now(timezone.utc).isoformat(),agents=agents,supervisor=dict(summary=summary,positive=positive,negative=negative,ready=ready,total=len(agents),execution="Fără confirmare CFD live. Nu este semnal de intrare și nu reprezintă probabilitate predictivă."),mode="hybrid" if any(a["mode"]=="llm_selected" for a in agents) else "rules",model="openai/gpt-oss-20b" if any(a["mode"]=="llm_selected" for a in agents) else None)
     (D/"agent_report.json").write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n")
     print("Agent report:",ready,"of",len(agents),report["mode"])
 if __name__=="__main__":run()
