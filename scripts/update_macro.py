@@ -8,6 +8,8 @@ import io
 import json
 import math
 import sys
+import os
+import xml.etree.ElementTree as ET
 import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta, timezone
@@ -107,7 +109,7 @@ def nyfed_target(today):
     value["source"]="Federal Reserve Bank of New York – published target range"
     return value,[url]
 
-def treasury_yield(today):
+def treasury_csv(today):
     rows={}
     for year in sorted({today.year,(today-timedelta(days=180)).year}):
         url=f"https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/{year}/all?type=daily_treasury_yield_curve&field_tdr_date_value={year}&page&_format=csv"
@@ -120,6 +122,44 @@ def treasury_yield(today):
     value=make_us02y(sorted(rows.items()))
     value["source"]="U.S. Treasury daily par yield curve"
     return value,[url]
+
+def treasury_xml(today):
+    rows={}
+    urls=[]
+    for year in sorted({today.year,(today-timedelta(days=180)).year}):
+        url="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?"+urlencode({"data":"daily_treasury_yield_curve","field_tdr_date_value":year})
+        urls.append(url)
+        root=ET.fromstring(public_text(url))
+        for node in root.iter():
+            if node.tag.rsplit("}",1)[-1]!="properties":continue
+            fields={c.tag.rsplit("}",1)[-1].upper():c.text for c in node}
+            try:
+                d=date.fromisoformat(fields["NEW_DATE"][:10])
+                v=float(fields["BC_2YEAR"])
+                if d<=today and math.isfinite(v) and 0<=v<=25:rows[d]=v
+            except (KeyError,ValueError,TypeError):continue
+    value=make_us02y(sorted(rows.items()))
+    value["source"]="U.S. Treasury daily par yield curve (XML)"
+    return value,urls
+
+def fred_api_yield(today):
+    key=os.environ.get("FRED_API_KEY","")
+    if not key:raise ValueError("Optional FRED_API_KEY not configured")
+    base="https://api.stlouisfed.org/fred/series/observations"
+    url=base+"?"+urlencode({"series_id":"DGS2","api_key":key,"file_type":"json","observation_start":(today-timedelta(days=180)).isoformat()})
+    try:
+        records=json.loads(public_text(url))["observations"]
+    except Exception:
+        raise ValueError("Authenticated FRED request failed") from None
+    rows={}
+    for record in records:
+        try:
+            d=date.fromisoformat(record["date"]);v=float(record["value"])
+            if d<=today and math.isfinite(v) and 0<=v<=25:rows[d]=v
+        except (KeyError,ValueError,TypeError):continue
+    value=make_us02y(sorted(rows.items()))
+    value["source"]="Federal Reserve H.15 via FRED API"
+    return value,[base+"?series_id=DGS2"]
 
 def ecb_dxy(today):
     url="https://data-api.ecb.europa.eu/service/data/EXR/D.USD+JPY+GBP+CAD+SEK+CHF.EUR.SP00.A?"+urlencode({"startPeriod":(today-timedelta(days=235)).isoformat(),"format":"csvdata"})
@@ -280,10 +320,20 @@ def main():
         high,v=fetch_series(SERIES["fedUpper"],today-timedelta(days=1120))
         return make_fed(low,high),[u,v]
     def yield_update():
-        try:return treasury_yield(today)
-        except Exception as exc:print("Treasury unavailable, trying FRED:",exc,file=sys.stderr)
-        rows,url=fetch_series(SERIES["us02y"],today-timedelta(days=180))
-        return make_us02y(rows),[url]
+        # Try independent official endpoints concurrently, prefer newest valid observation.
+        def csv_fred():
+            rows,url=fetch_series_once(SERIES["us02y"],today-timedelta(days=180))
+            return make_us02y(rows),[url]
+        providers=[("Treasury CSV",lambda:treasury_csv(today)),("Treasury XML",lambda:treasury_xml(today)),("FRED CSV",csv_fred)]
+        if os.environ.get("FRED_API_KEY"):providers.append(("FRED API",lambda:fred_api_yield(today)))
+        good=[]
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            jobs=[(name,pool.submit(fn)) for name,fn in providers]
+            for name,job in jobs:
+                try:good.append(job.result())
+                except Exception:print(name,"unavailable",file=sys.stderr)
+        if not good:raise ValueError("All official 2Y endpoints unavailable")
+        return max(good,key=lambda item:item[0]["asOf"])
     def dxy_update():
         try:return ecb_dxy(today)
         except Exception as exc:print("ECB unavailable, trying FRED:",exc,file=sys.stderr)
@@ -309,7 +359,7 @@ def main():
             except Exception as exc:
                 warnings[key]=str(exc)
                 print("WARNING",key,"preserving previous observation:",exc,file=sys.stderr)
-    if not success:
+    if not success and not old:
         raise RuntimeError("All macro sources failed: "+str(warnings))
     if not all(key in payload for key in tasks):
         raise RuntimeError("Initial macro dataset incomplete")
