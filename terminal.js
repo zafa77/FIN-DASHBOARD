@@ -1,7 +1,7 @@
 (()=>{
 'use strict';
 const $=id=>document.getElementById(id),root=$('overview');if(!root)return;
-const pages={overview:['overview','bias-center','economic-calendar'],'quant-monitor':['quant-monitor'],heatmap:['heatmap'],macro:['macro'],cftc:['cftc'],'zafa-intelligence':['zafa-intelligence'],instalare:['instalare']};
+const pages={overview:['overview','bias-center','economic-calendar'],'quant-monitor':['quant-monitor'],heatmap:['heatmap','contributie'],macro:['macro'],cftc:['cftc'],'zafa-intelligence':['zafa-intelligence'],instalare:['instalare']};
 const names={overview:'Overview','quant-monitor':'Quant Monitor',heatmap:'Market & Sectors',macro:'Macro & Risk',cftc:'Institutional Flow','zafa-intelligence':'Global Intelligence',instalare:'Data & Settings'};
 const links=[...document.querySelectorAll('[data-zt-page]')];let current='';
 function route(scroll=true){
@@ -118,7 +118,7 @@ function draw(){
  const y=macro?.us02y,yok=fresh(y?.asOf,144)&&!macro?.warnings?.us02y;kpi('yield',Number.isFinite(y?.yieldPct)?num(y.yieldPct,2)+'%':'—','Treasury · '+date(y?.asOf)+(yok?'':' · neconfirmat'),yok?'ok':'warn',(y?.history||[]).map(r=>r.yieldPct));
  reportView(report);altView(alt);drawHealth();const ok=fresh(report?.generatedAt,4)&&fresh(alt?.checkedAt,4);$('zt-overview-dot').dataset.state=ok?'ok':'warn';$('zt-overview-status').textContent=ok?'Raport publicat · '+date(report.generatedAt)+' UTC':'Verificare parțială / date expirate';
 }
-async function refresh(){if(busy)return;busy=true;$('zt-overview-dot').dataset.state='loading';$('zt-overview-status').textContent='Se verifică sursele publicate';try{const [alt,report,macro,vix,breadth,cot]=await Promise.all(['intelligence.json','agent_report.json','macro_indicators.json','vix_30d.json','ndx_breadth.json','cot_tff.json'].map(get));snapshot={alt,report,macro,vix,breadth,cot};draw()}finally{busy=false}}
+async function refresh(){if(busy)return;busy=true;$('zt-overview-dot').dataset.state='loading';$('zt-overview-status').textContent='Se verifică sursele publicate';try{const [alt,report,macro,vix,breadth,cot,sectors,weights]=await Promise.all(['intelligence.json','agent_report.json','macro_indicators.json','vix_30d.json','ndx_breadth.json','cot_tff.json','sector_performance.json','sector_weights.json'].map(get));snapshot={alt,report,macro,vix,breadth,cot,sectors,weights};draw();window.dispatchEvent(new CustomEvent('zafa-terminal-data',{detail:snapshot}))}finally{busy=false}}
 function clock(){const str=new Intl.DateTimeFormat('en-GB',{timeZone:'America/New_York',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).format(new Date());$('zt-ny-clock').textContent='NY '+str}
 clock();setInterval(clock,1000);$('zt-refresh').addEventListener('click',()=>{refresh();document.querySelector('.zgi-refresh')?.click();document.querySelector('.za-agent-refresh')?.click();window.ZafaCFD?.refresh?.(true)});window.addEventListener('zafa-cfd-update',drawHealth);refresh();setInterval(()=>{if(!document.hidden)refresh()},300000);privateQuote();setInterval(()=>{if(!document.hidden)privateQuote()},15000);
 })();
