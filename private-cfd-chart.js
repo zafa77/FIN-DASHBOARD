@@ -1,6 +1,6 @@
 (()=>{
 'use strict';
-const feed=window.ZafaCFD;if(!feed?.status?.().localMode)return;
+const feed=window.ZafaCFD;if(!feed?.status?.().privateMode)return;
 const $=id=>document.getElementById(id),panel=$('zq-private-chart'),plot=$('zq-private-plot'),meta=$('zq-private-meta'),hover=$('zq-private-hover'),select=$('zq-private-range');
 if(!panel||!plot||!select)return;
 panel.hidden=false;if($('zq-tv-chart'))$('zq-tv-chart').hidden=true;
