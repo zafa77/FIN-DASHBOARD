@@ -21,6 +21,19 @@ const map=node('g',{fill:'#304959','fill-opacity':'.55',stroke:'#527182','stroke
 function project(p){return [500+p[0]*310/180,280-p[1]*168/90]}
 function drawGeom(g){if(!g)return;const polys=g.type==='Polygon'?[g.coordinates]:g.type==='MultiPolygon'?g.coordinates:[];for(const poly of polys){let d='';for(const ring of poly){d+=ring.map((p,i)=>{const [x,y]=project(p);return (i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)}).join(' ')+'Z '}if(d)node('path',{d},map)}}
 fetch('https://cdn.jsdelivr.net/gh/nvkelso/natural-earth-vector@master/geojson/ne_110m_land.geojson',{cache:'force-cache'}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(j=>{for(const f of j.features||[])drawGeom(f.geometry)}).catch(()=>{});
+const events=node('g',{},globe);
+const eventsUrl='https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_day.geojson';
+async function refreshEvents(){
+ const status=root.querySelector('.zgi-geodata');if(!status)return;
+ try{
+  const r=await fetch(eventsUrl,{cache:'no-store'});if(!r.ok)throw Error('USGS unavailable');const j=await r.json();
+  if(!Array.isArray(j.features)||!Number.isFinite(j.metadata?.generated)||Date.now()-j.metadata.generated>3600000||j.metadata.generated>Date.now()+60000)throw Error('USGS data old');
+  const points=j.features.filter(f=>f.geometry?.type==='Point'&&Array.isArray(f.geometry.coordinates)&&f.geometry.coordinates.length>=2&&f.geometry.coordinates.slice(0,2).every(Number.isFinite)&&Math.abs(f.geometry.coordinates[0])<=180&&Math.abs(f.geometry.coordinates[1])<=90&&Number.isFinite(f.properties?.mag)&&f.properties.mag>=4.5&&Number.isFinite(f.properties.time)&&f.properties.time<=Date.now()&&Date.now()-f.properties.time<=86400000);
+  events.replaceChildren();
+  for(const f of points.slice(0,150)){const [x,y]=project(f.geometry.coordinates),p=node('circle',{cx:x,cy:y,r:Math.min(5,1.8+(f.properties.mag-4.5)*.8),fill:'#f2ab78','fill-opacity':'.85',stroke:'#f9e1c4','stroke-width':'.5'},events);const t=node('title',{},p);t.textContent='M '+f.properties.mag+' · '+String(f.properties.place||'')+' · '+new Date(f.properties.time).toISOString();}
+  status.textContent='USGS · '+points.length+' cutremure M≥4,5 în ultimele 24h · puncte geografice reale · actualizat '+new Date(j.metadata.generated).toLocaleTimeString('ro-RO',{timeZone:'Europe/Bucharest',hour:'2-digit',minute:'2-digit'})+' RO · context fizic, fără vot de trading.';
+ }catch{events.replaceChildren();status.textContent='USGS · date indisponibile sau expirate; nu se afișează puncte simulate.'}
+}
 const liveNodes={};
 for(const [i,d] of defs.entries()){
  const group=node('g',{'data-agent':d.id,class:'zgi-node'});
@@ -60,6 +73,6 @@ async function refresh(){if(busy)return;busy=true;try{
  update('sectors',s&&Number.isFinite(s['1D'])?n(s['1D'],2)+'%':'—',sectors?.asOf,'XLK, variația NAV în ultima ședință; nu volum de tranzacții.',144,false);
  root.querySelector('.zgi-updated').textContent='Verificare browser '+new Date().toLocaleTimeString('ro-RO',{timeZone:'Europe/Bucharest',hour:'2-digit',minute:'2-digit'})+' RO · animația ilustrează fluxul de date, nu evenimente noi în timp real.';
  }finally{busy=false}}
-root.querySelector('.zgi-refresh').addEventListener('click',refresh);refresh();setInterval(()=>{if(!document.hidden)refresh()},5*60000);
+root.querySelector('.zgi-refresh').addEventListener('click',()=>{refresh();refreshEvents()});refresh();refreshEvents();setInterval(()=>{if(!document.hidden){refresh();refreshEvents()}},5*60000);
 if(matchMedia('(prefers-reduced-motion: reduce)').matches&&svg.pauseAnimations)svg.pauseAnimations();
 })();
