@@ -91,17 +91,53 @@ def orbit():
     if not points:raise ValueError("No valid recent FIRMS detections")
     top=sorted(points,key=lambda x:-x[2])[:500]
     return {"source":"NASA FIRMS VIIRS NOAA-20 NRT, nominal/high confidence, 24h","asOf":max(x[3] for x in points).isoformat(),"value":len(points),"frpMW":round(sum(x[2] for x in points),1),"points":[[round(x,3),round(y,3),round(p,1),t.isoformat()] for x,y,p,t in top],"expectedHours":8}
+def energy():
+    key=os.environ.get("EIA_API_KEY","")
+    if not key:raise ValueError("EIA_API_KEY not configured")
+    params={"api_key":key,"frequency":"hourly","data[0]":"value","facets[respondent][]":"US48","facets[type][]":"D","sort[0][column]":"period","sort[0][direction]":"desc","length":"48"}
+    try:j=read("https://api.eia.gov/v2/electricity/rto/region-data/data/?"+urlencode(params))
+    except Exception:raise ValueError("EIA request failed") from None
+    now=datetime.now(timezone.utc);rows=[]
+    for r in j.get("response",{}).get("data",[]):
+        try:
+            t=datetime.fromisoformat(r["period"]+":00:00+00:00")
+            v=float(r["value"])
+            if r.get("respondent")=="US48" and r.get("type")=="D" and r.get("value-units")=="megawatthours" and 0<v<2000000 and t<=now:rows.append((t,v))
+        except (ValueError,TypeError,KeyError):continue
+    rows=sorted(dict(rows).items())
+    if not rows or now-rows[-1][0]>timedelta(hours=12):raise ValueError("EIA latest observation unavailable")
+    return {"source":"EIA-930 US48 hourly reported demand","asOf":rows[-1][0].isoformat(),"value":rows[-1][1],"unit":"MWh","history":[[t.isoformat(),v] for t,v in rows],"expectedHours":12}
+def maritime():
+    base="https://services9.arcgis.com/weJ1QsnbMYJlCHdG/arcgis/rest/services/Daily_Ports_Data/FeatureServer/0/query?"
+    start=(datetime.now(timezone.utc).date()-timedelta(days=45)).isoformat()
+    end=(datetime.now(timezone.utc).date()-timedelta(days=1)).isoformat()
+    stats=[{"statisticType":"sum","onStatisticField":"portcalls","outStatisticFieldName":"calls"},{"statisticType":"sum","onStatisticField":"portcalls_tanker","outStatisticFieldName":"tankers"},{"statisticType":"count","onStatisticField":"portid","outStatisticFieldName":"ports"}]
+    j=read(base+urlencode({"where":f"date >= DATE '{start}' AND date <= DATE '{end}'","outStatistics":json.dumps(stats),"groupByFieldsForStatistics":"date","orderByFields":"date DESC","returnGeometry":"false","f":"json"}))
+    rows=[]
+    for feature in j.get("features",[]):
+        r=feature.get("attributes",{})
+        try:
+            d=r["date"]
+            d=datetime.fromtimestamp(d/1000,timezone.utc).date().isoformat() if isinstance(d,(int,float)) else str(d)[:10]
+            datetime.fromisoformat(d)
+            calls,tankers,ports=int(r["calls"]),int(r["tankers"]),int(r["ports"])
+            if start<=d<=end and ports>=1000 and 0<=tankers<=calls:rows.append((d,calls,tankers,ports))
+        except (TypeError,ValueError,KeyError):continue
+    rows.sort()
+    if not rows:raise ValueError("PortWatch aggregate not available")
+    d,c,t,p=rows[-1]
+    return {"source":"IMF PortWatch daily reported-port aggregate","asOf":d,"value":c,"tankerCalls":t,"reportedPorts":p,"history":[[x[0],x[1]] for x in rows],"expectedHours":336}
 def main():
     old=json.loads(OUT.read_text()) if OUT.exists() else {}
     feeds=dict(old.get("feeds",{}));errors={}
-    with ThreadPoolExecutor(max_workers=5) as pool:
-        futures={k:pool.submit(fn) for k,fn in {"attention":attention,"news":news,"weather":weather,"official":official_news,"orbit":orbit}.items()}
+    with ThreadPoolExecutor(max_workers=7) as pool:
+        futures={k:pool.submit(fn) for k,fn in {"attention":attention,"news":news,"weather":weather,"official":official_news,"orbit":orbit,"energy":energy,"maritime":maritime}.items()}
         for k,f in futures.items():
             try:
                 v=f.result()
                 if v["asOf"]<feeds.get(k,{}).get("asOf",""):raise ValueError("Source older than stored observation")
                 feeds[k]=v;print(k,v["asOf"])
-            except Exception as e:errors[k]=str(e)[:200] if k!="orbit" else ("FIRMS_MAP_KEY not configured" if not os.environ.get("FIRMS_MAP_KEY") else "FIRMS unavailable");print(k,"unavailable",errors[k])
+            except Exception as e:errors[k]=str(e)[:200] if k not in ("orbit","energy") else (("FIRMS_MAP_KEY not configured" if not os.environ.get("FIRMS_MAP_KEY") else "FIRMS unavailable") if k=="orbit" else ("EIA_API_KEY not configured" if not os.environ.get("EIA_API_KEY") else "EIA unavailable"));print(k,"unavailable",errors[k])
     payload={"version":1,"checkedAt":iso(),"feeds":feeds,"errors":errors}
     OUT.parent.mkdir(exist_ok=True)
     OUT.write_text(json.dumps(payload,ensure_ascii=False,indent=2)+"\n")
