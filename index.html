@@ -1592,11 +1592,12 @@ setInterval(()=>{if(lastFetched&&Date.now()-lastFetched.getTime()>60*60*1000){do
      }
      const c=data.cpi,f=data.fed;
      const warn=(key)=>data.warnings?.[key]?" · ⚠ ultima valoare păstrată":"";
+     const cpiAge=(Date.now()-Date.parse(c.asOf+"-01T00:00:00Z"))/86400000;
      $("macro-cpi-value").textContent=fmt(c.yoy)+"%";
      const cdelta=$("macro-cpi-delta");cdelta.textContent=(c.deltaPp>0?"+":"")+fmt(c.deltaPp)+" pp față de luna precedentă";
      cdelta.classList.toggle("up",c.deltaPp>0);
      cdelta.classList.toggle("down",c.deltaPp<0);
-     $("macro-cpi-date").textContent="CPI headline YoY · "+month(c.asOf)+" · BLS / FRED"+warn("cpi");
+     $("macro-cpi-date").textContent="CPI headline YoY · "+month(c.asOf)+" · BLS / FRED"+warn("cpi")+(cpiAge>62?" · ⚠ verifică ultima publicare BLS":"");
      drawChart("macro-cpi-chart",c.history);
      $("macro-fed-value").textContent=fmt(f.lower)+"–"+fmt(f.upper)+"%";
      const fedDiff=f.deltaUpper12mPp;
@@ -1701,7 +1702,7 @@ setInterval(()=>{if(lastFetched&&Date.now()-lastFetched.getTime()>60*60*1000){do
     $(id).classList.toggle("bp-down",v<0);
    }
    $("us02y-asof").textContent=(checkFresh(x.asOf,10)?"":"⚠ Serie oficială veche · ")+
-      "FRED DGS2 · ultimul randament publicat "+x.asOf+" · bp = puncte de bază · nu intraday.";
+      (x.source||"FRED DGS2")+" · ultimul randament publicat "+x.asOf+" · bp = puncte de bază · nu intraday."+(j.warnings?.us02y?" · ⚠ ultima valoare păstrată":"");
   }catch(error){
    $("us02y-asof").textContent="Seria oficială US02Y indisponibilă; verifică actualizarea.";
   }
@@ -1744,7 +1745,7 @@ setInterval(()=>{if(lastFetched&&Date.now()-lastFetched.getTime()>60*60*1000){do
    const bp=m.us02y.fiveDayBp;
    if(Number.isFinite(bp))out.push(v(bp<=-8?1:bp>=8?-1:0,"US02Y 5 ședințe",signed(bp,0)+" bp",m.us02y.asOf,"rates"));
   }
-  if(m?.dxy&&fresh(m.dxy.asOf,12)){
+  if(m?.dxy&&fresh(m.dxy.asOf,8)){
    const pts=m.dxy.fiveDayPts;
    if(Number.isFinite(pts))out.push(v(pts<=-.4?1:pts>=.4?-1:0,"DXY 5 ședințe",signed(pts,2)+" puncte (indicativ)",m.dxy.asOf,"dxy"));
   }
@@ -1774,7 +1775,7 @@ setInterval(()=>{if(lastFetched&&Date.now()-lastFetched.getTime()>60*60*1000){do
    const bp=m.us02y.dailyBp;
    if(Number.isFinite(bp))out.push(v(bp<=-5?1:bp>=5?-1:0,"US02Y 1D",signed(bp,1)+" bp la ultima închidere",m.us02y.asOf,"rates"));
   }
-  if(m?.dxy&&fresh(m.dxy.asOf,12)){
+  if(m?.dxy&&fresh(m.dxy.asOf,5)){
    const pts=m.dxy.oneDayPts;
    if(Number.isFinite(pts))out.push(v(pts<=-.25?1:pts>=.25?-1:0,"DXY 1D",signed(pts,2)+" puncte (indicativ)",m.dxy.asOf,"dxy"));
   }
@@ -1903,6 +1904,8 @@ setInterval(()=>{if(lastFetched&&Date.now()-lastFetched.getTime()>60*60*1000){do
   else summary+="Semnalele de orizonturi diferite nu sunt aliniate. Nu forțăm o poziție.";
   if(["bullish","bearish"].includes(m.code)&&m.code!==w.code&&["bullish","bearish"].includes(w.code))
    summary+=" Impulsul NQ actual este contra contextului Weekly.";
+  if(macro?.warnings&&Object.keys(macro.warnings).length)summary+=" Unele surse macro sunt indisponibile; verifică datele individuale înainte de a interpreta contextul.";
+  if(["preopen","stale","unavailable","closed"].includes(m.code))summary+=" Fără confirmare recentă pentru execuție; verifică prețul și order flow separat.";
   $("bias-context-line").textContent=summary;
   $("bias-center-updated").textContent="Analiză refăcută "+new Intl.DateTimeFormat("ro-RO",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Bucharest"}).format(new Date())+" RO";
  }
