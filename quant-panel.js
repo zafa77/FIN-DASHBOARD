@@ -13,24 +13,17 @@ function nyClock(now=new Date()){
  return {m,date,raw,weekday:wd,active:wd>0&&wd<6&&(m>=1260||m<960)}
 }
 function validate(p){
- if(!p||p.version!==1||p.symbol!=='US100.cash'||p.clock!=='NY+7-label'||!Number.isSafeInteger(p.generated_at))throw Error('Fișierul nu provine din bridge-ul US100.cash.');
- if(p.error)throw Error(String(p.error).slice(0,180));
- if(!Array.isArray(p.bars)||!p.bars.length||p.bars.length>5000)throw Error('Lipsesc barele M1.');
- let last=0;
- for(const a of p.bars){
-  if(!Array.isArray(a)||a.length!==6||!a.every(Number.isFinite)||!Number.isSafeInteger(a[0])||a[0]%60||a[0]<=last||a.slice(1,5).some(x=>x<=0)||a[2]<Math.max(...a.slice(1,5))||a[3]>Math.min(...a.slice(1,5))||!Number.isSafeInteger(a[5])||a[5]<0)throw Error('M1 nevalid sau timestamp duplicat.');
-  last=a[0]
+ if(!p||p.version!==1||p.symbol!=='NQ=F'||p.dataType!=='delayed_research_proxy'||!/^\d{4}-\d{2}-\d{2}$/.test(p.sessionDate)||!p.sessions)throw Error('Format Quant nevalid');
+ for(const [k,s] of Object.entries(p.sessions)){
+  if(!['rth','extended'].includes(k)||!Number.isFinite(Date.parse(s.dataAsOf))||!Array.isArray(s.path)||s.path.length<2||s.path.length>230)throw Error('Sesiune nevalidă');
+  if(s.path.some((r,i)=>!Array.isArray(r)||r.length!==3||!r.every(Number.isFinite)||r[0]!==i*5||r[2]<0||(i&&r[2]+.0001<s.path[i-1][2])||r[0]>(k==='rth'?390:1140)))throw Error('Checkpoint nevalid');
  }
- return p
+ return p;
 }
-function session(p,date,which,raw){
- if(!p)return null;
- const start=Date.parse(date+'T00:00:00Z')/1000+(which==='rth'?990:240)*60,total=which==='rth'?390:1140;
- const rows=p.bars.filter(a=>a[0]>=start&&a[0]<start+total*60&&a[0]+60<=raw/1000);
- if(!rows.length||rows.some((a,i)=>a[0]!==start+i*60))return null;
- const o=rows[0][1];let h=o,l=o,v=0;const path=[[0,0,0,0,o]];
- for(let i=0;i<rows.length;i++){const a=rows[i];h=Math.max(h,a[2]);l=Math.min(l,a[3]);v+=a[5];path.push([i+1,100*Math.log(a[4]/o),100*(h-l)/o,v,a[4]])}
- return {start,rows,path,last:path.at(-1),end:(rows.at(-1)[0]+60)*1000}
+function session(p,date,which){
+ const s=p?.sessionDate===date?p.sessions[which]:null;
+ if(!s)return null;
+ return {path:s.path,last:s.path.at(-1),end:Date.parse(s.dataAsOf)};
 }
 function describe(x,lo,hi){return x<lo?'Sub P10':x>hi?'Peste P90':'În banda P10–P90'}
 function paint(id,ref,s,kind,which){
@@ -48,39 +41,26 @@ function paint(id,ref,s,kind,which){
  const ticks=which==='rth'?[0,90,180,270,390]:[0,240,480,750,1140];for(const m of ticks)txt(clock((which==='rth'?570:1260)+m),X(m),h-8,'#93a6bc',m===0?'left':m===total?'right':'center');
  if(s){drawLine(s.path.map(v=>[X(v[0]),Y(v[j])]),'#f7c46c',2);const v=s.last;g.fillStyle='#f7c46c';g.beginPath();g.arc(X(v[0]),Y(v[j]),3.5,0,Math.PI*2);g.fill()}
 }
-function probability(s,active,stale){
- const box=$('zq-prob-bars');box.replaceChildren();const desc=$('zq-prob-note');
- if(!s||!active||stale){desc.textContent='Disponibil în sesiunea NY, după o observație completă și recentă din MT5.';return}
- const horizon=Number($('zq-horizon').value),m=Math.floor(s.last[0]/5)*5,slot=C.rth.find(x=>x[0]===m);
- if(!slot||m+horizon>390){desc.textContent='Orizontul ales depășește închiderea NY; nu extrapolăm.';return}
- const obs=s.path[m],r=obs[1],g=r<=slot[1]?0:r>=slot[3]?2:1,offset=(m/5-1)*24+(horizon===60?12:0)+g*4,counts=C.firstPass.slice(offset,offset+4),n=counts.reduce((a,b)=>a+b,0);
- if(!n){desc.textContent='Cohortă indisponibilă.';return}
-
- const labels=['Sus primul','Jos primul','Ambiguu M1','Niciun prag'],colors=['#46d5ac','#fb7b84','#f7c46c','#93a6bc'];
- for(let i=0;i<4;i++){const v=counts[i]/n*100,row=document.createElement('div'),lab=document.createElement('span'),track=document.createElement('div'),fill=document.createElement('i'),value=document.createElement('b');row.className='zq-prob-row';lab.textContent=labels[i];track.className='zq-track';fill.style.width=v+'%';fill.style.background=colors[i];track.append(fill);value.textContent=format(v,1)+'%';row.append(lab,track,value);box.append(row)}
- const time=clock(570+m),name=['coadă inferioară','interval central','coadă superioară'][g];desc.textContent=time+' NY · '+name+' · n='+n+' zile OOS · praguri '+format(obs[4]*.9975,1)+' / '+format(obs[4]*1.0025,1)+' · orizont '+horizon+' min'+(n<50?' · eșantion mic.':'.')+' Referință la checkpoint, nu la ultimul tick.'
-}
 function render(){
- const n=nyClock(),which=mode==='auto'?(n.m>=570&&n.m<1260?'rth':'extended'):mode,ref=C[which],s=session(payload,n.date,which,n.raw),rth=session(payload,n.date,'rth',n.raw),age=s?(n.raw-s.end)/1000:Infinity,generated=payload?Date.now()/1000-payload.generated_at:Infinity,stale=!!error||generated>40||generated< -10||age>150||age< -2;
- $('zq-state').textContent=error?'Date MT5 indisponibile · '+error:!payload?'Istoric disponibil · conectează MT5 pentru actualizare automată':!s?'Date incomplete pentru '+n.date+' · '+(which==='rth'?'așteaptă 09:30 NY':'verifică seria de la 21:00 NY'):(n.active&&!stale?'MT5 M1 actualizat':'Ultima observație · '+(n.active?'date întârziate / ceas neconfirmat':'în afara ferestrei urmărite'))+' · '+n.date+' '+clock((which==='rth'?570:1260)+s.last[0])+' NY'+(n.active?' · bară închisă acum '+Math.max(0,Math.round(age))+' sec':'');
- $('zq-state').classList.toggle('zq-live',!!s&&n.active&&!stale);
- $('zq-basis').textContent=(which==='rth'?'09:30–16:00 NY · 5 min':'21:00–16:00 NY · 30 min')+' · '+C.counts[which]+' sesiuni · 2022–2024'+(n.date>='2026-12-07'?' · referință pre-schimbare':'');
+ const n=nyClock(),which=mode==='auto'?(n.m>=570&&n.m<1260?'rth':'extended'):mode,ref=C[which],s=session(payload,n.date,which),age=s?(Date.now()-s.end)/60000:Infinity,stale=!!error||age>50||age<0;
+ $('zq-state').textContent=error?'Feed Quant indisponibil · '+error:!s?'Așteptăm checkpoint NQ pentru '+n.date:(stale?'Date vechi / sesiune încheiată':'NQ cercetare · feed întârziat')+' · '+Math.max(0,Math.round(age))+' min de la checkpoint';
+ $('zq-state').classList.remove('zq-live');
+ $('zq-basis').textContent=(which==='rth'?'09:30–16:00 NY':'21:00–16:00 NY')+' · referință istorică US100.cash · '+C.counts[which]+' sesiuni · 2022–2024 · comparație exploratorie NQ/CFD';
  $('zq-ret-value').textContent=s?signed(s.last[1]):'—';$('zq-range-value').textContent=s?pct(s.last[2]):'—';
- const point=s?[...ref].reverse().find(x=>x[0]<=s.last[0]):null;
- $('zq-ret-desc').textContent=point?describe(s.path[point[0]][1],point[1],point[3])+' la '+clock((which==='rth'?570:1260)+point[0])+' NY · P10 '+signed(point[1])+' / P90 '+signed(point[3]):'Banda albastră = 80% din observațiile istorice la aceeași oră.';
- $('zq-range-desc').textContent=point?describe(s.path[point[0]][2],point[4],point[6])+' la checkpoint · '+format(s.path[point[0]][2]/point[5],2)+'× range median · '+format(s.path[point[0]][3]/point[7],2)+'× activitate cotații':'Cât de mult s-a mișcat piața față de ritmul istoric.';
+ const point=s?[...ref].reverse().find(x=>x[0]<=s.last[0]):null,obs=point?s.path.find(x=>x[0]===point[0]):null;
+ $('zq-ret-desc').textContent=obs?describe(obs[1],point[1],point[3])+' față de referința CFD, nu percentile calibrate NQ.':'Banda albastră = distribuția istorică US100.cash.';
+ $('zq-range-desc').textContent=obs?describe(obs[2],point[4],point[6])+' · '+(point[5]>0?format(obs[2]/point[5],2)+'× range median CFD':'—'):'Comparație orientativă cu amplitudinea istorică CFD.';
  paint('zq-ret-chart',ref,s,'ret',which);paint('zq-range-chart',ref,s,'range',which);
- const rthStale=!rth||generated>40||generated< -10||n.raw-rth.end>150000||!!error;
- probability(rth,n.m>=575&&n.m<960&&n.active,rthStale)
+ $('zq-prob-bars').replaceChildren();$('zq-prob-note').textContent='Suspendat pentru NQ: probabilitățile istorice US100.cash nu sunt validate pe futures. Necesită recalibrare pe același instrument.';
 }
-async function load(file,rev){const p=validate(JSON.parse(await file.text()));if(rev!==revision)return;payload=p;error='';render()}
-async function readHandle(){if(polling||!handle)return;polling=true;const rev=revision;try{const file=await handle.getFile();if(rev===revision)await load(file,rev)}catch(e){if(rev===revision){error=e.message||'Nu se poate citi fișierul';render()}}finally{polling=false}}
-$('zq-mode').addEventListener('change',()=>{mode=$('zq-mode').value;render()});$('zq-horizon').addEventListener('change',render);
-$('zq-connect').addEventListener('click',async()=>{if(typeof window.showOpenFilePicker!=='function'){$('zq-file').click();return}try{const [h]=await window.showOpenFilePicker({multiple:false,types:[{description:'ZAFA MT5 JSON',accept:{'application/json':['.json']}}]});revision++;handle=h;payload=null;error='';await readHandle()}catch(e){if(e.name!=='AbortError'){error='Acces fișier refuzat. Poți folosi importul manual.';render()}}});
-$('zq-file').addEventListener('change',async()=>{const f=$('zq-file').files[0];if(!f)return;const rev=++revision;handle=null;payload=null;error='';try{await load(f,rev)}catch(e){if(rev===revision){error=e.message;render()}}$('zq-file').value=''});
-$('zq-stop').addEventListener('click',()=>{revision++;handle=null;payload=null;error='';render()});
-if(!window.showOpenFilePicker)$('zq-connect').textContent='Importă fișier JSON';
-timer=setInterval(()=>{if(handle)readHandle();else render()},10000);if(typeof ResizeObserver==='function')new ResizeObserver(()=>render()).observe($('zq-charts'));else window.addEventListener('resize',render);
-render();
+async function refresh(){
+ if(polling)return;polling=true;
+ try{const r=await fetch('./data/quant_proxy.json?v='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('încă nu există snapshot');payload=validate(await r.json());error=''}catch(e){error=e.message||'eroare sursă'}finally{polling=false;render()}
+}
+$('zq-mode').addEventListener('change',()=>{mode=$('zq-mode').value;render()});
+$('zq-connect')?.addEventListener('click',refresh);
+setInterval(refresh,5*60*1000);setInterval(render,60000);
+if(typeof ResizeObserver==='function')new ResizeObserver(render).observe($('zq-charts'));else window.addEventListener('resize',render);
+render();refresh();
 window.ZafaQuantPanel={validate,nyClock,session,describe};
 })();
