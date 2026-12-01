@@ -462,14 +462,14 @@ body .private-feed,body #contributie,body .nav a[href="#contributie"]{display:no
  </div>
  <div class="zq-source"><span class="zq-state" id="zq-state" role="status">CFD Nasdaq · conectare API</span><button id="zq-connect" type="button">Verifică acum</button></div>
  <div class="tradingview-widget-container" style="height:300px;width:100%;margin-bottom:12px"><div class="tradingview-widget-container__widget" style="height:100%;width:100%"></div><script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>{"autosize":true,"symbol":"CAPITALCOM:NAS100","interval":"5","timezone":"Europe/Bucharest","theme":"dark","style":"1","locale":"en","allow_symbol_change":false,"hide_side_toolbar":true}</script></div>
- <details class="zq-setup"><summary>Conectare privată CFD · Capital.com demo API</summary><p id="cfd-feed-status" role="status">Grafic TradingView disponibil separat de motorul de calcul.</p><div class="zq-tools"><input id="cfd-gateway-url" type="url" placeholder="HTTPS gateway privat" autocomplete="off"><input id="cfd-gateway-token" type="password" placeholder="Token gateway" autocomplete="off"><button id="cfd-connect" type="button">Conectează</button><button id="cfd-disconnect" type="button">Deconectează</button></div><p>Tokenul gateway rămâne în sesiunea browserului. Nu introduce parola brokerului aici. <a href="https://github.com/zafa77/FIN-DASHBOARD/tree/main/cfd-gateway" target="_blank" rel="noopener">Configurare gateway</a></p></details>
+ <details class="zq-setup" id="cfd-private-setup"><summary>Capital.com · acces privat, fără Cloudflare</summary><p id="cfd-feed-status" role="status">Se verifică statusul brokerului.</p><p>Pe site-ul public afișăm starea verificării API, nu prețurile sau rezultatele CFD private. Pentru Quant și Momentum actualizate folosește terminalul local: descarcă proiectul și rulează lansatorul Windows. Cheile brokerului se introduc numai în consola locală, nu în browser.</p><div class="zq-tools"><a href="https://github.com/zafa77/FIN-DASHBOARD/archive/refs/heads/main.zip" target="_blank" rel="noopener noreferrer">Descarcă terminalul privat</a><a href="https://github.com/zafa77/FIN-DASHBOARD/blob/main/docs/PRIVATE-TERMINAL.md" target="_blank" rel="noopener noreferrer">Instrucțiuni</a><a href="https://github.com/zafa77/FIN-DASHBOARD/actions/workflows/capital-health.yml" target="_blank" rel="noopener noreferrer">Verificări GitHub</a></div></details>
  <div class="zq-legend"><span><i style="background:#526d93"></i>Bandă P10–P90</span><span><i style="background:#7eafff"></i>Mediană P50</span><span><i style="background:#f7c46c"></i>Sesiunea curentă</span><span id="zq-basis"></span></div>
  <div id="zq-charts" class="zq-charts">
   <article class="zq-panel"><div class="zq-chart-header"><span class="zq-label">1 · Statistical Price Position</span><strong id="zq-ret-value" class="zq-number">—</strong></div><canvas class="zq-chart" id="zq-ret-chart" role="img" aria-label="Randament curent și percentile P10–P90 pentru aceeași oră"></canvas><p class="zq-caption" id="zq-ret-desc">Compară deplasarea față de deschidere cu aceeași oră din trecut.</p></article>
   <article class="zq-panel"><div class="zq-chart-header"><span class="zq-label">2 · Range Expansion</span><strong id="zq-range-value" class="zq-number">—</strong></div><canvas class="zq-chart" id="zq-range-chart" role="img" aria-label="Range acumulat și distribuția sa istorică"></canvas><p class="zq-caption" id="zq-range-desc">Măsoară amplitudinea deja parcursă; nu este o limită garantată.</p></article>
   <article class="zq-panel zq-prob"><div class="zq-chart-header"><span class="zq-label">3 · First-Passage Probability <span class="zq-caption">±0,25% · RTH</span></span><select id="zq-horizon" aria-label="Orizont istoric"><option value="30">30 min</option><option value="60" selected>60 min</option></select></div><div class="zq-prob-bars" id="zq-prob-bars"></div><p class="zq-caption" id="zq-prob-note">Frecvențe istorice US100.cash; transferul la CFD Capital.com nu este validat.</p></article>
  </div>
- <details class="zq-setup"><summary>Surse și limitări Quant Monitor</summary><p>CAPITALCOM:NAS100 cash CFD, nu futures. Grafic TradingView pentru afișare. Calculele folosesc exclusiv API-ul oficial conectat prin gateway privat; bare M5 închise, verificare la 15 secunde. Istoricul US100.cash este o referință orientativă din alt broker. First-Passage afișează frecvențele istorice US100.cash, nu probabilități predictive validate pe noul broker.</p></details>
+ <details class="zq-setup"><summary>Surse și limitări Quant Monitor</summary><p>CAPITALCOM:NAS100 cash CFD, nu futures. Grafic TradingView pentru afișare. În modul privat local, calculele folosesc API-ul oficial DEMO; bare M5 închise, colectare cel mult o dată pe minut și verificare locală la 15 secunde. GitHub publică numai starea conectivității. Istoricul US100.cash este o referință orientativă din alt broker. First-Passage afișează frecvențele istorice US100.cash, nu probabilități predictive validate pe noul broker.</p></details>
 </section>
 
 <section class="section" id="zafa-intelligence" aria-label="ZAFA Global Intelligence">
@@ -913,7 +913,7 @@ body .private-feed,body #contributie,body .nav a[href="#contributie"]{display:no
   </div>
 </section>
 
-<section class="section" id="instalare"><div class="zt-intro"><div><div class="zt-eyebrow">SYSTEM / DATA QUALITY</div><h1>Data &amp; Settings</h1><p>Starea integrărilor server-side și a surselor numerice.</p></div></div><article class="zt-panel zt-api-panel"><div class="zt-panel-head"><h2>Provider diagnostics</h2><small>Cheile nu sunt afișate</small></div><div id="zt-health-full" class="zt-health-list"></div><p class="zt-context-meta">NASA, EIA și Groq sunt gestionate în GitHub Actions Secrets. Capital.com este separat, prin gateway privat. <a href="https://github.com/zafa77/FIN-DASHBOARD/blob/main/docs/DATA-SOURCES.md" target="_blank" rel="noopener">Registrul surselor</a>.</p><a class="zt-action" href="#quant-monitor">Configurare CFD ↗</a></article>
+<section class="section" id="instalare"><div class="zt-intro"><div><div class="zt-eyebrow">SYSTEM / DATA QUALITY</div><h1>Data &amp; Settings</h1><p>Starea integrărilor server-side și a surselor numerice.</p></div></div><article class="zt-panel zt-api-panel"><div class="zt-panel-head"><h2>Provider diagnostics</h2><small>Cheile nu sunt afișate</small></div><div id="zt-health-full" class="zt-health-list"></div><p class="zt-context-meta">NASA, EIA și Groq sunt gestionate în GitHub Actions Secrets. Capital.com este verificat automat în GitHub; datele numerice sunt disponibile numai în terminalul local privat. <a href="https://github.com/zafa77/FIN-DASHBOARD/blob/main/docs/DATA-SOURCES.md" target="_blank" rel="noopener">Registrul surselor</a>.</p><a class="zt-action" href="#quant-monitor">Configurare CFD ↗</a></article>
   <details class="settings-details"><summary>Setări feed de date <span class="settings-hint">Twelve Data · conectare API</span></summary>
      <div class="auto-panel">
   <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;align-items:center"><div><strong>Conectează o singură dată cheia gratuită Twelve Data</strong><p class="small-note">Cheia rămâne în stocarea acestui browser, <b>nu</b> se publică în GitHub. Poate fi citită de scripturile care rulează pe această pagină.</p></div><a href="https://twelvedata.com/account/api-keys" target="_blank" rel="noopener">Obține o cheie API ↗</a></div>
@@ -1991,12 +1991,12 @@ setInterval(()=>{if(lastFetched&&Date.now()-lastFetched.getTime()>60*60*1000){do
 })();
 
 </script>
-<script src="./cfd-feed.js?v=4"></script>
+<script src="./cfd-feed.js?v=5"></script>
 <script src="./quant-baseline.js?v=1"></script>
 <script src="./quant-curves.js?v=2"></script>
-<script src="./quant-panel.js?v=6"></script>
+<script src="./quant-panel.js?v=7"></script>
 <script src="./global-intelligence.js?v=6"></script>
 <script src="./market-agents.js?v=2"></script>
-<script src="./terminal.js?v=1"></script>
+<script src="./terminal.js?v=2"></script>
 </body>
 </html>
