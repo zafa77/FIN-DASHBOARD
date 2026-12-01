@@ -65,6 +65,8 @@ def shortvolume():
     return physical_agent("shortvolume","Short Volume Agent","shortvolume","FINRA reported short-volume ratio, tech basket","%",168,"Raport ponderat din tranzacțiile raportate FINRA, nu short interest, poziție netă sau întreaga piață.")
 def passengers():
     return physical_agent("passengers","Travel Agent","passengers","US airport checkpoint screenings","people",240,"Traficul TSA este un indicator de activitate publicat zilnic; nu măsoară pasageri unici sau direcția pieței.")
+def contracts():
+    return physical_agent("contracts","Government Contracts Agent","contracts","Sample of major federal contract actions","actions",1080,"Top 100 tranzacții contractuale ordonate după obligație pozitivă, minimum 10 mil. USD, ultimele 45 de zile; nu totalul federal și nu un semnal intraday.")
 def correlations():
     macro=read("macro_indicators.json")
     series={
@@ -111,7 +113,7 @@ def choose(agent,key):
     return agent
 def run():
     key=os.environ.get("GROQ_API_KEY","")
-    fs=[macro,positioning,market,risk,attention,news,weather,orbit,official,energy,maritime,volcurve,shortvolume,passengers]
+    fs=[macro,positioning,market,risk,attention,news,weather,orbit,official,energy,maritime,volcurve,shortvolume,passengers,contracts]
     def worker(fn):
         try:return choose(fn(),key)
         except Exception:return dict(id=fn.__name__,name=fn.__name__,facts=[],notes=[],status="unavailable",mode="rules")
