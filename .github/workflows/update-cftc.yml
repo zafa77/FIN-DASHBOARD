@@ -5,8 +5,8 @@ on:
       - 'scripts/update_cot.py'
       - '.github/workflows/update-cftc.yml'
   schedule:
-    - cron: '45 22 * * 5'
-    - cron: '15 10 * * 6'
+    - cron: '45 21 * * 1-6'
+    - cron: '15 10 * * 1-6'
   workflow_dispatch:
 permissions:
   contents: write
