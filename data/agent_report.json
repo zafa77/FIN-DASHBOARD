@@ -1,6 +1,47 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-01T17:25:29.084955+00:00",
+  "correlations": [
+    {
+      "a": "VIX",
+      "b": "US02Y",
+      "r": -0.364,
+      "n": 49,
+      "start": "2026-09-15",
+      "end": "2026-11-25",
+      "sources": [
+        "Cboe",
+        "Treasury/FRED"
+      ],
+      "method": "Pearson of changes over common observation dates"
+    },
+    {
+      "a": "VIX",
+      "b": "DXY indicativ",
+      "r": -0.095,
+      "n": 60,
+      "start": "2026-08-25",
+      "end": "2026-11-20",
+      "sources": [
+        "Cboe",
+        "ECB/FRED"
+      ],
+      "method": "Pearson of changes over common observation dates"
+    },
+    {
+      "a": "US02Y",
+      "b": "DXY indicativ",
+      "r": 0.345,
+      "n": 46,
+      "start": "2026-09-15",
+      "end": "2026-11-20",
+      "sources": [
+        "Treasury/FRED",
+        "ECB/FRED"
+      ],
+      "method": "Pearson of changes over common observation dates"
+    }
+  ],
+  "generatedAt": "2026-12-01T17:32:09.977140+00:00",
   "agents": [
     {
       "id": "macro",
@@ -199,6 +240,30 @@
       "notes": [],
       "status": "unavailable",
       "mode": "rules"
+    },
+    {
+      "id": "weather",
+      "name": "Weather Agent",
+      "facts": [],
+      "notes": [],
+      "status": "unavailable",
+      "mode": "rules"
+    },
+    {
+      "id": "orbit",
+      "name": "Orbit Agent",
+      "facts": [],
+      "notes": [],
+      "status": "unavailable",
+      "mode": "rules"
+    },
+    {
+      "id": "official",
+      "name": "Fed Watch",
+      "facts": [],
+      "notes": [],
+      "status": "unavailable",
+      "mode": "rules"
     }
   ],
   "supervisor": {
@@ -211,7 +276,7 @@
       "Market Agent: Tehnologia este sub presiune lunar."
     ],
     "ready": 4,
-    "total": 6,
+    "total": 9,
     "execution": "Fără confirmare CFD live. Nu este semnal de intrare și nu reprezintă probabilitate predictivă."
   },
   "mode": "rules",
