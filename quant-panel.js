@@ -13,7 +13,7 @@ function nyClock(now=new Date()){
  return {m,date,raw,weekday:wd,active:wd>0&&wd<6&&(m>=1260||m<960)}
 }
 function validate(p){
- if(!p||p.version!==1||p.symbol!=='NQ=F'||p.dataType!=='delayed_research_proxy'||!/^\d{4}-\d{2}-\d{2}$/.test(p.sessionDate)||!p.sessions)throw Error('Format Quant nevalid');
+ if(!p||p.version!==1||p.symbol!=='CAPITALCOM:NAS100'||p.dataType!=='broker_cfd'||!/^\d{4}-\d{2}-\d{2}$/.test(p.sessionDate)||!p.sessions)throw Error('Format Quant nevalid');
  for(const [k,s] of Object.entries(p.sessions)){
   if(!['rth','extended'].includes(k)||!Number.isFinite(Date.parse(s.dataAsOf))||!Array.isArray(s.path)||s.path.length<2||s.path.length>230)throw Error('Sesiune nevalidă');
   if(s.path.some((r,i)=>!Array.isArray(r)||r.length!==3||!r.every(Number.isFinite)||r[0]!==i*5||r[2]<0||(i&&r[2]+.0001<s.path[i-1][2])||r[0]>(k==='rth'?390:1140)))throw Error('Checkpoint nevalid');
@@ -42,28 +42,28 @@ function paint(id,ref,s,kind,which){
  if(s){drawLine(s.path.map(v=>[X(v[0]),Y(v[j])]),'#f7c46c',2);const v=s.last;g.fillStyle='#f7c46c';g.beginPath();g.arc(X(v[0]),Y(v[j]),3.5,0,Math.PI*2);g.fill()}
 }
 function render(){
- const n=nyClock(),which=mode==='auto'?(n.m>=570&&n.m<1260?'rth':'extended'):mode,ref=C[which],s=session(payload,n.date,which),age=s?(Date.now()-s.end)/60000:Infinity,stale=!!error||age>50||age<0;
- $('zq-state').textContent=error?'Feed Quant indisponibil · '+error:!s?'Așteptăm checkpoint NQ pentru '+n.date:(stale?'Date vechi / sesiune încheiată':'NQ cercetare · feed întârziat')+' · '+Math.max(0,Math.round(age))+' min de la checkpoint';
+ const n=nyClock(),which=mode==='auto'?(n.m>=570&&n.m<1260?'rth':'extended'):mode,ref=C[which],s=session(payload,n.date,which),age=s?(Date.now()-s.end)/60000:Infinity,stale=!!error||age>7||age<0;
+ $('zq-state').textContent=error?'Feed Quant indisponibil · '+error:!s?'Așteptăm checkpoint CFD pentru '+n.date:(stale?'Date vechi / sesiune încheiată':'NAS100 CFD · bare M5 recente')+' · '+Math.max(0,Math.round(age))+' min de la checkpoint';
  const sourceAge=payload?.providerAsOf?(Date.now()-Date.parse(payload.providerAsOf))/60000:NaN;
  if(Number.isFinite(sourceAge)&&sourceAge>=0&&s){
   $('zq-state').textContent+=' · sursă '+Math.round(sourceAge)+' min'+(age-sourceAge>10?' · serie întreruptă / checkpoint blocat':'');
  }
  $('zq-state').classList.remove('zq-live');
- $('zq-basis').textContent=(which==='rth'?'09:30–16:00 NY':'21:00–16:00 NY')+' · referință istorică US100.cash · '+C.counts[which]+' sesiuni · 2022–2024 · comparație exploratorie NQ/CFD';
+ $('zq-basis').textContent=(which==='rth'?'09:30–16:00 NY':'21:00–16:00 NY')+' · referință istorică US100.cash · '+C.counts[which]+' sesiuni · 2022–2024 · comparație între brokeri CFD';
  $('zq-ret-value').textContent=s?signed(s.last[1]):'—';$('zq-range-value').textContent=s?pct(s.last[2]):'—';
  const point=s?[...ref].reverse().find(x=>x[0]<=s.last[0]):null,obs=point?s.path.find(x=>x[0]===point[0]):null;
- $('zq-ret-desc').textContent=obs?describe(obs[1],point[1],point[3])+' față de referința CFD, nu percentile calibrate NQ.':'Banda albastră = distribuția istorică US100.cash.';
+ $('zq-ret-desc').textContent=obs?describe(obs[1],point[1],point[3])+' față de referința CFD, nu percentile calibrate Capital.com.':'Banda albastră = distribuția istorică US100.cash.';
  $('zq-range-desc').textContent=obs?describe(obs[2],point[4],point[6])+' · '+(point[5]>0?format(obs[2]/point[5],2)+'× range median CFD':'—'):'Comparație orientativă cu amplitudinea istorică CFD.';
  paint('zq-ret-chart',ref,s,'ret',which);paint('zq-range-chart',ref,s,'range',which);
- $('zq-prob-bars').replaceChildren();$('zq-prob-note').textContent='Suspendat pentru NQ: probabilitățile istorice US100.cash nu sunt validate pe futures. Necesită recalibrare pe același instrument.';
+ $('zq-prob-bars').replaceChildren();$('zq-prob-note').textContent='Probabilitățile US100.cash necesită validare pe CFD Capital.com; nu sunt afișate ca probabilități confirmate.';
 }
-async function refresh(){
- if(polling)return;polling=true;
- try{const r=await fetch('./data/quant_proxy.json?v='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('încă nu există snapshot');payload=validate(await r.json());error=''}catch(e){error=e.message||'eroare sursă'}finally{polling=false;render()}
+function refresh(){
+ try{const p=window.ZafaCFD?.get().quant;payload=p?validate(p):null;error=''}catch(e){payload=null;error=e.message||'eroare sursă'}render()
 }
+window.addEventListener("zafa-cfd-update",refresh);
 $('zq-mode').addEventListener('change',()=>{mode=$('zq-mode').value;render()});
-$('zq-connect')?.addEventListener('click',refresh);
-setInterval(refresh,5*60*1000);setInterval(render,60000);
+$('zq-connect')?.addEventListener('click',()=>window.ZafaCFD?.refresh());
+setInterval(refresh,15000);setInterval(render,60000);
 if(typeof ResizeObserver==='function')new ResizeObserver(render).observe($('zq-charts'));else window.addEventListener('resize',render);
 render();refresh();
 window.ZafaQuantPanel={validate,nyClock,session,describe};
