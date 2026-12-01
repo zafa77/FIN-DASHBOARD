@@ -461,9 +461,9 @@ body .private-feed,body #contributie,body .nav a[href="#contributie"]{display:no
  <div id="zq-charts" class="zq-charts">
   <article class="zq-panel"><div class="zq-chart-header"><span class="zq-label">1 · Statistical Price Position</span><strong id="zq-ret-value" class="zq-number">—</strong></div><canvas class="zq-chart" id="zq-ret-chart" role="img" aria-label="Randament curent și percentile P10–P90 pentru aceeași oră"></canvas><p class="zq-caption" id="zq-ret-desc">Compară deplasarea față de deschidere cu aceeași oră din trecut.</p></article>
   <article class="zq-panel"><div class="zq-chart-header"><span class="zq-label">2 · Range Expansion</span><strong id="zq-range-value" class="zq-number">—</strong></div><canvas class="zq-chart" id="zq-range-chart" role="img" aria-label="Range acumulat și distribuția sa istorică"></canvas><p class="zq-caption" id="zq-range-desc">Măsoară amplitudinea deja parcursă; nu este o limită garantată.</p></article>
-  <article class="zq-panel zq-prob"><div class="zq-chart-header"><span class="zq-label">3 · First-Passage Probability <span class="zq-caption">±0,25% · RTH</span></span><select id="zq-horizon" aria-label="Orizont istoric" disabled><option value="30">30 min</option><option value="60" selected>60 min</option></select></div><div class="zq-prob-bars" id="zq-prob-bars"></div><p class="zq-caption" id="zq-prob-note">Suspendat până la validarea pe CFD Capital.com.</p></article>
+  <article class="zq-panel zq-prob"><div class="zq-chart-header"><span class="zq-label">3 · First-Passage Probability <span class="zq-caption">±0,25% · RTH</span></span><select id="zq-horizon" aria-label="Orizont istoric"><option value="30">30 min</option><option value="60" selected>60 min</option></select></div><div class="zq-prob-bars" id="zq-prob-bars"></div><p class="zq-caption" id="zq-prob-note">Frecvențe istorice US100.cash; transferul la CFD Capital.com nu este validat.</p></article>
  </div>
- <details class="zq-setup"><summary>Surse și limitări Quant Monitor</summary><p>CAPITALCOM:NAS100 cash CFD, nu futures. Grafic TradingView pentru afișare. Calculele folosesc exclusiv API-ul oficial conectat prin gateway privat; bare M5 închise, verificare la 15 secunde. Istoricul US100.cash este o referință orientativă din alt broker. First-Passage nu se activează fără validare pe feedul nou.</p></details>
+ <details class="zq-setup"><summary>Surse și limitări Quant Monitor</summary><p>CAPITALCOM:NAS100 cash CFD, nu futures. Grafic TradingView pentru afișare. Calculele folosesc exclusiv API-ul oficial conectat prin gateway privat; bare M5 închise, verificare la 15 secunde. Istoricul US100.cash este o referință orientativă din alt broker. First-Passage afișează frecvențele istorice US100.cash, nu probabilități predictive validate pe noul broker.</p></details>
 </section>
 
 <section class="section" id="heatmap">
@@ -1920,7 +1920,7 @@ setInterval(()=>{if(lastFetched&&Date.now()-lastFetched.getTime()>60*60*1000){do
    "Net "+last.leveragedFunds.net.toLocaleString("ro-RO")+"; Δ "+(last.leveragedFunds.net-prev.leveragedFunds.net).toLocaleString("ro-RO")+" ("+last.date+")":"CFTC indisponibil / vechi";
   const ny=nyNow(now), sessionDate=ny.date, q=quant?.sessionDate===sessionDate?quant.sessions?.[ny.minutes>=570&&ny.minutes<960?"rth":"extended"]:null;
   const age=q?(now.getTime()-Date.parse(q.dataAsOf))/60000:Infinity;
-  const qp=q?.path?.at(-1), qValid=quant?.symbol==="CAPITALCOM:NAS100"&&Array.isArray(qp)&&qp.length===3&&qp.every(Number.isFinite)&&age>=0&&age<=7;
+  const qp=q?.path?.at(-1), qValid=quant?.symbol==="CAPITALCOM:NAS100"&&quant.marketStatus==="TRADEABLE"&&Array.isArray(qp)&&qp.length===3&&qp.every(Number.isFinite)&&age>=0&&age<=7;
   const quantLine=qValid?"NAS100 CFD "+signed(qp[1],2)+"%; range "+fmt(qp[2],2)+"%; checkpoint "+Math.round(age)+" min"+(m.regime?" · "+m.regime:""):"Quant fără checkpoint recent";
   const positives=W.filter(x=>x.vote===1).map(x=>x.name),negatives=W.filter(x=>x.vote===-1).map(x=>x.name);
   const issues=Object.keys(macro?.warnings||{});if(!qValid)issues.push("Quant");
@@ -1969,9 +1969,9 @@ setInterval(()=>{if(lastFetched&&Date.now()-lastFetched.getTime()>60*60*1000){do
 })();
 
 </script>
-<script src="./cfd-feed.js?v=1"></script>
+<script src="./cfd-feed.js?v=2"></script>
 <script src="./quant-baseline.js?v=1"></script>
 <script src="./quant-curves.js?v=2"></script>
-<script src="./quant-panel.js?v=4"></script>
+<script src="./quant-panel.js?v=5"></script>
 </body>
 </html>
