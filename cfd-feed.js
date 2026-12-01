@@ -6,7 +6,10 @@ const info=t=>{const p=ny(t);return {date:p.year+"-"+p.month+"-"+p.day,m:+p.hour
 const addDay=(d,n)=>new Date(Date.parse(d+"T00:00:00Z")+n*86400000).toISOString().slice(0,10);
 const sid=x=>x.m>=1260?addDay(x.date,1):x.date;
 const localMode=location.hostname==='127.0.0.1'&&location.port==='8765'&&document.querySelector('meta[name="zafa-private-mode"]')?.content==='local';
-let snapshot=null,busy=false,error="",health=null,lastHealth=0;
+const gateway="https://zafa-cfd-gateway.andreizamfirescu2502.workers.dev/snapshot";
+const remoteMode=location.origin==="https://zafa77.github.io"&&location.pathname==="/FIN-DASHBOARD/private.html"&&document.querySelector('meta[name="zafa-private-mode"]')?.content==="cloudflare"&&window.top===window.self;
+const privateMode=localMode||remoteMode;
+let snapshot=null,busy=false,error="",health=null,lastHealth=0,accessToken="",generation=0,controller=null,lastAttempt=0;
 function validate(x){
  if(x?.instrument!=="CAPITALCOM:NAS100"||!Array.isArray(x.bars)||x.bars.length>1000)throw Error("Invalid CFD source");
  const bars=x.bars;
@@ -37,30 +40,53 @@ function get(){
  const now=Date.now(),x=info(now),sessions={};for(const k of ["rth","extended"]){const v=session(snapshot.bars,k,now);if(v)sessions[k]=v}
  return {quant:{version:1,symbol:"CAPITALCOM:NAS100",dataType:"broker_cfd",sessionDate:sid(x),sessions,marketStatus:snapshot.marketStatus,providerAsOf:new Date(snapshot.bars.at(-1)[0]+300000).toISOString()},momentum:snapshot.marketStatus==="TRADEABLE"?momentum(snapshot.bars,now):null};
 }
+function notify(){render();window.dispatchEvent(new Event('zafa-cfd-update'))}
 async function refresh(force=false){
- if(busy)return;
- if(!localMode&&!force&&Date.now()-lastHealth<300000)return;
- busy=true;render();
+ if(busy||remoteMode&&!accessToken)return;
+ if(remoteMode&&!force&&Date.now()-lastAttempt<60000)return;
+ if(!privateMode&&!force&&Date.now()-lastHealth<300000)return;
+ busy=true;const rev=generation;lastAttempt=Date.now();render();
  try{
-  if(localMode){
-   const r=await fetch('/private/cfd',{headers:{'X-Zafa-Local':'1'},cache:'no-store',signal:typeof AbortSignal.timeout==='function'?AbortSignal.timeout(120000):undefined});
-   if(!r.ok){let detail='';try{const j=await r.json();if(typeof j.error==='string'&&j.error.length<180)detail=j.error}catch{}throw Error('Broker HTTP '+r.status+(detail?' · '+detail:''));}
-   snapshot=validate(await r.json());error='';
+  if(privateMode){
+   controller=new AbortController();
+   const timeout=setTimeout(()=>controller?.abort(),30000);
+   try{
+    const options={cache:'no-store',signal:controller.signal,redirect:'error',credentials:'omit',headers:remoteMode?{Authorization:'Bearer '+accessToken}:{'X-Zafa-Local':'1'}};
+    const r=await fetch(remoteMode?gateway:'/private/cfd',options);
+    if(!r.ok){
+     let detail='';
+     try{const j=await r.json();if(typeof j.stage==='string'&&/^0[1-6] - [A-Za-z. ]{1,60}$/.test(j.stage))detail=j.stage;if(Number.isInteger(j.brokerHttpStatus)&&j.brokerHttpStatus>=400&&j.brokerHttpStatus<=599)detail+=' / broker HTTP '+j.brokerHttpStatus;}catch{}
+     throw Error(r.status===401?'Token de acces invalid':('Broker HTTP '+r.status+(detail?' · '+detail:'')));
+    }
+    const value=validate(await r.json());
+    if(rev===generation){snapshot=value;error=''}
+   }finally{clearTimeout(timeout)}
   }else{
    const r=await fetch('./data/cfd_connection.json?v='+Date.now(),{cache:'no-store'});
    if(!r.ok)throw Error('Verificare GitHub indisponibilă');
    const j=await r.json();if(j.version!==1||j.delivery!=='private_only'||typeof j.connected!=='boolean'||!Number.isFinite(Date.parse(j.checkedAt)))throw Error('Status nevalid');
    health=j;error='';lastHealth=Date.now();
   }
- }catch(e){if(localMode){snapshot=null;error=e.message||'Conexiune indisponibilă'}else{health=null;error='';lastHealth=Date.now()}}finally{busy=false;render();window.dispatchEvent(new Event('zafa-cfd-update'))}
+ }catch(e){if(rev===generation){if(privateMode){snapshot=null;error=e.name==='AbortError'?'Cerere expirată':e.message||'Conexiune indisponibilă';if(remoteMode&&e.message==='Token de acces invalid')accessToken=''}else{health=null;error='';lastHealth=Date.now()}}}finally{busy=false;controller=null;notify()}
 }
 function render(){
  const el=$('cfd-feed-status');if(!el)return;
  const age=snapshot?(Date.now()-snapshot.bars.at(-1)[0]-300000)/60000:Infinity;
- if(localMode){el.textContent=error?'CFD API: '+error:!snapshot?'Se conectează la Capital.com DEMO…':(age>=0&&age<=7?'CFD M5 recent':'CFD M5 vechi')+' · ultima bară '+Math.round(age)+' min · '+snapshot.marketStatus+' · mod privat';}
+ if(privateMode){
+  el.textContent=error?'CFD API: '+error:remoteMode&&!accessToken?'Introdu tokenul Cloudflare pentru a conecta datele private.':!snapshot?'Se conectează la Capital.com DEMO…':(age>=0&&age<=7?'CFD M5 recent':'CFD M5 vechi')+' · ultima bară '+Math.round(age)+' min · '+snapshot.marketStatus+' · mod privat';
+  if($('cfd-connect'))$('cfd-connect').disabled=busy;
+  if($('cfd-disconnect'))$('cfd-disconnect').disabled=!accessToken&&!busy;
+ }
  else{const fresh=health&&Date.now()-Date.parse(health.checkedAt)>=0&&Date.now()-Date.parse(health.checkedAt)<=2*3600000;
- el.textContent=fresh&&health.connected?'Capital.com verificat prin GitHub · datele CFD sunt disponibile numai în terminalul privat':health?'Ultima verificare GitHub: '+(health.connected?'conexiune reușită':'conexiune indisponibilă')+' · '+health.checkedAt:'CFD privat · se verifică statusul GitHub';}
+ el.textContent=fresh&&health.connected?'Capital.com verificat prin GitHub · deschide terminalul privat online pentru date CFD':health?'Ultima verificare GitHub: '+(health.connected?'conexiune reușită':'conexiune indisponibilă')+' · '+health.checkedAt:'CFD privat · se verifică statusul GitHub';}
 }
-window.ZafaCFD={get,refresh,session,momentum,validate,chartData:()=>localMode&&snapshot?{bars:snapshot.bars.map(b=>b.slice()),marketStatus:snapshot.marketStatus}:null,status:()=>({configured:localMode||!!health?.connected,connected:!!snapshot,busy,error,localMode,health})};
-render();refresh();setInterval(()=>{if(!document.hidden)refresh()},localMode?15000:300000);
+function disconnect(){generation++;controller?.abort();accessToken='';snapshot=null;error='';if($('cfd-gateway-token'))$('cfd-gateway-token').value='';notify()}
+if(remoteMode){
+ $('cfd-auth')?.addEventListener('submit',e=>{e.preventDefault();if(busy)return;const input=$('cfd-gateway-token'),t=input?.value.trim()||'';if(!t||/\s/.test(t)){error='Introdu doar ACCESS_TOKEN, fără prefixul Bearer';notify();return}generation++;accessToken=t;snapshot=null;error='';input.value='';refresh(true)});
+ $('cfd-disconnect')?.addEventListener('click',disconnect);
+ window.addEventListener('pagehide',disconnect);
+ if($('cfd-private-setup'))$('cfd-private-setup').open=true;
+}
+window.ZafaCFD={get,refresh,session,momentum,validate,chartData:()=>privateMode&&snapshot?{bars:snapshot.bars.map(b=>b.slice()),marketStatus:snapshot.marketStatus}:null,status:()=>({configured:localMode||!!accessToken||!remoteMode&&!!health?.connected,connected:!!snapshot,busy,error,localMode,remoteMode,privateMode,health})};
+render();refresh();setInterval(()=>{if(!document.hidden)refresh()},privateMode?15000:300000);
 })();
