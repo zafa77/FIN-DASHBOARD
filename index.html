@@ -1899,13 +1899,12 @@ setInterval(()=>{if(lastFetched&&Date.now()-lastFetched.getTime()>60*60*1000){do
 
  function marketDecision(data,w,d,m,quant,now=new Date()){
   const W=w.signals||[],D=d.signals||[],b=data.breadth,macro=data.macro;
-  const direction=x=>x==="bullish"?"pozitiv":x==="bearish"?"negativ":"neutru";
+  const direction=x=>x==="bullish"?"pozitiv":x==="bearish"?"negativ":x==="unavailable"?"neconfirmat":"neutru";
   const valid=x=>["bullish","bearish"].includes(x);
   const agree=valid(w.code)&&w.code===d.code;
   const opposed=valid(w.code)&&valid(d.code)&&w.code!==d.code;
   const recent=(date,days)=>{const t=Date.parse(date+"T00:00:00Z");return Number.isFinite(t)&&now.getTime()-t>=0&&now.getTime()-t<=days*86400000};
-  const use=(signals,key)=>signals.find(x=>x.key===key||x.group===key);
-  const wFactors=W.filter(x=>["rates","dxy","vix"].includes(x.key||x.group));
+  const wFactors=W.filter(x=>["rates","dxy","vix"].includes(x.kind));
   const group=(arr)=>{const p=arr.filter(x=>x.vote===1).length,n=arr.filter(x=>x.vote===-1).length;return !arr.length?"indisponibil":p>n?"favorabil":n>p?"nefavorabil":"mixt"};
   const sector=data.sectors?.sectors;
   const sectorLine=sector&&recent(data.sectors.asOf,6)&&["XLK","XLC","XLY"].every(k=>Number.isFinite(sector[k]?.["1M"]))?
@@ -1921,7 +1920,6 @@ setInterval(()=>{if(lastFetched&&Date.now()-lastFetched.getTime()>60*60*1000){do
   const age=q?(now.getTime()-Date.parse(q.dataAsOf))/60000:Infinity;
   const qp=q?.path?.at(-1), qValid=quant?.symbol==="NQ=F"&&Array.isArray(qp)&&qp.length===3&&qp.every(Number.isFinite)&&age>=0&&age<=50;
   const quantLine=qValid?"NQ "+signed(qp[1],2)+"%; range "+fmt(qp[2],2)+"%; checkpoint "+Math.round(age)+" min, întârziat":"Quant fără checkpoint recent";
-  const conflict=[...W.filter(x=>x.vote===1).map(x=>x.name),...W.filter(x=>x.vote===-1).map(x=>x.name)];
   const positives=W.filter(x=>x.vote===1).map(x=>x.name),negatives=W.filter(x=>x.vote===-1).map(x=>x.name);
   const issues=Object.keys(macro?.warnings||{});if(!qValid)issues.push("Quant");
   const status=w.code==="unavailable"||d.code==="unavailable"?"DATE INSUFICIENTE":opposed?"CONTEXTE OPUSE":agree?"CONTEXT "+direction(w.code).toUpperCase():"CONTEXT MIXT";
