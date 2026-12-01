@@ -64,11 +64,11 @@ function render(){
   $('zq-state').textContent+=' · sursă '+Math.round(sourceAge)+' min'+(age-sourceAge>10?' · serie întreruptă / checkpoint blocat':'');
  }
  const feed=window.ZafaCFD?.status?.();
- if(!feed?.localMode){$('zq-state').textContent=feed?.health?.connected&&Date.now()-Date.parse(feed.health.checkedAt)>=0&&Date.now()-Date.parse(feed.health.checkedAt)<=7200000?'Capital.com verificat prin GitHub · calcule CFD în terminalul privat':'CFD numeric disponibil numai în terminalul privat';}
+ if(!feed?.privateMode){$('zq-state').textContent=feed?.health?.connected&&Date.now()-Date.parse(feed.health.checkedAt)>=0&&Date.now()-Date.parse(feed.health.checkedAt)<=7200000?'Capital.com verificat prin GitHub · calcule CFD în terminalul privat':'CFD numeric disponibil numai în terminalul privat';}
  else if(feed.error){$('zq-state').textContent='CFD API indisponibil · '+feed.error;}
- else if(!feed.connected){$('zq-state').textContent='Se verifică conexiunea privată CFD…';}
+ else if(!feed.connected){$('zq-state').textContent=feed.configured?'Se verifică conexiunea privată CFD…':'Conectează ACCESS_TOKEN în secțiunea Capital.com';}
  const connect=$('zq-connect');
- if(connect){connect.textContent=feed?.localMode?'Verifică API acum':'Deschide instrucțiunile';}
+ if(connect){connect.textContent=feed?.privateMode?(feed.configured?'Verifică API acum':'Conectează Capital.com'):'Deschide terminalul privat';}
  $('zq-state').classList.remove('zq-live');
  $('zq-basis').textContent=(which==='rth'?'09:30–16:00 NY':'21:00–16:00 NY')+' · referință istorică US100.cash · '+C.counts[which]+' sesiuni · 2022–2024 · comparație între brokeri CFD';
  $('zq-ret-value').textContent=s?signed(s.last[1]):'—';$('zq-range-value').textContent=s?pct(s.last[2]):'—';
