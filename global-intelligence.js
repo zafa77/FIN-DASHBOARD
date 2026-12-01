@@ -90,7 +90,7 @@ async function refresh(){if(busy)return;busy=true;for(const g of Object.values(l
  update('position',c&&Number.isFinite(c.leveragedFunds?.net)?n(c.leveragedFunds.net,0):'—',c?.date,'Poziție netă fonduri cu levier NQ; raport săptămânal.',360,false);
  update('risk',v&&Number.isFinite(v.close)?n(v.close,2):'—',v?.date,'VIX oficial, ultima închidere.',144,false);
  update('sectors',s&&Number.isFinite(s['1D'])?n(s['1D'],2)+'%':'—',sectors?.asOf,'XLK, variația NAV în ultima ședință; nu volum de tranzacții.',144,false);
- root.querySelector('.zgi-updated').textContent='Verificare browser '+new Date().toLocaleTimeString('ro-RO',{timeZone:'Europe/Bucharest',hour:'2-digit',minute:'2-digit'})+' RO · orbitele sunt ilustrative; impulsul albastru = verificare efectivă în browser, nu evenimente noi în timp real.';
+ (root.querySelector('.zgi-network-status')||root.querySelector('.zgi-updated')).textContent='Verificare browser '+new Date().toLocaleTimeString('ro-RO',{timeZone:'Europe/Bucharest',hour:'2-digit',minute:'2-digit'})+' RO · orbitele sunt ilustrative; impulsul albastru = verificare efectivă în browser, nu evenimente noi în timp real.';
  }finally{busy=false;for(const g of Object.values(liveNodes))g.classList.remove('zgi-checking')}}
 root.querySelector('.zgi-refresh').addEventListener('click',()=>{refresh();refreshEvents()});refresh();refreshEvents();setInterval(()=>{if(!document.hidden){refresh();refreshEvents()}},5*60000);
 if(matchMedia('(prefers-reduced-motion: reduce)').matches&&svg.pauseAnimations)svg.pauseAnimations();
