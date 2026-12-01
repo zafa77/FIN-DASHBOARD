@@ -62,6 +62,13 @@ def correlations():
       "US02Y":({r["date"]:r["yieldPct"] for r in macro.get("us02y",{}).get("history",[])}, "Treasury/FRED"),
       "DXY indicativ":({r["date"]:r["value"] for r in macro.get("dxy",{}).get("history",[])}, "ECB/FRED")
     }
+    # Cash index daily closes (research only), not futures and not the intraday CFD feed.
+    try:
+        import yfinance as yf
+        h=yf.Ticker("^NDX").history(period="6mo",interval="1d",auto_adjust=False,raise_errors=False,timeout=20)
+        ndx={str(t.date()):float(v) for t,v in h["Close"].items() if math.isfinite(float(v)) and float(v)>0 and str(t.date())<datetime.now(timezone.utc).date().isoformat()}
+        if len(ndx)>=21:series["Nasdaq-100 cash index"]=({d:math.log(v)*100 for d,v in ndx.items()},"Yahoo Finance ^NDX daily close (log change)")
+    except Exception:print("Nasdaq cash research history unavailable")
     out=[]
     for i,(a,(x,xs)) in enumerate(series.items()):
         for b,(y,ys) in list(series.items())[i+1:]:
