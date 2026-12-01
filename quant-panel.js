@@ -51,12 +51,14 @@ function paint(id,ref,s,kind,which){
 function probability(s,active,stale){
  const box=$('zq-prob-bars');box.replaceChildren();const desc=$('zq-prob-note');
  if(!s||!active||stale){desc.textContent='Disponibil în sesiunea NY, după o observație completă și recentă din MT5.';return}
- const horizon=Number($('zq-horizon').value),slot=[...B.slots].reverse().find(x=>x[0]<=s.last[0]&&x[0]+horizon<=390);
- if(!slot||s.last[0]-slot[0]>60||s.last[0]>=slot[0]+horizon){desc.textContent='Niciun checkpoint valid pentru orizontul ales. Datele nu se extrapolează.';return}
- const obs=s.path[slot[0]],r=obs[1],g=r<=slot[1][0]?0:r>=slot[1][4]?2:1,cohort=slot[horizon===30?5:6],is=cohort[0][g],os=cohort[1][g];
+ const horizon=Number($('zq-horizon').value),m=Math.floor(s.last[0]/5)*5,slot=C.rth.find(x=>x[0]===m);
+ if(!slot||m+horizon>390){desc.textContent='Orizontul ales depășește închiderea NY; nu extrapolăm.';return}
+ const obs=s.path[m],r=obs[1],g=r<=slot[1]?0:r>=slot[3]?2:1,offset=(m/5-1)*24+(horizon===60?12:0)+g*4,counts=C.firstPass.slice(offset,offset+4),n=counts.reduce((a,b)=>a+b,0);
+ if(!n){desc.textContent='Cohortă indisponibilă.';return}
+
  const labels=['Sus primul','Jos primul','Ambiguu M1','Niciun prag'],colors=['#46d5ac','#fb7b84','#f7c46c','#93a6bc'];
- for(let i=0;i<4;i++){const v=os[4][i]/os[0]*100,row=document.createElement('div'),lab=document.createElement('span'),track=document.createElement('div'),fill=document.createElement('i'),value=document.createElement('b');row.className='zq-prob-row';lab.textContent=labels[i];track.className='zq-track';fill.style.width=v+'%';fill.style.background=colors[i];track.append(fill);value.textContent=format(v,1)+'%';row.append(lab,track,value);box.append(row)}
- const time=clock(570+slot[0]),name=['coadă inferioară','interval central','coadă superioară'][g];desc.textContent=time+' NY · '+name+' · n='+os[0]+' zile OOS (IS '+is[0]+') · praguri '+format(obs[4]*.9975,1)+' / '+format(obs[4]*1.0025,1)+' · orizont '+horizon+' min'+(os[0]<50?' · eșantion mic.':'.')+' Referință la checkpoint, nu la ultimul tick.'
+ for(let i=0;i<4;i++){const v=counts[i]/n*100,row=document.createElement('div'),lab=document.createElement('span'),track=document.createElement('div'),fill=document.createElement('i'),value=document.createElement('b');row.className='zq-prob-row';lab.textContent=labels[i];track.className='zq-track';fill.style.width=v+'%';fill.style.background=colors[i];track.append(fill);value.textContent=format(v,1)+'%';row.append(lab,track,value);box.append(row)}
+ const time=clock(570+m),name=['coadă inferioară','interval central','coadă superioară'][g];desc.textContent=time+' NY · '+name+' · n='+n+' zile OOS · praguri '+format(obs[4]*.9975,1)+' / '+format(obs[4]*1.0025,1)+' · orizont '+horizon+' min'+(n<50?' · eșantion mic.':'.')+' Referință la checkpoint, nu la ultimul tick.'
 }
 function render(){
  const n=nyClock(),which=mode==='auto'?(n.m>=570&&n.m<1260?'rth':'extended'):mode,ref=C[which],s=session(payload,n.date,which,n.raw),rth=session(payload,n.date,'rth',n.raw),age=s?(n.raw-s.end)/1000:Infinity,generated=payload?Date.now()/1000-payload.generated_at:Infinity,stale=!!error||generated>40||generated< -10||age>150||age< -2;
@@ -69,7 +71,7 @@ function render(){
  $('zq-range-desc').textContent=point?describe(s.path[point[0]][2],point[4],point[6])+' la checkpoint · '+format(s.path[point[0]][2]/point[5],2)+'× range median · '+format(s.path[point[0]][3]/point[7],2)+'× activitate cotații':'Cât de mult s-a mișcat piața față de ritmul istoric.';
  paint('zq-ret-chart',ref,s,'ret',which);paint('zq-range-chart',ref,s,'range',which);
  const rthStale=!rth||generated>40||generated< -10||n.raw-rth.end>150000||!!error;
- probability(rth,n.m>=600&&n.m<960&&n.active,rthStale)
+ probability(rth,n.m>=575&&n.m<960&&n.active,rthStale)
 }
 async function load(file,rev){const p=validate(JSON.parse(await file.text()));if(rev!==revision)return;payload=p;error='';render()}
 async function readHandle(){if(polling||!handle)return;polling=true;const rev=revision;try{const file=await handle.getFile();if(rev===revision)await load(file,rev)}catch(e){if(rev===revision){error=e.message||'Nu se poate citi fișierul';render()}}finally{polling=false}}
