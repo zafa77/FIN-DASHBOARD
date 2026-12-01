@@ -8,6 +8,8 @@ import io
 import json
 import math
 import sys
+import time
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urlencode
@@ -27,7 +29,7 @@ SERIES = {
     "usdchf": "DEXSZUS",
 }
 
-def fetch_series(series, start):
+def fetch_series_once(series, start):
     args=urlencode({"id": series, "cosd": start.isoformat()})
     url="https://fred.stlouisfed.org/graph/fredgraph.csv?"+args
     request=Request(url,headers={
@@ -54,6 +56,33 @@ def fetch_series(series, start):
         except (ValueError,TypeError):continue
     if not rows:raise ValueError(series+": all FRED observations missing")
     return sorted(rows.items()),url
+
+def fetch_series(series, start):
+    for attempt in range(3):
+        try:
+            return fetch_series_once(series, start)
+        except Exception as exc:
+            print(f"{series}: attempt {attempt+1}/3 failed: {exc}", file=sys.stderr)
+            if attempt == 2:
+                raise
+            time.sleep(3 * (attempt+1))
+
+def fetch_bls_cpi():
+    today=datetime.now(timezone.utc).date()
+    body=json.dumps({"seriesid":["CUUR0000SA0"],"startyear":str(today.year-4),"endyear":str(today.year)}).encode()
+    req=Request("https://api.bls.gov/publicAPI/v2/timeseries/data/",data=body,headers={"Content-Type":"application/json","User-Agent":"ZAFA-Market-Reborn/1.0"})
+    with urlopen(req,timeout=45) as res:
+        data=json.load(res)
+    if data.get("status")!="REQUEST_SUCCEEDED":
+        raise ValueError("BLS request failed: "+str(data.get("message")))
+    rows=[]
+    for r in data["Results"]["series"][0]["data"]:
+        if r["period"] not in [f"M{i:02}" for i in range(1,13)]:
+            continue
+        d=date(int(r["year"]),int(r["period"][1:]),1)
+        v=float(r["value"])
+        if d<=today and math.isfinite(v) and v>0: rows.append((d,v))
+    return sorted(rows), "https://api.bls.gov/publicAPI/v2/timeseries/data/CUUR0000SA0"
 
 def round_two(x):return round(float(x),2)
 
@@ -173,32 +202,60 @@ def make_dxy_indicative(fx_rows):
 
 def main():
     today=datetime.now(timezone.utc).date()
-    cpi,url_cpi=fetch_series(SERIES["cpi"],date(today.year-5,1,1))
-    low,url_low=fetch_series(SERIES["fedLower"],today-timedelta(days=1120))
-    high,url_high=fetch_series(SERIES["fedUpper"],today-timedelta(days=1120))
-    us02y,url_us02y=fetch_series(SERIES["us02y"],today-timedelta(days=180))
-    fx_rows={}
-    fx_urls=[]
-    for key in ("eurusd","usdjpy","gbpusd","usdcad","usdsek","usdchf"):
-        rows,url=fetch_series(SERIES[key],today-timedelta(days=235))
-        fx_rows[key]=rows
-        fx_urls.append(url)
-    payload={
-        "updatedAt":datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "source":"FRED / U.S. Bureau of Labor Statistics / Federal Reserve",
-        "sourceUrls":[url_cpi,url_low,url_high,url_us02y,*fx_urls],
-        "cpi":make_cpi(cpi),
-        "fed":make_fed(low,high),
-        "us02y":make_us02y(us02y),
-        "dxy":make_dxy_indicative(fx_rows),
-    }
+    old=json.loads(OUTPUT.read_text(encoding="utf-8")) if OUTPUT.exists() else {}
+    payload=dict(old)
+    urls=[]
+    warnings={}
+    def cpi_update():
+        try:
+            rows,url=fetch_bls_cpi()
+            value=make_cpi(rows)
+            value["source"]="U.S. Bureau of Labor Statistics"
+            return value,[url]
+        except Exception as exc:
+            print("BLS CPI unavailable; trying FRED:",exc,file=sys.stderr)
+            rows,url=fetch_series(SERIES["cpi"],date(today.year-5,1,1))
+            return make_cpi(rows),[url]
+    def fed_update():
+        low,u=fetch_series(SERIES["fedLower"],today-timedelta(days=1120))
+        high,v=fetch_series(SERIES["fedUpper"],today-timedelta(days=1120))
+        return make_fed(low,high),[u,v]
+    def yield_update():
+        rows,url=fetch_series(SERIES["us02y"],today-timedelta(days=180))
+        return make_us02y(rows),[url]
+    def dxy_update():
+        rows={}
+        links=[]
+        for key in ("eurusd","usdjpy","gbpusd","usdcad","usdsek","usdchf"):
+            rows[key],url=fetch_series(SERIES[key],today-timedelta(days=235))
+            links.append(url)
+        return make_dxy_indicative(rows),links
+    tasks={"cpi":cpi_update,"fed":fed_update,"us02y":yield_update,"dxy":dxy_update}
+    success=0
+    with ThreadPoolExecutor(max_workers=4) as executor:
+        futures={key:executor.submit(fn) for key,fn in tasks.items()}
+        for key,future in futures.items():
+            try:
+                value,links=future.result()
+                if value["asOf"] < old.get(key,{}).get("asOf",""):
+                    raise ValueError("Source older than last published observation")
+                payload[key]=value
+                urls.extend(links)
+                success+=1
+                print(key,"latest",value["asOf"])
+            except Exception as exc:
+                warnings[key]=str(exc)
+                print("WARNING",key,"preserving previous observation:",exc,file=sys.stderr)
+    if not success:
+        raise RuntimeError("All macro sources failed: "+str(warnings))
+    if not all(key in payload for key in tasks):
+        raise RuntimeError("Initial macro dataset incomplete")
+    payload["updatedAt"]=datetime.now(timezone.utc).isoformat(timespec="seconds")
+    payload["source"]="FRED / U.S. Bureau of Labor Statistics / Federal Reserve"
+    payload["sourceUrls"]=sorted(set(old.get("sourceUrls",[])+urls))
+    payload["warnings"]=warnings
     OUTPUT.parent.mkdir(parents=True,exist_ok=True)
     OUTPUT.write_text(json.dumps(payload,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-    print("ZAFA macro updated:",payload["cpi"]["asOf"],payload["cpi"]["yoy"],
-          "Fed:",payload["fed"]["lower"],payload["fed"]["upper"],
-          "changes:",len(payload["fed"]["changes2y"]),
-          "US02Y:",payload["us02y"]["yieldPct"],"change bp:",payload["us02y"]["dailyBp"],
-          "DXY indicative:",payload["dxy"]["value"],"date:",payload["dxy"]["asOf"])
 if __name__=="__main__":
     try:main()
     except Exception as exc:
