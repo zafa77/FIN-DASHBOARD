@@ -25,7 +25,7 @@ const map=node('g',{fill:'#304959','fill-opacity':'.55',stroke:'#527182','stroke
 function project(p){return [500+p[0]*310/180,280-p[1]*168/90]}
 function drawGeom(g){if(!g)return;const polys=g.type==='Polygon'?[g.coordinates]:g.type==='MultiPolygon'?g.coordinates:[];for(const poly of polys){let d='';for(const ring of poly){d+=ring.map((p,i)=>{const [x,y]=project(p);return (i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)}).join(' ')+'Z '}if(d)node('path',{d},map)}}
 fetch('https://cdn.jsdelivr.net/gh/nvkelso/natural-earth-vector@master/geojson/ne_110m_land.geojson',{cache:'force-cache'}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(j=>{for(const f of j.features||[])drawGeom(f.geometry)}).catch(()=>{});
-const events=node('g',{},globe);
+const events=node('g',{'data-map-layer':'seismic'},globe);
 const eventsUrl='https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_day.geojson';
 async function refreshEvents(){
  const status=root.querySelector('.zgi-geodata');if(!status)return;
@@ -42,7 +42,8 @@ const liveNodes={};
 const tooltip=root.querySelector('.zgi-tooltip');let pinned=null;
 function inspect(d){if(!tooltip)return;tooltip.hidden=false;tooltip.querySelector('strong').textContent=d.label+' · '+d.source;tooltip.querySelector('p').textContent=d.card?d.card.querySelector('strong').textContent+' — '+d.card.querySelector('p').textContent:'Se verifică sursa';tooltip.querySelector('small').textContent=d.card?.querySelector('small')?.textContent||'';}
 function hide(){if(tooltip&&!pinned)tooltip.hidden=true;}
-const thermal=node('g',{},globe);
+const thermal=node('g',{'data-map-layer':'thermal'},globe);
+let layer='all';const layers=[...root.querySelectorAll('[data-zt-layer]')];for(const b of layers)b.addEventListener('click',()=>{layer=b.dataset.ztLayer;for(const x of layers)x.setAttribute('aria-pressed',String(x===b));events.style.display=layer==='thermal'?'none':'';thermal.style.display=layer==='seismic'?'none':''});
 
 for(const [i,d] of defs.entries()){
  const group=node('g',{'data-agent':d.id,class:'zgi-node',tabindex:'0',role:'button','aria-label':d.label+' · '+d.source});
@@ -87,7 +88,7 @@ async function refresh(){if(busy)return;busy=true;for(const g of Object.values(l
  else update('news',official&&Number.isFinite(official.value)?n(official.value,0):'—',official?.asOf,'Comunicate Fed în 24h; ultimul: '+(official?.latestPublication||'—'),3,alt?.errors?.official);
  update('weather',weather&&Number.isFinite(weather.value)?n(weather.value,0):'—',weather?.asOf,'Alerte Severe / Extreme active în SUA; nu estimare de pierderi.',3,alt?.errors?.weather);
  update('orbit',orbit&&Number.isFinite(orbit.value)?n(orbit.value,0):'—',orbit?.asOf,orbit?'VIIRS NOAA-20 · nominal/high · 24h; '+n(orbit.frpMW,0)+' MW FRP cumulat, nu producție.':'Necesită cheia gratuită NASA FIRMS.',8,alt?.errors?.orbit);
- thermal.replaceChildren();if(orbit&&age(orbit.asOf)<=8&&!alt?.errors?.orbit)for(const p of (orbit.points||[]).slice(0,500)){if(!Array.isArray(p)||!p.slice(0,3).every(Number.isFinite)||Math.abs(p[0])>180||Math.abs(p[1])>90)continue;const [x,y]=project(p);node('circle',{cx:x,cy:y,r:Math.min(3,0.7+Math.sqrt(Math.max(0,p[2]))*.11),fill:'#ffad72',opacity:'.7'},thermal);}
+ thermal.replaceChildren();if(orbit&&age(orbit.asOf)<=8&&!alt?.errors?.orbit)for(const p of (orbit.points||[]).slice(0,500)){if(!Array.isArray(p)||!p.slice(0,3).every(Number.isFinite)||Math.abs(p[0])>180||Math.abs(p[1])>90)continue;const [x,y]=project(p);const mark=node('circle',{cx:x,cy:y,r:Math.min(4,0.7+Math.sqrt(Math.max(0,p[2]))*.11),fill:'#ffad72',opacity:'.75',class:'zt-thermal-point'},thermal);const tip=node('title',{},mark);tip.textContent='NASA VIIRS · '+p[2]+' MW FRP · '+p[1]+'°, '+p[0]+'° · '+(p[3]||'—');}
 
  update('attention',top&&Number.isFinite(top.ratio)?n(top.ratio,2)+'×':'—',top?.date,top?top.name+' · față de mediana ultimelor 14 zile':'Vizualizări Wikipedia, nu flux de capital.',96,alt?.errors?.attention);
  update('macro',fed&&Number.isFinite(fed.lower)&&Number.isFinite(fed.upper)?n(fed.lower,2)+'–'+n(fed.upper,2)+'%':'—',fed?.asOf,'Interval Fed; CPI '+(Number.isFinite(macro?.cpi?.yoy)?n(macro.cpi.yoy,2)+'% ('+macro.cpi.asOf+')':'—'),240,macro?.warnings?.fed);
