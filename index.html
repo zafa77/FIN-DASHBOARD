@@ -473,8 +473,8 @@ body .private-feed,body #contributie,body .nav a[href="#contributie"]{display:no
   <div class="zgi-stage"><div class="zgi-visual" aria-label="Rețea interactivă a modulelor de date"></div><aside class="zgi-tooltip" hidden><strong></strong><p></p><small></small></aside></div>
   <p class="zgi-updated zgi-geodata" role="status">Se verifică evenimentele geografice USGS.</p>
   <details class="zgi-disclosure"><summary>Surse și valori monitorizate</summary><div class="zgi-cards" style="margin-top:12px"></div></details>
-  <p class="zgi-updated" role="status">Se verifică datele.</p>
-  <p class="zgi-sources">Colectoare automate; modul LLM este opțional. Datele alternative sunt context de cercetare, nu predicții. Hartă: Natural Earth (public domain). Puncte portocalii: evenimente seismice <a href="https://earthquake.usgs.gov/earthquakes/feed/v1.0/" target="_blank" rel="noopener">USGS</a>, nu poziții ale agenților. <a href="https://gdeltproject.org/" target="_blank" rel="noopener">GDELT</a> · <a href="https://doc.wikimedia.org/generated-data-platform/aqs/analytics-api/" target="_blank" rel="noopener">Wikimedia</a>.</p>
+  <p class="zgi-updated zgi-network-status" role="status">Se verifică datele.</p>
+  <p class="zgi-sources">Colectoare automate; modul LLM este opțional. Datele alternative sunt context de cercetare, nu predicții. Hartă: Natural Earth (public domain). Puncte geografice: detecții termice NASA (când sunt disponibile) și evenimente seismice <a href="https://earthquake.usgs.gov/earthquakes/feed/v1.0/" target="_blank" rel="noopener">USGS</a>, nu poziții ale agenților. <a href="https://gdeltproject.org/" target="_blank" rel="noopener">GDELT</a> · <a href="https://doc.wikimedia.org/generated-data-platform/aqs/analytics-api/" target="_blank" rel="noopener">Wikimedia</a>.</p>
 <section id="zafa-agents" aria-label="ZAFA multi-agent research" class="zgi-disclosure"><div class="zgi-head"><div><div class="zgi-kicker">ZAFA · Research network</div><h2>Multi-Agent Intelligence</h2><p>Analize independente · sinteză cu surse, date și limitări.</p></div><button class="zgi-refresh za-agent-refresh" type="button">Verifică raport</button></div>
  <h3 class="za-report-title">Se verifică raportul</h3><p class="za-report-meta zgi-updated"></p><p class="za-report-execution zgi-updated"></p><details class="zgi-disclosure"><summary>Corelații istorice · Pearson</summary><div class="zgi-correlation-grid"></div><p class="zgi-sources">Variații pe intervale comune, nu niveluri. Minimum 20 perechi; corelația nu implică o cauză sau un avantaj predictiv.</p></details><details class="zgi-disclosure"><summary>Rapoarte individuale ale agenților</summary><div class="za-agent-grid zgi-cards" style="grid-template-columns:repeat(auto-fit,minmax(210px,1fr));margin-top:14px"></div></details>
  <p class="zgi-sources">Nu este recomandare de tranzacționare. Modul AI opțional selectează doar interpretări susținute de date validate; în lipsa cheii API, rapoartele sunt generate prin reguli transparente.</p>
@@ -1988,7 +1988,7 @@ setInterval(()=>{if(lastFetched&&Date.now()-lastFetched.getTime()>60*60*1000){do
 <script src="./quant-baseline.js?v=1"></script>
 <script src="./quant-curves.js?v=2"></script>
 <script src="./quant-panel.js?v=6"></script>
-<script src="./global-intelligence.js?v=3"></script>
+<script src="./global-intelligence.js?v=4"></script>
 <script src="./market-agents.js?v=2"></script>
 </body>
 </html>
