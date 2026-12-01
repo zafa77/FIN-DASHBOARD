@@ -84,7 +84,7 @@ function refresh(){
 }
 window.addEventListener("zafa-cfd-update",refresh);
 $('zq-mode').addEventListener('change',()=>{mode=$('zq-mode').value;render()});$('zq-horizon').addEventListener('change',render);
-$('zq-connect')?.addEventListener('click',()=>{if(!window.ZafaCFD?.status?.().localMode){const details=$('cfd-private-setup');if(details)details.open=true;return;}window.ZafaCFD.refresh(true);});
+$('zq-connect')?.addEventListener('click',()=>{const f=window.ZafaCFD?.status?.();if(!f?.privateMode||!f.configured){const details=$('cfd-private-setup');if(details)details.open=true;return;}window.ZafaCFD.refresh(true);});
 setInterval(refresh,15000);setInterval(render,60000);
 if(typeof ResizeObserver==='function')new ResizeObserver(render).observe($('zq-charts'));else window.addEventListener('resize',render);
 render();refresh();
