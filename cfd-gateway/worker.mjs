@@ -1,10 +1,14 @@
 // Private, read-only Capital.com DEMO market-data gateway. Deploy only for personal use.
 const origin="https://zafa77.github.io", base="https://demo-api-capital.backend-capital.com/api/v1";
-let session=null, pending=null, cache=null;
+let session=null, loginPending=null, pending=null, cache=null;
 const headers={"Access-Control-Allow-Origin":origin,"Access-Control-Allow-Headers":"Authorization","Access-Control-Allow-Methods":"GET, OPTIONS","Cache-Control":"no-store","Vary":"Origin"};
 const json=(body,status=200)=>new Response(JSON.stringify(body),{status,headers:{...headers,"Content-Type":"application/json"}});
 async function login(env){
  if(session&&Date.now()-session.at<7*60000)return session;
+ if(loginPending)return loginPending;
+ loginPending=startSession(env).finally(()=>{loginPending=null});return loginPending;
+}
+async function startSession(env){
  const r=await fetch(base+"/session",{method:"POST",headers:{"X-CAP-API-KEY":env.CAP_API_KEY,"Content-Type":"application/json"},body:JSON.stringify({identifier:env.CAP_IDENTIFIER,password:env.CAP_API_PASSWORD,encryptedPassword:false})});
  if(!r.ok)throw Error("Broker session rejected");
  const cst=r.headers.get("CST"),token=r.headers.get("X-SECURITY-TOKEN");
@@ -23,6 +27,7 @@ async function request(env,path){
 const mid=p=>p&&Number.isFinite(p.bid)&&Number.isFinite(p.ask)?(p.bid+p.ask)/2:NaN;
 async function snapshot(env){
  const epic=encodeURIComponent(env.CAP_EPIC||"NAS100");
+ await login(env);
  const [data,market]=await Promise.all([request(env,"/prices/"+epic+"?resolution=MINUTE_5&max=600"),request(env,"/markets/"+epic)]);
  const instrument=market.instrument||{}, quote=market.snapshot||{};
  if(!/NASDAQ|US\s*100|US\s*TECH\s*100/i.test(instrument.name||""))throw Error("Instrument is not Nasdaq cash CFD");
