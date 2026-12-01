@@ -176,6 +176,21 @@ async function scenario(withKey) {
     'Weekly factors timestamp and CFTC provenance shown');
   assert.ok(doc.getElementById('bias-daily-asof').textContent.includes('nu date premarket'),
     'Daily score does not falsely claim premarket activity');
+  assert.ok(doc.getElementById('mde-summary').textContent.includes('Weekly'),'Market Decision Engine rendered');
+  const fixed=new Date('2026-12-01T14:00:00Z');
+  const positive={code:'bullish',signals:[{kind:'rates',vote:1,name:'US02Y'}]};
+  const negative={code:'bearish',signals:[{kind:'vix',vote:-1,name:'VIX'}]};
+  const empty={code:'unavailable',signals:[]};
+  const noMomentum={code:'preopen'};
+  const aligned=evaluator.marketDecision(allData,positive,positive,noMomentum,null,fixed);
+  assert.equal(aligned.status,'CONTEXT POZITIV');
+  assert.ok(aligned.macroLine.includes('favorabil'));
+  assert.ok(aligned.quantLine.includes('fără checkpoint recent'));
+  assert.ok(aligned.next.includes('neconfirmat live'));
+  assert.equal(evaluator.marketDecision(allData,positive,negative,noMomentum,null,fixed).status,'CONTEXTE OPUSE');
+  assert.equal(evaluator.marketDecision(allData,empty,positive,noMomentum,null,fixed).status,'DATE INSUFICIENTE');
+  const staleQuant={symbol:'NQ=F',sessionDate:'2026-12-01',sessions:{extended:{dataAsOf:'2026-12-01T05:00:00Z',path:[[0,0,0],[5,.1,.2]]}}};
+  assert.ok(evaluator.marketDecision(allData,positive,positive,noMomentum,staleQuant,fixed).quantLine.includes('fără checkpoint recent'));
   const missing=evaluator.labelScore([]);
   assert.equal(missing.code,'unavailable','Missing inputs never produce bullish/bearish guesses');
   const fakeMomentum={
