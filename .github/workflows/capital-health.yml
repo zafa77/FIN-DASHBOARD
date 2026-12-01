@@ -1,0 +1,43 @@
+name: ZAFA - Capital.com operational health
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - scripts/refresh_cfd_status.py
+      - .github/workflows/capital-health.yml
+  schedule:
+    - cron: '23 12-22 * * 1-5'
+permissions:
+  contents: write
+concurrency:
+  group: zafa-capital-probe
+  cancel-in-progress: false
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/refresh_cfd_status.py
+        env:
+          CAP_API_KEY: ${{ secrets.CAP_API_KEY }}
+          CAP_IDENTIFIER: ${{ secrets.CAP_IDENTIFIER }}
+          CAP_API_PASSWORD: ${{ secrets.CAP_API_PASSWORD }}
+      - name: Publish connectivity only
+        run: |
+          git add data/cfd_connection.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'data: refresh broker connection health'
+          for attempt in 1 2 3; do
+            git pull --rebase origin main || exit 1
+            if git push origin HEAD:main; then exit 0; fi
+            sleep $((attempt * 3))
+          done
+          exit 1
