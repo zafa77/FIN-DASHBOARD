@@ -361,6 +361,7 @@ body .private-feed,body #contributie,body .nav a[href="#contributie"]{display:no
 @media(max-width:850px){#quant-monitor .zq-charts,#quant-monitor .zq-prob-bars{grid-template-columns:1fr}#quant-monitor .zq-chart{height:205px}}
 @media(max-width:480px){#quant-monitor .zq-panel{padding:10px}#quant-monitor .zq-chart{height:190px}}
 </style>
+<link rel="stylesheet" href="./global-intelligence.css?v=1">
 </head>
 <body class="no-key">
 <div class="wrap">
@@ -466,6 +467,15 @@ body .private-feed,body #contributie,body .nav a[href="#contributie"]{display:no
  <details class="zq-setup"><summary>Surse și limitări Quant Monitor</summary><p>CAPITALCOM:NAS100 cash CFD, nu futures. Grafic TradingView pentru afișare. Calculele folosesc exclusiv API-ul oficial conectat prin gateway privat; bare M5 închise, verificare la 15 secunde. Istoricul US100.cash este o referință orientativă din alt broker. First-Passage afișează frecvențele istorice US100.cash, nu probabilități predictive validate pe noul broker.</p></details>
 </section>
 
+<section class="section" id="zafa-intelligence" aria-label="ZAFA Global Intelligence">
+ <div class="zgi-shell">
+  <div class="zgi-head"><div><div class="zgi-kicker">ZAFA · Alternative Data / 01</div><h2>Global Intelligence</h2><p>Monitorizare multidisciplinară · știri, atenție, macro, fonduri și risc.</p></div><button class="zgi-refresh" type="button">Verifică sursele</button></div>
+  <div class="zgi-visual" aria-label="Rețea schematică a modulelor de date"></div>
+  <div class="zgi-cards"></div>
+  <p class="zgi-updated" role="status">Se verifică datele.</p>
+  <p class="zgi-sources">Colectoare automate, fără LLM. Datele alternative sunt context de cercetare, nu predicții. Hartă: Natural Earth (public domain). <a href="https://gdeltproject.org/" target="_blank" rel="noopener">GDELT</a> · <a href="https://doc.wikimedia.org/generated-data-platform/aqs/analytics-api/" target="_blank" rel="noopener">Wikimedia</a>.</p>
+ </div>
+</section>
 <section class="section" id="heatmap">
  <div class="section-head">
   <div><h2 class="section-title">01 / Sector Rotation & AI</h2><p class="section-sub">Ponderi sectoriale, tendință 1D / 2W / 1M și cotații ETF din sesiune — fără grafice suplimentare.</p></div>
@@ -1973,5 +1983,6 @@ setInterval(()=>{if(lastFetched&&Date.now()-lastFetched.getTime()>60*60*1000){do
 <script src="./quant-baseline.js?v=1"></script>
 <script src="./quant-curves.js?v=2"></script>
 <script src="./quant-panel.js?v=6"></script>
+<script src="./global-intelligence.js?v=1"></script>
 </body>
 </html>
