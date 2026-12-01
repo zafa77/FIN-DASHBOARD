@@ -14,7 +14,8 @@
     "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFEDTARL&cosd=2023-11-04",
     "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFEDTARU&cosd=2023-11-04",
     "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS2&cosd=2026-06-01",
-    "https://markets.newyorkfed.org/api/rates/unsecured/effr/search.json?startDate=2023-11-07&endDate=2026-12-01"
+    "https://markets.newyorkfed.org/api/rates/unsecured/effr/search.json?startDate=2023-11-07&endDate=2026-12-01",
+    "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?field_tdr_date_value_month=202611&type=daily_treasury_yield_curve"
   ],
   "cpi": {
     "asOf": "2026-09",
@@ -43,7 +44,7 @@
       },
       {
         "date": "2025-01",
-        "yoy": 3.0
+        "yoy": 3
       },
       {
         "date": "2025-02",
@@ -127,8 +128,8 @@
   "fed": {
     "asOf": "2026-11-30",
     "lower": 3.75,
-    "upper": 4.0,
-    "deltaUpper12mPp": 0.0,
+    "upper": 4,
+    "deltaUpper12mPp": 0,
     "changes2y": [
       {
         "date": "2024-11-08",
@@ -142,13 +143,13 @@
       },
       {
         "date": "2025-09-18",
-        "lower": 4.0,
+        "lower": 4,
         "upper": 4.25
       },
       {
         "date": "2025-10-30",
         "lower": 3.75,
-        "upper": 4.0
+        "upper": 4
       },
       {
         "date": "2025-12-11",
@@ -158,12 +159,12 @@
       {
         "date": "2026-09-17",
         "lower": 3.75,
-        "upper": 4.0
+        "upper": 4
       },
       {
         "date": "2026-11-30",
         "lower": 3.75,
-        "upper": 4.0
+        "upper": 4
       }
     ],
     "lastPolicyChange": "2026-09-17",
@@ -180,20 +181,12 @@
     "source": "Federal Reserve Bank of New York – published target range"
   },
   "us02y": {
-    "asOf": "2026-11-25",
-    "yieldPct": 4.61,
-    "dailyBp": -2.0,
-    "fiveDayBp": -19.0,
-    "previousDate": "2026-11-24",
+    "asOf": "2026-11-30",
+    "yieldPct": 4.74,
+    "dailyBp": 5,
+    "fiveDayBp": 11,
+    "previousDate": "2026-11-27",
     "history": [
-      {
-        "date": "2026-09-15",
-        "yieldPct": 4.67
-      },
-      {
-        "date": "2026-09-16",
-        "yieldPct": 4.74
-      },
       {
         "date": "2026-09-17",
         "yieldPct": 4.67
@@ -385,11 +378,25 @@
       {
         "date": "2026-11-25",
         "yieldPct": 4.61
+      },
+      {
+        "date": "2026-11-27",
+        "yieldPct": 4.69
+      },
+      {
+        "date": "2026-11-30",
+        "yieldPct": 4.74
       }
     ],
-    "source": "Federal Reserve H.15 via FRED",
+    "source": "U.S. Treasury official daily table; latest rows verified manually",
     "series": "DGS2",
-    "method": "Daily 2-year Treasury constant maturity yield, percentage; differences in basis points."
+    "method": "Daily 2-year Treasury constant maturity yield, percentage; differences in basis points.",
+    "verification": {
+      "method": "manual_official_source",
+      "asOf": "2026-11-30",
+      "checkedDate": "2026-12-01",
+      "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?field_tdr_date_value_month=202611&type=daily_treasury_yield_curve"
+    }
   },
   "dxy": {
     "asOf": "2026-12-01",
@@ -666,6 +673,6 @@
     }
   },
   "warnings": {
-    "us02y": "All official 2Y endpoints unavailable"
+    "us02y": "Automatic endpoints unavailable; latest official observation verified manually"
   }
 }
