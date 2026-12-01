@@ -28,6 +28,19 @@
       "method": "Pearson of changes over common observation dates"
     },
     {
+      "a": "VIX",
+      "b": "Nasdaq-100 cash index",
+      "r": -0.912,
+      "n": 60,
+      "start": "2026-09-03",
+      "end": "2026-11-30",
+      "sources": [
+        "Cboe",
+        "Yahoo Finance ^NDX daily close (log change)"
+      ],
+      "method": "Pearson of changes over common observation dates"
+    },
+    {
       "a": "US02Y",
       "b": "DXY indicativ",
       "r": 0.345,
@@ -39,9 +52,35 @@
         "ECB/FRED"
       ],
       "method": "Pearson of changes over common observation dates"
+    },
+    {
+      "a": "US02Y",
+      "b": "Nasdaq-100 cash index",
+      "r": 0.388,
+      "n": 49,
+      "start": "2026-09-15",
+      "end": "2026-11-25",
+      "sources": [
+        "Treasury/FRED",
+        "Yahoo Finance ^NDX daily close (log change)"
+      ],
+      "method": "Pearson of changes over common observation dates"
+    },
+    {
+      "a": "DXY indicativ",
+      "b": "Nasdaq-100 cash index",
+      "r": 0.125,
+      "n": 60,
+      "start": "2026-08-25",
+      "end": "2026-11-20",
+      "sources": [
+        "ECB/FRED",
+        "Yahoo Finance ^NDX daily close (log change)"
+      ],
+      "method": "Pearson of changes over common observation dates"
     }
   ],
-  "generatedAt": "2026-12-01T17:34:03.883814+00:00",
+  "generatedAt": "2026-12-01T17:35:07.151488+00:00",
   "agents": [
     {
       "id": "macro",
