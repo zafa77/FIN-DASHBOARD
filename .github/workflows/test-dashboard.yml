@@ -11,6 +11,7 @@ on:
       - 'scripts/test_capital_connection.py'
       - 'scripts/refresh_cfd_status.py'
       - 'cfd-feed.js'
+      - 'private-cfd-chart.js'
       - 'global-intelligence.js'
       - 'global-intelligence.css'
       - 'scripts/update_intelligence.py'
@@ -37,6 +38,7 @@ jobs:
         run: |
           node tests/dashboard-smoke.cjs
           node tests/cfd-feed.cjs
+          node --check private-cfd-chart.js
           node tests/global-intelligence.cjs
           node tests/terminal.cjs
           python tests/test_private_terminal.py
