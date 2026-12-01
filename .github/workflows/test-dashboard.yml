@@ -7,6 +7,8 @@ on:
       - 'scripts/build_private_dashboard.cjs'
       - 'terminal.js'
       - 'terminal.css'
+      - 'neural-pulse.js'
+      - 'neural-pulse.css'
       - 'market-agents.js'
       - 'scripts/market_agents.py'
       - 'scripts/private_terminal.py'
@@ -44,6 +46,8 @@ jobs:
           node --check private-cfd-chart.js
           node tests/global-intelligence.cjs
           node tests/terminal.cjs
+          node --check neural-pulse.js
+          node tests/neural-pulse.cjs
           python tests/test_private_terminal.py
           python -m py_compile scripts/private_terminal.py scripts/test_capital_connection.py scripts/refresh_cfd_status.py
           python -m py_compile scripts/market_agents.py
