@@ -8,6 +8,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from urllib.request import Request, urlopen
+from urllib.error import HTTPError
 from urllib.parse import quote, urlencode
 
 OUT=Path("data/intelligence.json")
@@ -82,6 +83,9 @@ def orbit():
     if not key:raise ValueError("FIRMS_MAP_KEY not configured")
     try:
         payload=raw("https://firms.modaps.eosdis.nasa.gov/api/area/csv/"+quote(key,safe="")+"/VIIRS_NOAA20_NRT/world/1",18000000)
+    except HTTPError as e:
+        if e.code==429:raise ValueError("FIRMS rate limited") from None
+        raise ValueError("FIRMS request failed") from None
     except Exception:raise ValueError("FIRMS request failed") from None
     now=datetime.now(timezone.utc);points=[]
     for r in csv.DictReader(io.StringIO(payload.decode("utf-8-sig"))):
@@ -221,15 +225,28 @@ def contracts():
 def main():
     old=json.loads(OUT.read_text()) if OUT.exists() else {}
     feeds=dict(old.get("feeds",{}));errors={}
+    attempts=dict(old.get("lastAttemptAt",{}))
+    collectors={"attention":attention,"news":news,"weather":weather,"official":official_news,"orbit":orbit,"energy":energy,"maritime":maritime,"volcurve":volatility_curve,"shortvolume":short_volume,"passengers":passengers,"contracts":contracts}
+    # FIRMS quota: 5000 transactions per ten minutes; one request can consume multiple transactions.
+    # Shared global cache; never fetch from the browser. At most one global 1-day request per run.
+    if os.environ.get("FIRMS_MAP_KEY"):
+        try:elapsed=(datetime.now(timezone.utc)-datetime.fromisoformat(attempts["orbit"])).total_seconds()
+        except (KeyError,ValueError,TypeError):elapsed=float("inf")
+        cooldown=7200 if old.get("errors",{}).get("orbit")=="FIRMS rate limited" else 1800
+        if elapsed<cooldown:
+            collectors.pop("orbit")
+            if "orbit" in old.get("errors",{}):errors["orbit"]=old["errors"]["orbit"]
+            print("FIRMS cooldown: reusing published snapshot")
+        else:attempts["orbit"]=iso()
     with ThreadPoolExecutor(max_workers=7) as pool:
-        futures={k:pool.submit(fn) for k,fn in {"attention":attention,"news":news,"weather":weather,"official":official_news,"orbit":orbit,"energy":energy,"maritime":maritime,"volcurve":volatility_curve,"shortvolume":short_volume,"passengers":passengers,"contracts":contracts}.items()}
+        futures={k:pool.submit(fn) for k,fn in collectors.items()}
         for k,f in futures.items():
             try:
                 v=f.result()
                 if v["asOf"]<feeds.get(k,{}).get("asOf",""):raise ValueError("Source older than stored observation")
                 feeds[k]=v;print(k,v["asOf"])
-            except Exception as e:errors[k]=str(e)[:200] if k not in ("orbit","energy") else (("FIRMS_MAP_KEY not configured" if not os.environ.get("FIRMS_MAP_KEY") else "FIRMS unavailable") if k=="orbit" else ("EIA_API_KEY not configured" if not os.environ.get("EIA_API_KEY") else "EIA unavailable"));print(k,"unavailable",errors[k])
-    payload={"version":1,"checkedAt":iso(),"feeds":feeds,"errors":errors}
+            except Exception as e:errors[k]=str(e)[:200] if k not in ("orbit","energy") else (("FIRMS_MAP_KEY not configured" if not os.environ.get("FIRMS_MAP_KEY") else ("FIRMS rate limited" if str(e)=="FIRMS rate limited" else "FIRMS unavailable")) if k=="orbit" else ("EIA_API_KEY not configured" if not os.environ.get("EIA_API_KEY") else "EIA unavailable"));print(k,"unavailable",errors[k])
+    payload={"version":1,"checkedAt":iso(),"lastAttemptAt":attempts,"feeds":feeds,"errors":errors}
     OUT.parent.mkdir(exist_ok=True)
     OUT.write_text(json.dumps(payload,ensure_ascii=False,indent=2)+"\n")
     if errors:print("Partial/unavailable sources; no invented observations",errors)
