@@ -1,0 +1,36 @@
+name: ZAFA - World markets
+on:
+  push:
+    paths:
+      - 'scripts/update_world.py'
+      - '.github/workflows/update-world.yml'
+  workflow_dispatch:
+  schedule:
+    - cron: '25 9,17,22 * * 1-5'
+concurrency:
+  group: zafa-world
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  world:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install 'yfinance>=0.2.65,<2' 'pandas>=2,<4'
+      - run: python scripts/update_world.py
+      - run: |
+          git add data/world_markets.json
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "data: international daily market snapshots"
+          for attempt in 1 2 3 4; do
+            git pull --rebase origin main || exit 1
+            if git push origin HEAD:main; then exit 0; fi
+            sleep $((attempt * 3))
+          done
+          exit 1
