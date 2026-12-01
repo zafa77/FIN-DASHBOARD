@@ -12,13 +12,13 @@ Independent implementation. Availability, observation time, collection time and 
 | CFTC | NQ/ES weekly leveraged-fund positioning | Implemented; not a price feed |
 | Wikimedia | Daily attention | Implemented |
 | IMF PortWatch | Aggregate reported port calls | Implemented; not live AIS |
-| NASA FIRMS | NOAA-20 VIIRS thermal anomalies | Collector prepared; FIRMS_MAP_KEY required |
+| NASA FIRMS | NOAA-20 VIIRS thermal anomalies | Authenticated collector verified; observation and collection dates tracked |
 | NASA GIBS | Earth imagery basemap | Planned |
 | NASA Black Marble | Monthly night-light composites | Planned; Earthdata access/workflow to validate |
 | Esri | Imagery and geographic labels | Planned; attribution/licensing review |
 | AISstream | Live maritime stream | Blocked for new users: key creation disabled per AISstream docs; future continuous backend and terms |
 | OpenSky | Aggregate aircraft observations | Deferred: written licence required for operational REST API use; see https://opensky-network.org/about/terms-of-use |
-| EIA | Hourly US48 demand | Collector prepared; EIA_API_KEY required |
+| EIA | Hourly US48 demand | Authenticated hourly-demand collector verified |
 | TSA | Daily checkpoint screenings | Collector added |
 | FINRA | Daily selected-tech reported short-sale volume | Collector added; not short interest |
 | SEC EDGAR | Form 4 open-market purchases/sales, aggregate | Planned; fair-access contact and XML validation |
@@ -40,10 +40,13 @@ Only owner can add secrets in GitHub Settings → Secrets and variables → Acti
 - EIA_API_KEY: https://www.eia.gov/opendata/register.php
 - GROQ_API_KEY: https://console.groq.com/keys (optional, limited free tier subject to changes)
 
-Never put secrets in frontend or commit them. Capital.com direct DEMO access is verified; the public dashboard exposes connectivity only and the private local terminal supplies numerical calculations. The old Cloudflare worker is retained as legacy code, not required. No paid feeds or new subscriptions assumed. Actual source status appears in data/intelligence.json and data/agent_report.json.
+Never put secrets in frontend or commit them. Capital.com direct DEMO access is verified; the public dashboard exposes connectivity only and the authenticated online private terminal supplies numerical calculations through Cloudflare Worker 2.1. The local terminal is optional. No paid feeds or new subscriptions assumed. Actual source status appears in data/intelligence.json and data/agent_report.json.
 
 ## FIRMS request budget
 Provider limit shown at registration: 5,000 transactions per 10-minute interval; large requests can count as multiple transactions. ZAFA uses one global one-day NOAA-20 VIIRS request per scheduled two-hour collection (nominally 12 HTTP requests/day, not necessarily 12 quota transactions), with serialized runs, a 30-minute persisted attempt cooldown, and a two-hour cooldown following HTTP 429. No automatic FIRMS retries or calls per visitor. Public dashboard reads cached JSON only. Attempt cooldown depends on successful snapshot publication; other uses of the same key count toward the same quota. Monitor actual transactions via the FIRMS key status page before increasing scope.
 
 ## Capital.com direct GitHub connectivity
-Read-only DEMO probe: scripts/test_capital_connection.py, workflow .github/workflows/test-capital-connection.yml. Uses CAP_API_KEY, CAP_IDENTIFIER, CAP_API_PASSWORD from Actions secrets; authenticates, discovers Nasdaq cash index (not futures), validates closed M5 observations, logs only pass/fail stages, and closes the session. No account data, quotes, candles, derived metrics, credentials or session tokens are published. Public operational health is checked hourly during 12–22 UTC weekdays, with no broker observations or derived values published. Private numerical delivery is available through the loopback-only terminal described in PRIVATE-TERMINAL.md. Public redistribution remains disabled pending provider permission. Capital.com terms: https://capital.com/en-eu/terms-and-policies ; API documentation: https://open-api.capital.com/ . GitHub Actions schedule has a five-minute minimum and potential delays; unsuitable for dependable real-time execution.
+Read-only DEMO probe: scripts/test_capital_connection.py, workflow .github/workflows/test-capital-connection.yml. Uses CAP_API_KEY, CAP_IDENTIFIER, CAP_API_PASSWORD from Actions secrets; authenticates, discovers Nasdaq cash index (not futures), validates closed M5 observations, logs only pass/fail stages, and closes the session. No account data, quotes, candles, derived metrics, credentials or session tokens are published. Public operational health is checked hourly during 12–22 UTC weekdays, with no broker observations or derived values published. Private numerical delivery is available via https://zafa77.github.io/FIN-DASHBOARD/private.html#quant-monitor and the authenticated Worker. The private page stores ACCESS_TOKEN in memory only, and refreshes closed M5 observations every minute while visible. The optional loopback terminal is documented in PRIVATE-TERMINAL.md. Public redistribution remains disabled pending provider permission. Capital.com terms: https://capital.com/en-eu/terms-and-policies ; API documentation: https://open-api.capital.com/ . GitHub Actions schedule has a five-minute minimum and potential delays; unsuitable for dependable real-time execution.
+
+## Online terminal release verification
+Capital.com Worker 2.1 returned Connected and discovered US100 (cash CFD) in the owner's Cloudflare test on 2026-12-01. The source mirror is cfd-gateway/worker.mjs. The public page never retrieves or publishes private candles; the private page performs authenticated reads only. The Groq report is a periodically generated public-data context report, not a live CFD trading agent. The Overview's CFD status and last close are derived from the authenticated browser snapshot and cleared when disconnected. Range and momentum are suppressed if observations are stale, non-contiguous or unavailable. No guarantees of trading performance or independent statistical calibration on Capital.com are made.
