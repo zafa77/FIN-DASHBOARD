@@ -335,6 +335,32 @@ body .private-feed,body #contributie,body .nav a[href="#contributie"]{display:no
 
 </style>
 
+<style>
+#quant-monitor .zq-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+#quant-monitor .zq-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#quant-monitor select,#quant-monitor button{font:inherit;font-size:12px;color:var(--ink);background:#172338;border:1px solid #354965;border-radius:7px;padding:7px 10px}
+#quant-monitor button{cursor:pointer}#quant-monitor button:hover{border-color:var(--accent)}
+#quant-monitor .zq-source{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;background:#101b2a;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:12px}
+#quant-monitor .zq-state{font-size:12px;color:var(--amber);font-weight:600}#quant-monitor .zq-state.zq-live{color:var(--green)}
+#quant-monitor .zq-charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#quant-monitor .zq-panel{min-width:0;padding:16px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+#quant-monitor .zq-chart-header{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#quant-monitor .zq-label{font-size:13px;font-weight:750;color:var(--ink)}
+#quant-monitor .zq-number{font-size:24px;color:var(--amber);font-weight:800;font-variant-numeric:tabular-nums}
+#quant-monitor .zq-chart{width:100%;height:220px;display:block;margin-top:8px}
+#quant-monitor .zq-caption{font-size:11px;color:var(--muted);margin:7px 0 0}
+#quant-monitor .zq-legend{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin:10px 0}
+#quant-monitor .zq-legend i{display:inline-block;width:12px;height:7px;margin-right:5px;border-radius:2px;vertical-align:1px}
+#quant-monitor .zq-prob{grid-column:1/-1}
+#quant-monitor .zq-prob-bars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px;row-gap:12px;margin-top:14px}
+#quant-monitor .zq-prob-row{display:grid;grid-template-columns:95px minmax(0,1fr) 60px;align-items:center;gap:9px;font-size:12px}
+#quant-monitor .zq-prob-row b{text-align:right;font-variant-numeric:tabular-nums}
+#quant-monitor .zq-track{height:8px;border-radius:8px;background:#28354a;overflow:hidden}#quant-monitor .zq-track i{height:100%;display:block;border-radius:8px}
+#quant-monitor .zq-setup{font-size:12px;color:var(--muted);margin-top:12px;border-top:1px solid var(--line);padding-top:10px}#quant-monitor .zq-setup summary{cursor:pointer;color:var(--accent)}
+#quant-monitor .zq-setup code{overflow-wrap:anywhere;color:var(--ink);background:#101b2a;padding:3px 6px;border-radius:4px}#quant-monitor .zq-setup p{margin:8px 0}
+@media(max-width:850px){#quant-monitor .zq-charts,#quant-monitor .zq-prob-bars{grid-template-columns:1fr}#quant-monitor .zq-chart{height:205px}}
+@media(max-width:480px){#quant-monitor .zq-panel{padding:10px}#quant-monitor .zq-chart{height:190px}}
+</style>
 </head>
 <body class="no-key">
 <div class="wrap">
@@ -348,7 +374,7 @@ body .private-feed,body #contributie,body .nav a[href="#contributie"]{display:no
  {"symbols":[{"proName":"OANDA:SPX500USD","title":"US500 CFD · OANDA"},{"proName":"OANDA:NAS100USD","title":"NAS100 CFD · OANDA"},{"proName":"CAPITALCOM:VIX","title":"VIX CFD · Capital.com"}],"showSymbolLogo":true,"colorTheme":"dark","isTransparent":false,"displayMode":"adaptive","locale":"en"}
  </script></div>
 </div>
-<nav class="nav"><a href="./quant.html" style="border-color:#7eafff;color:#b9d6ff;font-weight:800">Quant Monitor ↗</a><a href="#bias-center">Bias NQ</a><a href="#heatmap">01 · Sectoare</a><a href="#macro">02 · VIX & macro</a><a href="#cftc">03 · CFTC / COT</a><a href="#instalare">Setări</a></nav>
+<nav class="nav"><a href="#quant-monitor">Quant Monitor</a><a href="#bias-center">Bias NQ</a><a href="#heatmap">01 · Sectoare</a><a href="#macro">02 · VIX & macro</a><a href="#cftc">03 · CFTC / COT</a><a href="#instalare">Setări</a></nav>
 
 
 
@@ -391,6 +417,21 @@ body .private-feed,body #contributie,body .nav a[href="#contributie"]{display:no
  </div>
  <div class="bias-context-line" id="bias-context-line">Sinteza va apărea după validarea datelor.</div>
  <p class="bias-center-note">Bias-ul este un filtru de context, nu semnal de intrare. Confirmările sunt reguli experimentale, nu probabilități verificate statistic. CFTC = poziții din raportul săptămânal; Market Breadth = închiderea precedentă; Momentum = NQ futures, feed de cercetare potențial întârziat. Fără date suficiente nu forțăm o direcție.</p>
+</section>
+
+<section class="section" id="quant-monitor" aria-label="NASDAQ quantitative monitor">
+ <div class="zq-head">
+  <div><h2 class="section-title">Quant Monitor · Nasdaq</h2><p class="section-sub">Unde se află piața față de distribuția sa istorică — fără semnale de intrare.</p></div>
+  <div class="zq-tools"><label for="zq-mode" class="zq-caption">Sesiune</label><select id="zq-mode"><option value="auto">Automat</option><option value="extended">Overnight + NY (21:00–16:00)</option><option value="rth">NY RTH (09:30–16:00)</option></select></div>
+ </div>
+ <div class="zq-source"><span class="zq-state" id="zq-state" role="status">Istoric disponibil · conectează MT5</span><div class="zq-tools"><button id="zq-connect" type="button">Conectează fișier MT5</button><button id="zq-stop" type="button">Deconectează</button><input id="zq-file" type="file" accept=".json,application/json" hidden></div></div>
+ <div class="zq-legend"><span><i style="background:#526d93"></i>Bandă P10–P90</span><span><i style="background:#7eafff"></i>Mediană P50</span><span><i style="background:#f7c46c"></i>Sesiunea curentă</span><span id="zq-basis"></span></div>
+ <div id="zq-charts" class="zq-charts">
+  <article class="zq-panel"><div class="zq-chart-header"><span class="zq-label">1 · Statistical Price Position</span><strong id="zq-ret-value" class="zq-number">—</strong></div><canvas class="zq-chart" id="zq-ret-chart" role="img" aria-label="Randament curent și percentile P10–P90 pentru aceeași oră"></canvas><p class="zq-caption" id="zq-ret-desc">Compară deplasarea față de deschidere cu aceeași oră din trecut.</p></article>
+  <article class="zq-panel"><div class="zq-chart-header"><span class="zq-label">2 · Range Expansion</span><strong id="zq-range-value" class="zq-number">—</strong></div><canvas class="zq-chart" id="zq-range-chart" role="img" aria-label="Range acumulat și distribuția sa istorică"></canvas><p class="zq-caption" id="zq-range-desc">Măsoară amplitudinea deja parcursă; nu este o limită garantată.</p></article>
+  <article class="zq-panel zq-prob"><div class="zq-chart-header"><span class="zq-label">3 · First-Passage Probability <span class="zq-caption">±0,25% · RTH</span></span><select id="zq-horizon" aria-label="Orizont istoric"><option value="30">30 min</option><option value="60" selected>60 min</option></select></div><div class="zq-prob-bars" id="zq-prob-bars"></div><p class="zq-caption" id="zq-prob-note">Necesită date M1 recente, în sesiunea NY. Probabilități istorice din 472 de sesiuni de validare 2025–2026.</p></article>
+ </div>
+ <details class="zq-setup"><summary>Conectare actualizare automată MT5 · gratuit · doar local</summary><p>Pe Windows, cu MT5 deschis și US100.cash disponibil: descarcă <a href="./quant_mt5_live.py" download>quant_mt5_live.py</a>. Instalează dependențele în terminal cu <code>py -m pip install MetaTrader5 tzdata</code>, apoi pornește <code>py quant_mt5_live.py</code> din folderul scriptului. Alege fișierul <code>zafa_quant_live.json</code> prin butonul de mai sus. Browserul Chromium compatibil îl recitește la 10 secunde cât timp pagina este deschisă. Alte browsere permit doar import manual.</p><p>Fișierul rămâne pe calculator, nu se transmite în rețea. Se folosesc lumânări M1 închise, nu tick-uri individuale. Convenția orei serverului presupune NY + 7 ore, conform istoricului exportat; trebuie verificată la prima conectare. Dacă datele sunt vechi sau incomplete, nu se afișează ca live.</p><p>Statistică pe CFD US100.cash, nu CME. P10–P90 acoperă 80% din distribuția istorică la fiecare checkpoint, nu probabilitatea de a rămâne în bandă pe toată ziua. Range = (max–min)/open. Activitatea relativă folosește tick count, nu volum real. Overnight folosește fereastra 21:00–16:00 NY, nu întregul program 23/5. După schimbarea programului Nasdaq, referința rămâne pre-schimbare până la recalibrare. Fără inferențe cauzale sau semnale garantate.</p></details>
 </section>
 
 <section class="economic-calendar-section" id="economic-calendar" aria-label="Calendar economic Investing.com">
@@ -1864,5 +1905,8 @@ setInterval(()=>{if(lastFetched&&Date.now()-lastFetched.getTime()>60*60*1000){do
 })();
 
 </script>
+<script src="./quant-baseline.js?v=1"></script>
+<script src="./quant-curves.js?v=2"></script>
+<script src="./quant-panel.js?v=2"></script>
 </body>
 </html>
