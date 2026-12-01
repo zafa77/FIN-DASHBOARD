@@ -121,6 +121,12 @@ def run():
         merge(base,weekly)
     except Exception as exc:
         errors.append("Weekly file unavailable: "+str(exc))
+    # Never overwrite more recent published positions with an older source snapshot.
+    if OUTPUT.exists():
+        previous=json.loads(OUTPUT.read_text(encoding="utf-8"))
+        for symbol in MARKETS:
+            for row in previous.get("markets",{}).get(symbol,{}).get("observations",[]):
+                base[symbol].setdefault(row["date"],row)
     end={}
     for symbol,m in MARKETS.items():
         observations=sorted(base[symbol].values(),key=lambda x:x["date"])
@@ -149,4 +155,4 @@ if __name__=="__main__":
     try:run()
     except Exception as exc:
         print("WARNING COT update failed; preserving previous data:",exc,file=sys.stderr)
-        if not OUTPUT.exists():raise
+        raise
