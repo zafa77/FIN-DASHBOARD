@@ -41,3 +41,6 @@ Only owner can add secrets in GitHub Settings → Secrets and variables → Acti
 - GROQ_API_KEY: https://console.groq.com/keys (optional, limited free tier subject to changes)
 
 Never put secrets in frontend or commit them. Existing Capital.com gateway is separate, unverified. No paid feeds or new subscriptions assumed. Actual source status appears in data/intelligence.json and data/agent_report.json.
+
+## FIRMS request budget
+Provider limit shown at registration: 5,000 transactions per 10-minute interval; large requests can count as multiple transactions. ZAFA uses one global one-day NOAA-20 VIIRS request per scheduled two-hour collection (nominally 12 HTTP requests/day, not necessarily 12 quota transactions), with serialized runs, a 30-minute persisted attempt cooldown, and a two-hour cooldown following HTTP 429. No automatic FIRMS retries or calls per visitor. Public dashboard reads cached JSON only. Attempt cooldown depends on successful snapshot publication; other uses of the same key count toward the same quota. Monitor actual transactions via the FIRMS key status page before increasing scope.
