@@ -71,3 +71,38 @@ dom.window.close();
  assert.equal(p.window.ZafaCFD.get().quant,null);
  p.window.close();console.log('Public/private CFD separation and native chart tests passed');
 })().catch(e=>{console.error(e);process.exitCode=1});
+
+;(async()=>{
+ const html=fs.readFileSync('private.html','utf8');
+ const d=new JSDOM(html,{url:'https://zafa77.github.io/FIN-DASHBOARD/private.html#quant-monitor',runScripts:'outside-only'});
+ const w=d.window,doc=w.document;w.setInterval=()=>0;
+ const t=Math.floor(Date.now()/300000)*300000-15*300000;
+ const bars=Array.from({length:15},(_,i)=>[t+i*300000,20000+i,20004+i,19998+i,20002+i]);
+ let calls=0,reject=false,hold=null;
+ w.fetch=async (url,opts)=>{
+  calls++;assert.equal(url,'https://zafa-cfd-gateway.andreizamfirescu2502.workers.dev/snapshot');
+  assert.equal(opts.headers.Authorization,'Bearer mock-private-token');
+  assert.equal(opts.redirect,'error');assert.equal(opts.credentials,'omit');
+  if(hold)await hold;
+  return reject?{ok:false,status:401,json:async()=>({error:'Unauthorized'})}:{ok:true,json:async()=>({instrument:'CAPITALCOM:NAS100',bars,marketStatus:'TRADEABLE'})};
+ };
+ assert.equal(doc.querySelectorAll('script[src^="https:"]').length,0);
+ assert.equal(doc.querySelectorAll('iframe').length,0);
+ assert.ok(doc.querySelector('meta[http-equiv="Content-Security-Policy"]').content.includes("form-action 'none'"));
+ w.eval(fs.readFileSync('cfd-feed.js','utf8'));w.eval(fs.readFileSync('private-cfd-chart.js','utf8'));
+ const feed=w.ZafaCFD,submit=()=>{doc.getElementById('cfd-gateway-token').value='mock-private-token';doc.getElementById('cfd-auth').dispatchEvent(new w.Event('submit',{cancelable:true}))};
+ assert.equal(feed.status().remoteMode,true);assert.equal(calls,0);
+ submit();for(let i=0;i<30&&!feed.status().connected;i++)await new Promise(r=>setTimeout(r,5));
+ assert.equal(feed.status().connected,true);assert.equal(calls,1);assert.equal(feed.chartData().bars.length,15);
+ assert.equal(doc.getElementById('cfd-gateway-token').value,'');
+ assert.equal(w.localStorage.length,0);assert.equal(w.sessionStorage.length,0);
+ assert.equal(doc.querySelectorAll('#zq-private-plot svg rect').length,15);
+ await feed.refresh();assert.equal(calls,1);
+ reject=true;await feed.refresh(true);
+ assert.equal(feed.status().connected,false);assert.equal(feed.status().configured,false);assert.equal(feed.chartData(),null);
+ reject=false;let release;hold=new Promise(r=>{release=r});submit();
+ doc.getElementById('cfd-disconnect').click();release();
+ for(let i=0;i<30&&feed.status().busy;i++)await new Promise(r=>setTimeout(r,5));
+ assert.equal(feed.status().connected,false);assert.equal(feed.chartData(),null);assert.equal(feed.get().quant,null);
+ d.window.close();console.log('Cloudflare online authentication, rate limiting, disconnect, token isolation and native chart tests passed');
+})().catch(e=>{console.error(e);process.exitCode=1});
