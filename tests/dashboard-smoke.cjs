@@ -186,16 +186,16 @@ async function scenario(withKey) {
   assert.equal(aligned.status,'CONTEXT POZITIV');
   assert.ok(aligned.macroLine.includes('favorabil'));
   assert.ok(aligned.quantLine.includes('fără checkpoint recent'));
-  assert.ok(aligned.next.includes('neconfirmat live'));
+  assert.ok(aligned.next.includes('numai cu bare CFD recente'));
   assert.equal(evaluator.marketDecision(allData,positive,negative,noMomentum,null,fixed).status,'CONTEXTE OPUSE');
   assert.equal(evaluator.marketDecision(allData,empty,positive,noMomentum,null,fixed).status,'DATE INSUFICIENTE');
-  const staleQuant={symbol:'NQ=F',sessionDate:'2026-12-01',sessions:{extended:{dataAsOf:'2026-12-01T05:00:00Z',path:[[0,0,0],[5,.1,.2]]}}};
+  const staleQuant={symbol:'CAPITALCOM:NAS100',sessionDate:'2026-12-01',sessions:{extended:{dataAsOf:'2026-12-01T05:00:00Z',path:[[0,0,0],[5,.1,.2]]}}};
   assert.ok(evaluator.marketDecision(allData,positive,positive,noMomentum,staleQuant,fixed).quantLine.includes('fără checkpoint recent'));
   const missing=evaluator.labelScore([]);
   assert.equal(missing.code,'unavailable','Missing inputs never produce bullish/bearish guesses');
   const fakeMomentum={
-    status:'active',instrument:'NQ futures continuous, Yahoo NQ=F',
-    sessionDate:'2026-11-25',dataAsOf:'2026-11-25T15:45:00+00:00',
+    status:'active',instrument:'CAPITALCOM:NAS100',
+    sessionDate:'2026-11-25',dataAsOf:'2026-11-25T15:55:00+00:00',
     factors:[
       {key:'vwap',name:'VWAP',value:0.2,unit:'%',vote:1},
       {key:'ema',name:'EMA',value:0.3,unit:'%',vote:1},
@@ -208,7 +208,7 @@ async function scenario(withKey) {
   assert.equal(evaluator.momentumAssessment({...fakeMomentum,factors:fakeMomentum.factors.map(f=>({...f,vote:-f.vote}))},
     new Date('2026-11-25T16:00:00Z')).code,'bearish','Inverse confirmations produce bearish signal');
   assert.equal(evaluator.momentumAssessment(fakeMomentum,new Date('2026-11-25T17:00:00Z')).code,'stale',
-    'Bars older than 45 minutes must not produce directional momentum');
+    'Bars older than 7 minutes must not produce directional momentum');
   assert.equal(evaluator.momentumAssessment(fakeMomentum,new Date('2026-11-25T13:30:00Z')).code,'preopen',
     'Momentum does not falsely treat overnight futures as NY cash-session confirmation');
   assert.equal(evaluator.momentumAssessment(null,new Date('2026-11-25T16:00:00Z')).code,'unavailable',
