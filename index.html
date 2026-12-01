@@ -419,21 +419,6 @@ body .private-feed,body #contributie,body .nav a[href="#contributie"]{display:no
  <p class="bias-center-note">Bias-ul este un filtru de context, nu semnal de intrare. Confirmările sunt reguli experimentale, nu probabilități verificate statistic. CFTC = poziții din raportul săptămânal; Market Breadth = închiderea precedentă; Momentum = NQ futures, feed de cercetare potențial întârziat. Fără date suficiente nu forțăm o direcție.</p>
 </section>
 
-<section class="section" id="quant-monitor" aria-label="NASDAQ quantitative monitor">
- <div class="zq-head">
-  <div><h2 class="section-title">Quant Monitor · Nasdaq</h2><p class="section-sub">Unde se află piața față de distribuția sa istorică — fără semnale de intrare.</p></div>
-  <div class="zq-tools"><label for="zq-mode" class="zq-caption">Sesiune</label><select id="zq-mode"><option value="auto">Automat</option><option value="extended">Overnight + NY (21:00–16:00)</option><option value="rth">NY RTH (09:30–16:00)</option></select></div>
- </div>
- <div class="zq-source"><span class="zq-state" id="zq-state" role="status">Istoric disponibil · conectează MT5</span><div class="zq-tools"><button id="zq-connect" type="button">Conectează fișier MT5</button><button id="zq-stop" type="button">Deconectează</button><input id="zq-file" type="file" accept=".json,application/json" hidden></div></div>
- <div class="zq-legend"><span><i style="background:#526d93"></i>Bandă P10–P90</span><span><i style="background:#7eafff"></i>Mediană P50</span><span><i style="background:#f7c46c"></i>Sesiunea curentă</span><span id="zq-basis"></span></div>
- <div id="zq-charts" class="zq-charts">
-  <article class="zq-panel"><div class="zq-chart-header"><span class="zq-label">1 · Statistical Price Position</span><strong id="zq-ret-value" class="zq-number">—</strong></div><canvas class="zq-chart" id="zq-ret-chart" role="img" aria-label="Randament curent și percentile P10–P90 pentru aceeași oră"></canvas><p class="zq-caption" id="zq-ret-desc">Compară deplasarea față de deschidere cu aceeași oră din trecut.</p></article>
-  <article class="zq-panel"><div class="zq-chart-header"><span class="zq-label">2 · Range Expansion</span><strong id="zq-range-value" class="zq-number">—</strong></div><canvas class="zq-chart" id="zq-range-chart" role="img" aria-label="Range acumulat și distribuția sa istorică"></canvas><p class="zq-caption" id="zq-range-desc">Măsoară amplitudinea deja parcursă; nu este o limită garantată.</p></article>
-  <article class="zq-panel zq-prob"><div class="zq-chart-header"><span class="zq-label">3 · First-Passage Probability <span class="zq-caption">±0,25% · RTH</span></span><select id="zq-horizon" aria-label="Orizont istoric"><option value="30">30 min</option><option value="60" selected>60 min</option></select></div><div class="zq-prob-bars" id="zq-prob-bars"></div><p class="zq-caption" id="zq-prob-note">Necesită date M1 recente, în sesiunea NY. Probabilități istorice din 472 de sesiuni de validare 2025–2026.</p></article>
- </div>
- <details class="zq-setup"><summary>Conectare actualizare automată MT5 · gratuit · doar local</summary><p>Pe Windows, cu MT5 deschis și US100.cash disponibil: descarcă <a href="./quant_mt5_live.py" download>quant_mt5_live.py</a>. Instalează dependențele în terminal cu <code>py -m pip install MetaTrader5 tzdata</code>, apoi pornește <code>py quant_mt5_live.py</code> din folderul scriptului. Alege fișierul <code>zafa_quant_live.json</code> prin butonul de mai sus. Browserul Chromium compatibil îl recitește la 10 secunde cât timp pagina este deschisă. Alte browsere permit doar import manual.</p><p>Fișierul rămâne pe calculator, nu se transmite în rețea. Se folosesc lumânări M1 închise, nu tick-uri individuale. Convenția orei serverului presupune NY + 7 ore, conform istoricului exportat; trebuie verificată la prima conectare. Dacă datele sunt vechi sau incomplete, nu se afișează ca live.</p><p>Statistică pe CFD US100.cash, nu CME. P10–P90 acoperă 80% din distribuția istorică la fiecare checkpoint, nu probabilitatea de a rămâne în bandă pe toată ziua. Range = (max–min)/open. Activitatea relativă folosește tick count, nu volum real. Overnight folosește fereastra 21:00–16:00 NY, nu întregul program 23/5. După schimbarea programului Nasdaq, referința rămâne pre-schimbare până la recalibrare. Fără inferențe cauzale sau semnale garantate.</p></details>
-</section>
-
 <section class="economic-calendar-section" id="economic-calendar" aria-label="Calendar economic Investing.com">
  <details class="card economic-calendar-details">
   <summary class="economic-calendar-summary">
@@ -448,6 +433,21 @@ body .private-feed,body #contributie,body .nav a[href="#contributie"]{display:no
    <div class="economic-calendar-attribution poweredBy"><span>Real Time Economic Calendar provided by <a href="https://www.investing.com/" rel="nofollow noopener noreferrer" target="_blank" class="underline_link">Investing.com</a>.</span></div>
   </div>
  </details>
+</section>
+
+<section class="section" id="quant-monitor" aria-label="NASDAQ quantitative monitor">
+ <div class="zq-head">
+  <div><h2 class="section-title">Quant Monitor · Nasdaq</h2><p class="section-sub">Unde se află piața față de distribuția sa istorică — fără semnale de intrare.</p></div>
+  <div class="zq-tools"><label for="zq-mode" class="zq-caption">Sesiune</label><select id="zq-mode"><option value="auto">Automat</option><option value="extended">Overnight + NY (21:00–16:00)</option><option value="rth">NY RTH (09:30–16:00)</option></select></div>
+ </div>
+ <div class="zq-source"><span class="zq-state" id="zq-state" role="status">Istoric disponibil · conectează MT5</span><div class="zq-tools"><button id="zq-connect" type="button">Conectează fișier MT5</button><button id="zq-stop" type="button">Deconectează</button><input id="zq-file" type="file" accept=".json,application/json" hidden></div></div>
+ <div class="zq-legend"><span><i style="background:#526d93"></i>Bandă P10–P90</span><span><i style="background:#7eafff"></i>Mediană P50</span><span><i style="background:#f7c46c"></i>Sesiunea curentă</span><span id="zq-basis"></span></div>
+ <div id="zq-charts" class="zq-charts">
+  <article class="zq-panel"><div class="zq-chart-header"><span class="zq-label">1 · Statistical Price Position</span><strong id="zq-ret-value" class="zq-number">—</strong></div><canvas class="zq-chart" id="zq-ret-chart" role="img" aria-label="Randament curent și percentile P10–P90 pentru aceeași oră"></canvas><p class="zq-caption" id="zq-ret-desc">Compară deplasarea față de deschidere cu aceeași oră din trecut.</p></article>
+  <article class="zq-panel"><div class="zq-chart-header"><span class="zq-label">2 · Range Expansion</span><strong id="zq-range-value" class="zq-number">—</strong></div><canvas class="zq-chart" id="zq-range-chart" role="img" aria-label="Range acumulat și distribuția sa istorică"></canvas><p class="zq-caption" id="zq-range-desc">Măsoară amplitudinea deja parcursă; nu este o limită garantată.</p></article>
+  <article class="zq-panel zq-prob"><div class="zq-chart-header"><span class="zq-label">3 · First-Passage Probability <span class="zq-caption">±0,25% · RTH</span></span><select id="zq-horizon" aria-label="Orizont istoric"><option value="30">30 min</option><option value="60" selected>60 min</option></select></div><div class="zq-prob-bars" id="zq-prob-bars"></div><p class="zq-caption" id="zq-prob-note">Necesită date M1 recente, în sesiunea NY. Probabilități istorice din 472 de sesiuni de validare 2025–2026.</p></article>
+ </div>
+ <details class="zq-setup"><summary>Conectare actualizare automată MT5 · gratuit · doar local</summary><p>Pe Windows, cu MT5 deschis și US100.cash disponibil: descarcă <a href="./quant_mt5_live.py" download>quant_mt5_live.py</a>. Instalează dependențele în terminal cu <code>py -m pip install MetaTrader5 tzdata</code>, apoi pornește <code>py quant_mt5_live.py</code> din folderul scriptului. Alege fișierul <code>zafa_quant_live.json</code> prin butonul de mai sus. Browserul Chromium compatibil îl recitește la 10 secunde cât timp pagina este deschisă. Alte browsere permit doar import manual.</p><p>Fișierul rămâne pe calculator, nu se transmite în rețea. Se folosesc lumânări M1 închise, nu tick-uri individuale. Convenția orei serverului presupune NY + 7 ore, conform istoricului exportat; trebuie verificată la prima conectare. Dacă datele sunt vechi sau incomplete, nu se afișează ca live.</p><p>Statistică pe CFD US100.cash, nu CME. P10–P90 acoperă 80% din distribuția istorică la fiecare checkpoint, nu probabilitatea de a rămâne în bandă pe toată ziua. Range = (max–min)/open. Activitatea relativă folosește tick count, nu volum real. Overnight folosește fereastra 21:00–16:00 NY, nu întregul program 23/5. După schimbarea programului Nasdaq, referința rămâne pre-schimbare până la recalibrare. Fără inferențe cauzale sau semnale garantate.</p></details>
 </section>
 
 <section class="section" id="heatmap">
@@ -949,6 +949,7 @@ async function loadSectorMomentum(){
  renderSectorMomentum();
 }
 loadSectorMomentum();
+setInterval(()=>{if(!document.hidden)loadSectorMomentum();},5*60*1000);
 
 const sectors=[['Technology','XLK',34.30],['Financials','XLF',12.88],['Health Care','XLV',10.76],['Consumer Discretionary','XLY',9.71],['Communication Services','XLC',8.86],['Industrials','XLI',8.33],['Consumer Staples','XLP',5.55],['Energy','XLE',3.69],['Utilities','XLU',2.24],['Real Estate','XLRE',1.94],['Materials','XLB',1.75]];
 const themes=[['Semiconductori AI','SMH'],['Semiconductori alternativ','SOXX'],['Software','IGV'],['AI & Robotics','BOTZ'],['Cloud','SKYY'],['Cybersecurity','CIBR'],['Uranium','URA']];
@@ -1032,6 +1033,7 @@ async function loadWeights(){
  }catch(e){document.getElementById('weights-status').textContent='Ponderi de rezervă: 20 nov. 2026 · sursa automată indisponibilă';document.getElementById('weights-status').style.color='#f7c46c';}
 }
 loadWeights();
+setInterval(()=>{if(!document.hidden)loadWeights();},5*60*1000);
 function renderPublicWeights(){
  const legend=document.getElementById('public-weight-grid'),svg=document.getElementById('sector-pie');
  if(!legend||!svg)return;
@@ -1518,6 +1520,7 @@ setInterval(()=>{if(lastFetched&&Date.now()-lastFetched.getTime()>60*60*1000){do
    }
  }
  loadCFTC();
+ setInterval(()=>{if(!document.hidden)loadCFTC();},5*60*1000);
 })();
 
 </script>
@@ -1618,6 +1621,7 @@ setInterval(()=>{if(lastFetched&&Date.now()-lastFetched.getTime()>60*60*1000){do
    }
  }
  load();
+ setInterval(()=>{if(!document.hidden)load();},5*60*1000);
 })();
 
 </script>
@@ -1702,7 +1706,9 @@ setInterval(()=>{if(lastFetched&&Date.now()-lastFetched.getTime()>60*60*1000){do
   }
  }
  loadBreadth();
+ setInterval(()=>{if(!document.hidden)loadBreadth();},5*60*1000);
  loadUS02Y();
+ setInterval(()=>{if(!document.hidden)loadUS02Y();},5*60*1000);
 })();
 
 </script>
