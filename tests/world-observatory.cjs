@@ -1,0 +1,25 @@
+'use strict';
+const fs=require('node:fs'),assert=require('node:assert/strict'),{JSDOM}=require('jsdom');
+const now=new Date().toISOString(),fixture=n=>JSON.parse(fs.readFileSync('data/'+n+'.json','utf8'));
+(async()=>{
+ const dom=new JSDOM(fs.readFileSync('private.html','utf8'),{url:'https://zafa77.github.io/FIN-DASHBOARD/private.html#np-world',runScripts:'outside-only'});
+ const w=dom.window,d=w.document;w.setInterval=()=>0;w.requestAnimationFrame=()=>0;w.scrollTo=()=>{};
+ const canvas=w.HTMLCanvasElement.prototype;canvas.getContext=function(){const ctx={clearRect(){},fillRect(){},beginPath(){},arc(){},fill(){},stroke(){},moveTo(){},lineTo(){},closePath(){},strokeText(){},fillText(){},drawImage(){},putImageData(){},createRadialGradient(){return{addColorStop(){}}},getImageData:(x,y,width,height)=>({data:new Uint8ClampedArray(width*height*4)})};return ctx};
+ const market={iso:'DEU',country:'Germania',name:'DAX',symbol:'^GDAXI',lon:8.68,lat:50.11,asOf:now,close:25000,'1D':1,'1M':-2,'1Y':10,bases:{'1D':'2026-11-30','1M':'2026-10-30','1Y':'2025-11-30'},history:[['2026-11-30',24750],['2026-12-01',25000]]};
+ const ts=Math.floor(Date.now()/1000)-10;
+ const datasets={'world_markets.json':{version:1,expected:1,checkedAt:now,markets:[market],errors:{}},'mobility.json':{version:1,checkedAt:now,feeds:{ships:{asOf:now,points:[[21,59,ts,12,90]]},aircraft:{asOf:now,points:[[8.56,50.04,ts,20000,45,'Frankfurt']]}},errors:{}},'intelligence.json':{feeds:{orbit:{asOf:now,points:[[20,58,50,now]]}},errors:{}},'ne_110m_admin_0_countries.geojson':{features:[]},'4.5_day.geojson':{metadata:{generated:Date.now()},features:[]}};
+ w.fetch=async input=>{const key=new URL(String(input),w.location.href).pathname.split('/').pop();return{ok:!!datasets[key],json:async()=>structuredClone(datasets[key])}};
+ w.eval(fs.readFileSync('world-observatory.js','utf8'));
+ for(let i=0;i<80&&!d.querySelector('.wo-market-row');i++)await new Promise(r=>setTimeout(r,5));
+ assert.equal(d.querySelectorAll('.wo-market-row').length,1);assert.ok(d.querySelector('#np-world .wo-close').textContent.includes('25.000'));assert.ok(d.querySelector('#np-world .wo-return-grid').textContent.includes('-2%'));
+ d.querySelector('[data-period="1M"]').click();assert.equal(d.querySelector('.wo-market-row').dataset.state,'negative');
+ assert.equal(d.querySelector('#np-earth-map img').src.includes('gibs.earthdata.nasa.gov'),true);
+ assert.equal(d.querySelectorAll('#np-earth-map .wo-map-point').length,3);
+ d.querySelector('[data-layer="ships"]').click();assert.equal(d.querySelectorAll('#np-earth-map .wo-map-point').length,2);
+ [...d.querySelectorAll('#np-earth-map button')].find(b=>b.textContent==='Frankfurt').click();
+ assert.ok(d.querySelector('#np-earth-map img').src.includes('BBOX='));
+ d.querySelector('[data-mode="daily"]').click();assert.ok(d.querySelector('#np-earth-map img').src.includes('MODIS_Terra'));
+ assert.ok(d.querySelector('#np-earth-map img').src.includes('TIME='));
+ assert.equal(d.querySelector('meta[http-equiv="Content-Security-Policy"]').content.includes('img-src \'self\' data: https://gibs.earthdata.nasa.gov'),true);
+ w.close();console.log('World Observatory: market period, real-data layers, region zoom, imagery date and private CSP tests passed');
+})().catch(e=>{console.error(e);process.exitCode=1});
