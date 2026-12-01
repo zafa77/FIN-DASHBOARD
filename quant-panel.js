@@ -64,11 +64,11 @@ function render(){
   $('zq-state').textContent+=' · sursă '+Math.round(sourceAge)+' min'+(age-sourceAge>10?' · serie întreruptă / checkpoint blocat':'');
  }
  const feed=window.ZafaCFD?.status?.();
- if(!feed?.configured){$('zq-state').textContent='CFD API neconectat · graficul TradingView nu transmite lumânări către Quant Monitor';}
+ if(!feed?.localMode){$('zq-state').textContent=feed?.health?.connected?'Capital.com verificat prin GitHub · calcule CFD în terminalul privat':'CFD numeric disponibil numai în terminalul privat';}
  else if(feed.error){$('zq-state').textContent='CFD API indisponibil · '+feed.error;}
  else if(!feed.connected){$('zq-state').textContent='Se verifică conexiunea privată CFD…';}
  const connect=$('zq-connect');
- if(connect){connect.textContent=feed?.configured?'Verifică API acum':'Configurează feed CFD';}
+ if(connect){connect.textContent=feed?.localMode?'Verifică API acum':'Deschide instrucțiunile';}
  $('zq-state').classList.remove('zq-live');
  $('zq-basis').textContent=(which==='rth'?'09:30–16:00 NY':'21:00–16:00 NY')+' · referință istorică US100.cash · '+C.counts[which]+' sesiuni · 2022–2024 · comparație între brokeri CFD';
  $('zq-ret-value').textContent=s?signed(s.last[1]):'—';$('zq-range-value').textContent=s?pct(s.last[2]):'—';
@@ -84,7 +84,7 @@ function refresh(){
 }
 window.addEventListener("zafa-cfd-update",refresh);
 $('zq-mode').addEventListener('change',()=>{mode=$('zq-mode').value;render()});$('zq-horizon').addEventListener('change',render);
-$('zq-connect')?.addEventListener('click',()=>{if(!window.ZafaCFD?.status?.().configured){const details=$('cfd-gateway-url')?.closest('details');if(details)details.open=true;$('cfd-gateway-url')?.focus();return;}window.ZafaCFD.refresh();});
+$('zq-connect')?.addEventListener('click',()=>{if(!window.ZafaCFD?.status?.().localMode){const details=$('cfd-private-setup');if(details)details.open=true;return;}window.ZafaCFD.refresh(true);});
 setInterval(refresh,15000);setInterval(render,60000);
 if(typeof ResizeObserver==='function')new ResizeObserver(render).observe($('zq-charts'));else window.addEventListener('resize',render);
 render();refresh();
