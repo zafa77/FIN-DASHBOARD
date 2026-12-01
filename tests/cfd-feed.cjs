@@ -30,7 +30,10 @@ dom.window.close();
  let logins=0;
  const old=global.fetch;
  global.fetch=async (url,options)=>{
+  assert.equal(options.redirect,'manual');
+  if(url.endsWith('/session')&&options.method==='DELETE')return new Response(null,{status:204});
   if(url.endsWith('/session')){logins++;return new Response('{}',{headers:{CST:'mock','X-SECURITY-TOKEN':'mock'}})}
+  if(url.includes('/markets?'))return Response.json({markets:[{epic:'NQ-FUTURE',instrumentName:'Nasdaq 100 Future',instrumentType:'INDICES',expiry:'DEC'},{epic:'US100',instrumentName:'US Tech 100',instrumentType:'INDICES',expiry:'-'}]});
   if(url.includes('/prices/'))return Response.json({prices:rows.map(r=>({snapshotTimeUTC:new Date(r[0]).toISOString().slice(0,-1),openPrice:{bid:r[1]-1,ask:r[1]+1},highPrice:{bid:r[2]-1,ask:r[2]+1},lowPrice:{bid:r[3]-1,ask:r[3]+1},closePrice:{bid:r[4]-1,ask:r[4]+1}}))});
   if(url.includes('/markets/'))return Response.json({instrument:{name:'US 100 Cash',type:'INDICES'},snapshot:{marketStatus:'TRADEABLE'}});
   throw Error('Unexpected request');
@@ -38,7 +41,12 @@ dom.window.close();
  try{
  const response=await worker.fetch(new Request('https://example.test/snapshot',{headers:{Authorization:'Bearer mock-secret'}}),env);
  assert.equal(response.status,200);
- const snapshot=await response.json();assert.equal(snapshot.instrument,'CAPITALCOM:NAS100');assert.equal(snapshot.bars.length,15);assert.equal(logins,1);
+ const snapshot=await response.json();assert.equal(snapshot.instrument,'CAPITALCOM:NAS100');assert.equal(snapshot.bars.length,15);assert.equal(snapshot.epic,'US100');assert.equal(snapshot.status,'Connected');assert.equal(logins,1);
+ assert.equal((await worker.fetch(new Request('https://example.test/'),env)).status,200);
+ const other=(await import('../cfd-gateway/worker.mjs?redirect-test')).default;
+ global.fetch=async()=>new Response(null,{status:302,headers:{Location:'https://example.invalid/'}});
+ const redirected=await other.fetch(new Request('https://example.test/snapshot',{headers:{Authorization:'Bearer mock-secret'}}),env);
+ assert.equal(redirected.status,502);assert.equal((await redirected.json()).diagnostic,'Unexpected redirect');
  }finally{global.fetch=old}
  console.log('CFD browser and gateway mock tests passed');
 })().catch(e=>{console.error(e);process.exitCode=1});
