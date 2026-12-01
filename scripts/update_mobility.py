@@ -3,16 +3,19 @@ Fintraffic AIS CC BY 4.0, filtered to fresh regional position observations.
 adsb.lol ODbL 1.0, bounded airport-region snapshots, restricted to large civil-type
 aircraft with public airline-like callsign. No identity, ownership, or track publication.
 """
-import json, math, time
+import json, math, time, gzip
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.request import Request,urlopen
+from urllib.error import HTTPError
 from urllib.parse import urlencode
 
 OUT=Path("data/mobility.json")
 def get(url):
-    with urlopen(Request(url,headers={"User-Agent":"ZAFA-Research/1.0","Digitraffic-User":"ZAFA-Research","Accept":"application/json"}),timeout=30) as r:
+    with urlopen(Request(url,headers={"User-Agent":"ZAFA-Research/1.0","Digitraffic-User":"ZAFA-Research","Accept":"application/json, application/geo+json","Accept-Encoding":"gzip"}),timeout=30) as r:
         raw=r.read(8_000_001)
+        if r.headers.get('Content-Encoding','').lower()=='gzip':
+            with gzip.GzipFile(fileobj=__import__('io').BytesIO(raw)) as z:raw=z.read(8_000_001)
     if len(raw)>8_000_000:raise ValueError("response too large")
     return json.loads(raw)
 def valid_coords(lon,lat):
@@ -38,7 +41,7 @@ def aircraft(now):
     points=[];regions={};errors={}
     for name,lat,lon in [("London",51.47,-0.45),("Frankfurt",50.04,8.56),("New York",40.64,-73.78)]:
         try:
-            j=get(f"https://api.adsb.lol/v3/lat/{lat}/lon/{lon}/dist/100")
+            j=get(f"https://api.adsb.lol/v2/point/{lat}/{lon}/100")
             if not isinstance(j.get("ac"),list):raise ValueError("invalid aircraft response")
             count=0
             for a in j["ac"]:
@@ -56,9 +59,10 @@ def aircraft(now):
                 heading=a.get("track")
                 points.append([round(x,3),round(y,3),int(time.time()-seen),round(altitude),round(heading) if isinstance(heading,(int,float)) and 0<=heading<360 else None,name]);count+=1
             regions[name]=count
-        except Exception:errors[name]="Source unavailable"
+        except HTTPError as e:errors[name]="HTTP "+str(e.code)
+        except Exception as e:errors[name]=type(e).__name__
         time.sleep(1.2)
-    if not regions:raise ValueError("All ADS-B regional requests failed")
+    if not regions:raise ValueError("ADS-B unavailable: "+", ".join(k+" "+v for k,v in errors.items()))
     return {"source":"adsb.lol contributors","license":"ODbL 1.0","coverage":"London, Frankfurt, New York, radius 100 nautical miles each; selected large civil-type aircraft only","asOf":datetime.now(timezone.utc).isoformat(),"observed":len(points),"regions":regions,"errors":errors,"points":points[:1000]}
 def main():
     old=json.loads(OUT.read_text()) if OUT.exists() else {}
