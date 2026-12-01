@@ -416,6 +416,20 @@ body .private-feed,body #contributie,body .nav a[href="#contributie"]{display:no
   </article>
  </div>
  <div class="bias-context-line" id="bias-context-line">Sinteza va apărea după validarea datelor.</div>
+ <article id="market-decision-engine" class="card" style="margin-top:12px;padding:16px" aria-label="Market Decision Engine">
+  <div class="card-h"><strong>Market Decision Engine · v0.1</strong><span id="mde-quality">Verificare surse</span></div>
+  <strong id="mde-label" style="display:block;font-size:21px;margin:9px 0">Se calculează</strong>
+  <p id="mde-summary" class="small-note" aria-live="polite"></p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:12px 0">
+   <div><small>Participare &amp; lideri</small><p id="mde-leaders">—</p></div>
+   <div><small>Context macro &amp; risc</small><p id="mde-macro">—</p></div>
+   <div><small>Poziționare fonduri</small><p id="mde-position">—</p></div>
+   <div><small>Impuls / extensie</small><p id="mde-quant">—</p></div>
+  </div>
+  <p id="mde-conflicts" class="small-note"></p>
+  <p id="mde-next" class="small-note" style="color:var(--ink)"></p>
+  <details><summary>Metodologie și limite</summary><p class="small-note">Reguli experimentale, nu probabilitate de profit. Participarea și liderii sunt la închidere. Macro și poziționarea folosesc ultima raportare disponibilă. Datele NQ întârziate nu confirmă execuția; comparația Quant cu CFD este exploratorie. CPI/Fed sunt context, nu voturi suplimentare. Nu identificăm trend sau consolidare în lipsa confirmării intraday. Nu cumulăm voturi Weekly și Daily ca observații independente.</p></details>
+ </article>
  <p class="bias-center-note">Bias-ul este un filtru de context, nu semnal de intrare. Confirmările sunt reguli experimentale, nu probabilități verificate statistic. CFTC = poziții din raportul săptămânal; Market Breadth = închiderea precedentă; Momentum = NQ futures, feed de cercetare potențial întârziat. Fără date suficiente nu forțăm o direcție.</p>
 </section>
 
@@ -1882,11 +1896,47 @@ setInterval(()=>{if(lastFetched&&Date.now()-lastFetched.getTime()>60*60*1000){do
   try{const r=await fetch("./data/"+path+"?v="+Date.now(),{cache:"no-store"});
       if(!r.ok)return null;return await r.json()}catch{return null}
  }
+
+ function marketDecision(data,w,d,m,quant,now=new Date()){
+  const W=w.signals||[],D=d.signals||[],b=data.breadth,macro=data.macro;
+  const direction=x=>x==="bullish"?"pozitiv":x==="bearish"?"negativ":"neutru";
+  const valid=x=>["bullish","bearish"].includes(x);
+  const agree=valid(w.code)&&w.code===d.code;
+  const opposed=valid(w.code)&&valid(d.code)&&w.code!==d.code;
+  const recent=(date,days)=>{const t=Date.parse(date+"T00:00:00Z");return Number.isFinite(t)&&now.getTime()-t>=0&&now.getTime()-t<=days*86400000};
+  const use=(signals,key)=>signals.find(x=>x.key===key||x.group===key);
+  const wFactors=W.filter(x=>["rates","dxy","vix"].includes(x.key||x.group));
+  const group=(arr)=>{const p=arr.filter(x=>x.vote===1).length,n=arr.filter(x=>x.vote===-1).length;return !arr.length?"indisponibil":p>n?"favorabil":n>p?"nefavorabil":"mixt"};
+  const sector=data.sectors?.sectors;
+  const sectorLine=sector&&recent(data.sectors.asOf,6)&&["XLK","XLC","XLY"].every(k=>Number.isFinite(sector[k]?.["1M"]))?
+   "XLK "+signed(sector.XLK["1M"],1)+"%, XLC "+signed(sector.XLC["1M"],1)+"%, XLY "+signed(sector.XLY["1M"],1)+"% (1M)": "Lideri: date insuficiente";
+  const leaders=b&&recent(b.asOf,6)&&b.covered>=95&&b.covered/b.universeCount>=.95?
+   b.advances+" ↑ / "+b.declines+" ↓; "+sectorLine:sectorLine;
+  const cpi=macro?.cpi, fed=macro?.fed;
+  const macroLine="Context "+group(wFactors)+" (reguli Weekly)"+(cpi&&Number.isFinite(cpi.yoy)?"; CPI "+fmt(cpi.yoy,2)+"% ("+cpi.asOf+")":"")+(fed&&Number.isFinite(fed.lower)&&Number.isFinite(fed.upper)?"; Fed "+fmt(fed.lower,2)+"–"+fmt(fed.upper,2)+"% ("+fed.asOf+")":"");
+  const cot=data.cot?.markets?.NQ?.observations, last=cot?.at(-1),prev=cot?.at(-2);
+  const position=last&&prev&&recent(last.date,15)&&Number.isFinite(last.leveragedFunds?.net)&&Number.isFinite(prev.leveragedFunds?.net)?
+   "Net "+last.leveragedFunds.net.toLocaleString("ro-RO")+"; Δ "+(last.leveragedFunds.net-prev.leveragedFunds.net).toLocaleString("ro-RO")+" ("+last.date+")":"CFTC indisponibil / vechi";
+  const ny=nyNow(now), sessionDate=ny.date, q=quant?.sessionDate===sessionDate?quant.sessions?.[ny.minutes>=570&&ny.minutes<960?"rth":"extended"]:null;
+  const age=q?(now.getTime()-Date.parse(q.dataAsOf))/60000:Infinity;
+  const qp=q?.path?.at(-1), qValid=quant?.symbol==="NQ=F"&&Array.isArray(qp)&&qp.length===3&&qp.every(Number.isFinite)&&age>=0&&age<=50;
+  const quantLine=qValid?"NQ "+signed(qp[1],2)+"%; range "+fmt(qp[2],2)+"%; checkpoint "+Math.round(age)+" min, întârziat":"Quant fără checkpoint recent";
+  const conflict=[...W.filter(x=>x.vote===1).map(x=>x.name),...W.filter(x=>x.vote===-1).map(x=>x.name)];
+  const positives=W.filter(x=>x.vote===1).map(x=>x.name),negatives=W.filter(x=>x.vote===-1).map(x=>x.name);
+  const issues=Object.keys(macro?.warnings||{});if(!qValid)issues.push("Quant");
+  const status=w.code==="unavailable"||d.code==="unavailable"?"DATE INSUFICIENTE":opposed?"CONTEXTE OPUSE":agree?"CONTEXT "+direction(w.code).toUpperCase():"CONTEXT MIXT";
+  const summary="Weekly "+direction(w.code)+" · Daily "+direction(d.code)+" · "+(valid(m.code)?"impuls de cercetare "+direction(m.code):"fără confirmare intraday")+"."+(agree?" Orizonturile concordă.":opposed?" Orizonturile se contrazic.":" Nu există aliniere direcțională.");
+  return {status,summary,leaders,macroLine,position,quantLine,quality:"Weekly "+W.length+"/6 · Daily "+D.length+"/5"+(issues.length?" · limitări: "+issues.join(", "):""),conflicts:"Weekly pro: "+(positives.join(", ")||"—")+" | contra: "+(negatives.join(", ")||"—"),next:"Regim trend/range neconfirmat live. Verifică calendarul economic, prețul și order flow pe un feed recent; dashboardul este context, nu semnal de intrare."};
+ }
+ function renderDecision(x){
+  const fields={label:x.status,summary:x.summary,quality:x.quality,leaders:x.leaders,macro:x.macroLine,position:x.position,quant:x.quantLine,conflicts:x.conflicts,next:x.next};
+  for(const [k,value] of Object.entries(fields)){const node=$("mde-"+k);if(node)node.textContent=value}
+ }
  async function refresh(){
-  const [breadth,macro,sectors,vix,cot,intraday]=await Promise.all([
+  const [breadth,macro,sectors,vix,cot,intraday,quant]=await Promise.all([
    fetchJSON("ndx_breadth.json"),fetchJSON("macro_indicators.json"),
    fetchJSON("sector_performance.json"),fetchJSON("vix_30d.json"),
-   fetchJSON("cot_tff.json"),fetchJSON("nq_intraday_bias.json")
+   fetchJSON("cot_tff.json"),fetchJSON("nq_intraday_bias.json"),fetchJSON("quant_proxy.json")
   ]);
   const data={breadth,macro,sectors,vix,cot};
   const w=horizon("weekly",signalsWeekly(data));
@@ -1907,9 +1957,10 @@ setInterval(()=>{if(lastFetched&&Date.now()-lastFetched.getTime()>60*60*1000){do
   if(macro?.warnings&&Object.keys(macro.warnings).length)summary+=" Unele surse macro sunt indisponibile; verifică datele individuale înainte de a interpreta contextul.";
   if(["preopen","stale","unavailable","closed"].includes(m.code))summary+=" Fără confirmare recentă pentru execuție; verifică prețul și order flow separat.";
   $("bias-context-line").textContent=summary;
+  renderDecision(marketDecision(data,w,d,m,quant));
   $("bias-center-updated").textContent="Analiză refăcută "+new Intl.DateTimeFormat("ro-RO",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Bucharest"}).format(new Date())+" RO";
  }
- window.ZafaBiasEngine={signalsWeekly,signalsDaily,labelScore,momentumAssessment};
+ window.ZafaBiasEngine={signalsWeekly,signalsDaily,labelScore,momentumAssessment,marketDecision};
  refresh();
  setInterval(refresh,5*60*1000);
 })();
