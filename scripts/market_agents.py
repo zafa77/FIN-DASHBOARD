@@ -55,6 +55,10 @@ def orbit():
     return physical_agent("orbit","Orbit Agent","orbit","VIIRS detections 24h","detections",8,"Anomaliile termice pot include incendii și activitate industrială; nu reprezintă direct producție de petrol sau gaze.")
 def official():
     return physical_agent("official","Fed Watch","official","Fed press releases 24h","releases",3,"Monitorizare a comunicatelor oficiale; numărul comunicatelor nu reprezintă sentiment sau surpriză monetară.")
+def energy():
+    return physical_agent("energy","Energy Agent","energy","US48 hourly reported demand","MWh",12,"Cererea de energie depinde de vreme, oră și industrie; nu este semnal direcțional Nasdaq.")
+def maritime():
+    return physical_agent("maritime","Maritime Agent","maritime","Reported daily port calls","calls",336,"Traficul portuar agregat este publicat cu întârziere; nu măsoară direct producția industrială sau fluxul de capital.")
 def correlations():
     macro=read("macro_indicators.json")
     series={
@@ -101,7 +105,7 @@ def choose(agent,key):
     return agent
 def run():
     key=os.environ.get("GROQ_API_KEY","")
-    fs=[macro,positioning,market,risk,attention,news,weather,orbit,official]
+    fs=[macro,positioning,market,risk,attention,news,weather,orbit,official,energy,maritime]
     def worker(fn):
         try:return choose(fn(),key)
         except Exception:return dict(id=fn.__name__,name=fn.__name__,facts=[],notes=[],status="unavailable",mode="rules")
