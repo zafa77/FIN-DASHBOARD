@@ -3,6 +3,8 @@ on:
   push:
     paths:
       - 'index.html'
+      - 'private.html'
+      - 'scripts/build_private_dashboard.cjs'
       - 'terminal.js'
       - 'terminal.css'
       - 'market-agents.js'
@@ -37,6 +39,7 @@ jobs:
       - name: Render dashboard and verify quote/history/VIX with mocked API
         run: |
           node tests/dashboard-smoke.cjs
+          node scripts/build_private_dashboard.cjs --check
           node tests/cfd-feed.cjs
           node --check private-cfd-chart.js
           node tests/global-intelligence.cjs
