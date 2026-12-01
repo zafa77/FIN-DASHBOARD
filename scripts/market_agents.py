@@ -59,6 +59,12 @@ def energy():
     return physical_agent("energy","Energy Agent","energy","US48 hourly reported demand","MWh",12,"Cererea de energie depinde de vreme, oră și industrie; nu este semnal direcțional Nasdaq.")
 def maritime():
     return physical_agent("maritime","Maritime Agent","maritime","Reported daily port calls","calls",336,"Traficul portuar agregat este publicat cu întârziere; nu măsoară direct producția industrială sau fluxul de capital.")
+def volcurve():
+    return physical_agent("volcurve","Volatility Curve","volcurve","VIX3M minus VIX","pts",168,"Diferența între indicii de volatilitate implicită la 3 luni și 30 zile descrie structura pe maturități; nu este curba futures VIX.")
+def shortvolume():
+    return physical_agent("shortvolume","Short Volume Agent","shortvolume","FINRA reported short-volume ratio, tech basket","%",168,"Raport ponderat din tranzacțiile raportate FINRA, nu short interest, poziție netă sau întreaga piață.")
+def passengers():
+    return physical_agent("passengers","Travel Agent","passengers","US airport checkpoint screenings","people",240,"Traficul TSA este un indicator de activitate publicat zilnic; nu măsoară pasageri unici sau direcția pieței.")
 def correlations():
     macro=read("macro_indicators.json")
     series={
@@ -105,7 +111,7 @@ def choose(agent,key):
     return agent
 def run():
     key=os.environ.get("GROQ_API_KEY","")
-    fs=[macro,positioning,market,risk,attention,news,weather,orbit,official,energy,maritime]
+    fs=[macro,positioning,market,risk,attention,news,weather,orbit,official,energy,maritime,volcurve,shortvolume,passengers]
     def worker(fn):
         try:return choose(fn(),key)
         except Exception:return dict(id=fn.__name__,name=fn.__name__,facts=[],notes=[],status="unavailable",mode="rules")
