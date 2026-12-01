@@ -1,5 +1,5 @@
 """Parallel specialist research tasks; fact-checked synthesis with optional LLM selection."""
-import json, math, os
+import json, math, os, statistics
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
@@ -46,6 +46,39 @@ def attention():
 def news():
     j=read("intelligence.json");r=j.get("feeds",{}).get("news",{})
     return pack("news","News Agent",[fact("news","News coverage share",r.get("value"),r.get("asOf"),"GDELT",3,"%",j.get("errors",{}).get("news"))],[note("coverage",["news"],"Intensitatea știrilor monitorizate nu măsoară sentimentul și nu stabilește direcția Nasdaq.")])
+def physical_agent(id,name,feed,label,unit,hours,description):
+    j=read("intelligence.json");r=j.get("feeds",{}).get(feed,{})
+    return pack(id,name,[fact(id,label,r.get("value"),r.get("asOf"),r.get("source",feed),hours,unit,j.get("errors",{}).get(feed))],[note("context",[id],description)])
+def weather():
+    return physical_agent("weather","Weather Agent","weather","Active severe/extreme US alerts","alerts",3,"Alertele meteo sunt context operațional; numărul lor nu măsoară pierderi economice sau direcția Nasdaq.")
+def orbit():
+    return physical_agent("orbit","Orbit Agent","orbit","VIIRS detections 24h","detections",8,"Anomaliile termice pot include incendii și activitate industrială; nu reprezintă direct producție de petrol sau gaze.")
+def official():
+    return physical_agent("official","Fed Watch","official","Fed press releases 24h","releases",3,"Monitorizare a comunicatelor oficiale; numărul comunicatelor nu reprezintă sentiment sau surpriză monetară.")
+def correlations():
+    macro=read("macro_indicators.json")
+    series={
+      "VIX":({r["date"]:r["close"] for r in read("vix_30d.json").get("observations",[])}, "Cboe"),
+      "US02Y":({r["date"]:r["yieldPct"] for r in macro.get("us02y",{}).get("history",[])}, "Treasury/FRED"),
+      "DXY indicativ":({r["date"]:r["value"] for r in macro.get("dxy",{}).get("history",[])}, "ECB/FRED")
+    }
+    out=[]
+    for i,(a,(x,xs)) in enumerate(series.items()):
+        for b,(y,ys) in list(series.items())[i+1:]:
+            days=sorted(set(x)&set(y))[-61:]
+            # Use changes over identical endpoints, not correlation of price levels.
+            p=[];q=[]
+            for d,e in zip(days,days[1:]):
+                try:
+                    if (datetime.fromisoformat(e)-datetime.fromisoformat(d)).days>4:continue
+                    v=float(x[e])-float(x[d]);w=float(y[e])-float(y[d])
+                    if math.isfinite(v) and math.isfinite(w):p.append(v);q.append(w)
+                except (TypeError,ValueError):continue
+            if len(p)<20:continue
+            try:r=statistics.correlation(p,q)
+            except statistics.StatisticsError:continue
+            if math.isfinite(r):out.append(dict(a=a,b=b,r=round(r,3),n=len(p),start=days[0],end=days[-1],sources=[xs,ys],method="Pearson of changes over common observation dates"))
+    return out
 def choose(agent,key):
     # LLM can only select existing, validated interpretations. No prose or numbers accepted.
     notes=agent["notes"]
@@ -61,7 +94,7 @@ def choose(agent,key):
     return agent
 def run():
     key=os.environ.get("GROQ_API_KEY","")
-    fs=[macro,positioning,market,risk,attention,news]
+    fs=[macro,positioning,market,risk,attention,news,weather,orbit,official]
     def worker(fn):
         try:return choose(fn(),key)
         except Exception:return dict(id=fn.__name__,name=fn.__name__,facts=[],notes=[],status="unavailable",mode="rules")
@@ -73,8 +106,9 @@ def run():
             if n["direction"]=="positive":positive.append(a["name"]+": "+n["text"])
             if n["direction"]=="negative":negative.append(a["name"]+": "+n["text"])
     ready=sum(a["status"]=="ready" for a in agents)
-    summary="Date insuficiente pentru context robust." if ready<4 else "Context mixt; există factori favorabili și nefavorabili." if positive and negative else "Context parțial favorabil riscului." if positive else "Context parțial nefavorabil riscului." if negative else "Context fără direcție clară."
-    report=dict(version=1,generatedAt=datetime.now(timezone.utc).isoformat(),agents=agents,supervisor=dict(summary=summary,positive=positive,negative=negative,ready=ready,total=len(agents),execution="Fără confirmare CFD live. Nu este semnal de intrare și nu reprezintă probabilitate predictivă."),mode="hybrid" if any(a["mode"]=="llm_selected" for a in agents) else "rules",model="openai/gpt-oss-20b" if any(a["mode"]=="llm_selected" for a in agents) else None)
+    core_ready=sum(a["status"]=="ready" for a in agents if a["id"] in ("macro","position","market","risk"))
+    summary="Date insuficiente pentru context robust." if core_ready<3 else "Context mixt; există factori favorabili și nefavorabili." if positive and negative else "Context parțial favorabil riscului." if positive else "Context parțial nefavorabil riscului." if negative else "Context fără direcție clară."
+    report=dict(version=1,correlations=correlations(),generatedAt=datetime.now(timezone.utc).isoformat(),agents=agents,supervisor=dict(summary=summary,positive=positive,negative=negative,ready=ready,total=len(agents),execution="Fără confirmare CFD live. Nu este semnal de intrare și nu reprezintă probabilitate predictivă."),mode="hybrid" if any(a["mode"]=="llm_selected" for a in agents) else "rules",model="openai/gpt-oss-20b" if any(a["mode"]=="llm_selected" for a in agents) else None)
     (D/"agent_report.json").write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n")
     print("Agent report:",ready,"of",len(agents),report["mode"])
 if __name__=="__main__":run()
