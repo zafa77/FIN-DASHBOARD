@@ -26,7 +26,7 @@ async function request(env,path){
 }
 const mid=p=>p&&Number.isFinite(p.bid)&&Number.isFinite(p.ask)?(p.bid+p.ask)/2:NaN;
 async function snapshot(env){
- const epic=encodeURIComponent(env.CAP_EPIC||"NAS100");
+ const epic=encodeURIComponent(env.CAP_EPIC||"US100");
  await login(env);
  const [data,market]=await Promise.all([request(env,"/prices/"+epic+"?resolution=MINUTE_5&max=600"),request(env,"/markets/"+epic)]);
  const instrument=market.instrument||{}, quote=market.snapshot||{};
@@ -41,7 +41,7 @@ async function snapshot(env){
  }
  bars.sort((a,b)=>a[0]-b[0]);const unique=bars.filter((x,i)=>!i||x[0]!==bars[i-1][0]);
  if(!unique.length)throw Error("No valid closed CFD bars");
- return {instrument:"CAPITALCOM:NAS100",source:"Capital.com demo API",epic:env.CAP_EPIC||"NAS100",bars:unique,receivedAt:new Date(now).toISOString(),marketStatus:quote.marketStatus||"UNKNOWN",bid:quote.bid??null,ask:quote.offer??null};
+ return {instrument:"CAPITALCOM:NAS100",source:"Capital.com demo API",epic:env.CAP_EPIC||"US100",bars:unique,receivedAt:new Date(now).toISOString(),marketStatus:quote.marketStatus||"UNKNOWN",bid:quote.bid??null,ask:quote.offer??null};
 }
 export default {async fetch(req,env){
  if(req.method==="OPTIONS")return new Response(null,{status:204,headers});
