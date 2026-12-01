@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-01T17:40:25+00:00",
+  "checkedAt": "2026-12-01T17:42:00+00:00",
   "feeds": {
     "attention": {
       "source": "Wikimedia pageviews, English Wikipedia, user daily",
@@ -41,7 +41,7 @@
     },
     "weather": {
       "source": "NOAA/NWS active severe/extreme alerts, US",
-      "asOf": "2026-12-01T17:40:12+00:00",
+      "asOf": "2026-12-01T17:41:48+00:00",
       "value": 44,
       "items": [
         {
@@ -81,7 +81,7 @@
     },
     "official": {
       "source": "Federal Reserve official press RSS",
-      "asOf": "2026-12-01T17:40:11+00:00",
+      "asOf": "2026-12-01T17:41:48+00:00",
       "latestPublication": "2026-11-25T20:00:00+00:00",
       "value": 0,
       "items": [
@@ -706,6 +706,76 @@
         ]
       ],
       "expectedHours": 240
+    },
+    "contracts": {
+      "source": "USAspending federal contract transactions, top 100 by positive obligation in 45 days, minimum $10m",
+      "asOf": "2026-11-29",
+      "value": 93,
+      "totalSampleUSD": 10656833640.63,
+      "items": [
+        {
+          "name": "TRIAD NATIONAL SECURITY, LLC",
+          "date": "2026-10-28",
+          "amountUSD": 872479309.33,
+          "agency": "Department of Energy"
+        },
+        {
+          "name": "NATIONAL TECHNOLOGY & ENGINEERING SOLUTIONS OF SANDIA, LLC",
+          "date": "2026-10-30",
+          "amountUSD": 629144563.09,
+          "agency": "Department of Energy"
+        },
+        {
+          "name": "LAWRENCE LIVERMORE NATIONAL SECURITY, LLC",
+          "date": "2026-10-29",
+          "amountUSD": 550395935.77,
+          "agency": "Department of Energy"
+        },
+        {
+          "name": "CONSOLIDATED NUCLEAR SECURITY, LLC",
+          "date": "2026-10-30",
+          "amountUSD": 489421124.59,
+          "agency": "Department of Energy"
+        },
+        {
+          "name": "BATTELLE ENERGY ALLIANCE, LLC",
+          "date": "2026-11-27",
+          "amountUSD": 391830408.3,
+          "agency": "Department of Energy"
+        },
+        {
+          "name": "SAVANNAH RIVER NUCLEAR SOLUTIONS LLC",
+          "date": "2026-10-29",
+          "amountUSD": 378824045.0,
+          "agency": "Department of Energy"
+        },
+        {
+          "name": "FLUOR MARINE PROPULSION, LLC",
+          "date": "2026-10-21",
+          "amountUSD": 372532961.92,
+          "agency": "Department of Energy"
+        },
+        {
+          "name": "HONEYWELL FEDERAL MANUFACTURING & TECHNOLOGIES, LLC",
+          "date": "2026-10-30",
+          "amountUSD": 323361008.89,
+          "agency": "Department of Energy"
+        },
+        {
+          "name": "UT-BATTELLE LLC",
+          "date": "2026-10-30",
+          "amountUSD": 291585407.04,
+          "agency": "Department of Energy"
+        },
+        {
+          "name": "PANTEXAS DETERRENCE, LLC",
+          "date": "2026-10-29",
+          "amountUSD": 291332739.25,
+          "agency": "Department of Energy"
+        }
+      ],
+      "expectedHours": 1080,
+      "coverage": "Top 100 only, not total federal spending; action dates may precede reporting"
     }
   },
   "errors": {
