@@ -202,11 +202,27 @@ def passengers():
     dates=sorted(rows);d=dates[-1]
     if (today-datetime.fromisoformat(d).date()).days>10:raise ValueError("TSA observations stale")
     return {"source":"TSA daily US checkpoint screenings","asOf":d,"value":rows[d],"history":[[k,rows[k]] for k in dates[-90:]],"expectedHours":240}
+def contracts():
+    today=datetime.now(timezone.utc).date();start=(today-timedelta(days=45)).isoformat()
+    query={"filters":{"time_period":[{"start_date":start,"end_date":today.isoformat()}],"award_type_codes":["A","B","C","D"]},"fields":["Award ID","Mod","Recipient Name","Action Date","Transaction Amount","Awarding Agency"],"page":1,"limit":100,"sort":"Transaction Amount","order":"desc"}
+    req=Request("https://api.usaspending.gov/api/v2/search/spending_by_transaction/",data=json.dumps(query).encode(),headers={"User-Agent":UA,"Content-Type":"application/json"})
+    with urlopen(req,timeout=35) as r:j=json.loads(r.read(3000000))
+    rows=j.get("results")
+    if not isinstance(rows,list):raise ValueError("USAspending response invalid")
+    items=[];seen=set()
+    for r in rows:
+        try:
+            d=r["Action Date"];v=float(r["Transaction Amount"]);k=str(r["internal_id"])
+            if k in seen or not start<=d<=today.isoformat() or not math.isfinite(v) or v<10000000:continue
+            seen.add(k);items.append({"name":str(r["Recipient Name"])[:150],"date":d,"amountUSD":round(v,2),"agency":str(r["Awarding Agency"])[:150]})
+        except (ValueError,TypeError,KeyError):continue
+    if not items:raise ValueError("No verified large contract actions returned")
+    return {"source":"USAspending federal contract transactions, top 100 by positive obligation in 45 days, minimum $10m","asOf":max(r["date"] for r in items),"value":len(items),"totalSampleUSD":round(sum(r["amountUSD"] for r in items),2),"items":items[:10],"expectedHours":1080,"coverage":"Top 100 only, not total federal spending; action dates may precede reporting"}
 def main():
     old=json.loads(OUT.read_text()) if OUT.exists() else {}
     feeds=dict(old.get("feeds",{}));errors={}
     with ThreadPoolExecutor(max_workers=7) as pool:
-        futures={k:pool.submit(fn) for k,fn in {"attention":attention,"news":news,"weather":weather,"official":official_news,"orbit":orbit,"energy":energy,"maritime":maritime,"volcurve":volatility_curve,"shortvolume":short_volume,"passengers":passengers}.items()}
+        futures={k:pool.submit(fn) for k,fn in {"attention":attention,"news":news,"weather":weather,"official":official_news,"orbit":orbit,"energy":energy,"maritime":maritime,"volcurve":volatility_curve,"shortvolume":short_volume,"passengers":passengers,"contracts":contracts}.items()}
         for k,f in futures.items():
             try:
                 v=f.result()
