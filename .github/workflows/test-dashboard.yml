@@ -7,6 +7,9 @@ on:
       - 'terminal.css'
       - 'market-agents.js'
       - 'scripts/market_agents.py'
+      - 'scripts/private_terminal.py'
+      - 'scripts/test_capital_connection.py'
+      - 'scripts/refresh_cfd_status.py'
       - 'cfd-feed.js'
       - 'global-intelligence.js'
       - 'global-intelligence.css'
@@ -36,6 +39,8 @@ jobs:
           node tests/cfd-feed.cjs
           node tests/global-intelligence.cjs
           node tests/terminal.cjs
+          python tests/test_private_terminal.py
+          python -m py_compile scripts/private_terminal.py scripts/test_capital_connection.py scripts/refresh_cfd_status.py
           python -m py_compile scripts/market_agents.py
           python -m py_compile scripts/update_intelligence.py
           python -m py_compile scripts/backtest_decision_engine.py
