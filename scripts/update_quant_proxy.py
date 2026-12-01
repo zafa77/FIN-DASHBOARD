@@ -36,17 +36,24 @@ def main():
         print("Outside tracked session")
         return
     frame=yf.Ticker("NQ=F").history(period="2d",interval="1m",auto_adjust=False,prepost=True,raise_errors=False,timeout=35)
-    if frame is None or frame.empty or frame.index.tz is None:raise RuntimeError("NQ M1 unavailable")
-    frame.index=frame.index.tz_convert(ET)
+    m1_ok=frame is not None and not frame.empty and frame.index.tz is not None
+    if m1_ok:frame.index=frame.index.tz_convert(ET)
+    else:print("NQ M1 unavailable; trying M5")
     end=datetime.combine(d,time(16),ET)
     ext=datetime.combine(d-timedelta(days=1),time(21),ET)
     rth=datetime.combine(d,time(9,30),ET)
-    sessions={k:v for k,v in (("extended",checkpoints(frame,ext,end,now)),("rth",checkpoints(frame,rth,end,now))) if v}
+    sessions={k:v for k,v in (("extended",checkpoints(frame,ext,end,now)),("rth",checkpoints(frame,rth,end,now))) if v} if m1_ok else {}
+    latest=[]
+    if m1_ok:
+        closed=frame.index[frame.index+timedelta(minutes=1)<=now]
+        if len(closed):latest.append(closed.max()+timedelta(minutes=1))
     # A missing one-minute record can truncate the path. Try complete native five-minute bars.
     try:
         fallback=yf.Ticker("NQ=F").history(period="2d",interval="5m",auto_adjust=False,prepost=True,raise_errors=False,timeout=35)
         if fallback is not None and not fallback.empty and fallback.index.tz is not None:
             fallback.index=fallback.index.tz_convert(ET)
+            closed=fallback.index[fallback.index+timedelta(minutes=5)<=now]
+            if len(closed):latest.append(closed.max()+timedelta(minutes=5))
             for k,start in (("extended",ext),("rth",rth)):
                 alt=checkpoints(fallback,start,end,now,5)
                 if alt and (k not in sessions or len(alt["path"])>len(sessions[k]["path"])):
@@ -54,7 +61,9 @@ def main():
     except Exception as exc:
         print("Five-minute fallback unavailable:",exc)
     if not sessions:raise RuntimeError("No complete NQ session checkpoint")
-    payload={"version":1,"symbol":"NQ=F","dataType":"delayed_research_proxy","sessionDate":str(d),"sessions":sessions,"source":"Yahoo Finance NQ futures research; normalized 5m checkpoints from closed M1 or native 5m"}
+    if latest:
+        print("Latest closed provider bar",max(latest).isoformat())
+    payload={"version":1,"symbol":"NQ=F","dataType":"delayed_research_proxy","sessionDate":str(d),"sessions":sessions,"providerAsOf":max(latest).isoformat() if latest else None,"source":"Yahoo Finance NQ futures research; normalized 5m checkpoints from closed M1 or native 5m"}
     if OUT.exists():
         old=json.loads(OUT.read_text())
         if old.get("sessionDate","")>str(d):return
