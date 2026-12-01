@@ -2,6 +2,8 @@
 import json, statistics, math, os, csv, io
 import xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
+from html.parser import HTMLParser
+from zoneinfo import ZoneInfo
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
@@ -127,11 +129,84 @@ def maritime():
     if not rows:raise ValueError("PortWatch aggregate not available")
     d,c,t,p=rows[-1]
     return {"source":"IMF PortWatch daily reported-port aggregate","asOf":d,"value":c,"tankerCalls":t,"reportedPorts":p,"history":[[x[0],x[1]] for x in rows],"expectedHours":336}
+def volatility_curve():
+    indexes=("VIX9D","VIX","VIX3M","VIX6M","VVIX","OVX")
+    def fetch_index(symbol):
+        url=f"https://cdn.cboe.com/api/global/us_indices/daily_prices/{symbol}_History.csv"
+        rows={}
+        for r in csv.DictReader(io.StringIO(raw(url,3000000).decode("utf-8-sig"))):
+            try:
+                d=datetime.strptime(r["DATE"],"%m/%d/%Y").date()
+                v=float(r.get("CLOSE") or r.get(symbol) or r.get("Close") or "")
+                if 0<v<1000 and math.isfinite(v) and d<=datetime.now(ZoneInfo("America/New_York")).date():rows[d.isoformat()]=v
+            except (KeyError,ValueError,TypeError):continue
+        if not rows:raise ValueError("No valid Cboe "+symbol+" observations")
+        return symbol,rows
+    results={}
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        jobs={x:pool.submit(fetch_index,x) for x in indexes}
+        for x,j in jobs.items():
+            try:k,v=j.result();results[k]=v
+            except Exception:continue
+    core=("VIX9D","VIX","VIX3M")
+    if any(x not in results for x in core):raise ValueError("Cboe term structure incomplete")
+    dates=sorted(set.intersection(*(set(results[x]) for x in core)))
+    if not dates:raise ValueError("No common observation date")
+    d=dates[-1]
+    if (datetime.now(timezone.utc).date()-datetime.fromisoformat(d).date()).days>7:raise ValueError("Cboe term structure stale")
+    items=[{"name":x,"value":results[x][d]} for x in indexes if d in results.get(x,{})]
+    return {"source":"Cboe daily volatility index closes","asOf":d,"value":round(results["VIX3M"][d]-results["VIX"][d],3),"unit":"points","items":items,"expectedHours":168}
+def short_volume():
+    # Selected securities only. Short-sale volume is not short interest.
+    tickers={"NVDA","MSFT","AAPL","AMZN","META","GOOGL","GOOG","AVGO","AMD","TSLA"}
+    today=datetime.now(ZoneInfo("America/New_York")).date()
+    for i in range(8):
+        d=today-timedelta(days=i)
+        if d.weekday()>4:continue
+        ds=d.strftime("%Y%m%d")
+        try:txt=raw("https://cdn.finra.org/equity/regsho/daily/CNMSshvol"+ds+".txt",10000000).decode("utf-8-sig")
+        except Exception:continue
+        items=[]
+        for r in csv.DictReader(io.StringIO(txt),delimiter="|"):
+            try:
+                if r["Symbol"] not in tickers or r["Date"]!=ds:continue
+                short=int(r["ShortVolume"]);total=int(r["TotalVolume"])
+                if total>0 and 0<=short<=total:items.append({"name":r["Symbol"],"shortVolume":short,"totalVolume":total,"ratio":round(100*short/total,2)})
+            except (KeyError,ValueError,TypeError):continue
+        if len({r["name"] for r in items})!=len(items) or len(items)<8:continue
+        return {"source":"FINRA consolidated daily Reg SHO reported volume, selected technology stocks","asOf":d.isoformat(),"value":round(100*sum(r["shortVolume"] for r in items)/sum(r["totalVolume"] for r in items),2),"unit":"%","items":sorted(items,key=lambda r:-r["ratio"]),"expectedHours":168}
+    raise ValueError("No complete FINRA daily selected-stock file")
+class TableParser(HTMLParser):
+    def __init__(self):super().__init__();self.rows=[];self.row=None;self.cell=None
+    def handle_starttag(self,tag,attrs):
+        if tag=="tr":self.row=[]
+        if tag in ("td","th") and self.row is not None:self.cell=[]
+    def handle_data(self,data):
+        if self.cell is not None:self.cell.append(data)
+    def handle_endtag(self,tag):
+        if tag in ("td","th") and self.cell is not None and self.row is not None:self.row.append("".join(self.cell).strip());self.cell=None
+        if tag=="tr" and self.row is not None:self.rows.append(self.row);self.row=None;self.cell=None
+def passengers():
+    parser=TableParser();parser.feed(raw("https://www.tsa.gov/travel/passenger-volumes",4000000).decode("utf-8",errors="replace"))
+    today=datetime.now(timezone.utc).date();rows={}
+    for row in parser.rows:
+        if len(row)<2:continue
+        for fmt in ("%m/%d/%Y","%m/%d/%y","%B %d, %Y"):
+            try:d=datetime.strptime(row[0],fmt).date();break
+            except ValueError:d=None
+        if d is None:continue
+        try:v=int(row[1].replace(",",""))
+        except ValueError:continue
+        if today-timedelta(days=365)<=d<today and 0<v<6000000:rows[d.isoformat()]=v
+    if not rows:raise ValueError("TSA table unavailable or format changed")
+    dates=sorted(rows);d=dates[-1]
+    if (today-datetime.fromisoformat(d).date()).days>10:raise ValueError("TSA observations stale")
+    return {"source":"TSA daily US checkpoint screenings","asOf":d,"value":rows[d],"history":[[k,rows[k]] for k in dates[-90:]],"expectedHours":240}
 def main():
     old=json.loads(OUT.read_text()) if OUT.exists() else {}
     feeds=dict(old.get("feeds",{}));errors={}
     with ThreadPoolExecutor(max_workers=7) as pool:
-        futures={k:pool.submit(fn) for k,fn in {"attention":attention,"news":news,"weather":weather,"official":official_news,"orbit":orbit,"energy":energy,"maritime":maritime}.items()}
+        futures={k:pool.submit(fn) for k,fn in {"attention":attention,"news":news,"weather":weather,"official":official_news,"orbit":orbit,"energy":energy,"maritime":maritime,"volcurve":volatility_curve,"shortvolume":short_volume,"passengers":passengers}.items()}
         for k,f in futures.items():
             try:
                 v=f.result()
