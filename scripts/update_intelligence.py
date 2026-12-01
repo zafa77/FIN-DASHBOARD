@@ -106,9 +106,9 @@ def energy():
     now=datetime.now(timezone.utc);rows=[]
     for r in j.get("response",{}).get("data",[]):
         try:
-            t=datetime.fromisoformat(r["period"]+":00:00+00:00")
+            t=datetime.fromisoformat(r["period"]+(":00:00" if len(r["period"])==13 else "")).replace(tzinfo=timezone.utc)
             v=float(r["value"])
-            if r.get("respondent")=="US48" and r.get("type")=="D" and r.get("value-units")=="megawatthours" and 0<v<2000000 and t<=now:rows.append((t,v))
+            if r.get("respondent")=="US48" and r.get("type")=="D" and str(r.get("value-units","")).lower().replace(" ","") in ("megawatthours","mwh") and 0<v<2000000 and t<=now:rows.append((t,v))
         except (ValueError,TypeError,KeyError):continue
     rows=sorted(dict(rows).items())
     if not rows or now-rows[-1][0]>timedelta(hours=12):raise ValueError("EIA latest observation unavailable")
@@ -246,7 +246,7 @@ def main():
                 if v["asOf"]<feeds.get(k,{}).get("asOf",""):raise ValueError("Source older than stored observation")
                 feeds[k]=v;print(k,v["asOf"])
             except Exception as e:errors[k]=str(e)[:200] if k not in ("orbit","energy") else (("FIRMS_MAP_KEY not configured" if not os.environ.get("FIRMS_MAP_KEY") else ("FIRMS rate limited" if str(e)=="FIRMS rate limited" else "FIRMS unavailable")) if k=="orbit" else ("EIA_API_KEY not configured" if not os.environ.get("EIA_API_KEY") else "EIA unavailable"));print(k,"unavailable",errors[k])
-    payload={"version":1,"checkedAt":iso(),"lastAttemptAt":attempts,"feeds":feeds,"errors":errors}
+    payload={"version":1,"checkedAt":iso(),"lastAttemptAt":attempts,"configured":{"orbit":bool(os.environ.get("FIRMS_MAP_KEY")),"energy":bool(os.environ.get("EIA_API_KEY"))},"feeds":feeds,"errors":errors}
     OUT.parent.mkdir(exist_ok=True)
     OUT.write_text(json.dumps(payload,ensure_ascii=False,indent=2)+"\n")
     if errors:print("Partial/unavailable sources; no invented observations",errors)
