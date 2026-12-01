@@ -80,7 +80,7 @@
       "method": "Pearson of changes over common observation dates"
     }
   ],
-  "generatedAt": "2026-12-01T17:41:11.784129+00:00",
+  "generatedAt": "2026-12-01T17:42:00.955937+00:00",
   "agents": [
     {
       "id": "macro",
@@ -438,6 +438,14 @@
       ],
       "status": "ready",
       "mode": "rules"
+    },
+    {
+      "id": "contracts",
+      "name": "Government Contracts Agent",
+      "facts": [],
+      "notes": [],
+      "status": "unavailable",
+      "mode": "rules"
     }
   ],
   "supervisor": {
@@ -450,7 +458,7 @@
       "Market Agent: Tehnologia este sub presiune lunar."
     ],
     "ready": 9,
-    "total": 14,
+    "total": 15,
     "execution": "Fără confirmare CFD live. Nu este semnal de intrare și nu reprezintă probabilitate predictivă."
   },
   "mode": "rules",
