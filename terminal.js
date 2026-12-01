@@ -28,6 +28,39 @@ function spark(svg,vals,color='#91b8e4'){
  const ns='http://www.w3.org/2000/svg',area=document.createElementNS(ns,'path'),line=document.createElementNS(ns,'polyline');area.setAttribute('d','M0 '+h+' L'+pts.map(x=>x.join(' ')).join(' L')+' L'+w+' '+h+' Z');area.setAttribute('fill',color);area.setAttribute('opacity','.09');line.setAttribute('points',pts.map(x=>x.join(',')).join(' '));line.setAttribute('fill','none');line.setAttribute('stroke',color);line.setAttribute('stroke-width','1.4');line.setAttribute('vector-effect','non-scaling-stroke');svg.append(area,line)
 }
 function kpi(id,value,meta,status,values=[]){const e=$('zt-'+id);e.dataset.state=status;e.querySelector('strong').textContent=value;e.querySelector('small').textContent=meta;e.querySelector('.zt-status-dot').dataset.state=status;spark(e.querySelector('svg'),values,status==='warn'?'#e5b467':'#91b8e4')}
+// The private session state is available in every workspace, without exposing the token.
+const accessLink=make('a','zt-action zt-access-link','Acces CFD');accessLink.id='zt-cfd-access';
+const accessDot=make('i','zt-status-dot');const accessLabel=make('span','','Acces CFD');accessLink.replaceChildren(accessDot,accessLabel);
+const topActions=document.querySelector('.zt-top-actions');topActions?.prepend(accessLink);
+const quotePanel=make('article','zt-panel zt-cfd-overview');quotePanel.id='zt-cfd-overview';
+const quoteHead=make('div','zt-panel-head');quoteHead.append(make('h2','','Nasdaq · Capital.com DEMO'),make('small','','M5 închis · preț median bid/ask'));
+const quoteGrid=make('div','zt-cfd-grid');
+const quoteCells={};
+for(const [id,title] of [['close','Ultimul close'],['change','Impuls 30 min'],['range','Range NY'],['regime','Regim experimental']]){
+ const cell=make('div','zt-cfd-cell'),val=make('strong','','—'),desc=make('small','','Date indisponibile');
+ cell.append(make('span','',title),val,desc);quoteGrid.append(cell);quoteCells[id]={val,desc}
+}
+const quoteFoot=make('div','zt-cfd-footer'),quoteInfo=make('span','','Conectează feedul numeric privat.'),quoteLink=make('a','zt-action','Quant Monitor');quoteFoot.append(quoteInfo,quoteLink);quotePanel.append(quoteHead,quoteGrid,quoteFoot);
+root.querySelector('.zt-overview-grid')?.after(quotePanel);
+function privateQuote(){
+ const feed=window.ZafaCFD,c=feed?.status?.(),q=feed?.get?.(),quant=q?.quant,payload=feed?.chartData?.(),bars=payload?.bars||[],last=bars.at(-1),minutes=last?(Date.now()-last[0]-300000)/60000:Infinity;
+ const current=!!last&&c?.connected&&payload.marketStatus==='TRADEABLE'&&minutes>=0&&minutes<=7;
+ const ready=!!c?.privateMode&&!!c.connected&&!!last;
+ accessLink.href=c?.privateMode?'#cfd-private-setup':'./private.html#quant-monitor';quoteLink.href=c?.privateMode?'#quant-monitor':'./private.html#quant-monitor';
+ accessDot.dataset.state=current?'ok':c?.busy?'loading':'warn';
+ accessLabel.textContent=!c?.privateMode?'Terminal privat':c?.busy?'CFD · verificare':current?'CFD · recent':ready?'CFD · conectat':c?.error?'CFD · eroare':'Conectează CFD';
+ for(const item of Object.values(quoteCells)){item.val.textContent='—';item.desc.textContent='Date indisponibile';item.val.dataset.state='warn'}
+ if(!ready){quoteInfo.textContent=!c?.privateMode?'Deschide terminalul privat pentru date numerice CFD.':c?.error?'Conexiune indisponibilă · '+c.error:'Introdu ACCESS_TOKEN o singură dată în sesiunea curentă.';return}
+ quoteCells.close.val.textContent=num(last[4],2);quoteCells.close.desc.textContent='Bară '+date(new Date(last[0]+300000).toISOString())+' UTC';quoteCells.close.val.dataset.state=current?'ok':'warn';
+ const tail=bars.slice(-7),continuous=tail.length===7&&tail.every((b,i)=>!i||b[0]-tail[i-1][0]===300000);
+ if(current&&continuous){const delta=100*(last[4]/tail[0][4]-1);quoteCells.change.val.textContent=(delta>0?'+':'')+num(delta,2)+'%';quoteCells.change.desc.textContent='6 intervale M5 consecutive';quoteCells.change.val.dataset.state='ok'}
+ const rth=quant?.sessions?.rth,checkpoint=rth?.path?.at(-1),checkpointAge=rth?(Date.now()-Date.parse(rth.dataAsOf))/60000:Infinity;
+ if(current&&checkpoint&&checkpointAge>=0&&checkpointAge<=7){quoteCells.range.val.textContent=num(checkpoint[2],2)+'%';quoteCells.range.desc.textContent='De la 09:30 NY · checkpoint recent';quoteCells.range.val.dataset.state='ok'}
+ else if(checkpoint){quoteCells.range.desc.textContent='Sesiune încheiată / checkpoint vechi'}
+ const m=q?.momentum;if(current&&m){quoteCells.regime.val.textContent=m.regime==='trend directional'?'Trend':m.regime==='range / choppy'?'Range':'Tranziție';quoteCells.regime.desc.textContent='Efficiency ratio '+num(m.efficiency,2)+' · reguli nevalidate';quoteCells.regime.val.dataset.state='ok'}
+ else quoteCells.regime.desc.textContent='Disponibil în sesiunea NY cu ≥13 bare consecutive';
+ quoteInfo.textContent=(current?'Date recente':'Date vechi sau piață închisă')+' · '+Math.max(0,Math.round(minutes))+' min · '+payload.marketStatus+' · fără cotații publice';
+}
 let snapshot={},busy=false;
 const get=async name=>{try{const r=await fetch('./data/'+name+'?v='+Date.now(),{cache:'no-store',signal:typeof AbortSignal.timeout==='function'?AbortSignal.timeout(12000):undefined});return r.ok?await r.json():null}catch{return null}};
 function healthRows(rows,target){if(!target)return;target.replaceChildren();for(const r of rows){const row=make('div','zt-health-row');const left=make('div');const dot=make('i','zt-status-dot');dot.dataset.state=r.state;left.append(dot,document.createTextNode(' '));left.append(make('b','',r.name),make('small','',r.info));const right=make('span','',r.label);row.append(left,right);target.append(row)}}
@@ -42,7 +75,7 @@ function drawHealth(){
  {name:'Macro oficial',state:macro&&Object.keys(macro.warnings||{}).length===0?'ok':'warn',label:macro?Object.keys(macro.warnings||{}).length?'Actualizare parțială':'Colectat':'Indisponibil',info:macro?.updatedAt?date(macro.updatedAt)+' UTC':'BLS / Fed / FRED'},
  source('maritime','IMF PortWatch',336),source('official','Fed Watch',3),source('weather','NOAA / NWS',3),source('news','GDELT',3),source('shortvolume','FINRA',168),source('passengers','TSA',240),source('contracts','USAspending',1080),
  {name:'Cboe VIX',state:fresh(vix?.asOf,144)?'ok':'warn',label:fresh(vix?.asOf,144)?'Închidere disponibilă':'Date vechi / lipsă',info:date(vix?.asOf)}, {name:'CFTC',state:fresh(cot?.asOf,360)?'ok':'warn',label:fresh(cot?.asOf,360)?'Raport disponibil':'Date vechi / lipsă',info:date(cot?.asOf)}, {name:'TradingView',state:'warn',label:'Afișare externă',info:'Widget; latența depinde de broker, fără acces numeric'}];
- healthRows(rows.slice(0,5),$('zt-health'));healthRows(rows,$('zt-health-full'));$('zt-quant-short').textContent=rows[3].label+' · '+rows[3].info;
+ privateQuote();healthRows(rows.slice(0,5),$('zt-health'));healthRows(rows,$('zt-health-full'));$('zt-quant-short').textContent=rows[3].label+' · '+rows[3].info;
 }
 function reportView(report){
  const valid=fresh(report?.generatedAt,4),agents=Array.isArray(report?.agents)?report.agents:[],ai=agents.filter(a=>a.status==='ready'&&a.mode==='llm_selected').length;
@@ -83,9 +116,9 @@ function draw(){
  const br=Number.isFinite(breadth?.advances)&&breadth.covered>=95?100*breadth.advances/breadth.covered:NaN;const bok=Number.isFinite(br)&&fresh(breadth?.asOf,144);
  kpi('breadth',Number.isFinite(br)?num(br,1)+'%':'—',breadth?.asOf?num(breadth.advances,0)+' / '+num(breadth.covered,0)+' în creștere · '+date(breadth.asOf):'Închidere indisponibilă',bok?'ok':'warn');
  const y=macro?.us02y,yok=fresh(y?.asOf,144)&&!macro?.warnings?.us02y;kpi('yield',Number.isFinite(y?.yieldPct)?num(y.yieldPct,2)+'%':'—','Treasury · '+date(y?.asOf)+(yok?'':' · neconfirmat'),yok?'ok':'warn',(y?.history||[]).map(r=>r.yieldPct));
- reportView(report);altView(alt);drawHealth();const ok=fresh(report?.generatedAt,4)&&!!alt?.checkedAt;$('zt-overview-dot').dataset.state=ok?'ok':'warn';$('zt-overview-status').textContent=ok?'Raport publicat · '+date(report.generatedAt)+' UTC':'Verificare parțială / date expirate';
+ reportView(report);altView(alt);drawHealth();const ok=fresh(report?.generatedAt,4)&&fresh(alt?.checkedAt,4);$('zt-overview-dot').dataset.state=ok?'ok':'warn';$('zt-overview-status').textContent=ok?'Raport publicat · '+date(report.generatedAt)+' UTC':'Verificare parțială / date expirate';
 }
 async function refresh(){if(busy)return;busy=true;$('zt-overview-dot').dataset.state='loading';$('zt-overview-status').textContent='Se verifică sursele publicate';try{const [alt,report,macro,vix,breadth,cot]=await Promise.all(['intelligence.json','agent_report.json','macro_indicators.json','vix_30d.json','ndx_breadth.json','cot_tff.json'].map(get));snapshot={alt,report,macro,vix,breadth,cot};draw()}finally{busy=false}}
 function clock(){const str=new Intl.DateTimeFormat('en-GB',{timeZone:'America/New_York',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).format(new Date());$('zt-ny-clock').textContent='NY '+str}
-clock();setInterval(clock,1000);$('zt-refresh').addEventListener('click',()=>{refresh();document.querySelector('.zgi-refresh')?.click();document.querySelector('.za-agent-refresh')?.click();window.ZafaCFD?.refresh?.()});window.addEventListener('zafa-cfd-update',drawHealth);refresh();setInterval(()=>{if(!document.hidden)refresh()},300000);
+clock();setInterval(clock,1000);$('zt-refresh').addEventListener('click',()=>{refresh();document.querySelector('.zgi-refresh')?.click();document.querySelector('.za-agent-refresh')?.click();window.ZafaCFD?.refresh?.(true)});window.addEventListener('zafa-cfd-update',drawHealth);refresh();setInterval(()=>{if(!document.hidden)refresh()},300000);privateQuote();setInterval(()=>{if(!document.hidden)privateQuote()},15000);
 })();
