@@ -1,6 +1,6 @@
 {
-  "asOf": "2026-11-27",
-  "generatedAt": "2026-11-28T18:57:56+00:00",
+  "asOf": "2026-11-30",
+  "generatedAt": "2026-12-01T11:08:13+00:00",
   "source": "Nasdaq-100 component list: Wikipedia; adjusted EOD closes: Yahoo Finance research feed",
   "sources": [
     "https://en.wikipedia.org/wiki/List_of_NASDAQ-100_companies",
@@ -9,13 +9,13 @@
   "method": "Last adjusted close > prior close = advance; close > trailing SMA20/SMA50 = above MA",
   "dataType": "EOD derived aggregates; not live or exchange-certified breadth",
   "universeCount": 101,
-  "covered": 99,
-  "coveragePct": 98.0,
-  "advances": 92,
-  "declines": 7,
+  "covered": 100,
+  "coveragePct": 99.0,
+  "advances": 49,
+  "declines": 51,
   "unchanged": 0,
-  "above20": 49,
-  "above50": 47,
-  "above20Pct": 49.5,
-  "above50Pct": 47.5
+  "above20": 55,
+  "above50": 46,
+  "above20Pct": 55.0,
+  "above50Pct": 46.0
 }
