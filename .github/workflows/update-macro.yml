@@ -23,6 +23,8 @@ jobs:
         with:
           python-version: '3.12'
       - name: Calculate CPI YoY and Fed target range from official FRED CSV
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
         run: python scripts/update_macro.py
       - name: Publish only validated changes
         run: |
