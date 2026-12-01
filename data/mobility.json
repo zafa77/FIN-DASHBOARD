@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "checkedAt": "2026-12-01T20:06:12.521125+00:00",
+  "feeds": {},
+  "errors": {
+    "ships": "HTTP Error 406: Not Acceptable",
+    "aircraft": "All ADS-B regional requests failed"
+  }
+}
