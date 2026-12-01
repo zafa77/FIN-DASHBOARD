@@ -22,6 +22,8 @@ jobs:
         with:
           python-version: '3.12'
       - run: python scripts/update_intelligence.py
+        env:
+          FIRMS_MAP_KEY: ${{ secrets.FIRMS_MAP_KEY }}
       - name: Publish independent feed status
         run: |
           git add data/intelligence.json
