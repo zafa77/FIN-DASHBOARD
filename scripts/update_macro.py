@@ -10,6 +10,7 @@ import math
 import sys
 import os
 import xml.etree.ElementTree as ET
+from html.parser import HTMLParser
 import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta, timezone
@@ -140,6 +141,46 @@ def treasury_xml(today):
             except (KeyError,ValueError,TypeError):continue
     value=make_us02y(sorted(rows.items()))
     value["source"]="U.S. Treasury daily par yield curve (XML)"
+    return value,urls
+
+class TreasuryTable(HTMLParser):
+    def __init__(self):
+        super().__init__();self.rows=[];self.row=None;self.cell=None
+    def handle_starttag(self,tag,attrs):
+        if tag=="tr":self.row=[]
+        elif tag in ("td","th") and self.row is not None:self.cell=[]
+    def handle_data(self,data):
+        if self.cell is not None:self.cell.append(data)
+    def handle_endtag(self,tag):
+        if tag in ("td","th") and self.cell is not None and self.row is not None:
+            self.row.append(" ".join("".join(self.cell).split()));self.cell=None
+        elif tag=="tr" and self.row is not None:
+            if self.row:self.rows.append(self.row)
+            self.row=None;self.cell=None
+
+def parse_treasury_html(raw,today):
+    parser=TreasuryTable();parser.feed(raw);idx=None;rows={}
+    for row in parser.rows:
+        if row and row[0].lower()=="date":
+            idx=next((i for i,v in enumerate(row) if v.lower()=="2 yr"),None)
+        if idx is None or idx>=len(row):continue
+        try:
+            d=datetime.strptime(row[0],"%m/%d/%Y").date();v=float(row[idx])
+            if d<=today and math.isfinite(v) and 0<=v<=25:rows[d]=v
+        except (ValueError,TypeError):continue
+    return rows
+
+def treasury_html(today):
+    rows={};urls=[]
+    for month in sorted({today.strftime("%Y%m"),(today.replace(day=1)-timedelta(days=1)).strftime("%Y%m")}):
+        url="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?"+urlencode({"field_tdr_date_value_month":month,"type":"daily_treasury_yield_curve"})
+        try:
+            fresh_rows=parse_treasury_html(public_text(url),today)
+            if fresh_rows:rows.update(fresh_rows);urls.append(url)
+        except Exception:continue
+    if not rows:raise ValueError("Treasury HTML table unavailable")
+    value=make_us02y(sorted(rows.items()))
+    value["source"]="U.S. Treasury official daily table"
     return value,urls
 
 def fred_api_yield(today):
@@ -324,10 +365,10 @@ def main():
         def csv_fred():
             rows,url=fetch_series_once(SERIES["us02y"],today-timedelta(days=180))
             return make_us02y(rows),[url]
-        providers=[("Treasury CSV",lambda:treasury_csv(today)),("Treasury XML",lambda:treasury_xml(today)),("FRED CSV",csv_fred)]
+        providers=[("Treasury CSV",lambda:treasury_csv(today)),("Treasury XML",lambda:treasury_xml(today)),("FRED CSV",csv_fred),("Treasury HTML",lambda:treasury_html(today))]
         if os.environ.get("FRED_API_KEY"):providers.append(("FRED API",lambda:fred_api_yield(today)))
         good=[]
-        with ThreadPoolExecutor(max_workers=4) as pool:
+        with ThreadPoolExecutor(max_workers=5) as pool:
             jobs=[(name,pool.submit(fn)) for name,fn in providers]
             for name,job in jobs:
                 try:good.append(job.result())
