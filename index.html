@@ -447,7 +447,7 @@ body .private-feed,body #contributie,body .nav a[href="#contributie"]{display:no
   <article class="zq-panel"><div class="zq-chart-header"><span class="zq-label">2 · Range Expansion</span><strong id="zq-range-value" class="zq-number">—</strong></div><canvas class="zq-chart" id="zq-range-chart" role="img" aria-label="Range acumulat și distribuția sa istorică"></canvas><p class="zq-caption" id="zq-range-desc">Măsoară amplitudinea deja parcursă; nu este o limită garantată.</p></article>
   <article class="zq-panel zq-prob"><div class="zq-chart-header"><span class="zq-label">3 · First-Passage Probability <span class="zq-caption">±0,25% · RTH</span></span><select id="zq-horizon" aria-label="Orizont istoric" disabled><option value="30">30 min</option><option value="60" selected>60 min</option></select></div><div class="zq-prob-bars" id="zq-prob-bars"></div><p class="zq-caption" id="zq-prob-note">Suspendat până la calibrarea pe futures NQ.</p></article>
  </div>
- <details class="zq-setup"><summary>Surse și limitări Quant Monitor</summary><p>Actualizare automată prin GitHub Actions, fără MT5 sau calculator pornit. NQ=F Yahoo Finance: checkpointuri de cercetare la 5 minute din bare M1 închise; feed întârziat, publicare programată la 15–30 minute, fără garanție de latență. Banda istorică 2022–2024 provine din CFD US100.cash. Comparație orientativă între instrumente, nu probabilitate calibrată NQ. First-Passage rămâne suspendat până la recalibrare. Fără semnale sau limite garantate.</p></details>
+ <details class="zq-setup"><summary>Surse și limitări Quant Monitor</summary><p>Actualizare automată prin GitHub Actions, fără MT5 sau calculator pornit. NQ=F Yahoo Finance: checkpointuri de cercetare la 5 minute din bare M1 sau M5 închise; feed întârziat, publicare programată la 15–30 minute, fără garanție de latență. Banda istorică 2022–2024 provine din CFD US100.cash. Comparație orientativă între instrumente, nu probabilitate calibrată NQ. First-Passage rămâne suspendat până la recalibrare. Fără semnale sau limite garantate.</p></details>
 </section>
 
 <section class="section" id="heatmap">
@@ -731,7 +731,7 @@ body .private-feed,body #contributie,body .nav a[href="#contributie"]{display:no
  </div>
 
  <div class="macro-indicators-head">
-   <div><h3>CPI · Fed Funds · DXY</h3><p>Tendințe macro SUA · istorice FRED și formula ICE pentru coșul dolarului</p></div>
+   <div><h3>CPI · Fed Funds · DXY</h3><p>Tendințe macro SUA · surse oficiale BLS, NY Fed, Treasury, ECB / FRED și formula ICE pentru coșul dolarului</p></div>
    <span class="macro-indicators-source">FRED / BLS / Fed · ICE (metodologie)</span>
  </div>
  <div class="macro-indicators-grid" id="macro-indicators">
@@ -758,7 +758,7 @@ body .private-feed,body #contributie,body .nav a[href="#contributie"]{display:no
      </div>
    </article>
    <article class="card macro-indicator-card">
-     <div class="macro-indicator-top"><strong>DXY · Dollar Index estimativ</strong><span>Formula ICE · cursuri FRED</span></div>
+     <div class="macro-indicator-top"><strong>DXY · Dollar Index estimativ</strong><span>Formula ICE · cursuri ECB / FRED</span></div>
      <div class="macro-indicator-body">
        <div id="macro-dxy-value" class="macro-indicator-main">—</div>
        <div id="macro-dxy-delta" class="macro-indicator-change">Se verifică cursurile valutare...</div>
@@ -800,11 +800,11 @@ body .private-feed,body #contributie,body .nav a[href="#contributie"]{display:no
      <div><small>Δ ultima ședință</small><strong id="us02y-1d">—</strong></div>
      <div><small>Δ 5 ședințe</small><strong id="us02y-5d">—</strong></div>
     </div>
-    <p class="bias-input-fine" id="us02y-asof">FRED DGS2 · valori oficiale zilnice, nu intraday</p>
+    <p class="bias-input-fine" id="us02y-asof">Treasury / FRED DGS2 · valori oficiale zilnice, nu intraday</p>
    </div>
   </div>
  </div>
-<div class="macro-data-footnote">CPI este variația anuală a indicelui headline neajustat sezonier; Fed Funds reprezintă intervalul-țintă, nu rata efectivă. DXY este o reconstrucție orientativă din cele 6 cursuri valutare FRED și formula ICE; nu reprezintă cotația oficială ICE sau un feed intraday. Datele oficiale se publică periodic, nu în timp real.</div>
+<div class="macro-data-footnote">CPI este variația anuală a indicelui headline neajustat sezonier; Fed Funds reprezintă intervalul-țintă, nu rata efectivă. DXY este o reconstrucție orientativă din cele 6 cursuri valutare oficiale ECB / FRED și formula ICE; nu reprezintă cotația oficială ICE sau un feed intraday. Datele oficiale se publică periodic, nu în timp real.</div>
 </section>
 <section class="section" id="contributie">
  <div class="section-head"><div><h2 class="section-title">04 / Contribuție sectorială SPX</h2><p class="section-sub">Ponderi sectoriale S&P 500 și randamente ETF. Contribuția este estimată pentru indicele SPX și nu reprezintă exact variația cotației publicate.</p></div><a class="source" target="_blank" rel="noopener" href="https://www.spglobal.com/spdji/en/indices/equity/sp-500/">Structura SPX · S&P DJI ↗</a></div>
@@ -1591,16 +1591,17 @@ setInterval(()=>{if(lastFetched&&Date.now()-lastFetched.getTime()>60*60*1000){do
        throw Error("Seriile macro sunt incomplete");
      }
      const c=data.cpi,f=data.fed;
+     const warn=(key)=>data.warnings?.[key]?" · ⚠ ultima valoare păstrată":"";
      $("macro-cpi-value").textContent=fmt(c.yoy)+"%";
      const cdelta=$("macro-cpi-delta");cdelta.textContent=(c.deltaPp>0?"+":"")+fmt(c.deltaPp)+" pp față de luna precedentă";
      cdelta.classList.toggle("up",c.deltaPp>0);
      cdelta.classList.toggle("down",c.deltaPp<0);
-     $("macro-cpi-date").textContent="CPI headline YoY · "+month(c.asOf)+" · BLS / FRED";
+     $("macro-cpi-date").textContent="CPI headline YoY · "+month(c.asOf)+" · BLS / FRED"+warn("cpi");
      drawChart("macro-cpi-chart",c.history);
      $("macro-fed-value").textContent=fmt(f.lower)+"–"+fmt(f.upper)+"%";
      const fedDiff=f.deltaUpper12mPp;
      $("macro-fed-delta").textContent=(Number.isFinite(fedDiff)?((fedDiff>0?"+":"")+fmt(fedDiff)+" pp vs acum 12 luni · "):"")+"Ultima modificare: "+shortDate(f.lastPolicyChange);
-     $("macro-fed-date").textContent="Interval-țintă Fed · la "+shortDate(f.asOf)+" · "+(f.source||"FRED");
+     $("macro-fed-date").textContent="Interval-țintă Fed · la "+shortDate(f.asOf)+" · "+(f.source||"FRED")+warn("fed");
      drawChart("macro-fed-chart",f.changes2y,{range:true});
      const d=data.dxy;
      if(d&&Array.isArray(d.history)&&d.history.length>=10&&Number.isFinite(Number(d.value))&&/^\d{4}-\d{2}-\d{2}$/.test(d.asOf)){
@@ -1611,9 +1612,9 @@ setInterval(()=>{if(lastFetched&&Date.now()-lastFetched.getTime()>60*60*1000){do
        change.classList.toggle("up",diff>0);
        change.classList.toggle("down",diff<0);
        drawChart("macro-dxy-chart",d.history.map(x=>({date:x.date,yoy:Number(x.value)})));
-       $("macro-dxy-date").textContent="DXY indicativ · ultima dată "+shortDate(d.asOf)+" · FRED H.10 / formula ICE · nu intraday";
+       $("macro-dxy-date").textContent="DXY indicativ · ultima dată "+shortDate(d.asOf)+" · "+(d.source||"FRED H.10 / formula ICE")+" · nu intraday"+warn("dxy");
      }else{
-       $("macro-dxy-delta").textContent="Cursurile FRED necesare estimării DXY nu sunt încă disponibile";
+       $("macro-dxy-delta").textContent="Cursurile oficiale necesare estimării DXY nu sunt încă disponibile";
      }
    }catch(err){
      $("macro-cpi-delta").textContent="Date CPI indisponibile; verifică actualizarea FRED";
@@ -1702,7 +1703,7 @@ setInterval(()=>{if(lastFetched&&Date.now()-lastFetched.getTime()>60*60*1000){do
    $("us02y-asof").textContent=(checkFresh(x.asOf,10)?"":"⚠ Serie oficială veche · ")+
       "FRED DGS2 · ultimul randament publicat "+x.asOf+" · bp = puncte de bază · nu intraday.";
   }catch(error){
-   $("us02y-asof").textContent="Seria FRED US02Y indisponibilă; verifică actualizarea.";
+   $("us02y-asof").textContent="Seria oficială US02Y indisponibilă; verifică actualizarea.";
   }
  }
  loadBreadth();
@@ -1745,7 +1746,7 @@ setInterval(()=>{if(lastFetched&&Date.now()-lastFetched.getTime()>60*60*1000){do
   }
   if(m?.dxy&&fresh(m.dxy.asOf,12)){
    const pts=m.dxy.fiveDayPts;
-   if(Number.isFinite(pts))out.push(v(pts<=-.4?1:pts>=.4?-1:0,"DXY 5 ședințe",signed(pts,2)+" puncte (indicativ, FRED)",m.dxy.asOf,"dxy"));
+   if(Number.isFinite(pts))out.push(v(pts<=-.4?1:pts>=.4?-1:0,"DXY 5 ședințe",signed(pts,2)+" puncte (indicativ)",m.dxy.asOf,"dxy"));
   }
   const vo=vix?.observations;
   if(Array.isArray(vo)&&vo.length>=7&&fresh(vix.asOf,6)){
@@ -1775,7 +1776,7 @@ setInterval(()=>{if(lastFetched&&Date.now()-lastFetched.getTime()>60*60*1000){do
   }
   if(m?.dxy&&fresh(m.dxy.asOf,12)){
    const pts=m.dxy.oneDayPts;
-   if(Number.isFinite(pts))out.push(v(pts<=-.25?1:pts>=.25?-1:0,"DXY 1D",signed(pts,2)+" puncte (indicativ, FRED)",m.dxy.asOf,"dxy"));
+   if(Number.isFinite(pts))out.push(v(pts<=-.25?1:pts>=.25?-1:0,"DXY 1D",signed(pts,2)+" puncte (indicativ)",m.dxy.asOf,"dxy"));
   }
   const rows=vix?.observations;
   if(Array.isArray(rows)&&rows.length>=2&&fresh(vix.asOf,6)){
