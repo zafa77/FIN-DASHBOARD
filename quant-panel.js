@@ -41,8 +41,23 @@ function paint(id,ref,s,kind,which){
  const ticks=which==='rth'?[0,90,180,270,390]:[0,240,480,750,1140];for(const m of ticks)txt(clock((which==='rth'?570:1260)+m),X(m),h-8,'#93a6bc',m===0?'left':m===total?'right':'center');
  if(s){drawLine(s.path.map(v=>[X(v[0]),Y(v[j])]),'#f7c46c',2);const v=s.last;g.fillStyle='#f7c46c';g.beginPath();g.arc(X(v[0]),Y(v[j]),3.5,0,Math.PI*2);g.fill()}
 }
+function historicalProbability(rth,n,stale){
+ const box=$('zq-prob-bars'),desc=$('zq-prob-note');
+ box.replaceChildren();
+ if(!rth||stale||n.m<575||n.m>=960||!n.active||payload?.marketStatus!=='TRADEABLE'){
+  desc.textContent='Referința istorică US100.cash este disponibilă, dar trebuie un checkpoint CFD recent în NY pentru selectarea cohortei.';
+  return;
+ }
+ const horizon=Number($('zq-horizon').value),obs=rth.last,m=obs[0],slot=C.rth.find(x=>x[0]===m);
+ if(![30,60].includes(horizon)||!slot||m+horizon>390){desc.textContent='Orizontul depășește sesiunea sau checkpointul nu este disponibil.';return}
+ const g=obs[1]<=slot[1]?0:obs[1]>=slot[3]?2:1,offset=(m/5-1)*24+(horizon===60?12:0)+g*4,counts=C.firstPass.slice(offset,offset+4),nObs=counts.reduce((x,y)=>x+y,0);
+ if(counts.length!==4||!nObs||counts.some(v=>!Number.isInteger(v)||v<0)){desc.textContent='Cohortă istorică indisponibilă.';return}
+ const labels=['Sus primul','Jos primul','Ambiguu M1','Niciun prag'],colors=['#46d5ac','#fb7b84','#f7c46c','#93a6bc'];
+ for(let i=0;i<4;i++){const share=100*counts[i]/nObs,row=document.createElement('div'),lab=document.createElement('span'),track=document.createElement('div'),fill=document.createElement('i'),v=document.createElement('b');row.className='zq-prob-row';lab.textContent=labels[i];track.className='zq-track';fill.style.width=share+'%';fill.style.background=colors[i];track.append(fill);v.textContent=format(share,1)+'%';row.append(lab,track,v);box.append(row)}
+ desc.textContent='Frecvențe istorice CFD US100.cash, OOS 2025–2026 · n='+nObs+' · '+clock(570+m)+' NY · ±0,25% / '+horizon+' min · '+['coadă inferioară','interval central','coadă superioară'][g]+(nObs<50?' · eșantion mic':'')+'. Selectare cohortă după NAS100 Capital.com; transfer între brokeri nevalidat, nu probabilitate predictivă.';
+}
 function render(){
- const n=nyClock(),which=mode==='auto'?(n.m>=570&&n.m<1260?'rth':'extended'):mode,ref=C[which],s=session(payload,n.date,which),age=s?(Date.now()-s.end)/60000:Infinity,stale=!!error||age>7||age<0;
+ const n=nyClock(),which=mode==='auto'?(n.m>=570&&n.m<1260?'rth':'extended'):mode,ref=C[which],s=session(payload,n.date,which),age=s?(Date.now()-s.end)/60000:Infinity,stale=!!error||age>7||age<0||payload?.marketStatus!=='TRADEABLE';
  $('zq-state').textContent=error?'Feed Quant indisponibil · '+error:!s?'Așteptăm checkpoint CFD pentru '+n.date:(stale?'Date vechi / sesiune încheiată':'NAS100 CFD · bare M5 recente')+' · '+Math.max(0,Math.round(age))+' min de la checkpoint';
  const sourceAge=payload?.providerAsOf?(Date.now()-Date.parse(payload.providerAsOf))/60000:NaN;
  if(Number.isFinite(sourceAge)&&sourceAge>=0&&s){
@@ -55,13 +70,14 @@ function render(){
  $('zq-ret-desc').textContent=obs?describe(obs[1],point[1],point[3])+' față de referința CFD, nu percentile calibrate Capital.com.':'Banda albastră = distribuția istorică US100.cash.';
  $('zq-range-desc').textContent=obs?describe(obs[2],point[4],point[6])+' · '+(point[5]>0?format(obs[2]/point[5],2)+'× range median CFD':'—'):'Comparație orientativă cu amplitudinea istorică CFD.';
  paint('zq-ret-chart',ref,s,'ret',which);paint('zq-range-chart',ref,s,'range',which);
- $('zq-prob-bars').replaceChildren();$('zq-prob-note').textContent='Probabilitățile US100.cash necesită validare pe CFD Capital.com; nu sunt afișate ca probabilități confirmate.';
+ const rth=session(payload,n.date,'rth'),rthAge=rth?(Date.now()-rth.end)/60000:Infinity;
+ historicalProbability(rth,n,!!error||rthAge<0||rthAge>7);
 }
 function refresh(){
  try{const p=window.ZafaCFD?.get().quant;payload=p?validate(p):null;error=''}catch(e){payload=null;error=e.message||'eroare sursă'}render()
 }
 window.addEventListener("zafa-cfd-update",refresh);
-$('zq-mode').addEventListener('change',()=>{mode=$('zq-mode').value;render()});
+$('zq-mode').addEventListener('change',()=>{mode=$('zq-mode').value;render()});$('zq-horizon').addEventListener('change',render);
 $('zq-connect')?.addEventListener('click',()=>window.ZafaCFD?.refresh());
 setInterval(refresh,15000);setInterval(render,60000);
 if(typeof ResizeObserver==='function')new ResizeObserver(render).observe($('zq-charts'));else window.addEventListener('resize',render);
