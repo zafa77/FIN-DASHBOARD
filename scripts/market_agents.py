@@ -105,15 +105,18 @@ def choose(agent,key):
     if not key or not notes:return agent
     try:
         payload={"model":"openai/gpt-oss-20b","messages":[{"role":"system","content":"Choose up to two most relevant candidate interpretation IDs for a Nasdaq context report. Return JSON object {ids: [string]}. Do not generate any prose. Only use IDs provided."},{"role":"user","content":json.dumps({"facts":[f for f in agent["facts"] if f["usable"]],"candidates":notes},ensure_ascii=False)}],"response_format":{"type":"json_object"},"reasoning_effort":"low","max_completion_tokens":768}
-        req=Request("https://api.groq.com/openai/v1/chat/completions",data=json.dumps(payload).encode(),headers={"Authorization":"Bearer "+key,"Content-Type":"application/json"})
-        with urlopen(req,timeout=25) as r:j=json.load(r)
-        ids=json.loads(j["choices"][0]["message"]["content"])["ids"]
+        from groq import Groq
+        with Groq(api_key=key,timeout=25.0,max_retries=0) as client:
+            completion=client.chat.completions.create(**payload)
+        ids=json.loads(completion.choices[0].message.content)["ids"]
         if not isinstance(ids,list) or not 1<=len(ids)<=2 or len(set(ids))!=len(ids) or not set(ids)<=set(n["id"] for n in notes):raise ValueError("Invalid selection")
         agent["notes"]=[n for n in notes if n["id"] in ids];agent["mode"]="llm_selected"
     except HTTPError as e:
         agent["mode"]="rules_fallback";agent["aiError"]="HTTP "+str(e.code)
     except Exception as e:
-        agent["mode"]="rules_fallback";agent["aiError"]=type(e).__name__
+        agent["mode"]="rules_fallback"
+        status=getattr(e,"status_code",None)
+        agent["aiError"]=("HTTP "+str(status)) if isinstance(status,int) else type(e).__name__
     return agent
 def run():
     key=os.environ.get("GROQ_API_KEY","")
