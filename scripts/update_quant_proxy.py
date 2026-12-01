@@ -10,8 +10,8 @@ import yfinance as yf
 OUT=Path("data/quant_proxy.json")
 ET=ZoneInfo("America/New_York")
 
-def checkpoints(frame, start, end, now):
-    frame=frame[(frame.index>=start)&(frame.index<end)&(frame.index+timedelta(minutes=1)<=now)]
+def checkpoints(frame, start, end, now, step=1):
+    frame=frame[(frame.index>=start)&(frame.index<end)&(frame.index+timedelta(minutes=step)<=now)]
     frame=frame.dropna(subset=["Open","High","Low","Close"]).sort_index()
     if frame.empty or frame.index[0]!=start or frame.index.has_duplicates:
         return None
@@ -20,11 +20,11 @@ def checkpoints(frame, start, end, now):
     h=l=o
     path=[[0,0,0]]
     for i,(stamp,row) in enumerate(frame.iterrows()):
-        if stamp!=start+timedelta(minutes=i):break
+        if stamp!=start+timedelta(minutes=i*step):break
         hi,lo,c=map(float,(row["High"],row["Low"],row["Close"]))
         if not all(math.isfinite(x) and x>0 for x in (hi,lo,c)) or hi<lo:break
         h=max(h,hi);l=min(l,lo)
-        if (i+1)%5==0:path.append([i+1,round(100*math.log(c/o),4),round(100*(h-l)/o,4)])
+        if (i+1)*step%5==0:path.append([(i+1)*step,round(100*math.log(c/o),4),round(100*(h-l)/o,4)])
     if len(path)<2:return None
     return {"start":start.isoformat(),"dataAsOf":(start+timedelta(minutes=path[-1][0])).isoformat(),"path":path}
 
@@ -42,8 +42,19 @@ def main():
     ext=datetime.combine(d-timedelta(days=1),time(21),ET)
     rth=datetime.combine(d,time(9,30),ET)
     sessions={k:v for k,v in (("extended",checkpoints(frame,ext,end,now)),("rth",checkpoints(frame,rth,end,now))) if v}
+    # A missing one-minute record can truncate the path. Try complete native five-minute bars.
+    try:
+        fallback=yf.Ticker("NQ=F").history(period="2d",interval="5m",auto_adjust=False,prepost=True,raise_errors=False,timeout=35)
+        if fallback is not None and not fallback.empty and fallback.index.tz is not None:
+            fallback.index=fallback.index.tz_convert(ET)
+            for k,start in (("extended",ext),("rth",rth)):
+                alt=checkpoints(fallback,start,end,now,5)
+                if alt and (k not in sessions or len(alt["path"])>len(sessions[k]["path"])):
+                    sessions[k]=alt
+    except Exception as exc:
+        print("Five-minute fallback unavailable:",exc)
     if not sessions:raise RuntimeError("No complete NQ session checkpoint")
-    payload={"version":1,"symbol":"NQ=F","dataType":"delayed_research_proxy","sessionDate":str(d),"sessions":sessions,"source":"Yahoo Finance NQ futures research; normalized 5m checkpoints from closed M1"}
+    payload={"version":1,"symbol":"NQ=F","dataType":"delayed_research_proxy","sessionDate":str(d),"sessions":sessions,"source":"Yahoo Finance NQ futures research; normalized 5m checkpoints from closed M1 or native 5m"}
     if OUT.exists():
         old=json.loads(OUT.read_text())
         if old.get("sessionDate","")>str(d):return
