@@ -87,6 +87,60 @@ def fetch_bls_cpi():
         if d<=today and math.isfinite(v) and v>0: rows.append((d,v))
     return sorted(rows), "https://api.bls.gov/publicAPI/v2/timeseries/data/CUUR0000SA0"
 
+def public_text(url):
+    req=Request(url,headers={"User-Agent":"Mozilla/5.0 (compatible; ZAFA-Market-Reborn/1.0)","Accept":"*/*"})
+    with urlopen(req,timeout=45) as res:
+        return res.read(4_000_000).decode("utf-8-sig")
+
+def nyfed_target(today):
+    url="https://markets.newyorkfed.org/api/rates/unsecured/effr/search.json?"+urlencode({"startDate":(today-timedelta(days=1120)).isoformat(),"endDate":today.isoformat()})
+    rows=json.loads(public_text(url))["refRates"]
+    low=[];high=[]
+    for r in rows:
+        try:
+            d=date.fromisoformat(r["effectiveDate"])
+            lo=float(r["targetRateFrom"]);hi=float(r["targetRateTo"])
+            if d<=today and 0<=lo<=hi<=25:
+                low.append((d,lo));high.append((d,hi))
+        except (KeyError,ValueError,TypeError):continue
+    value=make_fed(low,high)
+    value["source"]="Federal Reserve Bank of New York – published target range"
+    return value,[url]
+
+def treasury_yield(today):
+    rows={}
+    for year in sorted({today.year,(today-timedelta(days=180)).year}):
+        url=f"https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/{year}/all?type=daily_treasury_yield_curve&field_tdr_date_value={year}&page&_format=csv"
+        for r in csv.DictReader(io.StringIO(public_text(url))):
+            try:
+                d=datetime.strptime(r["Date"],"%m/%d/%Y").date()
+                v=float(r["2 Yr"])
+                if d<=today and math.isfinite(v) and 0<=v<=25:rows[d]=v
+            except (KeyError,ValueError,TypeError):continue
+    value=make_us02y(sorted(rows.items()))
+    value["source"]="U.S. Treasury daily par yield curve"
+    return value,[url]
+
+def ecb_dxy(today):
+    url="https://data-api.ecb.europa.eu/service/data/EXR/D.USD+JPY+GBP+CAD+SEK+CHF.EUR.SP00.A?"+urlencode({"startPeriod":(today-timedelta(days=235)).isoformat(),"format":"csvdata"})
+    by={}
+    for r in csv.DictReader(io.StringIO(public_text(url))):
+        try:
+            d=date.fromisoformat(r["TIME_PERIOD"])
+            v=float(r["OBS_VALUE"])
+            if d<=today and math.isfinite(v) and v>0:by.setdefault(d,{})[r["CURRENCY"]]=v
+        except (KeyError,ValueError,TypeError):continue
+    rows={k:[] for k in ("eurusd","usdjpy","gbpusd","usdcad","usdsek","usdchf")}
+    for d,v in sorted(by.items()):
+        if not all(k in v for k in ("USD","JPY","GBP","CAD","SEK","CHF")):continue
+        u=v["USD"]
+        for k,x in {"eurusd":u,"usdjpy":v["JPY"]/u,"gbpusd":u/v["GBP"],"usdcad":v["CAD"]/u,"usdsek":v["SEK"]/u,"usdchf":v["CHF"]/u}.items():rows[k].append((d,x))
+    value=make_dxy_indicative(rows)
+    value["source"]="ECB daily reference FX rates; ICE basket formula (indicative, not official DXY)"
+    value["type"]="indicative_ecb_reference_not_ice_official_or_intraday"
+    value["series"]={"ECB":"EXR.D.[USD+JPY+GBP+CAD+SEK+CHF].EUR.SP00.A"}
+    return value,[url]
+
 def round_two(x):return round(float(x),2)
 
 def make_cpi(rows):
@@ -220,13 +274,19 @@ def main():
             rows,url=fetch_series(SERIES["cpi"],date(today.year-5,1,1))
             return make_cpi(rows),[url]
     def fed_update():
+        try:return nyfed_target(today)
+        except Exception as exc:print("NY Fed unavailable, trying FRED:",exc,file=sys.stderr)
         low,u=fetch_series(SERIES["fedLower"],today-timedelta(days=1120))
         high,v=fetch_series(SERIES["fedUpper"],today-timedelta(days=1120))
         return make_fed(low,high),[u,v]
     def yield_update():
+        try:return treasury_yield(today)
+        except Exception as exc:print("Treasury unavailable, trying FRED:",exc,file=sys.stderr)
         rows,url=fetch_series(SERIES["us02y"],today-timedelta(days=180))
         return make_us02y(rows),[url]
     def dxy_update():
+        try:return ecb_dxy(today)
+        except Exception as exc:print("ECB unavailable, trying FRED:",exc,file=sys.stderr)
         rows={}
         links=[]
         for key in ("eurusd","usdjpy","gbpusd","usdcad","usdsek","usdchf"):
@@ -254,7 +314,7 @@ def main():
     if not all(key in payload for key in tasks):
         raise RuntimeError("Initial macro dataset incomplete")
     payload["updatedAt"]=datetime.now(timezone.utc).isoformat(timespec="seconds")
-    payload["source"]="FRED / U.S. Bureau of Labor Statistics / Federal Reserve"
+    payload["source"]="Official BLS / NY Fed / U.S. Treasury / ECB / FRED"
     payload["sourceUrls"]=sorted(set(old.get("sourceUrls",[])+urls))
     payload["warnings"]=warnings
     OUTPUT.parent.mkdir(parents=True,exist_ok=True)
