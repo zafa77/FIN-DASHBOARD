@@ -103,7 +103,7 @@ def main():
     server=ThreadingHTTPServer((HOST,PORT),Handler)
     server.feed=Feed(credentials);server.public=PublicData()
     print("Open "+ORIGIN+" — keep this window running. Ctrl+C to stop.")
-    webbrowser.open(ORIGIN)
+    webbrowser.open(ORIGIN+'/#quant-monitor')
     try:server.serve_forever()
     except KeyboardInterrupt:pass
     finally:server.server_close()
