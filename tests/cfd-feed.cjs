@@ -114,3 +114,27 @@ dom.window.close();
  assert.equal(feed.status().connected,false);assert.equal(feed.chartData(),null);assert.equal(feed.get().quant,null);
  d.window.close();console.log('Cloudflare online authentication, rate limiting, disconnect, token isolation and native chart tests passed');
 })().catch(e=>{console.error(e);process.exitCode=1});
+
+;(async()=>{
+ const html=fs.readFileSync('private.html','utf8'),code=fs.readFileSync('cfd-feed.js','utf8'),key='zafa.private.cfd.access.v1';
+ const t=Math.floor(Date.now()/300000)*300000-600000;
+ const bars=[[t,100,103,99,102],[t+300000,102,105,101,104]];
+ let calls=0;
+ function page(saved=null,invalid=false){
+  const d=new JSDOM(html,{url:'https://zafa77.github.io/FIN-DASHBOARD/private.html',runScripts:'outside-only'});
+  const w=d.window;w.setInterval=()=>0;if(saved)w.localStorage.setItem(key,saved);
+  w.fetch=async (url,opts)=>{calls++;assert.equal(opts.headers.Authorization,'Bearer mock-remember-token');return invalid?{ok:false,status:401,json:async()=>({error:'Unauthorized'})}:{ok:true,json:async()=>({instrument:'CAPITALCOM:NAS100',bars,marketStatus:'TRADEABLE'})}};
+  w.eval(code);return d;
+ }
+ const wait=async d=>{for(let i=0;i<60&&d.window.ZafaCFD.status().busy;i++)await new Promise(r=>setTimeout(r,5))};
+ const a=page(),w=a.window,doc=w.document;assert.equal(calls,0);
+ doc.getElementById('cfd-remember').checked=true;doc.getElementById('cfd-gateway-token').value='mock-remember-token';
+ doc.getElementById('cfd-auth').dispatchEvent(new w.Event('submit',{cancelable:true}));await wait(a);
+ assert.equal(w.ZafaCFD.status().connected,true);const saved=w.localStorage.getItem(key);assert.equal(JSON.parse(saved).token,'mock-remember-token');assert.equal(w.ZafaCFD.status().remembered,true);
+ w.dispatchEvent(new w.Event('pagehide'));assert.equal(w.localStorage.getItem(key),saved);assert.equal(w.ZafaCFD.status().connected,false);a.window.close();
+ const b=page(saved);await wait(b);assert.equal(b.window.ZafaCFD.status().connected,true);assert.equal(b.window.ZafaCFD.status().remembered,true);assert.equal(calls,2);
+ b.window.document.getElementById('cfd-disconnect').click();assert.equal(b.window.localStorage.getItem(key),null);assert.equal(b.window.ZafaCFD.status().connected,false);b.window.close();
+ const expired=page(JSON.stringify({token:'mock-remember-token',expires:Date.now()-1}));assert.equal(expired.window.localStorage.getItem(key),null);assert.equal(calls,2);expired.window.close();
+ const rejected=page(saved,true);await wait(rejected);assert.equal(rejected.window.localStorage.getItem(key),null);assert.equal(rejected.window.ZafaCFD.status().connected,false);assert.equal(calls,3);rejected.window.close();
+ console.log('Remembered CFD access, reload, logout, expiry and rejected-token tests passed');
+})().catch(e=>{console.error(e);process.exitCode=1});
