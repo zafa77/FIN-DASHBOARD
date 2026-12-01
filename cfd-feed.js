@@ -61,6 +61,6 @@ function render(){
  else{const fresh=health&&Date.now()-Date.parse(health.checkedAt)>=0&&Date.now()-Date.parse(health.checkedAt)<=2*3600000;
  el.textContent=fresh&&health.connected?'Capital.com verificat prin GitHub · datele CFD sunt disponibile numai în terminalul privat':health?'Ultima verificare GitHub: '+(health.connected?'conexiune reușită':'conexiune indisponibilă')+' · '+health.checkedAt:'CFD privat · se verifică statusul GitHub';}
 }
-window.ZafaCFD={get,refresh,session,momentum,validate,status:()=>({configured:localMode||!!health?.connected,connected:!!snapshot,busy,error,localMode,health})};
+window.ZafaCFD={get,refresh,session,momentum,validate,chartData:()=>localMode&&snapshot?{bars:snapshot.bars.map(b=>b.slice()),marketStatus:snapshot.marketStatus}:null,status:()=>({configured:localMode||!!health?.connected,connected:!!snapshot,busy,error,localMode,health})};
 render();refresh();setInterval(()=>{if(!document.hidden)refresh()},localMode?15000:300000);
 })();
