@@ -42,3 +42,32 @@ dom.window.close();
  }finally{global.fetch=old}
  console.log('CFD browser and gateway mock tests passed');
 })().catch(e=>{console.error(e);process.exitCode=1});
+
+;(async()=>{
+ const html='<meta name="zafa-private-mode" content="local"><div id="cfd-feed-status"></div><article id="zq-private-chart" hidden><select id="zq-private-range"><option value="36">3h</option></select><p id="zq-private-meta"></p><div id="zq-private-plot"></div><p id="zq-private-hover"></p></article><div id="zq-tv-chart"></div>';
+ const d=new JSDOM(html,{url:'http://127.0.0.1:8765/#quant-monitor',runScripts:'outside-only'});
+ const w=d.window;w.setInterval=()=>0;
+ const t=Math.floor(Date.now()/300000)*300000-15*300000;
+ const bars=Array.from({length:15},(_,i)=>[t+i*300000,20000+i,20004+i,19998+i,20002+i]);
+ let calls=0;
+ w.fetch=async (url,opts)=>{assert.equal(url,'/private/cfd');assert.equal(opts.headers['X-Zafa-Local'],'1');calls++;return {ok:true,json:async()=>({instrument:'CAPITALCOM:NAS100',bars,marketStatus:'TRADEABLE'})}};
+ w.eval(fs.readFileSync('cfd-feed.js','utf8'));
+ w.eval(fs.readFileSync('private-cfd-chart.js','utf8'));
+ for(let i=0;i<30&&!w.ZafaCFD.status().connected;i++)await new Promise(r=>setTimeout(r,5));
+ assert.equal(w.ZafaCFD.status().localMode,true);
+ assert.equal(w.ZafaCFD.status().connected,true);
+ assert.equal(calls,1);
+ assert.equal(w.document.getElementById('zq-tv-chart').hidden,true);
+ assert.equal(w.document.querySelectorAll('#zq-private-plot svg rect').length,15);
+ const svg=w.document.querySelector('#zq-private-plot svg');svg.dispatchEvent(new w.KeyboardEvent('keydown',{key:'ArrowLeft'}));
+ assert.ok(w.document.getElementById('zq-private-hover').textContent.includes('OHLC')===false);
+ d.window.close();
+ const p=new JSDOM('<div id="cfd-feed-status"></div>',{url:'https://zafa77.github.io/FIN-DASHBOARD/',runScripts:'outside-only'});
+ p.window.setInterval=()=>0;p.window.fetch=async url=>{assert.ok(url.includes('cfd_connection.json'));return {ok:true,json:async()=>({version:1,delivery:'private_only',connected:true,checkedAt:new Date().toISOString()})}};
+ p.window.eval(fs.readFileSync('cfd-feed.js','utf8'));
+ for(let i=0;i<30&&!p.window.ZafaCFD.status().health;i++)await new Promise(r=>setTimeout(r,5));
+ assert.ok(p.window.ZafaCFD.status().health.connected);
+ assert.equal(p.window.ZafaCFD.chartData(),null);
+ assert.equal(p.window.ZafaCFD.get().quant,null);
+ p.window.close();console.log('Public/private CFD separation and native chart tests passed');
+})().catch(e=>{console.error(e);process.exitCode=1});
