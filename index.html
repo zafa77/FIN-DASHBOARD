@@ -362,23 +362,28 @@ body .private-feed,body #contributie,body .nav a[href="#contributie"]{display:no
 @media(max-width:480px){#quant-monitor .zq-panel{padding:10px}#quant-monitor .zq-chart{height:190px}}
 </style>
 <link rel="stylesheet" href="./global-intelligence.css?v=2">
+<link rel="stylesheet" href="./terminal.css?v=1">
 </head>
 <body class="no-key">
+<aside class="zt-sidebar" aria-label="Navigare terminal"><a class="zt-brand" href="#overview"><span class="zt-symbol">Z.</span><span><b>ZAFA</b><small>RESEARCH TERMINAL</small></span></a><nav class="zt-nav"><a href="#overview" data-zt-page="overview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z" stroke-linecap="round" stroke-linejoin="round"/></svg>Overview</a><div class="zt-nav-title">MARKETS</div><a href="#quant-monitor" data-zt-page="quant-monitor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l5-6 4 3 8-10 M16 5h4v4" stroke-linecap="round" stroke-linejoin="round"/></svg>Quant Monitor</a><a href="#heatmap" data-zt-page="heatmap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V10h4v10 M10 20V4h4v16 M17 20v-7h4v7" stroke-linecap="round" stroke-linejoin="round"/></svg>Market & Sectors</a><a href="#macro" data-zt-page="macro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4" stroke-linecap="round" stroke-linejoin="round"/></svg>Macro & Risk</a><a href="#cftc" data-zt-page="cftc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18 M5 10h14 M7 14h10 M9 18h6" stroke-linecap="round" stroke-linejoin="round"/></svg>Institutional Flow</a><div class="zt-nav-title">INTELLIGENCE</div><a href="#zafa-intelligence" data-zt-page="zafa-intelligence"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20 M2 12h20 M12 2c-6 5-6 15 0 20 M12 2c6 5 6 15 0 20" stroke-linecap="round" stroke-linejoin="round"/></svg>Global Intelligence</a><div class="zt-nav-title">SYSTEM</div><a href="#instalare" data-zt-page="instalare"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v5H4z M4 14h16v5H4z M7 7h1 M7 16h1" stroke-linecap="round" stroke-linejoin="round"/></svg>Data & Settings</a></nav><div class="zt-sidebar-bottom"><b>Independent research</b>Surse verificabile · date cu latență declarată<br>Nu este terminal de execuție.</div></aside>
 <div class="wrap">
-<header>
- <div class="logo"><div class="mark">Z·</div><div><div class="title">ZAFA <span style="color:#75b8fc">MARKET REBORN</span></div><div class="sub">US500 CFD · NAS100 CFD · SECTOARE · CFTC</div></div></div>
- <div class="actions"><span class="pill"><span class="dot"></span> Date publice · CFD-uri OANDA / CFTC / VIX</span><span class="pill" id="clock">București —</span><button class="button" onclick="window.location.reload()">↻ Reîncarcă datele</button></div>
-</header>
+<header class="zt-top"><div class="zt-breadcrumb"><span>ZAFA MARKET REBORN</span><span>/</span><b id="zt-page-title">Overview</b></div><div class="zt-top-actions"><span class="zt-clock" id="clock">București —</span><span class="zt-clock" id="zt-ny-clock"></span><button class="zt-small-button" id="zt-refresh" type="button">↻ Actualizează</button></div></header>
 <div class="ticker-frame" aria-label="Cotații automate TradingView">
  <div class="tradingview-widget-container" style="height:76px"><div class="tradingview-widget-container__widget"></div>
  <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>
  {"symbols":[{"proName":"OANDA:SPX500USD","title":"US500 CFD · OANDA"},{"proName":"OANDA:NAS100USD","title":"NAS100 CFD · OANDA"},{"proName":"CAPITALCOM:VIX","title":"VIX CFD · Capital.com"}],"showSymbolLogo":true,"colorTheme":"dark","isTransparent":false,"displayMode":"adaptive","locale":"en"}
  </script></div>
 </div>
-<nav class="nav"><a href="#quant-monitor">Quant Monitor</a><a href="#bias-center">Bias NQ</a><a href="#heatmap">01 · Sectoare</a><a href="#macro">02 · VIX & macro</a><a href="#cftc">03 · CFTC / COT</a><a href="#instalare">Setări</a></nav>
 
 
 
+
+<section id="overview" class="zt-screen" aria-label="Institutional market overview">
+<div class="zt-intro"><div><div class="zt-eyebrow">MARKET INTELLIGENCE / 01</div><h1>Market overview</h1><p>Nasdaq · macro · poziționare · risc · date alternative.</p></div><div class="zt-source-state" role="status"><i class="zt-status-dot" id="zt-overview-dot" data-state="loading"></i><span id="zt-overview-status">Se verifică datele</span></div></div>
+<div class="zt-overview-grid"><article class="zt-kpi" id="zt-vix" data-state="missing"><a class="zt-kpi-link" href="#macro"><div class="zt-kpi-label">VIX · Cboe<i class="zt-status-dot"></i></div><strong>—</strong><small>Se verifică sursa</small><svg viewBox="0 0 180 34" preserveAspectRatio="none" aria-hidden="true"></svg></a></article><article class="zt-kpi" id="zt-breadth" data-state="missing"><a class="zt-kpi-link" href="#macro"><div class="zt-kpi-label">Nasdaq breadth<i class="zt-status-dot"></i></div><strong>—</strong><small>Se verifică sursa</small><svg viewBox="0 0 180 34" preserveAspectRatio="none" aria-hidden="true"></svg></a></article><article class="zt-kpi" id="zt-yield" data-state="missing"><a class="zt-kpi-link" href="#macro"><div class="zt-kpi-label">US 2Y Treasury<i class="zt-status-dot"></i></div><strong>—</strong><small>Se verifică sursa</small><svg viewBox="0 0 180 34" preserveAspectRatio="none" aria-hidden="true"></svg></a></article><article class="zt-kpi" id="zt-ai" data-state="missing"><a class="zt-kpi-link" href="#zafa-intelligence"><div class="zt-kpi-label">AI research coverage<i class="zt-status-dot"></i></div><strong>—</strong><small>Se verifică sursa</small><svg viewBox="0 0 180 34" preserveAspectRatio="none" aria-hidden="true"></svg></a></article></div>
+<div class="zt-overview-lower"><article class="zt-panel"><div class="zt-panel-head"><h2>Decision brief</h2><a href="#zafa-agents" class="zt-action">Cercetare ↗</a></div><div id="zt-context" class="zt-context-title">Se verifică raportul</div><p id="zt-context-meta" class="zt-context-meta"></p><div id="zt-context-factors" class="zt-factors"></div></article><article class="zt-panel"><div class="zt-panel-head"><h2>Data integrity</h2><a href="#instalare" class="zt-action">Surse ↗</a></div><div id="zt-health" class="zt-health-list"></div></article></div>
+<div class="zt-insight-strip"><a href="#quant-monitor" class="zt-insight"><span class="zt-insight-icon">∿</span><span><b>Quant Monitor</b><small id="zt-quant-short">Verifică feedul numeric CFD</small></span></a><a href="#zafa-intelligence" class="zt-insight"><span class="zt-insight-icon">◎</span><span><b>Global Intelligence</b><small>NASA · energie · comerț · agenți AI</small></span></a><a href="#economic-calendar" class="zt-insight"><span class="zt-insight-icon">▦</span><span><b>Economic calendar</b><small>Evenimente și publicări macro</small></span></a></div>
+</section>
 <section class="section zafa-bias-section" id="bias-center" aria-label="Centrul de bias al pieței Nasdaq">
  <div class="section-head">
   <div><h2 class="section-title">ZAFA · Market Bias</h2><p class="section-sub">Context săptămânal, scenariu zilnic și confirmare NQ intraday · reguli explicabile</p></div>
@@ -406,11 +411,11 @@ body .private-feed,body #contributie,body .nav a[href="#contributie"]{display:no
    </div>
   </article>
   <article class="card bias-state-card" id="bias-momentum-card">
-   <div class="bias-state-head"><strong>Momentum Bias</strong><small>NQ 5m · confirmare în sesiunea cash</small></div>
+   <div class="bias-state-head"><strong>Momentum Bias</strong><small>NAS100 CFD · confirmare în sesiunea cash</small></div>
    <div class="bias-state-body">
     <strong id="bias-momentum-label" class="bias-state-label" data-signal="pending">Verificare feed</strong>
     <span id="bias-momentum-count" class="bias-state-count">—</span>
-    <p id="bias-momentum-message" class="bias-state-message">Necesită observații NQ intraday recente.</p>
+    <p id="bias-momentum-message" class="bias-state-message">Necesită observații CFD intraday recente.</p>
     <ul id="bias-momentum-factors" class="bias-state-factors"></ul>
     <span id="bias-momentum-asof" class="bias-state-asof">CFD NAS100 · bare M5 închise</span>
    </div>
@@ -470,13 +475,15 @@ body .private-feed,body #contributie,body .nav a[href="#contributie"]{display:no
 <section class="section" id="zafa-intelligence" aria-label="ZAFA Global Intelligence">
  <div class="zgi-shell">
   <div class="zgi-head"><div><div class="zgi-kicker">ZAFA · Alternative Data / 01</div><h2>Global Intelligence</h2><p>Monitorizare multidisciplinară · știri, atenție, macro, fonduri și risc.</p></div><button class="zgi-refresh" type="button">Verifică sursele</button></div>
-  <div class="zgi-stage"><div class="zgi-visual" aria-label="Rețea interactivă a modulelor de date"></div><aside class="zgi-tooltip" hidden><strong></strong><p></p><small></small></aside></div>
+  <div class="zt-map-tools" aria-label="Straturi geografice"><button type="button" data-zt-layer="all" aria-pressed="true">Toate</button><button type="button" data-zt-layer="thermal" aria-pressed="false">NASA · termic</button><button type="button" data-zt-layer="seismic" aria-pressed="false">USGS · seismic</button><small>Detecții reale · conexiunile sunt ilustrații</small></div>
+ <div class="zgi-stage"><div class="zgi-visual" aria-label="Rețea interactivă a modulelor de date"></div><aside class="zgi-tooltip" hidden><strong></strong><p></p><small></small></aside></div>
   <p class="zgi-updated zgi-geodata" role="status">Se verifică evenimentele geografice USGS.</p>
   <details class="zgi-disclosure"><summary>Surse și valori monitorizate</summary><div class="zgi-cards" style="margin-top:12px"></div></details>
   <p class="zgi-updated zgi-network-status" role="status">Se verifică datele.</p>
   <p class="zgi-sources">Colectoare automate; modul LLM este opțional. Datele alternative sunt context de cercetare, nu predicții. <a href="https://github.com/zafa77/FIN-DASHBOARD/blob/main/docs/DATA-SOURCES.md" target="_blank" rel="noopener">Registrul surselor și activare</a>. Hartă: Natural Earth (public domain). Puncte geografice: detecții termice NASA (când sunt disponibile) și evenimente seismice <a href="https://earthquake.usgs.gov/earthquakes/feed/v1.0/" target="_blank" rel="noopener">USGS</a>, nu poziții ale agenților. <a href="https://gdeltproject.org/" target="_blank" rel="noopener">GDELT</a> · <a href="https://doc.wikimedia.org/generated-data-platform/aqs/analytics-api/" target="_blank" rel="noopener">Wikimedia</a>.</p>
+<div id="zt-alt-intelligence" class="zt-alt-grid" aria-label="Indicatori din surse alternative"></div>
 <section id="zafa-agents" aria-label="ZAFA multi-agent research" class="zgi-disclosure"><div class="zgi-head"><div><div class="zgi-kicker">ZAFA · Research network</div><h2>Multi-Agent Intelligence</h2><p>Analize independente · sinteză cu surse, date și limitări.</p></div><button class="zgi-refresh za-agent-refresh" type="button">Verifică raport</button></div>
- <h3 class="za-report-title">Se verifică raportul</h3><p class="za-report-meta zgi-updated"></p><p class="za-report-execution zgi-updated"></p><details class="zgi-disclosure"><summary>Corelații istorice · Pearson</summary><div class="zgi-correlation-grid"></div><p class="zgi-sources">Variații pe intervale comune, nu niveluri. Minimum 20 perechi; corelația nu implică o cauză sau un avantaj predictiv.</p></details><details class="zgi-disclosure"><summary>Rapoarte individuale ale agenților</summary><div class="za-agent-grid zgi-cards" style="grid-template-columns:repeat(auto-fit,minmax(210px,1fr));margin-top:14px"></div></details>
+ <div id="zt-agent-status" class="zt-agent-list" aria-label="Disponibilitatea agenților"></div><h3 class="za-report-title">Se verifică raportul</h3><p class="za-report-meta zgi-updated"></p><p class="za-report-execution zgi-updated"></p><details class="zgi-disclosure"><summary>Corelații istorice · Pearson</summary><div id="zt-correlation-matrix" class="zt-matrix-wrap"></div><div class="zgi-correlation-grid"></div><p class="zgi-sources">Variații pe intervale comune, nu niveluri. Minimum 20 perechi; corelația nu implică o cauză sau un avantaj predictiv.</p></details><details class="zgi-disclosure"><summary>Rapoarte individuale ale agenților</summary><div class="za-agent-grid zgi-cards" style="grid-template-columns:repeat(auto-fit,minmax(210px,1fr));margin-top:14px"></div></details>
  <p class="zgi-sources">Nu este recomandare de tranzacționare. Modul AI opțional selectează doar interpretări susținute de date validate; în lipsa cheii API, rapoartele sunt generate prin reguli transparente.</p>
  </section>
  </div>
@@ -906,7 +913,7 @@ body .private-feed,body #contributie,body .nav a[href="#contributie"]{display:no
   </div>
 </section>
 
-<section class="section" id="instalare">
+<section class="section" id="instalare"><div class="zt-intro"><div><div class="zt-eyebrow">SYSTEM / DATA QUALITY</div><h1>Data &amp; Settings</h1><p>Starea integrărilor server-side și a surselor numerice.</p></div></div><article class="zt-panel zt-api-panel"><div class="zt-panel-head"><h2>Provider diagnostics</h2><small>Cheile nu sunt afișate</small></div><div id="zt-health-full" class="zt-health-list"></div><p class="zt-context-meta">NASA, EIA și Groq sunt gestionate în GitHub Actions Secrets. Capital.com este separat, prin gateway privat. <a href="https://github.com/zafa77/FIN-DASHBOARD/blob/main/docs/DATA-SOURCES.md" target="_blank" rel="noopener">Registrul surselor</a>.</p><a class="zt-action" href="#quant-monitor">Configurare CFD ↗</a></article>
   <details class="settings-details"><summary>Setări feed de date <span class="settings-hint">Twelve Data · conectare API</span></summary>
      <div class="auto-panel">
   <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;align-items:center"><div><strong>Conectează o singură dată cheia gratuită Twelve Data</strong><p class="small-note">Cheia rămâne în stocarea acestui browser, <b>nu</b> se publică în GitHub. Poate fi citită de scripturile care rulează pe această pagină.</p></div><a href="https://twelvedata.com/account/api-keys" target="_blank" rel="noopener">Obține o cheie API ↗</a></div>
@@ -1990,5 +1997,6 @@ setInterval(()=>{if(lastFetched&&Date.now()-lastFetched.getTime()>60*60*1000){do
 <script src="./quant-panel.js?v=6"></script>
 <script src="./global-intelligence.js?v=5"></script>
 <script src="./market-agents.js?v=2"></script>
+<script src="./terminal.js?v=1"></script>
 </body>
 </html>
