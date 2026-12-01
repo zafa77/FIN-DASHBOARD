@@ -1,0 +1,43 @@
+# ZAFA — public data integration register
+Reference inventory: https://andramarkets.com/sources/ (reviewed 2026-12-01).
+Independent implementation. Availability, observation time, collection time and permission to redistribute are separate. Check provider terms before commercial publication. No claim of partnership or live status merely because an animation runs.
+
+| Provider | ZAFA scope | State |
+|---|---|---|
+| TradingView | Indicative cash CFD widgets | Display only; not a numeric API |
+| Yahoo Finance | Nasdaq cash daily research, breadth, correlation | Implemented, best-effort |
+| FRED / US Treasury / BLS / NY Fed / ECB | US macro and indicative DXY | Implemented; failures tracked |
+| Cboe | VIX closes; VIX9D/VIX3M/VIX6M/VVIX/OVX collector | Existing VIX; curve collector added |
+| State Street | Sector ETF NAV changes | Implemented |
+| CFTC | NQ/ES weekly leveraged-fund positioning | Implemented; not a price feed |
+| Wikimedia | Daily attention | Implemented |
+| IMF PortWatch | Aggregate reported port calls | Implemented; not live AIS |
+| NASA FIRMS | NOAA-20 VIIRS thermal anomalies | Collector prepared; FIRMS_MAP_KEY required |
+| NASA GIBS | Earth imagery basemap | Planned |
+| NASA Black Marble | Monthly night-light composites | Planned; Earthdata access/workflow to validate |
+| Esri | Imagery and geographic labels | Planned; attribution/licensing review |
+| AISstream | Live maritime stream | Planned; API key and continuous backend, redistribution terms |
+| OpenSky | Aggregate aircraft observations | Planned; OAuth/account/quota and terms |
+| EIA | Hourly US48 demand | Collector prepared; EIA_API_KEY required |
+| TSA | Daily checkpoint screenings | Collector added |
+| FINRA | Daily selected-tech reported short-sale volume | Collector added; not short interest |
+| SEC EDGAR | Form 4 open-market purchases/sales, aggregate | Planned; fair-access contact and XML validation |
+| USAspending | Federal contract actions | Planned; distinguish transactions from total award amounts |
+| Finnhub / Financial Modeling Prep | Corporate news, fundamentals, earnings | Planned; keys and free-plan entitlements |
+| BEA / Census / DOL / Eurostat / ONS / ISM / S&P Global / other official calendar sources | Release calendar and actuals | Existing economic calendar widget; independent ingestion planned |
+| BoE / BIS | International policy rates | Planned |
+| OECD / World Bank / IMF | International economic history | Planned |
+| Shiller / Yale | Long-run total-return research | Deferred |
+| CoinGecko / Coin Metrics / mempool.space / Deribit / DefiLlama | Crypto market, network, derivatives, stablecoin data | Deferred; separate crypto research scope |
+| Polymarket / Kalshi | Market-implied event pricing | Deferred; not trading integration |
+| Solar System Scope | Static visual textures | Not used; license attribution required if added |
+
+Additional ZAFA sources: NOAA/NWS active alerts; USGS earthquake events; GDELT headline coverage intensity (may be unavailable); Natural Earth public domain land geometry; official Federal Reserve RSS.
+
+## Activation
+Only owner can add secrets in GitHub Settings → Secrets and variables → Actions → New repository secret.
+- FIRMS_MAP_KEY: https://firms.modaps.eosdis.nasa.gov/api/map_key/
+- EIA_API_KEY: https://www.eia.gov/opendata/register.php
+- GROQ_API_KEY: https://console.groq.com/keys (optional, limited free tier subject to changes)
+
+Never put secrets in frontend or commit them. Existing Capital.com gateway is separate, unverified. No paid feeds or new subscriptions assumed. Actual source status appears in data/intelligence.json and data/agent_report.json.
