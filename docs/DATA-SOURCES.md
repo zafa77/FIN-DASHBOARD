@@ -16,13 +16,13 @@ Independent implementation. Availability, observation time, collection time and 
 | NASA GIBS | Earth imagery basemap | Planned |
 | NASA Black Marble | Monthly night-light composites | Planned; Earthdata access/workflow to validate |
 | Esri | Imagery and geographic labels | Planned; attribution/licensing review |
-| AISstream | Live maritime stream | Planned; API key and continuous backend, redistribution terms |
-| OpenSky | Aggregate aircraft observations | Planned; OAuth/account/quota and terms |
+| AISstream | Live maritime stream | Blocked for new users: key creation disabled per AISstream docs; future continuous backend and terms |
+| OpenSky | Aggregate aircraft observations | Deferred: written licence required for operational REST API use; see https://opensky-network.org/about/terms-of-use |
 | EIA | Hourly US48 demand | Collector prepared; EIA_API_KEY required |
 | TSA | Daily checkpoint screenings | Collector added |
 | FINRA | Daily selected-tech reported short-sale volume | Collector added; not short interest |
 | SEC EDGAR | Form 4 open-market purchases/sales, aggregate | Planned; fair-access contact and XML validation |
-| USAspending | Federal contract actions | Planned; distinguish transactions from total award amounts |
+| USAspending | Federal contract actions | Collector added: top 100 positive obligations >= $10m in 45 days, not entire market |
 | Finnhub / Financial Modeling Prep | Corporate news, fundamentals, earnings | Planned; keys and free-plan entitlements |
 | BEA / Census / DOL / Eurostat / ONS / ISM / S&P Global / other official calendar sources | Release calendar and actuals | Existing economic calendar widget; independent ingestion planned |
 | BoE / BIS | International policy rates | Planned |
