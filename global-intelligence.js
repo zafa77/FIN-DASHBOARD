@@ -9,6 +9,8 @@ const defs=[
  {id:'risk',label:'VOLATILITY',source:'Cboe',color:'#f18d99',x:285,y:475},
  {id:'sectors',label:'SECTOR FLOW',source:'State Street NAV',color:'#72d9ba',x:715,y:475},
  {id:'weather',label:'WEATHER',source:'NOAA / NWS',color:'#91d9ff',x:500,y:65},
+ {id:'energy',label:'ENERGY',source:'EIA',color:'#e4d590',x:340,y:75},
+ {id:'maritime',label:'MARITIME',source:'IMF PortWatch',color:'#77d5cc',x:660,y:75},
  {id:'orbit',label:'ORBIT',source:'NASA FIRMS',color:'#ffad72',x:500,y:505}
 ];
 const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 1000 570');svg.setAttribute('aria-label','Rețea interactivă de colectoare; selectează un nod pentru informații');
@@ -78,7 +80,9 @@ async function get(path){try{const r=await fetch('./data/'+path+'?v='+Date.now()
 async function refresh(){if(busy)return;busy=true;for(const g of Object.values(liveNodes))g.classList.add('zgi-checking');try{
  const [alt,macro,cot,vix,sectors]=await Promise.all(['intelligence.json','macro_indicators.json','cot_tff.json','vix_30d.json','sector_performance.json'].map(get));
  const news=alt?.feeds?.news,a=alt?.feeds?.attention,top=a?.items?.[0],fed=macro?.fed,c=cot?.markets?.NQ?.observations?.at(-1),v=vix?.observations?.at(-1),s=sectors?.sectors?.XLK;
- const official=alt?.feeds?.official,weather=alt?.feeds?.weather,orbit=alt?.feeds?.orbit;
+ const official=alt?.feeds?.official,weather=alt?.feeds?.weather,orbit=alt?.feeds?.orbit,energy=alt?.feeds?.energy,maritime=alt?.feeds?.maritime;
+ update('energy',energy&&Number.isFinite(energy.value)?n(energy.value/1000,1)+' GWh':'—',energy?.asOf,'Cerere orară raportată US48; necesită cheia gratuită EIA.',12,alt?.errors?.energy);
+ update('maritime',maritime&&Number.isFinite(maritime.value)?n(maritime.value,0):'—',maritime?.asOf,maritime?'Escale în '+n(maritime.reportedPorts,0)+' porturi raportate; '+n(maritime.tankerCalls,0)+' escale petroliere. Nu AIS live.':'Trafic portuar agregat IMF; nu AIS live.',336,alt?.errors?.maritime);
  if(news&&Number.isFinite(news.value)&&!alt?.errors?.news&&age(news.asOf)<=3)update('news',n(news.value,3)+'%',news.asOf,'Ponderea știrilor GDELT; nu sentiment.',3,false);
  else update('news',official&&Number.isFinite(official.value)?n(official.value,0):'—',official?.asOf,'Comunicate Fed în 24h; ultimul: '+(official?.latestPublication||'—'),3,alt?.errors?.official);
  update('weather',weather&&Number.isFinite(weather.value)?n(weather.value,0):'—',weather?.asOf,'Alerte Severe / Extreme active în SUA; nu estimare de pierderi.',3,alt?.errors?.weather);
