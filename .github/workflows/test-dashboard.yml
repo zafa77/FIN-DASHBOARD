@@ -4,6 +4,9 @@ on:
     paths:
       - 'index.html'
       - 'cfd-feed.js'
+      - 'global-intelligence.js'
+      - 'global-intelligence.css'
+      - 'scripts/update_intelligence.py'
       - 'quant-panel.js'
       - 'cfd-gateway/**'
       - 'scripts/backtest_decision_engine.py'
@@ -27,4 +30,6 @@ jobs:
         run: |
           node tests/dashboard-smoke.cjs
           node tests/cfd-feed.cjs
+          node tests/global-intelligence.cjs
+          python -m py_compile scripts/update_intelligence.py
           python -m py_compile scripts/backtest_decision_engine.py
