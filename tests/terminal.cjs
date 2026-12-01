@@ -25,7 +25,7 @@ const delay=ms=>new Promise(r=>setTimeout(r,ms));
  assert.equal(d.querySelector('#zt-breadth strong').textContent,'49%');
  assert.equal(d.querySelector('#zt-yield').dataset.state,'warn');
  assert.equal(d.querySelector('#zt-context').textContent,'Context mixt');
- assert.ok(d.getElementById('zt-health').textContent.includes('Neconectat'));
+ assert.ok(d.getElementById('zt-health').textContent.includes('Status neconfirmat'));
  assert.equal(d.querySelectorAll('#zt-alt-intelligence .zt-alt-card').length,9);
  assert.equal(d.querySelectorAll('#zt-correlation-matrix td').length,4);
  assert.ok(d.querySelector('#zt-correlation-matrix').textContent.includes('-0.80'));
