@@ -10,6 +10,22 @@ const gateway="https://zafa-cfd-gateway.andreizamfirescu2502.workers.dev/snapsho
 const remoteMode=location.origin==="https://zafa77.github.io"&&location.pathname==="/FIN-DASHBOARD/private.html"&&document.querySelector('meta[name="zafa-private-mode"]')?.content==="cloudflare"&&window.top===window.self;
 const privateMode=localMode||remoteMode;
 let snapshot=null,busy=false,error="",health=null,lastHealth=0,accessToken="",generation=0,controller=null,lastAttempt=0;
+const rememberKey='zafa.private.cfd.access.v1',rememberDays=30;
+let rememberRequested=false,remembered=false,storageWarning='';
+const validToken=t=>typeof t==='string'&&t.length>0&&t.length<=512&&!/\s/.test(t);
+function forgetSaved(){try{localStorage.removeItem(rememberKey)}catch{}remembered=false}
+function readSaved(){
+ if(!remoteMode)return '';
+ try{const raw=localStorage.getItem(rememberKey);if(!raw)return '';const j=JSON.parse(raw);
+ if(!validToken(j.token)||!Number.isFinite(j.expires)||j.expires<=Date.now()||j.expires>Date.now()+rememberDays*86400000){forgetSaved();return ''}
+ remembered=true;return j.token
+ }catch{forgetSaved();return ''}
+}
+function saveConfirmed(){
+ if(!remoteMode||!rememberRequested||!accessToken)return;
+ try{localStorage.setItem(rememberKey,JSON.stringify({token:accessToken,expires:Date.now()+rememberDays*86400000}));remembered=true;rememberRequested=false;storageWarning=''}
+ catch{rememberRequested=false;storageWarning='Browserul nu permite salvarea tokenului; reconectarea va fi manuală.'}
+}
 function validate(x){
  if(x?.instrument!=="CAPITALCOM:NAS100"||!Array.isArray(x.bars)||x.bars.length>1000)throw Error("Invalid CFD source");
  const bars=x.bars;
@@ -59,7 +75,7 @@ async function refresh(force=false){
      throw Error(r.status===401?'Token de acces invalid':('Broker HTTP '+r.status+(detail?' · '+detail:'')));
     }
     const value=validate(await r.json());
-    if(rev===generation){snapshot=value;error=''}
+    if(rev===generation){snapshot=value;error='';saveConfirmed()}
    }finally{clearTimeout(timeout)}
   }else{
    const r=await fetch('./data/cfd_connection.json?v='+Date.now(),{cache:'no-store'});
@@ -67,7 +83,7 @@ async function refresh(force=false){
    const j=await r.json();if(j.version!==1||j.delivery!=='private_only'||typeof j.connected!=='boolean'||!Number.isFinite(Date.parse(j.checkedAt)))throw Error('Status nevalid');
    health=j;error='';lastHealth=Date.now();
   }
- }catch(e){if(rev===generation){if(privateMode){snapshot=null;error=e.name==='AbortError'?'Cerere expirată':e.message||'Conexiune indisponibilă';if(remoteMode&&e.message==='Token de acces invalid')accessToken=''}else{health=null;error='';lastHealth=Date.now()}}}finally{busy=false;controller=null;notify()}
+ }catch(e){if(rev===generation){if(privateMode){snapshot=null;error=e.name==='AbortError'?'Cerere expirată':e.message||'Conexiune indisponibilă';if(remoteMode&&e.message==='Token de acces invalid'){forgetSaved();accessToken='';rememberRequested=false;if($('cfd-remember'))$('cfd-remember').checked=false}}else{health=null;error='';lastHealth=Date.now()}}}finally{busy=false;controller=null;notify()}
 }
 function render(){
  const el=$('cfd-feed-status');if(!el)return;
@@ -75,18 +91,25 @@ function render(){
  if(privateMode){
   el.textContent=error?'CFD API: '+error:remoteMode&&!accessToken?'Introdu tokenul Cloudflare pentru a conecta datele private.':!snapshot?'Se conectează la Capital.com DEMO…':(age>=0&&age<=7?'CFD M5 recent':'CFD M5 vechi')+' · ultima bară '+Math.round(age)+' min · '+snapshot.marketStatus+' · mod privat';
   if($('cfd-connect'))$('cfd-connect').disabled=busy;
+  if($('cfd-remember-state'))$('cfd-remember-state').textContent=storageWarning||(remembered?'Reconectare automată activă pe acest browser (30 zile).':'Reconectare automată inactivă.');
   if($('cfd-disconnect'))$('cfd-disconnect').disabled=!accessToken&&!busy;
  }
  else{const fresh=health&&Date.now()-Date.parse(health.checkedAt)>=0&&Date.now()-Date.parse(health.checkedAt)<=2*3600000;
  el.textContent=fresh&&health.connected?'Capital.com verificat prin GitHub · deschide terminalul privat online pentru date CFD':health?'Ultima verificare GitHub: '+(health.connected?'conexiune reușită':'conexiune indisponibilă')+' · '+health.checkedAt:'CFD privat · se verifică statusul GitHub';}
 }
-function disconnect(){generation++;controller?.abort();accessToken='';snapshot=null;error='';if($('cfd-gateway-token'))$('cfd-gateway-token').value='';notify()}
+function disconnect(clearSaved=true){generation++;controller?.abort();accessToken='';snapshot=null;error='';rememberRequested=false;storageWarning='';if(clearSaved){forgetSaved();if($('cfd-remember'))$('cfd-remember').checked=false}if($('cfd-gateway-token'))$('cfd-gateway-token').value='';notify()}
 if(remoteMode){
- $('cfd-auth')?.addEventListener('submit',e=>{e.preventDefault();if(busy)return;const input=$('cfd-gateway-token'),t=input?.value.trim()||'';if(!t||/\s/.test(t)){error='Introdu doar ACCESS_TOKEN, fără prefixul Bearer';notify();return}generation++;accessToken=t;snapshot=null;error='';input.value='';refresh(true)});
- $('cfd-disconnect')?.addEventListener('click',disconnect);
- window.addEventListener('pagehide',disconnect);
+ $('cfd-auth')?.addEventListener('submit',e=>{e.preventDefault();if(busy)return;const input=$('cfd-gateway-token'),t=input?.value.trim()||'';if(!validToken(t)){error='Introdu doar ACCESS_TOKEN, fără prefixul Bearer';notify();return}generation++;forgetSaved();rememberRequested=!!$('cfd-remember')?.checked;storageWarning='';accessToken=t;snapshot=null;error='';input.value='';refresh(true)});
+ $('cfd-disconnect')?.addEventListener('click',()=>disconnect(true));
+ $('cfd-remember')?.addEventListener('change',()=>{if(!$('cfd-remember').checked){rememberRequested=false;forgetSaved();notify()}else if(accessToken&&snapshot){rememberRequested=true;saveConfirmed();notify()}});
+ accessToken=readSaved();if($('cfd-remember'))$('cfd-remember').checked=!!accessToken;
+ window.addEventListener('pagehide',()=>disconnect(false));
+ window.addEventListener('pageshow',e=>{if(e.persisted&&!accessToken){accessToken=readSaved();if($('cfd-remember'))$('cfd-remember').checked=!!accessToken;notify();refresh(true)}});
+ window.addEventListener('storage',e=>{if(e.key===rememberKey&&remembered){disconnect(false);accessToken=readSaved();if($('cfd-remember'))$('cfd-remember').checked=!!accessToken;notify();refresh(true)}});
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
+ window.addEventListener('online',()=>refresh(true));
  if($('cfd-private-setup'))$('cfd-private-setup').open=true;
 }
-window.ZafaCFD={get,refresh,session,momentum,validate,chartData:()=>privateMode&&snapshot?{bars:snapshot.bars.map(b=>b.slice()),marketStatus:snapshot.marketStatus}:null,status:()=>({configured:localMode||!!accessToken||!remoteMode&&!!health?.connected,connected:!!snapshot,busy,error,localMode,remoteMode,privateMode,health})};
+window.ZafaCFD={get,refresh,session,momentum,validate,chartData:()=>privateMode&&snapshot?{bars:snapshot.bars.map(b=>b.slice()),marketStatus:snapshot.marketStatus}:null,status:()=>({configured:localMode||!!accessToken||!remoteMode&&!!health?.connected,connected:!!snapshot,busy,error,localMode,remoteMode,privateMode,health,remembered})};
 render();refresh();setInterval(()=>{if(!document.hidden)refresh()},privateMode?15000:300000);
 })();
