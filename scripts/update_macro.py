@@ -80,7 +80,10 @@ def fetch_bls_cpi():
         if r["period"] not in [f"M{i:02}" for i in range(1,13)]:
             continue
         d=date(int(r["year"]),int(r["period"][1:]),1)
-        v=float(r["value"])
+        try:
+            v=float(r["value"])
+        except (ValueError,TypeError):
+            continue
         if d<=today and math.isfinite(v) and v>0: rows.append((d,v))
     return sorted(rows), "https://api.bls.gov/publicAPI/v2/timeseries/data/CUUR0000SA0"
 
