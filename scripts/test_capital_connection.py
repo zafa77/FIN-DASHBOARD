@@ -37,18 +37,19 @@ def check_bar(row,now):
             values.append((a+b)/2)
         o,h,l,c=values
         if not l<=min(o,c)<=max(o,c)<=h:return None
-        return t
+        return [int(t.timestamp()*1000),*values]
     except (ValueError,TypeError,KeyError,AttributeError):return None
-def main():
-    key=os.environ.get("CAP_API_KEY","").strip()
-    login=os.environ.get("CAP_IDENTIFIER","").strip()
-    password=os.environ.get("CAP_API_PASSWORD","")
+def collect_snapshot(credentials=None, progress=lambda x:None):
+    credentials=credentials if credentials is not None else os.environ
+    key=credentials.get("CAP_API_KEY","").strip()
+    login=credentials.get("CAP_IDENTIFIER","").strip()
+    password=credentials.get("CAP_API_PASSWORD","")
     if not all((key,login,password)):raise ProbeError("Missing one or more required GitHub secrets")
-    print("PASS: three secrets configured (values hidden)",flush=True)
+    progress("PASS: three secrets configured (values hidden)")
     _,h=request("/session",{"X-CAP-API-KEY":key},{"identifier":login,"password":password,"encryptedPassword":False},"POST","DEMO authentication")
     auth={"CST":h.get("CST"),"X-SECURITY-TOKEN":h.get("X-SECURITY-TOKEN")}
     if not all(auth.values()):raise ProbeError("Authentication: session headers missing")
-    print("PASS: DEMO session authenticated",flush=True)
+    progress("PASS: DEMO session authenticated")
     try:
         matches=[]
         for term in ("US100","Nasdaq","US Tech 100"):
@@ -69,16 +70,19 @@ def main():
         market,_=request("/markets/"+quote(epic,safe=""),auth,stage="market details")
         inst=market.get("instrument",{})
         if inst.get("type")!="INDICES" or inst.get("expiry") not in ("-",None,""):raise ProbeError("Unexpected market type")
-        print("PASS: Nasdaq cash index identified",flush=True)
+        progress("PASS: Nasdaq cash index identified")
         data,_=request("/prices/"+quote(epic,safe="")+"?resolution=MINUTE_5&max=600",auth,stage="M5 history")
         now=datetime.now(timezone.utc)
-        valid={t for row in data.get("prices",[]) if (t:=check_bar(row,now)) is not None}
+        valid={b[0]:b for row in data.get("prices",[]) if (b:=check_bar(row,now)) is not None}
         if len(valid)<2:raise ProbeError("History: insufficient valid closed M5 observations")
-        print("PASS: numeric closed M5 OHLC received and validated (not published)",flush=True)
-        print("PASS: direct GitHub to Capital.com DEMO connectivity",flush=True)
+        progress("PASS: numeric closed M5 OHLC received and validated (not published)")
+        return {"instrument":"CAPITALCOM:NAS100","source":"Capital.com demo API","bars":[valid[k] for k in sorted(valid)],"receivedAt":now.isoformat(),"marketStatus":str(market.get("snapshot",{}).get("marketStatus","UNKNOWN"))}
     finally:
         try:request("/session",auth,method="DELETE",stage="logout")
-        except ProbeError:print("Session close not confirmed; session expires automatically",flush=True)
+        except ProbeError:progress("Session close not confirmed; session expires automatically")
+def main():
+    collect_snapshot(progress=lambda x:print(x,flush=True))
+    print("PASS: direct GitHub to Capital.com DEMO connectivity",flush=True)
 if __name__=="__main__":
     try:main()
     except ProbeError as e:print("FAIL:",str(e),flush=True);sys.exit(1)
