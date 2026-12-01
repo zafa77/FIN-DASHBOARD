@@ -24,6 +24,7 @@ jobs:
       - run: python scripts/update_intelligence.py
         env:
           FIRMS_MAP_KEY: ${{ secrets.FIRMS_MAP_KEY }}
+          EIA_API_KEY: ${{ secrets.EIA_API_KEY }}
       - name: Publish independent feed status
         run: |
           git add data/intelligence.json
