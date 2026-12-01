@@ -1,5 +1,7 @@
 """Independent public-data collectors for ZAFA. No credentials; no LLM or price predictions."""
-import json, statistics, math
+import json, statistics, math, os, csv, io
+import xml.etree.ElementTree as ET
+from email.utils import parsedate_to_datetime
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
@@ -43,17 +45,63 @@ def news():
     if len(rows)<8:raise ValueError("GDELT timeline incomplete")
     if (datetime.now(timezone.utc)-rows[-1][0]).total_seconds()>10800:raise ValueError("GDELT latest observation too old")
     return {"source":"GDELT DOC 2.0, share of monitored news coverage","asOf":rows[-1][0].isoformat(),"value":rows[-1][1],"history":[[d.isoformat(),v] for d,v in rows[-96:]],"expectedHours":3}
+def raw(url,limit=8000000):
+    with urlopen(Request(url,headers={"User-Agent":UA,"Accept":"*/*"}),timeout=35) as r:
+        content=r.read(limit+1)
+    if len(content)>limit:raise ValueError("response too large")
+    return content
+def weather():
+    j=read("https://api.weather.gov/alerts/active?severity=Severe,Extreme")
+    rows=j.get("features")
+    if not isinstance(rows,list):raise ValueError("Invalid NWS response")
+    now=datetime.now(timezone.utc);counts={};seen=set()
+    for f in rows:
+        p=f.get("properties",{})
+        try:
+            if p.get("status")!="Actual" or datetime.fromisoformat(p["expires"].replace("Z","+00:00"))<=now or datetime.fromisoformat(p["sent"].replace("Z","+00:00"))>now:continue
+            if p.get("severity") not in ("Severe","Extreme") or not f.get("id") or f["id"] in seen:continue
+            seen.add(f["id"]);e=p.get("event","Unknown");counts[e]=counts.get(e,0)+1
+        except (ValueError,TypeError,KeyError):continue
+    return {"source":"NOAA/NWS active severe/extreme alerts, US","asOf":iso(),"value":len(seen),"items":[{"name":k,"count":v} for k,v in sorted(counts.items(),key=lambda x:-x[1])[:8]],"expectedHours":3}
+def official_news():
+    root=ET.fromstring(raw("https://www.federalreserve.gov/feeds/press_all.xml",2000000));now=datetime.now(timezone.utc);items=[]
+    for item in root.findall(".//item"):
+        try:
+            t=parsedate_to_datetime(item.findtext("pubDate")).astimezone(timezone.utc)
+            link=item.findtext("link","")
+            if t<=now and link.startswith("https://www.federalreserve.gov/"):
+                items.append({"title":item.findtext("title","")[:250],"url":link,"date":t.isoformat()})
+        except (ValueError,TypeError,AttributeError):continue
+    if not items:raise ValueError("Fed RSS no valid items")
+    items.sort(key=lambda i:i["date"],reverse=True)
+    return {"source":"Federal Reserve official press RSS","asOf":iso(),"latestPublication":items[0]["date"],"value":sum(datetime.fromisoformat(x["date"])>=now-timedelta(hours=24) for x in items),"items":items[:8],"expectedHours":3}
+def orbit():
+    key=os.environ.get("FIRMS_MAP_KEY","")
+    if not key:raise ValueError("FIRMS_MAP_KEY not configured")
+    try:
+        payload=raw("https://firms.modaps.eosdis.nasa.gov/api/area/csv/"+quote(key,safe="")+"/VIIRS_NOAA20_NRT/world/1",18000000)
+    except Exception:raise ValueError("FIRMS request failed") from None
+    now=datetime.now(timezone.utc);points=[]
+    for r in csv.DictReader(io.StringIO(payload.decode("utf-8-sig"))):
+        try:
+            t=datetime.strptime(r["acq_date"]+r["acq_time"].zfill(4),"%Y-%m-%d%H%M").replace(tzinfo=timezone.utc)
+            x,y,p=float(r["longitude"]),float(r["latitude"]),float(r["frp"])
+            if -180<=x<=180 and -90<=y<=90 and math.isfinite(p) and p>=0 and 0<=(now-t).total_seconds()<=86400 and r.get("confidence") in ("n","h"):points.append((x,y,p,t))
+        except (KeyError,ValueError,TypeError):continue
+    if not points:raise ValueError("No valid recent FIRMS detections")
+    top=sorted(points,key=lambda x:-x[2])[:500]
+    return {"source":"NASA FIRMS VIIRS NOAA-20 NRT, nominal/high confidence, 24h","asOf":max(x[3] for x in points).isoformat(),"value":len(points),"frpMW":round(sum(x[2] for x in points),1),"points":[[round(x,3),round(y,3),round(p,1),t.isoformat()] for x,y,p,t in top],"expectedHours":8}
 def main():
     old=json.loads(OUT.read_text()) if OUT.exists() else {}
     feeds=dict(old.get("feeds",{}));errors={}
-    with ThreadPoolExecutor(max_workers=2) as pool:
-        futures={k:pool.submit(fn) for k,fn in {"attention":attention,"news":news}.items()}
+    with ThreadPoolExecutor(max_workers=5) as pool:
+        futures={k:pool.submit(fn) for k,fn in {"attention":attention,"news":news,"weather":weather,"official":official_news,"orbit":orbit}.items()}
         for k,f in futures.items():
             try:
                 v=f.result()
                 if v["asOf"]<feeds.get(k,{}).get("asOf",""):raise ValueError("Source older than stored observation")
                 feeds[k]=v;print(k,v["asOf"])
-            except Exception as e:errors[k]=str(e)[:200];print(k,"unavailable",e)
+            except Exception as e:errors[k]=str(e)[:200] if k!="orbit" else ("FIRMS_MAP_KEY not configured" if not os.environ.get("FIRMS_MAP_KEY") else "FIRMS unavailable");print(k,"unavailable",errors[k])
     payload={"version":1,"checkedAt":iso(),"feeds":feeds,"errors":errors}
     OUT.parent.mkdir(exist_ok=True)
     OUT.write_text(json.dumps(payload,ensure_ascii=False,indent=2)+"\n")
