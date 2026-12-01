@@ -80,7 +80,7 @@
       "method": "Pearson of changes over common observation dates"
     }
   ],
-  "generatedAt": "2026-12-01T17:35:55.974042+00:00",
+  "generatedAt": "2026-12-01T17:36:45.326778+00:00",
   "agents": [
     {
       "id": "macro",
@@ -288,7 +288,7 @@
           "id": "weather",
           "label": "Active severe/extreme US alerts",
           "value": 43,
-          "asOf": "2026-12-01T17:31:48+00:00",
+          "asOf": "2026-12-01T17:35:16+00:00",
           "source": "NOAA/NWS active severe/extreme alerts, US",
           "unit": "alerts",
           "usable": true
@@ -323,7 +323,7 @@
           "id": "official",
           "label": "Fed press releases 24h",
           "value": 0,
-          "asOf": "2026-12-01T17:31:47+00:00",
+          "asOf": "2026-12-01T17:35:16+00:00",
           "source": "Federal Reserve official press RSS",
           "unit": "releases",
           "usable": true
@@ -353,9 +353,28 @@
     {
       "id": "maritime",
       "name": "Maritime Agent",
-      "facts": [],
-      "notes": [],
-      "status": "unavailable",
+      "facts": [
+        {
+          "id": "maritime",
+          "label": "Reported daily port calls",
+          "value": 4825,
+          "asOf": "2026-11-27",
+          "source": "IMF PortWatch daily reported-port aggregate",
+          "unit": "calls",
+          "usable": true
+        }
+      ],
+      "notes": [
+        {
+          "id": "context",
+          "ids": [
+            "maritime"
+          ],
+          "text": "Traficul portuar agregat este publicat cu întârziere; nu măsoară direct producția industrială sau fluxul de capital.",
+          "direction": "neutral"
+        }
+      ],
+      "status": "ready",
       "mode": "rules"
     }
   ],
@@ -368,7 +387,7 @@
     "negative": [
       "Market Agent: Tehnologia este sub presiune lunar."
     ],
-    "ready": 6,
+    "ready": 7,
     "total": 11,
     "execution": "Fără confirmare CFD live. Nu este semnal de intrare și nu reprezintă probabilitate predictivă."
   },
