@@ -64,7 +64,7 @@ function render(){
   $('zq-state').textContent+=' · sursă '+Math.round(sourceAge)+' min'+(age-sourceAge>10?' · serie întreruptă / checkpoint blocat':'');
  }
  const feed=window.ZafaCFD?.status?.();
- if(!feed?.localMode){$('zq-state').textContent=feed?.health?.connected?'Capital.com verificat prin GitHub · calcule CFD în terminalul privat':'CFD numeric disponibil numai în terminalul privat';}
+ if(!feed?.localMode){$('zq-state').textContent=feed?.health?.connected&&Date.now()-Date.parse(feed.health.checkedAt)>=0&&Date.now()-Date.parse(feed.health.checkedAt)<=7200000?'Capital.com verificat prin GitHub · calcule CFD în terminalul privat':'CFD numeric disponibil numai în terminalul privat';}
  else if(feed.error){$('zq-state').textContent='CFD API indisponibil · '+feed.error;}
  else if(!feed.connected){$('zq-state').textContent='Se verifică conexiunea privată CFD…';}
  const connect=$('zq-connect');
