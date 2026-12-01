@@ -6,6 +6,7 @@ on:
       - '.github/workflows/update-macro.yml'
   workflow_dispatch:
   schedule:
+    - cron: '45 13 * * 1-5'
     - cron: '45 15 * * 1-5'
     - cron: '35 19 * * 1-5'
 permissions:
