@@ -10,7 +10,9 @@ let last=Math.floor(Date.now()/300000)*300000-300000;
 let bars=Array.from({length:7},(_,i)=>[last-(6-i)*300000,20000+i,20005+i,19998+i,20003+i]);
 w.ZafaCFD={status:()=>({privateMode:true,connected:true,configured:true}),chartData:()=>({bars,marketStatus:'TRADEABLE'}),get:()=>({quant:{marketStatus:'TRADEABLE',providerAsOf:new Date(last+300000).toISOString(),sessions:{rth:{dataAsOf:new Date(last+300000).toISOString(),path:[[0,0,0],[5,.1,.4]]}}},momentum:{regime:'transition',efficiency:.42}})};
 w.eval(fs.readFileSync('terminal.js','utf8'));w.eval(fs.readFileSync('neural-pulse.js','utf8'));
-const emit=()=>w.dispatchEvent(new w.CustomEvent('zafa-terminal-data',{detail:data}));emit();
+;(async()=>{
+ for(let i=0;i<50&&!d.querySelector('#zt-health .zt-health-row');i++)await new Promise(r=>setTimeout(r,5));
+ const emit=()=>w.dispatchEvent(new w.CustomEvent('zafa-terminal-data',{detail:data}));emit();
 const q=s=>d.querySelector(s),all=s=>d.querySelectorAll(s),click=s=>q(s).dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
 assert.equal(all('#np-market-core .np-node').length,6);
 assert.equal(q('.np-live').textContent,'CFD / M5 RECENT');
@@ -32,4 +34,5 @@ assert.equal(q('#vix-official-history').open,true);
 bars=bars.map(b=>[b[0]-600000,...b.slice(1)]);w.dispatchEvent(new w.Event('zafa-cfd-update'));assert.equal(q('.np-live').dataset.state,'missing');assert.ok(q('#np-quant').textContent.includes('—'));
 data.report.generatedAt='2000-01-01';emit();assert.equal(q('#np-market-core [data-id="ai"]').dataset.state,'missing');assert.ok(q('#np-agents').textContent.includes('EXPIRAT'));
 data.sectors=null;data.report=null;data.cot=null;data.alt=null;data.macro=null;data.vix=null;data.breadth=null;data.weights=null;emit();assert.ok(q('#np-sectors').textContent.includes('indisponibile'));assert.ok(q('#np-agents').textContent.includes('indisponibil'));assert.ok(q('#np-flow').textContent.includes('indisponibil'));
-console.log('Neural Pulse: real fixture bindings, 7-node navigation, sector lenses, correlations, positioning, agents, stale and missing data passed');w.close();
+console.log('Neural Pulse: real fixture bindings, 7-node navigation, sector lenses, correlations, positioning, agents, stale and missing data passed');await new Promise(r=>setTimeout(r,20));w.close();
+})().catch(e=>{console.error(e);w.close();process.exitCode=1});
