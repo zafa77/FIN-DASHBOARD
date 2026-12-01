@@ -222,7 +222,7 @@ async function scenario(withKey) {
   assert.ok(doc.getElementById('breadth-coverage').textContent.includes('nu live'),'Nasdaq breadth not mislabeled as live');
   await until(()=>doc.getElementById('us02y-official').textContent!=='—','Official US02Y value');
   assert.equal(doc.getElementById('us02y-official').textContent,macroFixture.us02y.yieldPct.toLocaleString('ro-RO',{minimumFractionDigits:2,maximumFractionDigits:2})+'%','FRED US02Y official value');
-  assert.equal(doc.getElementById('us02y-5d').textContent,macroFixture.us02y.fiveDayBp.toLocaleString('ro-RO',{minimumFractionDigits:1,maximumFractionDigits:1})+' bp','5-day bp variation');
+  assert.equal(doc.getElementById('us02y-5d').textContent,(macroFixture.us02y.fiveDayBp>0?'+':'')+macroFixture.us02y.fiveDayBp.toLocaleString('ro-RO',{minimumFractionDigits:1,maximumFractionDigits:1})+' bp','5-day bp variation');
   assert.equal(doc.querySelectorAll('#bias-inputs script[src*="embed-widget-single-quote"]').length,0,
     'Restricted US02Y iframe removed');
   await until(()=>doc.querySelectorAll('#us02y-chart path').length===1,'Native FRED US02Y line chart');
