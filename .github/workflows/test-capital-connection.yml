@@ -1,0 +1,27 @@
+name: ZAFA - Capital.com connection check
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - scripts/test_capital_connection.py
+      - .github/workflows/test-capital-connection.yml
+permissions:
+  contents: read
+concurrency:
+  group: zafa-capital-probe
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate demo session and closed Nasdaq M5 candles
+        run: python scripts/test_capital_connection.py
+        env:
+          CAP_API_KEY: ${{ secrets.CAP_API_KEY }}
+          CAP_IDENTIFIER: ${{ secrets.CAP_IDENTIFIER }}
+          CAP_API_PASSWORD: ${{ secrets.CAP_API_PASSWORD }}
