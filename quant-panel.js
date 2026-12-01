@@ -44,6 +44,10 @@ function paint(id,ref,s,kind,which){
 function render(){
  const n=nyClock(),which=mode==='auto'?(n.m>=570&&n.m<1260?'rth':'extended'):mode,ref=C[which],s=session(payload,n.date,which),age=s?(Date.now()-s.end)/60000:Infinity,stale=!!error||age>50||age<0;
  $('zq-state').textContent=error?'Feed Quant indisponibil · '+error:!s?'Așteptăm checkpoint NQ pentru '+n.date:(stale?'Date vechi / sesiune încheiată':'NQ cercetare · feed întârziat')+' · '+Math.max(0,Math.round(age))+' min de la checkpoint';
+ const sourceAge=payload?.providerAsOf?(Date.now()-Date.parse(payload.providerAsOf))/60000:NaN;
+ if(Number.isFinite(sourceAge)&&sourceAge>=0&&s){
+  $('zq-state').textContent+=' · sursă '+Math.round(sourceAge)+' min'+(age-sourceAge>10?' · serie întreruptă / checkpoint blocat':'');
+ }
  $('zq-state').classList.remove('zq-live');
  $('zq-basis').textContent=(which==='rth'?'09:30–16:00 NY':'21:00–16:00 NY')+' · referință istorică US100.cash · '+C.counts[which]+' sesiuni · 2022–2024 · comparație exploratorie NQ/CFD';
  $('zq-ret-value').textContent=s?signed(s.last[1]):'—';$('zq-range-value').textContent=s?pct(s.last[2]):'—';
