@@ -16,7 +16,7 @@ def number(x):
         return v if math.isfinite(v) else None
     except (ValueError,TypeError):return None
 def get(url,headers=None):
-    req=Request(url,headers={"User-Agent":os.environ.get("SEC_USER_AGENT","ZAFA-Research/1.0 (https://github.com/zafa77/FIN-DASHBOARD/issues)") if "sec.gov/" in url else "ZAFA-Research/1.0 (https://github.com/zafa77/FIN-DASHBOARD/issues)","Accept":"application/json",**(headers or {})})
+    req=Request(url,headers={"User-Agent":(os.environ.get("SEC_USER_AGENT") or "ZAFA-Research/1.0 (https://github.com/zafa77/FIN-DASHBOARD/issues)") if "sec.gov/" in url else "ZAFA-Research/1.0 (https://github.com/zafa77/FIN-DASHBOARD/issues)","Accept":"application/json",**(headers or {})})
     with urlopen(req,timeout=22) as r:
         raw=r.read(8_000_001)
     if len(raw)>8_000_000:raise ValueError("Response too large")
