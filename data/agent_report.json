@@ -42,7 +42,7 @@
       "method": "Pearson of changes over common observation dates"
     }
   ],
-  "generatedAt": "2026-12-02T11:18:46.976730+00:00",
+  "generatedAt": "2026-12-02T15:09:14.714271+00:00",
   "agents": [
     {
       "id": "macro",
@@ -249,8 +249,8 @@
         {
           "id": "weather",
           "label": "Active severe/extreme US alerts",
-          "value": 33,
-          "asOf": "2026-12-02T11:17:47+00:00",
+          "value": 27,
+          "asOf": "2026-12-02T15:08:24+00:00",
           "source": "NOAA/NWS active severe/extreme alerts, US",
           "unit": "alerts",
           "usable": true
@@ -276,8 +276,8 @@
         {
           "id": "orbit",
           "label": "VIIRS detections 24h",
-          "value": 15296,
-          "asOf": "2026-12-02T10:04:00+00:00",
+          "value": 21050,
+          "asOf": "2026-12-02T11:51:00+00:00",
           "source": "NASA FIRMS VIIRS NOAA-20 NRT, nominal/high confidence, 24h",
           "unit": "detections",
           "usable": true
@@ -304,7 +304,7 @@
           "id": "official",
           "label": "Fed press releases 24h",
           "value": 1,
-          "asOf": "2026-12-02T11:17:46+00:00",
+          "asOf": "2026-12-02T15:08:24+00:00",
           "source": "Federal Reserve official press RSS",
           "unit": "releases",
           "usable": true
@@ -330,8 +330,8 @@
         {
           "id": "energy",
           "label": "US48 hourly reported demand",
-          "value": 430759.0,
-          "asOf": "2026-12-02T09:00:00+00:00",
+          "value": 492950.0,
+          "asOf": "2026-12-02T14:00:00+00:00",
           "source": "EIA-930 US48 hourly reported demand",
           "unit": "MWh",
           "usable": true
@@ -419,8 +419,8 @@
         {
           "id": "passengers",
           "label": "US airport checkpoint screenings",
-          "value": 2726902,
-          "asOf": "2026-11-30",
+          "value": 2209122,
+          "asOf": "2026-12-01",
           "source": "TSA daily US checkpoint screenings",
           "unit": "people",
           "usable": true
@@ -464,8 +464,7 @@
         }
       ],
       "status": "ready",
-      "mode": "rules_fallback",
-      "aiError": "ValueError"
+      "mode": "llm_selected"
     }
   ],
   "supervisor": {
