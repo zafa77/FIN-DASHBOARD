@@ -384,7 +384,8 @@ def main():
             rows[key],url=fetch_series(SERIES[key],today-timedelta(days=235))
             links.append(url)
         return make_dxy_indicative(rows),links
-    tasks={"cpi":cpi_update,"fed":fed_update,"us02y":yield_update,"dxy":dxy_update}
+    tasks={"cpi":cpi_update,"fed":fed_update,"dxy":dxy_update}
+    payload.pop("us02y",None)
     success=0
     with ThreadPoolExecutor(max_workers=4) as executor:
         futures={key:executor.submit(fn) for key,fn in tasks.items()}
