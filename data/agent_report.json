@@ -42,7 +42,7 @@
       "method": "Pearson of changes over common observation dates"
     }
   ],
-  "generatedAt": "2026-12-02T15:18:49.683277+00:00",
+  "generatedAt": "2026-12-02T18:13:57.650257+00:00",
   "agents": [
     {
       "id": "macro",
@@ -61,7 +61,7 @@
           "id": "fed",
           "label": "Fed target upper",
           "value": 4.0,
-          "asOf": "2026-11-30",
+          "asOf": "2026-12-01",
           "source": "NY Fed/FRED",
           "unit": "%",
           "usable": true
@@ -69,8 +69,8 @@
         {
           "id": "dxy",
           "label": "DXY indicative 5D",
-          "value": 0.41,
-          "asOf": "2026-12-01",
+          "value": 0.76,
+          "asOf": "2026-12-02",
           "source": "ECB/FRED",
           "unit": "pts",
           "usable": true
@@ -133,8 +133,8 @@
         {
           "id": "breadth",
           "label": "NDX advances",
-          "value": 72.2772,
-          "asOf": "2026-12-01",
+          "value": 52.4752,
+          "asOf": "2026-12-02",
           "source": "Yahoo/Nasdaq breadth",
           "unit": "%",
           "usable": true
@@ -155,8 +155,8 @@
           "ids": [
             "breadth"
           ],
-          "text": "Participare largă la ultima închidere.",
-          "direction": "positive"
+          "text": "Participare echilibrată la ultima închidere.",
+          "direction": "neutral"
         },
         {
           "id": "leadership",
@@ -250,7 +250,7 @@
           "id": "weather",
           "label": "Active severe/extreme US alerts",
           "value": 27,
-          "asOf": "2026-12-02T15:08:24+00:00",
+          "asOf": "2026-12-02T18:09:53+00:00",
           "source": "NOAA/NWS active severe/extreme alerts, US",
           "unit": "alerts",
           "usable": true
@@ -276,8 +276,8 @@
         {
           "id": "orbit",
           "label": "VIIRS detections 24h",
-          "value": 21050,
-          "asOf": "2026-12-02T11:51:00+00:00",
+          "value": 31823,
+          "asOf": "2026-12-02T18:06:00+00:00",
           "source": "NASA FIRMS VIIRS NOAA-20 NRT, nominal/high confidence, 24h",
           "unit": "detections",
           "usable": true
@@ -304,7 +304,7 @@
           "id": "official",
           "label": "Fed press releases 24h",
           "value": 1,
-          "asOf": "2026-12-02T15:08:24+00:00",
+          "asOf": "2026-12-02T18:09:53+00:00",
           "source": "Federal Reserve official press RSS",
           "unit": "releases",
           "usable": true
@@ -330,8 +330,8 @@
         {
           "id": "energy",
           "label": "US48 hourly reported demand",
-          "value": 492950.0,
-          "asOf": "2026-12-02T14:00:00+00:00",
+          "value": 494230.0,
+          "asOf": "2026-12-02T16:00:00+00:00",
           "source": "EIA-930 US48 hourly reported demand",
           "unit": "MWh",
           "usable": true
@@ -471,7 +471,6 @@
     "summary": "Context mixt; există factori favorabili și nefavorabili.",
     "positive": [
       "Institutional Agent: Poziționarea netă a fondurilor cu levier s-a îmbunătățit.",
-      "Market Agent: Participare largă la ultima închidere.",
       "Risk Agent: Volatilitatea implicită a scăzut, dar nu garantează creșterea Nasdaq."
     ],
     "negative": [
