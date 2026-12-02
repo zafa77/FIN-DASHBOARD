@@ -3,7 +3,7 @@
 <head>
 <meta name="zafa-private-mode" content="cloudflare">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-XkpzCfRo7ekmrCvXU5JY4kJqvuzAFYi7DwPQ11dmVck=' 'sha256-VhfSuGhgt+ViIPfvV56O6n1ugSW6qmIHn+P7HgSZHC4=' 'sha256-44JisN5+TQ2SnaRtYszCHGdIbCwSxauQYxDAnJSfToQ=' 'sha256-nuqIpW1/3ChPgQ5Ns99g6E7GF/Wqw51ophq15SXIhI4=' 'sha256-hCiELIaCxkr22cnly/ffpxN9TBVEmMf0+iVaxoubt7U='; style-src 'self' 'unsafe-inline'; connect-src 'self' https://zafa-cfd-gateway.andreizamfirescu2502.workers.dev https://cdn.jsdelivr.net https://earthquake.usgs.gov https://api.twelvedata.com; img-src 'self' data: https://gibs.earthdata.nasa.gov; font-src 'self' data:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-XkpzCfRo7ekmrCvXU5JY4kJqvuzAFYi7DwPQ11dmVck=' 'sha256-VhfSuGhgt+ViIPfvV56O6n1ugSW6qmIHn+P7HgSZHC4=' 'sha256-44JisN5+TQ2SnaRtYszCHGdIbCwSxauQYxDAnJSfToQ=' 'sha256-1Rg8JUONV1m9xhWxkjZSHEvghQyLoj7cd0n89y1J9To=' 'sha256-hCiELIaCxkr22cnly/ffpxN9TBVEmMf0+iVaxoubt7U='; style-src 'self' 'unsafe-inline'; connect-src 'self' https://zafa-cfd-gateway.andreizamfirescu2502.workers.dev https://cdn.jsdelivr.net https://earthquake.usgs.gov https://api.twelvedata.com; img-src 'self' data: https://gibs.earthdata.nasa.gov; font-src 'self' data:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0a0e19">
 <title>ZAFA MARKET REBORN · Privat</title>
@@ -1684,6 +1684,9 @@ setInterval(()=>{if(lastFetched&&Date.now()-lastFetched.getTime()>60*60*1000){do
      "Sursa poate limita accesul automat; ultimul raport valid se publică la închiderea SUA.";
   }
  }
+
+ loadBreadth();
+ setInterval(()=>{if(!document.hidden)loadBreadth();},5*60*1000);
 
 })();
 
