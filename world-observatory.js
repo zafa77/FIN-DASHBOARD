@@ -128,7 +128,13 @@ let mode='satellite',layers={ships:true,aircraft:true,thermal:false,seismic:fals
 const yesterday=new Date(Date.now()-86400000).toISOString().slice(0,10),dateInput=E('input');dateInput.type='date';dateInput.value=yesterday;dateInput.max=new Date().toISOString().slice(0,10);dateInput.min='2000-02-25';dateInput.setAttribute('aria-label','Data imaginii MODIS');dateInput.disabled=true;
 const signalGrid=E('div','wo-signal-grid');map.insertBefore(signalGrid,mapLayout);const sectorIntel=E('div','wo-sector-intel');mapLayout.after(sectorIntel);const mapMeta=E('p','wo-meta'),credit=E('p','wo-meta');credit.append(link('EOxCloudless · Copernicus Sentinel','https://cloudless.eox.at/'),document.createTextNode(' · NASA GIBS/ESDIS · '),link('Fintraffic · CC BY 4.0','https://www.digitraffic.fi/en/terms-of-service/'),document.createTextNode(' · '),link('adsb.lol · ODbL 1.0','https://www.adsb.lol/docs/open-data/api'),document.createTextNode(' · USGS · NASA FIRMS. Nu navigație / tracking operațional.'));map.append(mapMeta,credit);
 const L=window.L;
+let esriKey='';
+const esriPrivate=!!document.querySelector('meta[name="zafa-private-mode"]');
+const esriEndpoint='https://ibasemaps-api.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
+const esriSetup=E('details','wo-esri-setup'),esriStatus=E('p','wo-meta','Esri neconectat. Sentinel-2 rămâne disponibil.');
+esriStatus.setAttribute('role','status');
 const SOURCES={
+ esri:{url:()=>esriEndpoint+'?token='+encodeURIComponent(esriKey),max:19,credit:'Powered by Esri · Esri, Maxar, Earthstar Geographics, and the GIS User Community',label:'Esri World Imagery · imagini satelitare/aeriene, data și rezoluția variază; nu live'},
  night:{wms:true,layer:'VIIRS_Night_Lights',time:'2016-01-01',max:8,credit:'NASA GIBS / ESDIS · VIIRS Black Marble 2016',label:'Black Marble · lumini nocturne · compozit 2016, nu consum instantaneu'},
  nightDaily:{wms:true,layer:'VIIRS_NOAA20_GapFilled_BRDF_Corrected_DayNightBand_Radiance',max:8,credit:'NASA GIBS / ESDIS · VIIRS NOAA-20 Black Marble',label:'VIIRS · radianță nocturnă datată, nu consum electric'},
  satellite:{url:'https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2025_3857/default/g/{z}/{y}/{x}.jpg',max:14,credit:'EOxCloudless <a href="https://cloudless.eox.at/">EOX</a> · Contains modified Copernicus Sentinel data 2025 · CC BY-NC-SA 4.0',label:'Sentinel-2 · mozaic 2025, ~10 m/pixel · cercetare necomercială'},
@@ -137,16 +143,26 @@ const SOURCES={
 };
 function inspect(title,desc){mapDetail.replaceChildren(E('div','np-kicker','OBSERVED POSITION'),E('h3','',title),E('p','wo-meta',desc))}
 function meta(){mapMeta.textContent=(showArchive?'INCLUSIV ISTORIC · simbolurile estompate nu sunt poziții actuale. ':'')+baseStatus+(earth?' · Zoom '+earth.getZoom().toFixed(1):'')+' · AIS/ADS-B: observații regionale periodice, nu poziții extrapolate.'}
-function setMode(m){mode=m;dateInput.disabled=!['daily','nightDaily'].includes(m);tools.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));if(!earth)return;
+function setMode(m){if(m==='esri'&&(!esriPrivate||!esriKey)){esriSetup.open=true;esriStatus.textContent='Introdu cheia API Esri în terminalul privat.';return}mode=m;dateInput.disabled=!['daily','nightDaily'].includes(m);tools.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));if(!earth)return;
  const s=SOURCES[m],gen=++sourceGeneration;let successes=0,errors=0;
  if(basemap)earth.removeLayer(basemap);
- const url=typeof s.url==='function'?s.url():s.url;const opts={attribution:s.credit,maxNativeZoom:s.max,maxZoom:18,minZoom:2,keepBuffer:3,updateWhenIdle:false,updateWhenZooming:true,updateInterval:120,referrerPolicy:'no-referrer'};const current=s.wms?L.tileLayer.wms('https://gibs.earthdata.nasa.gov/wms/epsg3857/best/wms.cgi',{...opts,layers:s.layer,format:'image/png',transparent:false,version:'1.1.1',time:s.time||dateInput.value}):L.tileLayer(url,opts);
+ const url=typeof s.url==='function'?s.url():s.url;const opts={attribution:s.credit,maxNativeZoom:s.max,maxZoom:Math.max(18,s.max),minZoom:2,keepBuffer:m==='esri'?2:3,updateWhenIdle:false,updateWhenZooming:m!=='esri',updateInterval:120,referrerPolicy:m==='esri'?'origin':'no-referrer'};const current=s.wms?L.tileLayer.wms('https://gibs.earthdata.nasa.gov/wms/epsg3857/best/wms.cgi',{...opts,layers:s.layer,format:'image/png',transparent:false,version:'1.1.1',time:s.time||dateInput.value}):L.tileLayer(url,opts);
  basemap=current;baseStatus=s.label+(['daily','nightDaily'].includes(m)?' · '+dateInput.value:'')+' · se încarcă';meta();
  current.on('loading',()=>{if(gen!==sourceGeneration)return;successes=errors=0;baseStatus=s.label+(['daily','nightDaily'].includes(m)?' · '+dateInput.value:'')+' · se încarcă';meta()});
  current.on('tileload',()=>{if(gen===sourceGeneration)successes++});
  current.on('tileerror',()=>{if(gen===sourceGeneration)errors++});
- current.on('load',()=>{if(gen!==sourceGeneration)return;baseStatus=s.label+(['daily','nightDaily'].includes(m)?' · '+dateInput.value:'')+(errors?(successes?' · tile-uri parțial indisponibile':' · sursă indisponibilă; alege alt strat'):' · imagini încărcate');meta()});
- current.addTo(earth);current.bringToBack();if(earth.getZoom()>s.max)earth.setZoom(s.max);earth.setMaxZoom(s.max);
+ current.on('load',()=>{if(gen!==sourceGeneration)return;if(m==='esri')esriStatus.textContent=errors?(successes?'Esri: unele imagini indisponibile.':'Esri: nicio imagine încărcată. Verifică cheia, referrer-ul, permisiunile și cota în ArcGIS.'):'Esri: imaginile din cadru au fost încărcate.';baseStatus=s.label+(['daily','nightDaily'].includes(m)?' · '+dateInput.value:'')+(errors?(successes?' · tile-uri parțial indisponibile':' · sursă indisponibilă; alege alt strat'):' · imagini încărcate');meta()});
+ earth.setMaxZoom(s.max);if(earth.getZoom()>s.max)earth.setZoom(s.max);current.addTo(earth);current.bringToBack();
+}
+if(esriPrivate){
+ const esriButton=button('Esri · Satelit HD',()=>setMode('esri'));esriButton.dataset.mode='esri';tools.append(esriButton);
+ const summary=E('summary','','Conectează Esri World Imagery'),input=E('input','wo-esri-input'),label=E('label','','Cheie API ArcGIS (Public application)'),connect=button('Activează Esri',()=>{const v=input.value.trim();if(!v||v.length>4096||/\s/.test(v)){esriStatus.textContent='Introdu o cheie API validă, fără spații.';return}esriKey=v;input.value='';esriStatus.textContent='Se verifică imaginile Esri…';setMode('esri')});
+ input.id='wo-esri-key';input.type='password';input.autocomplete='off';input.spellcheck=false;input.maxLength=4096;input.placeholder='Cheie API';label.htmlFor=input.id;
+ input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();connect.click()}});
+ const disconnect=button('Deconectează Esri',()=>{esriKey='';input.value='';if(mode==='esri')setMode('satellite');esriStatus.textContent='Esri deconectat; cheia nu mai este păstrată în aplicație.'});
+ const actions=E('div','np-controls wo-controls');actions.append(input,connect,disconnect);
+ esriSetup.append(summary,label,actions,esriStatus,E('p','wo-meta','Cheia rămâne doar în memoria paginii, până la reîncărcare. Este transmisă direct către Esri în cererile de imagini și poate fi văzută în instrumentele browserului. Restricționeaz-o la domeniul tău. Nu activa Pay-as-you-go pentru testare.'));
+ map.insertBefore(esriSetup,signalGrid);
 }
 for(const [t,m] of [['Satelit HD · 2025','satellite'],['Satelit · 2016','archive2016'],['NASA · dată','daily'],['Lumini nocturne · 2016','night'],['Lumini nocturne · dată','nightDaily']]){const b=button(t,()=>setMode(m));b.dataset.mode=m;tools.append(b)}
 tools.append(dateInput,button('Verifică sursele',()=>refresh()),button('−',()=>earth?.zoomOut()),button('+',()=>earth?.zoomIn()));
@@ -159,7 +175,7 @@ const intelTabs=[['chokepoints','Tranzit maritim · IMF'],['regional_energy','Re
 const CHOKE_REF=[[/suez/i,30.1,32.55],[/hormuz/i,26.5,56.3],[/malacca/i,2.4,101.2],[/panama/i,9.12,-79.75],[/bab el.mandeb/i,12.6,43.35],[/good hope/i,-34.35,18.48],[/bospor|bosphor/i,41.12,29.05],[/gibraltar/i,35.95,-5.6],[/dover/i,51.02,1.48],[/taiwan/i,24.3,119.7]];
 function renderSectorIntel(){
  sectorIntel.replaceChildren();const bar=E('div','np-controls wo-controls');for(const [key,label] of intelTabs){const b=button(label,()=>{intelTab=key;renderSectorIntel()});b.setAttribute('aria-pressed',String(intelTab===key));bar.append(b)}sectorIntel.append(bar);
- if(intelTab==='sources'){const rows=[['AISstream','Acces nou suspendat; Fintraffic regional rămâne activ','https://aisstream.io/'],['OpenSky','Licență scrisă necesară pentru utilizare operațională; ADS-B regional rămâne activ','https://opensky-network.org/about/terms-of-use'],['NASA Black Marble VNP46A3','Analiza lunară necesită acces Earthdata și validare raster; imaginile nocturne existente sunt distincte','https://ladsweb.modaps.eosdis.nasa.gov/missions-and-measurements/products/VNP46A3/'],['Esri / Maxar','Cont autorizat și condiții de utilizare; Sentinel-2 rămâne implicit','https://developers.arcgis.com/documentation/mapping-and-location-services/']];for(const [name,status,url] of rows){const row=E('div','wo-intel-source');row.append(link(name+' ↗',url),E('span','wo-meta',status));sectorIntel.append(row)}return}
+ if(intelTab==='sources'){const rows=[['AISstream','Acces nou suspendat; Fintraffic regional rămâne activ','https://aisstream.io/'],['OpenSky','Licență scrisă necesară pentru utilizare operațională; ADS-B regional rămâne activ','https://opensky-network.org/about/terms-of-use'],['NASA Black Marble VNP46A3','Analiza lunară necesită acces Earthdata și validare raster; imaginile nocturne existente sunt distincte','https://ladsweb.modaps.eosdis.nasa.gov/missions-and-measurements/products/VNP46A3/'],['Esri / Maxar','Integrare disponibilă în terminalul privat cu cheie API; Sentinel-2 rămâne alternativă','https://developers.arcgis.com/documentation/mapping-and-location-services/']];for(const [name,status,url] of rows){const row=E('div','wo-intel-source');row.append(link(name+' ↗',url),E('span','wo-meta',status));sectorIntel.append(row)}return}
  const f=alt?.feeds?.[intelTab],items=Array.isArray(f?.items)?f.items:[],ok=fresh(f?.asOf,intelTab==='chokepoints'?336:12)&&!alt?.errors?.[intelTab];
  sectorIntel.append(E('p','wo-meta',(f?.source||'Sursă în așteptare')+' · '+(f?.asOf?stamp(f.asOf):'—')+(ok?' · observat':' · date neconfirmate / indisponibile')));
  if(!items.length){sectorIntel.append(E('p','wo-meta','Colectorul nu a publicat încă observații validate.'));return}
