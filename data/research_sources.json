@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-02T08:22:23.529171+00:00",
+  "checkedAt": "2026-12-02T08:27:36.792021+00:00",
   "feeds": {
     "stablecoins": {
       "source": "DefiLlama",
@@ -288,7 +288,7 @@
     },
     "polymarket": {
       "source": "Polymarket Gamma",
-      "asOf": "2026-12-02T08:22:21.893207+00:00",
+      "asOf": "2026-12-02T08:27:35.197076+00:00",
       "items": [
         {
           "label": "Another Fed rate hike in 2026?",
@@ -298,7 +298,7 @@
         },
         {
           "label": "Will no Fed rate cuts happen in 2026?",
-          "value": 99.05000000000001,
+          "value": 99.0,
           "unit": "%",
           "detail": "Preț indicativ YES · expirare 2027-01-01 · nu probabilitate certă"
         },
@@ -343,7 +343,7 @@
     },
     "kalshi": {
       "source": "Kalshi public market data",
-      "asOf": "2026-12-02T08:22:21.445890+00:00",
+      "asOf": "2026-12-02T08:27:35.218447+00:00",
       "items": [
         {
           "label": "Will the upper bound of the federal funds rate be above 6.00% following the Fed's Apr 28, 2027 meeting?",
@@ -410,6 +410,6 @@
     }
   },
   "errors": {
-    "sec": "ValueError: No matching validated observations"
+    "sec": "ValueError: SEC submissions unavailable: NVDA HTTP 403, MSFT HTTP 403, AAPL HTTP 403, AMZN HTTP 403, META HTTP 4"
   }
 }
