@@ -167,7 +167,8 @@ async function scenario(withKey) {
   const daily=evaluator.labelScore(evaluator.signalsDaily(allData));
   assert.equal(doc.getElementById('bias-weekly-label').dataset.signal,weekly.code,'Weekly direction computed from actual EOD factors');
   assert.equal(doc.getElementById('bias-daily-label').dataset.signal,daily.code,'Daily direction computed from actual EOD factors');
-  assert.ok(weekly.valid>=4 && daily.valid>=4,'At least four actual inputs required for contextual bias');
+  assert.ok(weekly.valid<=5 && daily.valid<=4,'No discontinued US2Y vote');
+  for(const a of [weekly,daily])if(a.valid<4)assert.equal(a.code,'unavailable','Fewer than four inputs must remain unconfirmed');
   assert.ok(doc.getElementById('bias-context-line').textContent.includes('Weekly:'),
     'Joint textual weekly/daily/momentum interpretation shown');
   assert.ok(doc.getElementById('bias-weekly-count').textContent.includes('factori'),
