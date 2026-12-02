@@ -1,5 +1,8 @@
 name: ZAFA - Global Intelligence public collectors
 on:
+  workflow_run:
+    workflows: ['ZAFA - Sector Momentum NAV', 'ATLAS - ponderi SPY si VIX']
+    types: [completed]
   workflow_dispatch:
   push:
     paths:
@@ -14,6 +17,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   collect:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
