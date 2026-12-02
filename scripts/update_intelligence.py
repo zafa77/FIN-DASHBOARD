@@ -222,11 +222,78 @@ def contracts():
         except (ValueError,TypeError,KeyError):continue
     if not items:raise ValueError("No verified large contract actions returned")
     return {"source":"USAspending federal contract transactions, top 100 by positive obligation in 45 days, minimum $10m","asOf":max(r["date"] for r in items),"value":len(items),"totalSampleUSD":round(sum(r["amountUSD"] for r in items),2),"items":items[:10],"expectedHours":1080,"coverage":"Top 100 only, not total federal spending; action dates may precede reporting"}
+# EIA-930 regional demand: do not sum overlapping national and regional totals.
+GRID_REGIONS={"CAL":"California","CAR":"Carolinas","CENT":"Central","FLA":"Florida","MIDA":"Mid-Atlantic","MIDW":"Midwest","NE":"New England","NW":"Northwest","NY":"New York","SE":"Southeast","SW":"Southwest","TEN":"Tennessee","TEX":"Texas (ERCOT)"}
+def parse_regional_energy(data,now):
+    groups={}
+    for r in data:
+        try:
+            code=r["respondent"]
+            if code not in GRID_REGIONS or r["type"]!="D" or str(r.get("value-units","")).lower().replace(" ","") not in ("megawatthours","mwh"):continue
+            t=datetime.fromisoformat(r["period"]+(":00:00" if len(r["period"])==13 else "")).replace(tzinfo=timezone.utc)
+            v=float(r["value"])
+            if not math.isfinite(v) or not 0<v<2000000 or t>now:continue
+            groups.setdefault(code,{})[t]=v
+        except (ValueError,TypeError,KeyError):continue
+    items=[]
+    for code,values in groups.items():
+        rows=sorted(values.items())
+        t,v=rows[-1]
+        if now-t>timedelta(hours=12):continue
+        prev=values.get(t-timedelta(hours=24))
+        items.append({"id":code,"name":GRID_REGIONS[code],"asOf":t.isoformat(),"value":v,"change24h":round((v/prev-1)*100,2) if prev else None,"history":[[d.isoformat(),x] for d,x in rows[-336:]]})
+    if not items:raise ValueError("No current regional EIA observations")
+    return {"source":"EIA-930 hourly regional reported demand","asOf":max(x["asOf"] for x in items),"unit":"MWh","value":len(items),"expected":len(GRID_REGIONS),"items":sorted(items,key=lambda x:x["id"]),"expectedHours":12}
+def regional_energy():
+    key=os.environ.get("EIA_API_KEY","")
+    if not key:raise ValueError("EIA_API_KEY not configured")
+    now=datetime.now(timezone.utc)
+    params={"api_key":key,"frequency":"hourly","data[0]":"value","facets[respondent][]":list(GRID_REGIONS),"facets[type][]":"D","sort[0][column]":"period","sort[0][direction]":"desc","length":"4500","start":(now-timedelta(days=14)).strftime("%Y-%m-%dT%H")}
+    try:j=read("https://api.eia.gov/v2/electricity/rto/region-data/data/?"+urlencode(params,doseq=True))
+    except Exception:raise ValueError("Regional EIA request failed") from None
+    return parse_regional_energy(j.get("response",{}).get("data",[]),now)
+
+def parse_chokepoints(features,start,end):
+    grouped={}
+    for f in features:
+        r=f.get("attributes",{})
+        try:
+            d=r["date"]
+            d=datetime.fromtimestamp(d/1000,timezone.utc).date().isoformat() if isinstance(d,(int,float)) else str(d)[:10]
+            datetime.fromisoformat(d)
+            name=str(r["portname"]).strip();identifier=str(r["portid"]).strip()
+            total=int(r["n_total"]);tankers=int(r["n_tanker"]);containers=int(r["n_container"]);cargo=int(r["n_cargo"])
+            if not name or not identifier or not start<=d<=end or not all(0<=x<=total for x in (tankers,containers,cargo)) or total>100000:continue
+            grouped.setdefault(identifier,{"name":name,"rows":{}})["rows"][d]=(total,tankers,containers,cargo)
+        except (ValueError,TypeError,KeyError,OverflowError):continue
+    items=[]
+    for identifier,g in grouped.items():
+        rows=sorted(g["rows"].items());d,(n,t,c,ca)=rows[-1]
+        if (datetime.fromisoformat(end)-datetime.fromisoformat(d)).days>14:continue
+        recent=[v[0] for day,v in rows if 0<=(datetime.fromisoformat(d)-datetime.fromisoformat(day)).days<7]
+        previous=[v[0] for day,v in rows if 7<=(datetime.fromisoformat(d)-datetime.fromisoformat(day)).days<14]
+        change=round((statistics.mean(recent)/statistics.mean(previous)-1)*100,2) if len(recent)==7 and len(previous)==7 and statistics.mean(previous)>0 else None
+        items.append({"id":identifier,"name":g["name"],"asOf":d,"value":n,"tankers":t,"containers":c,"cargo":ca,"change7d":change,"history":[[day,v[0]] for day,v in rows]})
+    if not items:raise ValueError("No validated PortWatch chokepoint data")
+    return {"source":"IMF PortWatch daily chokepoint transit estimates","asOf":max(x["asOf"] for x in items),"value":len(items),"items":sorted(items,key=lambda x:x["name"]),"expectedHours":336}
+def chokepoints():
+    base="https://services9.arcgis.com/weJ1QsnbMYJlCHdG/arcgis/rest/services/Daily_Chokepoints_Data/FeatureServer/0/query?"
+    now=datetime.now(timezone.utc).date();start=(now-timedelta(days=30)).isoformat();end=(now-timedelta(days=1)).isoformat()
+    query={"where":f"date >= DATE '{start}' AND date <= DATE '{end}'","outFields":"date,portid,portname,n_total,n_tanker,n_container,n_cargo","orderByFields":"date DESC,portid ASC","returnGeometry":"false","f":"json","resultRecordCount":1000}
+    features=[]
+    for offset in range(0,4000,1000):
+        j=read(base+urlencode({**query,"resultOffset":offset}))
+        if "error" in j or not isinstance(j.get("features"),list):raise ValueError("PortWatch query failed")
+        features.extend(j["features"])
+        if not j.get("exceededTransferLimit") and len(j["features"])<1000:break
+    else:raise ValueError("PortWatch pagination incomplete")
+    return parse_chokepoints(features,start,end)
+
 def main():
     old=json.loads(OUT.read_text()) if OUT.exists() else {}
     feeds=dict(old.get("feeds",{}));errors={}
     attempts=dict(old.get("lastAttemptAt",{}))
-    collectors={"attention":attention,"news":news,"weather":weather,"official":official_news,"orbit":orbit,"energy":energy,"maritime":maritime,"volcurve":volatility_curve,"shortvolume":short_volume,"passengers":passengers,"contracts":contracts}
+    collectors={"attention":attention,"news":news,"weather":weather,"official":official_news,"orbit":orbit,"energy":energy,"regional_energy":regional_energy,"chokepoints":chokepoints,"maritime":maritime,"volcurve":volatility_curve,"shortvolume":short_volume,"passengers":passengers,"contracts":contracts}
     # FIRMS quota: 5000 transactions per ten minutes; one request can consume multiple transactions.
     # Shared global cache; never fetch from the browser. At most one global 1-day request per run.
     if os.environ.get("FIRMS_MAP_KEY"):

@@ -65,4 +65,5 @@ jobs:
           python -m py_compile scripts/private_terminal.py scripts/test_capital_connection.py scripts/refresh_cfd_status.py
           python -m py_compile scripts/market_agents.py
           python -m py_compile scripts/update_intelligence.py
+          python tests/test_earth_intelligence.py
           python -m py_compile scripts/backtest_decision_engine.py
