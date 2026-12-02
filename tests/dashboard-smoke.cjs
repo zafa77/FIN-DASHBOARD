@@ -227,7 +227,7 @@ async function scenario(withKey) {
       'Momentum header '+key+' remains for aligned data');
   }
   assert.ok(html.includes('td[data-return] .momentum-cell'),'Shared centered alignment for 2W / 1M badges');
-  assert.equal(doc.querySelectorAll('#bias-inputs .card').length,2,'Compact two-card bias inputs');
+  assert.equal(doc.querySelectorAll('#bias-inputs .card').length,1,'Retain automated breadth card; remove retired yield card');
 
 
 
