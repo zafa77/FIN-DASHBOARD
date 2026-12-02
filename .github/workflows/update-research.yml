@@ -25,6 +25,7 @@ jobs:
           python-version: '3.12'
       - run: python scripts/update_research_sources.py
         env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
           COINGECKO_API_KEY: ${{ secrets.COINGECKO_API_KEY }}
       - run: |
           git add data/research_sources.json
