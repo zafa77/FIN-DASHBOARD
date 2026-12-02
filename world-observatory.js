@@ -156,13 +156,15 @@ function setMode(m){if(m==='esri'&&(!esriPrivate||!esriKey)){esriSetup.open=true
 }
 if(esriPrivate){
  const esriButton=button('Esri · Satelit HD',()=>setMode('esri'));esriButton.dataset.mode='esri';tools.append(esriButton);
- const summary=E('summary','','Conectează Esri World Imagery'),input=E('input','wo-esri-input'),label=E('label','','Cheie API ArcGIS (Public application)'),connect=button('Activează Esri',()=>{const v=input.value.trim();if(!v||v.length>4096||/\s/.test(v)){esriStatus.textContent='Introdu o cheie API validă, fără spații.';return}esriKey=v;input.value='';esriStatus.textContent='Se verifică imaginile Esri…';setMode('esri')});
+ const summary=E('summary','','Conectează Esri World Imagery · V8.1'),input=E('input','wo-esri-input'),label=E('label','','Cheie API ArcGIS (Public application)'),connect=button('Activează Esri',()=>{const v=input.value.trim();if(!v||v.length>4096||/\s/.test(v)){esriStatus.textContent='Introdu o cheie API validă, fără spații.';return}esriKey=v;input.value='';esriStatus.textContent='Se verifică imaginile Esri…';setMode('esri')});
  input.id='wo-esri-key';input.type='password';input.autocomplete='off';input.spellcheck=false;input.maxLength=4096;input.placeholder='Cheie API';label.htmlFor=input.id;
  input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();connect.click()}});
  const disconnect=button('Deconectează Esri',()=>{esriKey='';input.value='';if(mode==='esri')setMode('satellite');esriStatus.textContent='Esri deconectat; cheia nu mai este păstrată în aplicație.'});
  const actions=E('div','np-controls wo-controls');actions.append(input,connect,disconnect);
  esriSetup.append(summary,label,actions,esriStatus,E('p','wo-meta','Cheia rămâne doar în memoria paginii, până la reîncărcare. Este transmisă direct către Esri în cererile de imagini și poate fi văzută în instrumentele browserului. Restricționeaz-o la domeniul tău. Nu activa Pay-as-you-go pentru testare.'));
- map.insertBefore(esriSetup,signalGrid);
+ esriSetup.open=true;map.insertBefore(esriSetup,signalGrid);
+}else{
+ const entry=link('Esri · Conectare în terminalul privat ↗','./private.html#np-earth-map');entry.classList.add('wo-esri-entry');tools.append(entry);
 }
 for(const [t,m] of [['Satelit HD · 2025','satellite'],['Satelit · 2016','archive2016'],['NASA · dată','daily'],['Lumini nocturne · 2016','night'],['Lumini nocturne · dată','nightDaily']]){const b=button(t,()=>setMode(m));b.dataset.mode=m;tools.append(b)}
 tools.append(dateInput,button('Verifică sursele',()=>refresh()),button('−',()=>earth?.zoomOut()),button('+',()=>earth?.zoomIn()));

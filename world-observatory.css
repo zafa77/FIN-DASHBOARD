@@ -26,3 +26,5 @@
 .wo-sector-intel{margin:16px 0;padding:14px;background:#101b27;border:1px solid #30475a;border-radius:9px}.wo-intel-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:14px}.wo-intel-list{max-height:300px;overflow:auto}.wo-intel-detail{padding:10px;background:#0d1722;border-radius:8px}.wo-intel-detail h3{margin:8px 0}.wo-intel-detail svg{display:block;width:100%;max-height:180px;margin:12px 0}.wo-intel-source{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:10px;border-bottom:1px solid #30475a}@media(max-width:700px){.wo-intel-layout{grid-template-columns:1fr}}
 
 .wo-esri-setup{border:1px solid #30475a;border-radius:8px;padding:12px;background:#111e2a;margin:12px 0;color:#dceaf5}.wo-esri-setup summary{font-weight:600;cursor:pointer}.wo-esri-setup label{display:block;font-size:12px;margin:12px 0 6px}.wo-esri-input{background:#0d1722;color:#edf6ff;border:1px solid #426078;border-radius:6px;padding:8px;min-width:0;width:min(100%,360px)}
+
+.wo-esri-entry{border:1px solid #6b9dc0!important;color:#d6edff!important}.wo-esri-setup{border-color:#638aa6}.wo-esri-setup summary{color:#d8edff}
