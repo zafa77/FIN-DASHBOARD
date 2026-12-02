@@ -124,56 +124,71 @@ fillCountries();get('https://cdn.jsdelivr.net/gh/nvkelso/natural-earth-vector@ma
 // Earth Intelligence — Leaflet 1.9.4, locally hosted; independent observations.
 const tools=E('div','np-controls wo-controls'),mapLayout=E('div','wo-map-layout wo-earth-layout'),mapStage=E('div','wo-map-stage wo-leaflet');mapStage.setAttribute('aria-label','Hartă satelitară interactivă');
 const mapSide=E('aside','wo-side'),mapDetail=E('div','wo-market-detail'),mapCounts=E('div','wo-market-list');mapSide.append(mapDetail,mapCounts);mapLayout.append(mapStage,mapSide);map.append(tools,mapLayout);
-let mode='satellite',layers={ships:true,aircraft:true,thermal:true,seismic:false},mob=null,alt=null,quakes=null,showArchive=false,earth=null,basemap=null,renderLayer=null,baseStatus='Se încarcă harta',lastRenderKey='',sourceGeneration=0;
+let mode='satellite',layers={ships:true,aircraft:true,thermal:false,seismic:false},mob=null,alt=null,quakes=null,showArchive=true,earth=null,basemap=null,renderLayer=null,baseStatus='Se încarcă harta',lastRenderKey='',sourceGeneration=0;
 const yesterday=new Date(Date.now()-86400000).toISOString().slice(0,10),dateInput=E('input');dateInput.type='date';dateInput.value=yesterday;dateInput.max=new Date().toISOString().slice(0,10);dateInput.min='2000-02-25';dateInput.setAttribute('aria-label','Data imaginii MODIS');dateInput.disabled=true;
-const mapMeta=E('p','wo-meta'),credit=E('p','wo-meta');credit.append(link('EOxCloudless · Copernicus Sentinel','https://cloudless.eox.at/'),document.createTextNode(' · NASA GIBS/ESDIS · '),link('Fintraffic · CC BY 4.0','https://www.digitraffic.fi/en/terms-of-service/'),document.createTextNode(' · '),link('adsb.lol · ODbL 1.0','https://www.adsb.lol/docs/open-data/api'),document.createTextNode(' · USGS · NASA FIRMS. Nu navigație / tracking operațional.'));map.append(mapMeta,credit);
+const signalGrid=E('div','wo-signal-grid');map.insertBefore(signalGrid,mapLayout);const mapMeta=E('p','wo-meta'),credit=E('p','wo-meta');credit.append(link('EOxCloudless · Copernicus Sentinel','https://cloudless.eox.at/'),document.createTextNode(' · NASA GIBS/ESDIS · '),link('Fintraffic · CC BY 4.0','https://www.digitraffic.fi/en/terms-of-service/'),document.createTextNode(' · '),link('adsb.lol · ODbL 1.0','https://www.adsb.lol/docs/open-data/api'),document.createTextNode(' · USGS · NASA FIRMS. Nu navigație / tracking operațional.'));map.append(mapMeta,credit);
 const L=window.L;
 const SOURCES={
+ night:{wms:true,layer:'VIIRS_Night_Lights',time:'2016-01-01',max:8,credit:'NASA GIBS / ESDIS · VIIRS Black Marble 2016',label:'Black Marble · lumini nocturne · compozit 2016, nu consum instantaneu'},
+ nightDaily:{wms:true,layer:'VIIRS_NOAA20_GapFilled_BRDF_Corrected_DayNightBand_Radiance',max:8,credit:'NASA GIBS / ESDIS · VIIRS NOAA-20 Black Marble',label:'VIIRS · radianță nocturnă datată, nu consum electric'},
  satellite:{url:'https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2025_3857/default/g/{z}/{y}/{x}.jpg',max:14,credit:'EOxCloudless <a href="https://cloudless.eox.at/">EOX</a> · Contains modified Copernicus Sentinel data 2025 · CC BY-NC-SA 4.0',label:'Sentinel-2 · mozaic 2025, ~10 m/pixel · cercetare necomercială'},
  archive2016:{url:'https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg',max:14,credit:'EOxCloudless <a href="https://cloudless.eox.at/">EOX</a> · Contains modified Copernicus Sentinel data 2016 &amp; 2017 · CC BY 4.0',label:'Sentinel-2 · mozaic 2016/2017 · CC BY 4.0'},
  daily:{url:()=> 'https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/'+dateInput.value+'/GoogleMapsCompatible_Level9/{z}/{y}/{x}.jpg',max:9,credit:'NASA GIBS / ESDIS · MODIS Terra',label:'NASA MODIS Terra · imagine datată · nori posibili'}
 };
 function inspect(title,desc){mapDetail.replaceChildren(E('div','np-kicker','OBSERVED POSITION'),E('h3','',title),E('p','wo-meta',desc))}
-function meta(){mapMeta.textContent=(showArchive?'MOD ISTORIC · punctele estompate nu sunt actuale. ':'')+baseStatus+(earth?' · Zoom '+earth.getZoom().toFixed(1):'')+' · AIS/ADS-B: observații regionale periodice, nu poziții extrapolate.'}
-function setMode(m){mode=m;dateInput.disabled=m!=='daily';tools.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));if(!earth)return;
+function meta(){mapMeta.textContent=(showArchive?'INCLUSIV ISTORIC · simbolurile estompate nu sunt poziții actuale. ':'')+baseStatus+(earth?' · Zoom '+earth.getZoom().toFixed(1):'')+' · AIS/ADS-B: observații regionale periodice, nu poziții extrapolate.'}
+function setMode(m){mode=m;dateInput.disabled=!['daily','nightDaily'].includes(m);tools.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));if(!earth)return;
  const s=SOURCES[m],gen=++sourceGeneration;let successes=0,errors=0;
  if(basemap)earth.removeLayer(basemap);
- const url=typeof s.url==='function'?s.url():s.url;const current=L.tileLayer(url,{attribution:s.credit,maxNativeZoom:s.max,maxZoom:18,minZoom:2,keepBuffer:3,updateWhenIdle:false,updateWhenZooming:true,updateInterval:120,referrerPolicy:'no-referrer'});
- basemap=current;baseStatus=s.label+(m==='daily'?' · '+dateInput.value:'')+' · se încarcă';meta();
- current.on('loading',()=>{if(gen!==sourceGeneration)return;successes=errors=0;baseStatus=s.label+(m==='daily'?' · '+dateInput.value:'')+' · se încarcă';meta()});
+ const url=typeof s.url==='function'?s.url():s.url;const opts={attribution:s.credit,maxNativeZoom:s.max,maxZoom:18,minZoom:2,keepBuffer:3,updateWhenIdle:false,updateWhenZooming:true,updateInterval:120,referrerPolicy:'no-referrer'};const current=s.wms?L.tileLayer.wms('https://gibs.earthdata.nasa.gov/wms/epsg3857/best/wms.cgi',{...opts,layers:s.layer,format:'image/png',transparent:false,version:'1.1.1',time:s.time||dateInput.value}):L.tileLayer(url,opts);
+ basemap=current;baseStatus=s.label+(['daily','nightDaily'].includes(m)?' · '+dateInput.value:'')+' · se încarcă';meta();
+ current.on('loading',()=>{if(gen!==sourceGeneration)return;successes=errors=0;baseStatus=s.label+(['daily','nightDaily'].includes(m)?' · '+dateInput.value:'')+' · se încarcă';meta()});
  current.on('tileload',()=>{if(gen===sourceGeneration)successes++});
  current.on('tileerror',()=>{if(gen===sourceGeneration)errors++});
- current.on('load',()=>{if(gen!==sourceGeneration)return;baseStatus=s.label+(m==='daily'?' · '+dateInput.value:'')+(errors?(successes?' · tile-uri parțial indisponibile':' · sursă indisponibilă; alege alt strat'):' · imagini încărcate');meta()});
+ current.on('load',()=>{if(gen!==sourceGeneration)return;baseStatus=s.label+(['daily','nightDaily'].includes(m)?' · '+dateInput.value:'')+(errors?(successes?' · tile-uri parțial indisponibile':' · sursă indisponibilă; alege alt strat'):' · imagini încărcate');meta()});
  current.addTo(earth);current.bringToBack();if(earth.getZoom()>s.max)earth.setZoom(s.max);earth.setMaxZoom(s.max);
 }
-for(const [t,m] of [['Satelit HD · 2025','satellite'],['Satelit · 2016','archive2016'],['NASA · dată','daily']]){const b=button(t,()=>setMode(m));b.dataset.mode=m;tools.append(b)}
+for(const [t,m] of [['Satelit HD · 2025','satellite'],['Satelit · 2016','archive2016'],['NASA · dată','daily'],['Lumini nocturne · 2016','night'],['Lumini nocturne · dată','nightDaily']]){const b=button(t,()=>setMode(m));b.dataset.mode=m;tools.append(b)}
 tools.append(dateInput,button('Verifică sursele',()=>refresh()),button('−',()=>earth?.zoomOut()),button('+',()=>earth?.zoomIn()));
-const archive=button('Ultimele observații (istoric)',()=>{showArchive=!showArchive;archive.setAttribute('aria-pressed',String(showArchive));drawMap()});archive.setAttribute('aria-pressed','false');tools.append(archive);
+const archive=button('Arată și observații vechi',()=>{showArchive=!showArchive;archive.setAttribute('aria-pressed',String(showArchive));drawMap()});archive.setAttribute('aria-pressed','true');tools.append(archive);
 for(const [t,lat,lon,z] of [['Global',20,10,2],['Europa',48,15,4],['România',45.95,24.97,7],['București',44.4268,26.1025,12],['Constanța',44.1598,28.6348,12],['Marea Neagră',43.8,31,6],['Baltic AIS',59,21,6],['London',51.47,-.45,10],['Frankfurt',50.04,8.56,10],['New York',40.64,-73.78,10]])tools.append(button(t,()=>{if(earth)earth.flyTo([lat,lon],Math.min(z,SOURCES[mode].max),{duration:.65})}));
 const filters=E('div','np-controls wo-controls');map.insertBefore(filters,mapLayout);for(const [id,t] of [['ships','Nave · Baltic'],['aircraft','Avioane · regiuni'],['thermal','FIRMS · termic'],['seismic','USGS · seismic']]){const b=button(t,()=>{layers[id]=!layers[id];b.setAttribute('aria-pressed',String(layers[id]));drawMap()});b.dataset.layer=id;b.setAttribute('aria-pressed',String(layers[id]));filters.append(b)}
-dateInput.addEventListener('change',()=>{if(mode==='daily'&&/^\d{4}-\d{2}-\d{2}$/.test(dateInput.value)&&dateInput.value>=dateInput.min&&dateInput.value<=dateInput.max)setMode(mode)});
-function drawMap(){if(!earth||!renderLayer){meta();return}renderLayer.clearLayers();mapCounts.replaceChildren();const groups=[
+dateInput.addEventListener('change',()=>{if(['daily','nightDaily'].includes(mode)&&/^\d{4}-\d{2}-\d{2}$/.test(dateInput.value)&&dateInput.value>=dateInput.min&&dateInput.value<=dateInput.max)setMode(mode)});
+function renderSignals(){
+ signalGrid.replaceChildren();
+ const defs=[['energy','Electricitate · SUA','MWh / oră',12],['maritime','Trafic portuar global','escale / zi',336],['passengers','Pasageri · SUA','persoane / zi',240],['orbit','Detecții termice','detecții / 24h',8]];
+ for(const [key,title,unit,hours] of defs){const feed=alt?.feeds?.[key],card=E('article','wo-signal'),ok=fresh(feed?.asOf,hours)&&!alt?.errors?.[key];card.dataset.state=ok?'neutral':'missing';card.append(E('small','',title),E('strong','',fnum(feed?.value,0)),E('small','',unit),E('small','wo-signal-date',feed?.asOf?stamp(feed.asOf)+(ok?' · observat':' · date vechi'):'Indisponibil'));
+ const h=(feed?.history||[]).filter(v=>Array.isArray(v)&&Number.isFinite(v[1]));if(h.length>1){const g=S('svg',{viewBox:'0 0 160 30','aria-label':'Istoric raportat'},card),lo=Math.min(...h.map(x=>x[1])),hi=Math.max(...h.map(x=>x[1]));S('polyline',{points:h.map((x,i)=>(2+156*i/(h.length-1))+','+(28-26*(x[1]-lo)/(hi-lo||1))).join(' '),fill:'none',stroke:'#76c9df','stroke-width':1.4},g)}
+ if(key==='orbit')card.append(button('Arată detecțiile',()=>{layers.thermal=true;filters.querySelector('[data-layer=thermal]').setAttribute('aria-pressed','true');drawMap()}));signalGrid.append(card)}
+}
+const markerShapes={ships:'M8 1 L13 13 L8 11 L3 13 Z',aircraft:'M8 0 L10 6 L16 10 L16 12 L10 10 L9 16 L7 16 L6 10 L0 12 L0 10 L6 6 Z',thermal:'M8 1 L12 8 L8 15 L4 8 Z',seismic:'M1 8 L5 8 L7 2 L10 14 L12 8 L15 8'};
+function symbol(id,col,p,n,current){
+ const angle=['ships','aircraft'].includes(id)&&Number.isFinite(p[4])?Math.round(p[4])%360:0;
+ const count=n>1?'<span class="wo-symbol-count">'+n+'</span>':'';
+ return L.divIcon({className:'wo-observation-icon'+(current?'':' wo-old-observation'),iconSize:[18,18],iconAnchor:[9,9],html:'<svg viewBox="0 0 16 16" style="transform:rotate('+angle+'deg)" aria-hidden="true"><path d="'+markerShapes[id]+'" fill="'+(id==='seismic'?'none':col)+'" stroke="'+(id==='seismic'?col:'#111b25')+'" stroke-width=".8" /></svg>'+count});
+}
+function drawMap(){renderSignals();if(!earth||!renderLayer){meta();return}renderLayer.clearLayers();mapCounts.replaceChildren();const groups=[
  ['ships','Nave · Fintraffic',mob?.feeds?.ships?.points||[],fresh(mob?.feeds?.ships?.asOf,1)&&!mob?.errors?.ships,'#70d6f0',p=>['Navă AIS · Baltic','Ultima recepție '+new Date(p[2]*1000).toISOString()+' · SOG '+fnum(p[3])+' kn · COG '+fnum(p[4])+'°'],p=>Date.now()/1000-p[2]>=0&&Date.now()/1000-p[2]<=3600],
  ['aircraft','Avioane · ADS-B',mob?.feeds?.aircraft?.points||[],fresh(mob?.feeds?.aircraft?.asOf,1)&&!mob?.errors?.aircraft,'#e5d49a',p=>['Observație ADS-B · '+p[5],'Recepție '+new Date(p[2]*1000).toISOString()+' · altitudine barometrică '+fnum(p[3],0)+' ft'],p=>Date.now()/1000-p[2]>=0&&Date.now()/1000-p[2]<=3600],
  ['thermal','FIRMS · termic',alt?.feeds?.orbit?.points||[],fresh(alt?.feeds?.orbit?.asOf,8)&&!alt?.errors?.orbit,'#ff9b6c',p=>['Detecție termică VIIRS','FRP '+fnum(p[2])+' MW · '+stamp(p[3])+' UTC · nu producție'],p=>fresh(p[3],24)],
  ['seismic','USGS · seismic',(quakes?.features||[]).filter(f=>f.geometry?.type==='Point').map(f=>[...f.geometry.coordinates.slice(0,2),f.properties.mag,f.properties.time,f.properties.place]),!!quakes&&Date.now()-quakes.metadata?.generated<3600000&&Date.now()>=quakes.metadata?.generated,'#d58df0',p=>['Seism M '+fnum(p[2]),String(p[4]||'')+' · '+new Date(p[3]).toISOString()],p=>Date.now()-p[3]>=0&&Date.now()-p[3]<=86400000]
  ];
- const z=earth.getZoom(),bounds=earth.getBounds(),cell=z<5?38:z<8?25:0;
+ const z=earth.getZoom(),bounds=earth.getBounds(),cell=z<4?30:z<6?22:0;
  for(const [id,title,points,valid,col,description,ageOK] of groups){let count=0;const buckets=new Map();
   if((valid||showArchive)&&layers[id])for(const p of points.slice(0,2000)){if(!Array.isArray(p)||!Number.isFinite(p[0])||!Number.isFinite(p[1])||Math.abs(p[0])>180||Math.abs(p[1])>85.05113||(!showArchive&&!ageOK(p)))continue;
-   const ll=[p[1],p[0]],current=valid&&ageOK(p);if(bounds.contains(ll))count++;
-   if(cell){const xy=earth.project(ll,z),key=Math.floor(xy.x/cell)+':'+Math.floor(xy.y/cell)+':'+current;const a=buckets.get(key)||{lat:0,lon:0,points:[],current};a.lat+=ll[0];a.lon+=ll[1];a.points.push(p);buckets.set(key,a)}
+   const ll=[p[1],p[0]],current=valid&&ageOK(p);if(!bounds.contains(ll))continue;count++;
+   if(cell&&id!=='thermal'){const xy=earth.project(ll,z),key=Math.floor(xy.x/cell)+':'+Math.floor(xy.y/cell)+':'+current;const a=buckets.get(key)||{lat:0,lon:0,points:[],current};a.lat+=ll[0];a.lon+=ll[1];a.points.push(p);buckets.set(key,a)}
    else buckets.set(String(buckets.size),{lat:ll[0],lon:ll[1],points:[p],current})
   }
-  for(const a of buckets.values()){const n=a.points.length,ll=[a.lat/n,a.lon/n],p=a.points[0],marker=L.circleMarker(ll,{radius:n>1?Math.min(16,5+Math.log2(n)*2):id==='thermal'?4:5,color:'#0a1720',weight:1,fillColor:col,fillOpacity:a.current?.86:.40,opacity:a.current?1:.5,renderer:earth._zafaCanvas});
-   const d=n>1?[title+' · '+n+' observații','Grupare vizuală la acest zoom; mărește harta pentru pozițiile individuale.']:description(p);
+  for(const a of buckets.values()){const n=a.points.length,p=a.points[0],ll=[p[1],p[0]],marker=L.marker(ll,{icon:symbol(id,col,p,n,a.current),keyboard:true,title:n>1?title+' · '+n:title,opacity:a.current?1:.65});
+   const d=n>1?[title+' · '+n+' observații','Număr de observații grupate; simbolul este la prima poziție reală, nu la o poziție inventată.']:description(p);
    const show=()=>inspect(d[0]+(a.current?'':' · ISTORIC'),d[1]+(n===1?' · '+p[1].toFixed(3)+'°, '+p[0].toFixed(3)+'°':''));
    marker.on('mouseover',show);marker.on('click',()=>{show();if(n>1&&earth.getZoom()<earth.getMaxZoom())earth.flyTo(ll,Math.min(earth.getMaxZoom(),Math.max(8,earth.getZoom()+2)),{duration:.45})});marker.addTo(renderLayer)
   }
   const row=E('div','wo-map-count');row.dataset.state=valid?'neutral':'missing';row.append(E('span','',title),E('b','',!layers[id]?'Ascuns':valid?count+' în cadru':points.length?(showArchive?count+' istoric în cadru':'Vechi · '+points.length+' salvate'):'Indisponibil'));mapCounts.append(row)
  }meta()
 }
-inspect('Selectează o observație','Treci cu mouse-ul sau apasă pe puncte. Grupările reprezintă observații reale; zoom pentru detalii.');
+inspect('Straturi Earth Intelligence','Nave = albastru · avioane = galben · căldură = romb portocaliu. Cifrele indică grupări, simbolurile estompate sunt istorice. Lumina nocturnă se activează din bara de sus.');
 if(L&&typeof L.map==='function'){try{
  earth=L.map(mapStage,{center:[47,18],zoom:4,minZoom:2,maxZoom:14,preferCanvas:true,zoomControl:true,attributionControl:true,scrollWheelZoom:true,zoomSnap:.25,zoomDelta:1,wheelPxPerZoomLevel:100,wheelDebounceTime:30,zoomAnimation:true,fadeAnimation:true,markerZoomAnimation:true,inertia:true,worldCopyJump:true,maxBounds:[[-85,-180],[85,180]],maxBoundsViscosity:.8});
  earth._zafaCanvas=L.canvas({padding:.5});renderLayer=L.layerGroup().addTo(earth);L.control.scale({imperial:false}).addTo(earth);
@@ -183,6 +198,6 @@ if(L&&typeof L.map==='function'){try{
  window.addEventListener('hashchange',()=>setTimeout(resize,80));setTimeout(resize,80)
  }catch(e){earth?.remove();earth=null;baseStatus='Motor cartografic indisponibil';mapStage.append(E('p','wo-map-error','Harta nu a putut fi inițializată. Reîncarcă pagina.'));meta()}}
 else{baseStatus='Motor cartografic indisponibil';mapStage.append(E('p','wo-map-error','Motorul Leaflet nu s-a încărcat. Reîncarcă pagina.'));meta()}
-let busy=false;async function refresh(){if(busy)return;busy=true;try{const [w,m,a,q]=await Promise.all([get('./data/world_markets.json'),get('./data/mobility.json'),get('./data/intelligence.json'),get('https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_day.geojson')]);worldData=w;markets=(w?.markets||[]).filter(m=>typeof m.iso==='string'&&Number.isFinite(m.lon)&&Number.isFinite(m.lat)&&Number.isFinite(m.close)&&m.close>0);fillCountries();active=countries.find(m=>m.iso===active?.iso)||markets.find(m=>m.iso==='USA')||markets[0]||null;mob=m;alt=a;quakes=q;renderWorld();drawMap()}finally{busy=false}}
+let busy=false;async function refresh(){if(busy)return;busy=true;try{const [w,m,a,q]=await Promise.all([get('./data/world_markets.json'),get('./data/mobility.json'),get('./data/intelligence.json'),get('https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_day.geojson')]);worldData=w;markets=(w?.markets||[]).filter(m=>typeof m.iso==='string'&&Number.isFinite(m.lon)&&Number.isFinite(m.lat)&&Number.isFinite(m.close)&&m.close>0);fillCountries();active=countries.find(m=>m.iso===active?.iso)||markets.find(m=>m.iso==='USA')||markets[0]||null;mob=m||mob;alt=a||alt;quakes=q||quakes;renderWorld();drawMap()}finally{busy=false}}
 refresh();setInterval(()=>{if(!document.hidden&&!root.hidden)refresh()},60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});window.addEventListener('hashchange',()=>{if(!root.hidden)refresh()});
 })();

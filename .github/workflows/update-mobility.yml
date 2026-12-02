@@ -9,7 +9,7 @@ on:
       - '.github/workflows/update-mobility.yml'
   workflow_dispatch:
   schedule:
-    - cron: '12,42 * * * *'
+    - cron: '7,22,37,52 * * * *'
 concurrency:
   group: zafa-mobility
   cancel-in-progress: false

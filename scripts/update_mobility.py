@@ -39,7 +39,7 @@ def ais(now):
     return {"source":"Fintraffic / digitraffic.fi","license":"CC BY 4.0","coverage":"Finnish receivers / Baltic region only","asOf":datetime.fromtimestamp(points[0][2],timezone.utc).isoformat(),"observed":len(points),"points":points[:1800]}
 def aircraft(now):
     points=[];regions={};errors={}
-    for name,lat,lon in [("London",51.47,-0.45),("Frankfurt",50.04,8.56),("New York",40.64,-73.78)]:
+    for name,lat,lon in [("London",51.47,-0.45),("Frankfurt",50.04,8.56),("New York",40.64,-73.78),("Paris",49.01,2.55),("Amsterdam",52.31,4.76),("Madrid",40.47,-3.56),("Rome",41.80,12.25),("Bucharest",44.57,26.08),("Istanbul",41.26,28.74),("Chicago",41.98,-87.90),("Los Angeles",33.94,-118.41),("Atlanta",33.64,-84.43),("Dallas",32.90,-97.04),("Tokyo",35.55,139.78),("Singapore",1.36,103.99),("Sydney",-33.95,151.18)]:
         try:
             j=get(f"https://api.adsb.lol/v2/point/{lat}/{lon}/100")
             if not isinstance(j.get("ac"),list):raise ValueError("invalid aircraft response")
@@ -63,7 +63,7 @@ def aircraft(now):
         except Exception as e:errors[name]=type(e).__name__
         time.sleep(1.2)
     if not regions:raise ValueError("ADS-B unavailable: "+", ".join(k+" "+v for k,v in errors.items()))
-    return {"source":"adsb.lol contributors","license":"ODbL 1.0","coverage":"London, Frankfurt, New York, radius 100 nautical miles each; selected large civil-type aircraft only","asOf":datetime.now(timezone.utc).isoformat(),"observed":len(points),"regions":regions,"errors":errors,"points":points[:1000]}
+    return {"source":"adsb.lol contributors","license":"ODbL 1.0","coverage":"Selected civil aviation hubs in Europe, North America and Asia-Pacific; radius 100 nautical miles each; large civil-type aircraft only","asOf":datetime.now(timezone.utc).isoformat(),"observed":len(points),"regions":regions,"errors":errors,"points":points[:2000]}
 def main():
     old=json.loads(OUT.read_text()) if OUT.exists() else {}
     feeds=dict(old.get("feeds",{}));errors={}
