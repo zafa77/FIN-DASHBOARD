@@ -16,7 +16,7 @@ def number(x):
         return v if math.isfinite(v) else None
     except (ValueError,TypeError):return None
 def get(url,headers=None):
-    req=Request(url,headers={"User-Agent":"ZAFA-Research/1.0 (https://github.com/zafa77/FIN-DASHBOARD/issues)","Accept":"application/json",**(headers or {})})
+    req=Request(url,headers={"User-Agent":os.environ.get("SEC_USER_AGENT","ZAFA-Research/1.0 (https://github.com/zafa77/FIN-DASHBOARD/issues)") if "sec.gov/" in url else "ZAFA-Research/1.0 (https://github.com/zafa77/FIN-DASHBOARD/issues)","Accept":"application/json",**(headers or {})})
     with urlopen(req,timeout=22) as r:
         raw=r.read(8_000_001)
     if len(raw)>8_000_000:raise ValueError("Response too large")
@@ -54,8 +54,10 @@ def sec():
             if not isinstance(forms,list) or len(forms)!=len(dates) or not dates:raise ValueError("Invalid SEC filing series")
             matched=[f for f,d in zip(forms,dates) if cutoff<=d<=today and f in ("4","8-K","10-Q","10-K")]
             rows.append(item(symbol,len(matched),"raportări",f"Form 4: {matched.count('4')} · 8-K: {matched.count('8-K')} · 10-Q/K: {matched.count('10-Q')+matched.count('10-K')}"))
-        except Exception:errors.append(symbol)
+        except HTTPError as e:errors.append(symbol+' HTTP '+str(e.code))
+        except Exception as e:errors.append(symbol+' '+type(e).__name__)
         time.sleep(.25)
+    if not rows:raise ValueError("SEC submissions unavailable: "+", ".join(errors))
     result=pack("SEC EDGAR",stamp(),rows);result["coverage"]=f"{len(rows)}/{len(ids)}";result["errors"]=errors;return result
 def probability(x):
     v=number(x)
