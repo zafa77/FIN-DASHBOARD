@@ -26,10 +26,9 @@ def pack(id,name,facts,notes):
     ns=[n for n in notes if set(n["ids"])<=allowed]
     return dict(id=id,name=name,facts=fs,notes=ns,status="ready" if ns else "unavailable")
 def macro():
-    j=read("macro_indicators.json");c=j.get("cpi",{});f=j.get("fed",{});y=j.get("us02y",{});d=j.get("dxy",{});w=j.get("warnings",{})
-    a=[fact("cpi","CPI YoY",c.get("yoy"),c.get("asOf"),"BLS/FRED",1800,"%",w.get("cpi")),fact("fed","Fed target upper",f.get("upper"),f.get("asOf"),"NY Fed/FRED",168,"%",w.get("fed")),fact("rates","US02Y change 5D",y.get("fiveDayBp"),y.get("asOf"),"Treasury/FRED",144,"bp",w.get("us02y")),fact("dxy","DXY indicative 5D",d.get("fiveDayPts"),d.get("asOf"),"ECB/FRED",144,"pts",w.get("dxy"))]
-    v=y.get("fiveDayBp",0) or 0
-    return pack("macro","Macro Agent",a,[note("policy",["cpi","fed"],"Inflația și dobânda oferă context de politică monetară, nu un semnal intraday."),note("rates",["rates"],"Randamentele scad: posibil sprijin pentru growth." if v<=-8 else "Randamentele cresc: posibilă presiune asupra growth." if v>=8 else "Randamentele nu confirmă o direcție.", "positive" if v<=-8 else "negative" if v>=8 else "neutral"),note("dollar",["dxy"],"Dolarul indicativ este un factor de context, nu o relație cauzală garantată.")])
+    j=read("macro_indicators.json");c=j.get("cpi",{});f=j.get("fed",{});d=j.get("dxy",{});w=j.get("warnings",{})
+    a=[fact("cpi","CPI YoY",c.get("yoy"),c.get("asOf"),"BLS/FRED",1800,"%",w.get("cpi")),fact("fed","Fed target upper",f.get("upper"),f.get("asOf"),"NY Fed/FRED",168,"%",w.get("fed")),fact("dxy","DXY indicative 5D",d.get("fiveDayPts"),d.get("asOf"),"ECB/FRED",144,"pts",w.get("dxy"))]
+    return pack("macro","Macro Agent",a,[note("policy",["cpi","fed"],"Inflația și dobânda oferă context de politică monetară, nu un semnal intraday."),note("dollar",["dxy"],"Dolarul indicativ este un factor de context, nu o relație cauzală garantată.")])
 def positioning():
     rows=read("cot_tff.json").get("markets",{}).get("NQ",{}).get("observations",[])
     r=rows[-1] if rows else {};p=rows[-2] if len(rows)>1 else {};a=r.get("leveragedFunds",{});b=p.get("leveragedFunds",{});v=a.get("netPctOI");u=b.get("netPctOI");delta=v-u if isinstance(v,(int,float)) and isinstance(u,(int,float)) else None
@@ -72,7 +71,6 @@ def correlations():
     macro=read("macro_indicators.json")
     series={
       "VIX":({r["date"]:r["close"] for r in read("vix_30d.json").get("observations",[])}, "Cboe"),
-      "US02Y":({r["date"]:r["yieldPct"] for r in macro.get("us02y",{}).get("history",[])}, "Treasury/FRED"),
       "DXY indicativ":({r["date"]:r["value"] for r in macro.get("dxy",{}).get("history",[])}, "ECB/FRED")
     }
     # Cash index daily closes (research only), not futures and not the intraday CFD feed.
