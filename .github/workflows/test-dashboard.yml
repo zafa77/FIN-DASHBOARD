@@ -11,6 +11,7 @@ on:
       - 'neural-pulse.css'
       - 'world-observatory.js'
       - 'world-observatory.css'
+      - 'vendor/leaflet-1.9.4/**'
       - 'research-sources.js'
       - 'scripts/update_research_sources.py'
       - 'scripts/update_world.py'
