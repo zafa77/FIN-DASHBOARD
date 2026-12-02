@@ -130,7 +130,7 @@ const mapMeta=E('p','wo-meta'),credit=E('p','wo-meta');credit.append(link('EOxCl
 const L=window.L;
 const SOURCES={
  satellite:{url:'https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2025_3857/default/g/{z}/{y}/{x}.jpg',max:14,credit:'EOxCloudless <a href="https://cloudless.eox.at/">EOX</a> · Contains modified Copernicus Sentinel data 2025 · CC BY-NC-SA 4.0',label:'Sentinel-2 · mozaic 2025, ~10 m/pixel · cercetare necomercială'},
- archive2016:{url:'https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2016_3857/default/g/{z}/{y}/{x}.jpg',max:14,credit:'EOxCloudless <a href="https://cloudless.eox.at/">EOX</a> · Contains modified Copernicus Sentinel data 2016 &amp; 2017 · CC BY 4.0',label:'Sentinel-2 · mozaic 2016/2017 · CC BY 4.0'},
+ archive2016:{url:'https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg',max:14,credit:'EOxCloudless <a href="https://cloudless.eox.at/">EOX</a> · Contains modified Copernicus Sentinel data 2016 &amp; 2017 · CC BY 4.0',label:'Sentinel-2 · mozaic 2016/2017 · CC BY 4.0'},
  daily:{url:()=> 'https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/'+dateInput.value+'/GoogleMapsCompatible_Level9/{z}/{y}/{x}.jpg',max:9,credit:'NASA GIBS / ESDIS · MODIS Terra',label:'NASA MODIS Terra · imagine datată · nori posibili'}
 };
 function inspect(title,desc){mapDetail.replaceChildren(E('div','np-kicker','OBSERVED POSITION'),E('h3','',title),E('p','wo-meta',desc))}
@@ -177,7 +177,7 @@ inspect('Selectează o observație','Treci cu mouse-ul sau apasă pe puncte. Gru
 if(L&&typeof L.map==='function'){try{
  earth=L.map(mapStage,{center:[47,18],zoom:4,minZoom:2,maxZoom:14,preferCanvas:true,zoomControl:true,attributionControl:true,scrollWheelZoom:true,zoomSnap:.25,zoomDelta:1,wheelPxPerZoomLevel:100,wheelDebounceTime:30,zoomAnimation:true,fadeAnimation:true,markerZoomAnimation:true,inertia:true,worldCopyJump:true,maxBounds:[[-85,-180],[85,180]],maxBoundsViscosity:.8});
  earth._zafaCanvas=L.canvas({padding:.5});renderLayer=L.layerGroup().addTo(earth);L.control.scale({imperial:false}).addTo(earth);
- earth.on('moveend zoomend',drawMap);setMode('satellite');drawMap();
+ earth.on('moveend',drawMap);setMode('satellite');drawMap();
  const resize=()=>{if(mapStage.clientWidth&&mapStage.clientHeight)earth.invalidateSize({pan:false,debounceMoveend:true})};
  if(typeof ResizeObserver==='function')new ResizeObserver(resize).observe(mapStage);
  window.addEventListener('hashchange',()=>setTimeout(resize,80));setTimeout(resize,80)
