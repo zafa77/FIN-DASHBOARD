@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-02T08:27:48.341447+00:00",
+  "checkedAt": "2026-12-02T08:28:05.679349+00:00",
   "feeds": {
     "stablecoins": {
       "source": "DefiLlama",
@@ -288,7 +288,7 @@
     },
     "polymarket": {
       "source": "Polymarket Gamma",
-      "asOf": "2026-12-02T08:27:46.511063+00:00",
+      "asOf": "2026-12-02T08:28:04.286394+00:00",
       "items": [
         {
           "label": "Another Fed rate hike in 2026?",
@@ -343,7 +343,7 @@
     },
     "kalshi": {
       "source": "Kalshi public market data",
-      "asOf": "2026-12-02T08:27:46.322116+00:00",
+      "asOf": "2026-12-02T08:28:03.876221+00:00",
       "items": [
         {
           "label": "Will the upper bound of the federal funds rate be above 6.00% following the Fed's Apr 28, 2027 meeting?",
