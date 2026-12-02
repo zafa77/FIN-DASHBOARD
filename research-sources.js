@@ -1,0 +1,18 @@
+/* Read-only contextual research; no trading links or combined probability. */
+(()=>{
+'use strict';
+const host=document.getElementById('zafa-intelligence');if(!host)return;
+const E=(tag,cls,t)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(t!==undefined)e.textContent=t;return e};
+const fmt=v=>Number.isFinite(v)?v.toLocaleString('ro-RO',{maximumFractionDigits:2}):'—';
+const sources=[['stablecoins','DefiLlama','Stablecoin supply · context crypto',72],['crypto','CoinGecko','Capitalizare crypto și dominanță BTC',8],['sec','SEC EDGAR','Raportări Form 4, 8-K, 10-Q/K · 7 zile; nu volum de cumpărare/vânzare',24],['polymarket','Polymarket','Cotații indicative ale contractelor Fed; nu probabilități calibrate',8],['kalshi','Kalshi','Ultimele prețuri ale contractelor Fed; pot fi ilichide și vechi',8]];
+const p=E('section','np-panel');p.id='np-research';const head=E('header','np-head'),l=E('div');l.append(E('div','np-kicker','ZAFA / RESEARCH SOURCES'),E('h2','','Cross-market intelligence'),E('p','','Cinci surse independente · valori datate, fără semnal automat long/short.'));head.append(l);const reload=E('button','np-button','Verifică sursele');reload.type='button';head.append(reload);p.append(head);const tabs=E('div','np-controls'),body=E('div','np-macro-brief');p.append(tabs,body);host.append(p);
+let data=null,selected='stablecoins',busy=false;
+function status(id,h){const x=data?.feeds?.[id],age=(Date.now()-Date.parse(x?.asOf))/3600000;return x&&!data?.errors?.[id]&&age>=0&&age<=h?'neutral':'missing'}
+function draw(){tabs.replaceChildren();body.replaceChildren();for(const [id,name,desc,h] of sources){let b=E('button','np-button',name+' · '+(status(id,h)==='neutral'?'date':'neconfirmat'));b.dataset.state=status(id,h);b.setAttribute('aria-pressed',String(id===selected));b.type='button';b.onclick=()=>{selected=id;draw()};tabs.append(b)}
+const [id,name,desc,h]=sources.find(x=>x[0]===selected),f=data?.feeds?.[id];body.append(E('div','np-kicker',status(id,h)==='neutral'?'OBSERVAȚII DISPONIBILE':'DATE VECHI / INDISPONIBILE'),E('h3','',name),E('p','',desc),E('p','wo-meta',f?'Ultima observație / colectare: '+f.asOf+' · '+(f.coverage||''):'Nicio observație validată'));if(data?.errors?.[id])body.append(E('p','wo-meta','Ultima eroare: '+data.errors[id]));
+for(const x of f?.items||[]){const row=E('div','np-fact');row.dataset.state=status(id,h);const label=E('div');label.append(E('span','',x.label),E('small','',x.detail||''));row.append(label,E('b','',fmt(x.value)+' '+x.unit));body.append(row)}
+const hst=(f?.history||[]).filter(x=>Number.isFinite(x[1]));if(hst.length>1){const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg'),line=document.createElementNS(ns,'polyline');svg.setAttribute('viewBox','0 0 640 130');svg.style.width='100%';svg.setAttribute('role','img');svg.setAttribute('aria-label','Istoric capitalizare stablecoins');const lo=Math.min(...hst.map(x=>x[1])),hi=Math.max(...hst.map(x=>x[1]));line.setAttribute('points',hst.map((x,i)=>(5+630*i/(hst.length-1))+','+(120-110*(x[1]-lo)/(hi-lo||1))).join(' '));line.setAttribute('fill','none');line.setAttribute('stroke','#79d7c6');line.setAttribute('stroke-width','2');svg.append(line);body.append(svg,E('p','wo-meta',hst[0][0].slice(0,10)+' → '+hst.at(-1)[0].slice(0,10)))}
+}
+async function refresh(){if(busy)return;busy=true;reload.disabled=true;try{const r=await fetch('./data/research_sources.json?v='+Date.now(),{cache:'no-store'});data=r.ok?await r.json():null}catch{data=null}finally{busy=false;reload.disabled=false;draw()}}
+reload.onclick=refresh;draw();refresh();setInterval(()=>{if(!document.hidden&&!host.hidden)refresh()},300000);
+})();
