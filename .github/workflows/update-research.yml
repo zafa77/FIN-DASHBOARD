@@ -1,0 +1,40 @@
+name: ZAFA - Research sources
+on:
+  push:
+    paths:
+      - 'scripts/update_research_sources.py'
+      - '.github/workflows/update-research.yml'
+  workflow_dispatch:
+  schedule:
+    - cron: '26 */2 * * *'
+concurrency:
+  group: zafa-research-sources
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/update_research_sources.py
+        env:
+          COINGECKO_API_KEY: ${{ secrets.COINGECKO_API_KEY }}
+      - run: |
+          git add data/research_sources.json
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "data: independent research snapshots"
+          for attempt in 1 2 3 4; do
+            git pull --rebase origin main || exit 1
+            if git push origin HEAD:main; then exit 0; fi
+            sleep $((attempt * 3))
+          done
+          exit 1
