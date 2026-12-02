@@ -11,6 +11,8 @@ on:
       - 'neural-pulse.css'
       - 'world-observatory.js'
       - 'world-observatory.css'
+      - 'research-sources.js'
+      - 'scripts/update_research_sources.py'
       - 'scripts/update_world.py'
       - 'scripts/update_mobility.py'
       - 'scripts/update_macro.py'
@@ -55,6 +57,8 @@ jobs:
           node tests/neural-pulse.cjs
           node --check world-observatory.js
           node tests/world-observatory.cjs
+          node --check research-sources.js
+          python -m py_compile scripts/update_research_sources.py
           python -m py_compile scripts/update_world.py scripts/update_mobility.py scripts/update_macro.py
           python tests/test_private_terminal.py
           python -m py_compile scripts/private_terminal.py scripts/test_capital_connection.py scripts/refresh_cfd_status.py
