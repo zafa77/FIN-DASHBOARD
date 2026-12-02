@@ -1690,6 +1690,9 @@ setInterval(()=>{if(lastFetched&&Date.now()-lastFetched.getTime()>60*60*1000){do
   }
  }
 
+ loadBreadth();
+ setInterval(()=>{if(!document.hidden)loadBreadth();},5*60*1000);
+
 })();
 
 </script>
