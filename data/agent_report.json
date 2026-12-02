@@ -4,24 +4,11 @@
   "correlations": [
     {
       "a": "VIX",
-      "b": "US02Y",
-      "r": -0.364,
-      "n": 49,
-      "start": "2026-09-15",
-      "end": "2026-11-25",
-      "sources": [
-        "Cboe",
-        "Treasury/FRED"
-      ],
-      "method": "Pearson of changes over common observation dates"
-    },
-    {
-      "a": "VIX",
       "b": "DXY indicativ",
-      "r": -0.095,
+      "r": -0.046,
       "n": 60,
-      "start": "2026-08-25",
-      "end": "2026-11-20",
+      "start": "2026-09-08",
+      "end": "2026-12-01",
       "sources": [
         "Cboe",
         "ECB/FRED"
@@ -31,38 +18,12 @@
     {
       "a": "VIX",
       "b": "Nasdaq-100 cash index",
-      "r": -0.912,
+      "r": -0.913,
       "n": 60,
-      "start": "2026-09-03",
-      "end": "2026-11-30",
+      "start": "2026-09-04",
+      "end": "2026-12-01",
       "sources": [
         "Cboe",
-        "Yahoo Finance ^NDX daily close (log change)"
-      ],
-      "method": "Pearson of changes over common observation dates"
-    },
-    {
-      "a": "US02Y",
-      "b": "DXY indicativ",
-      "r": 0.345,
-      "n": 46,
-      "start": "2026-09-15",
-      "end": "2026-11-20",
-      "sources": [
-        "Treasury/FRED",
-        "ECB/FRED"
-      ],
-      "method": "Pearson of changes over common observation dates"
-    },
-    {
-      "a": "US02Y",
-      "b": "Nasdaq-100 cash index",
-      "r": 0.388,
-      "n": 49,
-      "start": "2026-09-15",
-      "end": "2026-11-25",
-      "sources": [
-        "Treasury/FRED",
         "Yahoo Finance ^NDX daily close (log change)"
       ],
       "method": "Pearson of changes over common observation dates"
@@ -70,10 +31,10 @@
     {
       "a": "DXY indicativ",
       "b": "Nasdaq-100 cash index",
-      "r": 0.125,
+      "r": 0.158,
       "n": 60,
-      "start": "2026-08-25",
-      "end": "2026-11-20",
+      "start": "2026-09-04",
+      "end": "2026-12-01",
       "sources": [
         "ECB/FRED",
         "Yahoo Finance ^NDX daily close (log change)"
@@ -81,7 +42,7 @@
       "method": "Pearson of changes over common observation dates"
     }
   ],
-  "generatedAt": "2026-12-01T17:50:40.699483+00:00",
+  "generatedAt": "2026-12-02T08:21:12.014090+00:00",
   "agents": [
     {
       "id": "macro",
@@ -99,34 +60,34 @@
         {
           "id": "fed",
           "label": "Fed target upper",
-          "value": 4.0,
-          "asOf": "2026-11-27",
+          "value": 4,
+          "asOf": "2026-11-30",
           "source": "NY Fed/FRED",
           "unit": "%",
-          "usable": false
-        },
-        {
-          "id": "rates",
-          "label": "US02Y change 5D",
-          "value": -19.0,
-          "asOf": "2026-11-25",
-          "source": "Treasury/FRED",
-          "unit": "bp",
-          "usable": false
+          "usable": true
         },
         {
           "id": "dxy",
           "label": "DXY indicative 5D",
-          "value": 0.39,
-          "asOf": "2026-11-20",
+          "value": 0.41,
+          "asOf": "2026-12-01",
           "source": "ECB/FRED",
           "unit": "pts",
-          "usable": false
+          "usable": true
         }
       ],
-      "notes": [],
-      "status": "unavailable",
-      "mode": "rules"
+      "notes": [
+        {
+          "id": "dollar",
+          "ids": [
+            "dxy"
+          ],
+          "text": "Dolarul indicativ este un factor de context, nu o relație cauzală garantată.",
+          "direction": "neutral"
+        }
+      ],
+      "status": "ready",
+      "mode": "llm_selected"
     },
     {
       "id": "position",
@@ -181,8 +142,8 @@
         {
           "id": "tech",
           "label": "XLK 1M",
-          "value": -14.142,
-          "asOf": "2026-11-30",
+          "value": -7.779,
+          "asOf": "2026-12-01",
           "source": "State Street NAV",
           "unit": "%",
           "usable": true
@@ -216,8 +177,8 @@
         {
           "id": "vix",
           "label": "VIX close",
-          "value": 21.96,
-          "asOf": "2026-11-30",
+          "value": 19.26,
+          "asOf": "2026-12-01",
           "source": "Cboe",
           "unit": "pts",
           "usable": true
@@ -225,8 +186,8 @@
         {
           "id": "vix5",
           "label": "VIX change 5D",
-          "value": -4.66,
-          "asOf": "2026-11-30",
+          "value": -7.1,
+          "asOf": "2026-12-01",
           "source": "Cboe",
           "unit": "pts",
           "usable": true
@@ -292,21 +253,12 @@
           "asOf": "2026-12-01T17:49:24+00:00",
           "source": "NOAA/NWS active severe/extreme alerts, US",
           "unit": "alerts",
-          "usable": true
+          "usable": false
         }
       ],
-      "notes": [
-        {
-          "id": "context",
-          "ids": [
-            "weather"
-          ],
-          "text": "Alertele meteo sunt context operațional; numărul lor nu măsoară pierderi economice sau direcția Nasdaq.",
-          "direction": "neutral"
-        }
-      ],
-      "status": "ready",
-      "mode": "llm_selected"
+      "notes": [],
+      "status": "unavailable",
+      "mode": "rules"
     },
     {
       "id": "orbit",
@@ -319,21 +271,12 @@
           "asOf": "2026-12-01T14:56:00+00:00",
           "source": "NASA FIRMS VIIRS NOAA-20 NRT, nominal/high confidence, 24h",
           "unit": "detections",
-          "usable": true
+          "usable": false
         }
       ],
-      "notes": [
-        {
-          "id": "context",
-          "ids": [
-            "orbit"
-          ],
-          "text": "Anomaliile termice pot include incendii și activitate industrială; nu reprezintă direct producție de petrol sau gaze.",
-          "direction": "neutral"
-        }
-      ],
-      "status": "ready",
-      "mode": "llm_selected"
+      "notes": [],
+      "status": "unavailable",
+      "mode": "rules"
     },
     {
       "id": "official",
@@ -346,21 +289,12 @@
           "asOf": "2026-12-01T17:49:24+00:00",
           "source": "Federal Reserve official press RSS",
           "unit": "releases",
-          "usable": true
+          "usable": false
         }
       ],
-      "notes": [
-        {
-          "id": "context",
-          "ids": [
-            "official"
-          ],
-          "text": "Monitorizare a comunicatelor oficiale; numărul comunicatelor nu reprezintă sentiment sau surpriză monetară.",
-          "direction": "neutral"
-        }
-      ],
-      "status": "ready",
-      "mode": "llm_selected"
+      "notes": [],
+      "status": "unavailable",
+      "mode": "rules"
     },
     {
       "id": "energy",
@@ -373,21 +307,12 @@
           "asOf": "2026-12-01T17:00:00+00:00",
           "source": "EIA-930 US48 hourly reported demand",
           "unit": "MWh",
-          "usable": true
+          "usable": false
         }
       ],
-      "notes": [
-        {
-          "id": "context",
-          "ids": [
-            "energy"
-          ],
-          "text": "Cererea de energie depinde de vreme, oră și industrie; nu este semnal direcțional Nasdaq.",
-          "direction": "neutral"
-        }
-      ],
-      "status": "ready",
-      "mode": "llm_selected"
+      "notes": [],
+      "status": "unavailable",
+      "mode": "rules"
     },
     {
       "id": "maritime",
@@ -503,7 +428,8 @@
         }
       ],
       "status": "ready",
-      "mode": "llm_selected"
+      "mode": "rules_fallback",
+      "aiError": "ValueError"
     }
   ],
   "supervisor": {
@@ -515,7 +441,7 @@
     "negative": [
       "Market Agent: Tehnologia este sub presiune lunar."
     ],
-    "ready": 12,
+    "ready": 9,
     "total": 15,
     "execution": "Fără confirmare CFD live. Nu este semnal de intrare și nu reprezintă probabilitate predictivă."
   },
