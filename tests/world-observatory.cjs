@@ -19,7 +19,7 @@ const now=new Date().toISOString(),fixture=n=>JSON.parse(fs.readFileSync('data/'
  [...d.querySelectorAll('#np-earth-map button')].find(b=>b.textContent==='Frankfurt').click();
  assert.ok(d.querySelector('#np-earth-map img').src.includes('BBOX='));
  d.querySelector('[data-mode="daily"]').click();assert.ok(d.querySelector('#np-earth-map img').src.includes('MODIS_Terra'));
- assert.ok(d.querySelector('#np-earth-map img').src.includes('TIME='));
+ assert.ok(d.querySelector('#np-earth-map img').src.includes('TIME='));const stage=d.querySelector('.wo-map-stage');stage.getBoundingClientRect=()=>({width:1000,height:500,left:0,top:0});[...d.querySelectorAll('#np-earth-map button')].find(b=>b.textContent==='România').click();assert.ok(d.querySelector('#np-earth-map img').src.includes('BBOX='));
  assert.equal(d.querySelector('meta[http-equiv="Content-Security-Policy"]').content.includes('img-src \'self\' data: https://gibs.earthdata.nasa.gov'),true);
  w.close();console.log('World Observatory: market period, real-data layers, region zoom, imagery date and private CSP tests passed');
 })().catch(e=>{console.error(e);process.exitCode=1});
