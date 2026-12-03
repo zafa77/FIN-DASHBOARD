@@ -5,10 +5,10 @@
     {
       "a": "VIX",
       "b": "DXY indicativ",
-      "r": -0.046,
+      "r": -0.048,
       "n": 60,
-      "start": "2026-09-08",
-      "end": "2026-12-01",
+      "start": "2026-09-09",
+      "end": "2026-12-02",
       "sources": [
         "Cboe",
         "ECB/FRED"
@@ -18,10 +18,10 @@
     {
       "a": "VIX",
       "b": "Nasdaq-100 cash index",
-      "r": -0.913,
+      "r": -0.912,
       "n": 60,
-      "start": "2026-09-04",
-      "end": "2026-12-01",
+      "start": "2026-09-08",
+      "end": "2026-12-02",
       "sources": [
         "Cboe",
         "Yahoo Finance ^NDX daily close (log change)"
@@ -31,10 +31,10 @@
     {
       "a": "DXY indicativ",
       "b": "Nasdaq-100 cash index",
-      "r": 0.158,
+      "r": 0.15,
       "n": 60,
-      "start": "2026-09-04",
-      "end": "2026-12-01",
+      "start": "2026-09-08",
+      "end": "2026-12-02",
       "sources": [
         "ECB/FRED",
         "Yahoo Finance ^NDX daily close (log change)"
@@ -42,7 +42,7 @@
       "method": "Pearson of changes over common observation dates"
     }
   ],
-  "generatedAt": "2026-12-02T18:18:50.941200+00:00",
+  "generatedAt": "2026-12-03T12:41:12.303040+00:00",
   "agents": [
     {
       "id": "macro",
@@ -177,8 +177,8 @@
         {
           "id": "vix",
           "label": "VIX close",
-          "value": 19.26,
-          "asOf": "2026-12-01",
+          "value": 18.38,
+          "asOf": "2026-12-02",
           "source": "Cboe",
           "unit": "pts",
           "usable": true
@@ -186,8 +186,8 @@
         {
           "id": "vix5",
           "label": "VIX change 5D",
-          "value": -7.1,
-          "asOf": "2026-12-01",
+          "value": -9.91,
+          "asOf": "2026-12-02",
           "source": "Cboe",
           "unit": "pts",
           "usable": true
@@ -214,8 +214,8 @@
         {
           "id": "attention",
           "label": "Wikipedia attention ratio",
-          "value": 1.19,
-          "asOf": "2026-12-01",
+          "value": 1.62,
+          "asOf": "2026-12-02",
           "source": "Wikimedia",
           "unit": "x",
           "usable": true
@@ -249,8 +249,8 @@
         {
           "id": "weather",
           "label": "Active severe/extreme US alerts",
-          "value": 27,
-          "asOf": "2026-12-02T18:15:03+00:00",
+          "value": 38,
+          "asOf": "2026-12-03T12:40:28+00:00",
           "source": "NOAA/NWS active severe/extreme alerts, US",
           "unit": "alerts",
           "usable": true
@@ -276,8 +276,8 @@
         {
           "id": "orbit",
           "label": "VIIRS detections 24h",
-          "value": 31823,
-          "asOf": "2026-12-02T18:06:00+00:00",
+          "value": 8685,
+          "asOf": "2026-12-03T11:31:00+00:00",
           "source": "NASA FIRMS VIIRS NOAA-20 NRT, nominal/high confidence, 24h",
           "unit": "detections",
           "usable": true
@@ -303,8 +303,8 @@
         {
           "id": "official",
           "label": "Fed press releases 24h",
-          "value": 1,
-          "asOf": "2026-12-02T18:15:02+00:00",
+          "value": 0,
+          "asOf": "2026-12-03T12:40:28+00:00",
           "source": "Federal Reserve official press RSS",
           "unit": "releases",
           "usable": true
@@ -334,21 +334,12 @@
           "asOf": "2026-12-02T16:00:00+00:00",
           "source": "EIA-930 US48 hourly reported demand",
           "unit": "MWh",
-          "usable": true
+          "usable": false
         }
       ],
-      "notes": [
-        {
-          "id": "context",
-          "ids": [
-            "energy"
-          ],
-          "text": "Cererea de energie depinde de vreme, oră și industrie; nu este semnal direcțional Nasdaq.",
-          "direction": "neutral"
-        }
-      ],
-      "status": "ready",
-      "mode": "llm_selected"
+      "notes": [],
+      "status": "unavailable",
+      "mode": "rules"
     },
     {
       "id": "maritime",
@@ -384,8 +375,8 @@
         {
           "id": "volcurve",
           "label": "VIX3M minus VIX",
-          "value": 1.52,
-          "asOf": "2026-12-01",
+          "value": 1.87,
+          "asOf": "2026-12-02",
           "source": "Cboe daily volatility index closes",
           "unit": "pts",
           "usable": true
@@ -446,8 +437,8 @@
         {
           "id": "contracts",
           "label": "Sample of major federal contract actions",
-          "value": 90,
-          "asOf": "2026-11-30",
+          "value": 89,
+          "asOf": "2026-12-01",
           "source": "USAspending federal contract transactions, top 100 by positive obligation in 45 days, minimum $10m",
           "unit": "actions",
           "usable": true
@@ -476,7 +467,7 @@
     "negative": [
       "Market Agent: Tehnologia este sub presiune lunar."
     ],
-    "ready": 13,
+    "ready": 12,
     "total": 15,
     "execution": "Fără confirmare CFD live. Nu este semnal de intrare și nu reprezintă probabilitate predictivă."
   },
