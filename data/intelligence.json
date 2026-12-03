@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-03T12:40:42+00:00",
+  "checkedAt": "2026-12-03T12:51:04+00:00",
   "lastAttemptAt": {
     "orbit": "2026-12-03T12:40:28+00:00"
   },
@@ -48,19 +48,19 @@
     },
     "weather": {
       "source": "NOAA/NWS active severe/extreme alerts, US",
-      "asOf": "2026-12-03T12:40:28+00:00",
-      "value": 38,
+      "asOf": "2026-12-03T12:50:43+00:00",
+      "value": 43,
       "items": [
+        {
+          "name": "Heavy Freezing Spray Warning",
+          "count": 14
+        },
         {
           "name": "Flood Warning",
           "count": 14
         },
         {
           "name": "Winter Storm Watch",
-          "count": 9
-        },
-        {
-          "name": "Heavy Freezing Spray Warning",
           "count": 9
         },
         {
@@ -76,7 +76,7 @@
     },
     "official": {
       "source": "Federal Reserve official press RSS",
-      "asOf": "2026-12-03T12:40:28+00:00",
+      "asOf": "2026-12-03T12:50:43+00:00",
       "latestPublication": "2026-12-01T21:00:00+00:00",
       "value": 0,
       "items": [
