@@ -42,7 +42,7 @@
       "method": "Pearson of changes over common observation dates"
     }
   ],
-  "generatedAt": "2026-12-03T12:51:36.960395+00:00",
+  "generatedAt": "2026-12-03T18:11:22.925553+00:00",
   "agents": [
     {
       "id": "macro",
@@ -61,7 +61,7 @@
           "id": "fed",
           "label": "Fed target upper",
           "value": 4.0,
-          "asOf": "2026-12-01",
+          "asOf": "2026-12-02",
           "source": "NY Fed/FRED",
           "unit": "%",
           "usable": true
@@ -69,8 +69,8 @@
         {
           "id": "dxy",
           "label": "DXY indicative 5D",
-          "value": 0.76,
-          "asOf": "2026-12-02",
+          "value": 1.18,
+          "asOf": "2026-12-03",
           "source": "ECB/FRED",
           "unit": "pts",
           "usable": true
@@ -133,7 +133,7 @@
         {
           "id": "breadth",
           "label": "NDX advances",
-          "value": 52.4752,
+          "value": 47.0,
           "asOf": "2026-12-02",
           "source": "Yahoo/Nasdaq breadth",
           "unit": "%",
@@ -250,7 +250,7 @@
           "id": "weather",
           "label": "Active severe/extreme US alerts",
           "value": 43,
-          "asOf": "2026-12-03T12:50:43+00:00",
+          "asOf": "2026-12-03T18:10:33+00:00",
           "source": "NOAA/NWS active severe/extreme alerts, US",
           "unit": "alerts",
           "usable": true
@@ -267,7 +267,8 @@
         }
       ],
       "status": "ready",
-      "mode": "llm_selected"
+      "mode": "rules_fallback",
+      "aiError": "ValueError"
     },
     {
       "id": "orbit",
@@ -276,8 +277,8 @@
         {
           "id": "orbit",
           "label": "VIIRS detections 24h",
-          "value": 8685,
-          "asOf": "2026-12-03T11:31:00+00:00",
+          "value": 28251,
+          "asOf": "2026-12-03T17:48:00+00:00",
           "source": "NASA FIRMS VIIRS NOAA-20 NRT, nominal/high confidence, 24h",
           "unit": "detections",
           "usable": true
@@ -304,7 +305,7 @@
           "id": "official",
           "label": "Fed press releases 24h",
           "value": 0,
-          "asOf": "2026-12-03T12:50:43+00:00",
+          "asOf": "2026-12-03T18:10:33+00:00",
           "source": "Federal Reserve official press RSS",
           "unit": "releases",
           "usable": true
@@ -330,16 +331,25 @@
         {
           "id": "energy",
           "label": "US48 hourly reported demand",
-          "value": 494230.0,
-          "asOf": "2026-12-02T16:00:00+00:00",
+          "value": 465664.0,
+          "asOf": "2026-12-03T17:00:00+00:00",
           "source": "EIA-930 US48 hourly reported demand",
           "unit": "MWh",
-          "usable": false
+          "usable": true
         }
       ],
-      "notes": [],
-      "status": "unavailable",
-      "mode": "rules"
+      "notes": [
+        {
+          "id": "context",
+          "ids": [
+            "energy"
+          ],
+          "text": "Cererea de energie depinde de vreme, oră și industrie; nu este semnal direcțional Nasdaq.",
+          "direction": "neutral"
+        }
+      ],
+      "status": "ready",
+      "mode": "llm_selected"
     },
     {
       "id": "maritime",
@@ -410,8 +420,8 @@
         {
           "id": "passengers",
           "label": "US airport checkpoint screenings",
-          "value": 2209122,
-          "asOf": "2026-12-01",
+          "value": 2060916,
+          "asOf": "2026-12-02",
           "source": "TSA daily US checkpoint screenings",
           "unit": "people",
           "usable": true
@@ -467,7 +477,7 @@
     "negative": [
       "Market Agent: Tehnologia este sub presiune lunar."
     ],
-    "ready": 12,
+    "ready": 13,
     "total": 15,
     "execution": "Fără confirmare CFD live. Nu este semnal de intrare și nu reprezintă probabilitate predictivă."
   },
