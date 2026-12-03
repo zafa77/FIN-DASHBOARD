@@ -54,6 +54,7 @@ const delay=ms=>new Promise(r=>setTimeout(r,ms));
  assert.equal(d.getElementById('zafa-intelligence').hidden,false);
  assert.equal(d.getElementById('overview').hidden,true);
  assert.equal(d.querySelector('[data-zt-page="zafa-intelligence"]').getAttribute('aria-current'),'page');
+ w.location.hash='#np-earth-map';w.dispatchEvent(new w.Event('hashchange'));assert.equal(d.body.dataset.ztWorkspace,'earth');assert.equal(d.getElementById('zafa-intelligence').hidden,false);assert.equal(d.querySelector('[data-zt-page="earth"]').getAttribute('aria-current'),'page');w.location.hash='#np-world';w.dispatchEvent(new w.Event('hashchange'));assert.equal(d.body.dataset.ztWorkspace,'world');assert.equal(d.querySelector('[data-zt-page="world"]').getAttribute('aria-current'),'page');
  w.location.hash='#economic-calendar';w.dispatchEvent(new w.Event('hashchange'));
  assert.equal(d.getElementById('overview').hidden,false);
  assert.equal(d.querySelector('#economic-calendar details').open,true);

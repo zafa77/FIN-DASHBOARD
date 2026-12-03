@@ -50,6 +50,18 @@ function renderAtlas(){
 let loading=false;async function refreshMarkets(){if(loading)return;loading=true;try{const r=await fetch('./data/world_markets.json',{cache:'no-store'});if(!r.ok)throw Error('missing');const j=await r.json();markets=(j.markets||[]).filter(m=>typeof m.iso==='string'&&typeof m.country==='string'&&typeof m.name==='string'&&Number.isFinite(m.lon)&&Number.isFinite(m.lat)&&Number.isFinite(m.close)&&m.close>0);stamp=j.checkedAt;renderAtlas();if(dialog.open)renderSearch()}catch{if(!markets.length)renderAtlas()}finally{loading=false}}
 renderAtlas();refreshMarkets();$('zt-refresh')?.addEventListener('click',refreshMarkets);
 fetch('https://cdn.jsdelivr.net/gh/nvkelso/natural-earth-vector@master/geojson/ne_110m_admin_0_countries.geojson').then(r=>r.ok?r.json():null).then(j=>{if(Array.isArray(j?.features)){features=j.features;renderAtlas()}}).catch(()=>{});
+const signatures={
+ 'quant-monitor':['影 · QUANT RESEARCH','Shadow Quant','Distribuții istorice · sesiuni · regim și volatilitate'],
+ heatmap:['龍 · MARKET STRUCTURE','Jade Markets','Rotație sectorială · leadership · contribuție'],
+ macro:['風 · MACRO RESEARCH','Imperial Macro','Dobânzi · inflație · volatilitate · relații istorice'],
+ cftc:['忍 · INSTITUTIONAL RESEARCH','Ninja Flow','Poziționare raportată CFTC · long / short · istoric'],
+ 'zafa-intelligence':['絲 · ALTERNATIVE DATA','Silk Road Intelligence','Economie reală · surse alternative · rețea de agenți'],
+ world:['龍 · WORLD MARKETS','Dragon Atlas','Glob 3D · indici și comparații temporale'],
+ earth:['地 · EARTH OBSERVATORY','Earth Intelligence','Observații geospațiale · imagini satelitare · mobilitate'],
+ instalare:['守 · SYSTEM CONTROL','Guardian Settings','Surse · calitate · conectare și configurare']};
+const banner=E('section','dragon-workspace-signature'),bannerText=E('div'),bannerTag=E('div','zt-eyebrow'),bannerTitle=E('h2'),bannerSub=E('p');bannerText.append(bannerTag,bannerTitle,bannerSub);const expand=B('Detalii ±',()=>{const key=activeKey(),host=key==='world'?$('np-world'):key==='earth'?$('np-earth-map'):$(key);if(!host)return;const sections=[...host.querySelectorAll('details')].filter(x=>!x.matches('.wo-esri-setup,#cfd-private-setup')&&!x.closest('#cfd-private-setup,.wo-esri-setup'));const on=sections.some(x=>!x.open);for(const section of sections)section.open=on;expand.setAttribute('aria-pressed',String(on))});banner.append(bannerText,expand);ribbon.after(banner);
+function updateBanner(){const key=activeKey(),item=signatures[key];banner.hidden=!item;if(item){banner.dataset.key=key;bannerTag.textContent=item[0];bannerTitle.textContent=item[1];bannerSub.textContent=item[2];expand.setAttribute('aria-pressed','false')}}
+window.addEventListener('hashchange',updateBanner);updateBanner();setInterval(()=>{if(!d.hidden)refreshMarkets()},300000);
 let focusButton=null;function syncFocus(){focusButton?.setAttribute('aria-pressed',String(d.body.classList.contains('dragon-earth-focus')));if(focusButton)focusButton.textContent=d.body.classList.contains('dragon-earth-focus')?'Ieși din focus':'Focus hartă';window.dispatchEvent(new Event('resize'))}
 function earthTools(){const earth=$('np-earth-map');if(!earth||earth.querySelector('.dragon-earth-tools'))return;const bar=E('div','dragon-earth-tools');focusButton=B('Focus hartă',()=>{d.body.classList.toggle('dragon-earth-focus');syncFocus()});focusButton.setAttribute('aria-pressed','false');bar.append(focusButton);
  function layer(id,on){const b=earth.querySelector('[data-layer="'+id+'"]');if(b&&b.getAttribute('aria-pressed')!==String(on))b.click()}
