@@ -9,7 +9,7 @@ const PILLARS=[
  {id:'vol',name:'Volatilitate',glyph:'波',href:'#macro'},
  {id:'breadth',name:'Lățime piață',glyph:'廣',href:'#macro'},
  {id:'sectors',name:'Lideri sectoriali',glyph:'玉',href:'#heatmap'},
- {id:'positioning',name:'Poziționare CFTC',glyph:'忍',href:'#cftc'},
+ {id:'positioning',name:'Poziționare',glyph:'忍',href:'#cftc'},
  {id:'macro',name:'Macro & politică',glyph:'帝',href:'#macro'},
  {id:'dollar',name:'Dolar indicativ',glyph:'銀',href:'#macro'}
 ];
@@ -107,6 +107,7 @@ const head=el('div','zt-panel-head'),h2=el('h2','','Dragon Pulse · Evidence Mat
 const headMeta=el('small','dp-meta','Se așteaptă datele publicate');head.append(h2,headMeta);
 const body=el('div','dp-body');
 const ringWrap=el('div','dp-ring-wrap'),ring=sv('svg',{viewBox:'0 0 240 240',class:'dp-ring',role:'group','aria-label':'Inelul pilonilor Dragon Pulse'});ringWrap.append(ring);
+const legend=el('div','dp-legend');legend.setAttribute('role','toolbar');legend.setAttribute('aria-label','Piloni');
 const center=el('div','dp-center');const verdict=el('strong','dp-verdict','—'),tally=el('div','dp-tally'),coverage=el('small','dp-coverage','');center.append(verdict,tally,coverage);ringWrap.append(center);
 const side=el('div','dp-side');
 const filters=el('div','dp-filters');filters.setAttribute('role','toolbar');filters.setAttribute('aria-label','Filtrează dovezile');
@@ -115,7 +116,7 @@ const lower=el('div','dp-lower'),watchBox=el('div','dp-watch'),gapBox=el('div','
 lower.append(watchBox,gapBox);
 side.append(filters,list);
 const foot=el('p','dp-foot','Reguli deterministe, praguri publice în docs/DRAGON-PULSE.md · fiecare observație are aceeași greutate · nu este prognoză, probabilitate sau semnal de tranzacționare.');
-body.append(ringWrap,side);panel.append(head,body,lower,cross,foot);
+const ringCol=el('div','dp-ring-col');ringCol.append(ringWrap,legend);body.append(ringCol,side);panel.append(head,body,lower,cross,foot);
 const anchor=root.querySelector('.zt-overview-lower');if(anchor)anchor.before(panel);else root.append(panel);
 let state={filter:'all',pillar:null,result:null};
 const FILTERS=[['all','Toate'],['supportive','Favorabile'],['adverse','Adverse'],['neutral','Neutre'],['gaps','Lipsă / vechi']];
@@ -149,6 +150,10 @@ function render(){
  const res=state.result;if(!res)return;
  for(const b of filters.children)b.setAttribute('aria-pressed',String(b.dataset.filter===state.filter&&!state.pillar));
  drawRing(res);
+ legend.replaceChildren(...res.pillars.map(p=>{const b=el('button','dp-legend-item');b.type='button';b.dataset.pillar=p.id;b.setAttribute('aria-pressed',String(state.pillar===p.id));
+  const sum=el('span','dp-legend-sum');const up=el('b','dp-up',String(p.supportive)),dn=el('b','dp-dn',String(p.adverse));sum.append(up,document.createTextNode(' / '),dn);
+  b.append(el('span','dp-legend-glyph',p.glyph),el('span','dp-legend-name',p.name),sum);b.title=p.supportive+' favorabile / '+p.adverse+' adverse din '+p.items.length;
+  b.addEventListener('click',()=>{state.pillar=state.pillar===p.id?null:p.id;state.filter='all';render()});return b}));
  panel.toggleAttribute('data-has-pillar',!!state.pillar);verdict.textContent=res.label;verdict.dataset.regime=res.regime;panel.dataset.regime=res.regime;
  tally.replaceChildren();for(const k of ['supportive','adverse','neutral']){const t=el('span','dp-count');t.dataset.dir=k;t.append(el('b','',String(res.counts[k])),document.createTextNode(' '+DIR_LABEL[k].toLowerCase()));tally.append(t)}
  coverage.textContent='Acoperire '+res.freshN+'/'+res.items.length+' observații valide';

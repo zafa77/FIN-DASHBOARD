@@ -64,6 +64,7 @@ w.dispatchEvent(new w.CustomEvent('zafa-terminal-data',{detail:fixture()}));
 assert.equal(d.querySelectorAll('.dp-row').length,12);
 assert.equal(d.querySelectorAll('.dp-pillar').length,6);
 assert.equal(d.querySelectorAll('.dp-seg').length,12);
+assert.equal(d.querySelectorAll('.dp-legend-item').length,6);d.querySelector('.dp-legend-item[data-pillar="vol"]').click();assert.equal(d.querySelectorAll('.dp-row').length,3);assert.equal(d.querySelector('.dp-legend-item[data-pillar="vol"]').getAttribute('aria-pressed'),'true');d.querySelector('.dp-filter[data-filter="all"]').click();assert.equal(d.querySelectorAll('.dp-row').length,12);
 assert.ok(d.querySelector('.dp-coverage').textContent.includes('/12'));
 d.querySelector('.dp-filter[data-filter="adverse"]').click();
 assert.ok([...d.querySelectorAll('.dp-row')].every(x=>x.dataset.dir==='adverse')||d.querySelector('.dp-empty'));

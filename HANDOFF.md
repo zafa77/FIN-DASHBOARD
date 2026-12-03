@@ -20,8 +20,10 @@ Shared log for every AI or human contributor (ChatGPT, Claude, owner). Newest en
 ### Preserved
 Existing decision engine, Weekly/Daily/Momentum bias, agent brief, KPIs, data-integrity panel, private CFD isolation, CSP. No new network requests, no storage writes, no dependencies, no costs.
 
-### Not verified
-Visual browser inspection of the new panel (Chrome extension was not connected during this cycle). Live Esri, Capital.com and exchange feeds not exercised.
+### Visual QA (follow-up, same day)
+Inspected live in Chrome: no console errors, ring/filters/pillar drill-down work. Added a clickable pillar legend (glyphs alone were not readable). Mobile 390 px checked via same-origin iframe: single column, no horizontal overflow.
+
+### Not verified Live Esri, Capital.com and exchange feeds not exercised.
 
 ### Next candidates
 1. Browser visual QA of Overview, Atlas, Earth (desktop + mobile).
