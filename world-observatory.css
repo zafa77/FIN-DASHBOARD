@@ -28,3 +28,10 @@
 .wo-esri-setup{border:1px solid #30475a;border-radius:8px;padding:12px;background:#111e2a;margin:12px 0;color:#dceaf5}.wo-esri-setup summary{font-weight:600;cursor:pointer}.wo-esri-setup label{display:block;font-size:12px;margin:12px 0 6px}.wo-esri-input{background:#0d1722;color:#edf6ff;border:1px solid #426078;border-radius:6px;padding:8px;min-width:0;width:min(100%,360px)}
 
 .wo-esri-entry{border:1px solid #6b9dc0!important;color:#d6edff!important}.wo-esri-setup{border-color:#638aa6}.wo-esri-setup summary{color:#d8edff}
+
+.wo-globe-labels{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}.wo-globe,.wo-globe-gpu{transition:none}
+.wo-controls:has(>.wo-tool-group){display:flex;flex-wrap:wrap;gap:8px 14px;align-items:stretch}
+.wo-tool-group{display:flex;flex-wrap:wrap;align-items:center;gap:5px;padding:5px 8px 5px 6px;border-left:2px solid #b7464299;background:#0d191b88}
+.wo-tool-label{font:600 9px/1 system-ui,sans-serif;letter-spacing:1.6px;text-transform:uppercase;color:#d0ae77;margin-right:3px}
+.wo-region-select{min-width:150px;background:#152536;color:#e3edf6;border:1px solid #37536a;border-radius:4px;padding:7px 8px;font:12px system-ui}
+.wo-region-select:focus-visible{outline:2px solid #f1d59d;outline-offset:1px}

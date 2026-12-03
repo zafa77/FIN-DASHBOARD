@@ -2,6 +2,23 @@
 
 Shared log for every AI or human contributor (ChatGPT, Claude, owner). Newest entry first. Check the latest `main` head before writing; never force-push.
 
+## 2026-12-03 · Claude (Opus 5.5) · cycle 2 · Atlas + Earth visual QA
+
+### Inspected live in Chrome
+- Dragon Atlas: globe renders (WebGL), no console errors, România search focuses ROU at 300 % and states BET has no validated automatic quote.
+- Earth Intelligence: Sentinel-2 imagery sharp at city zoom (Constanța), clusters show real counts, historical positions are labelled as such, no console errors.
+
+### Fixed
+- Atlas: zoom scaled the 2D canvas with CSS, so markers/labels grew and blurred (Western Europe unreadable at 300 %). Markers and labels now draw on an unscaled overlay (`.wo-globe-labels`) mapped through the zoom: constant size, sharp, anchored to geography. Hit-testing unchanged. CSS zoom transition removed so markers stay locked to the globe.
+- Earth: 25 mixed toolbar buttons on 3 rows → labelled groups **Imagine / Hartă / Regiune**; ten region buttons replaced by one select. All actions preserved.
+- Tests extended in `tests/world-observatory.cjs`.
+
+### Still open
+- Atlas header still reads "World markets / World Observatory" under the Dragon Atlas route.
+- `world_markets.json` latest closes are T-1/T-2 (collector cadence), shown with dates.
+- Earth: AIS is Baltic-only; aircraft positions are periodic regional samples.
+- Two panels share the "Dragon Pulse" name on Overview (new Evidence Matrix and the agent Decision brief).
+
 ## 2026-12-03 · Claude (Opus 5.5) · cycle 1
 
 ### Audit (baseline before changes, from `feeade2`)

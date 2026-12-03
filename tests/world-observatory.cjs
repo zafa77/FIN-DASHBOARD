@@ -26,5 +26,13 @@ const now=new Date().toISOString(),fixture=n=>JSON.parse(fs.readFileSync('data/'
  assert.equal(input.value,'');assert.equal(esri.getAttribute('aria-pressed'),'true');assert.ok(urls.at(-1).includes('World_Imagery/MapServer/tile/{z}/{y}/{x}?token=mock-test-token'));assert.equal(tileOptions.at(-1).referrerPolicy,'origin');assert.equal(tileOptions.at(-1).maxNativeZoom,19);assert.equal(w.localStorage.length,0);assert.equal(w.sessionStorage.length,0);
  [...d.querySelectorAll('.wo-esri-setup button')].find(b=>b.textContent==='Deconectează Esri').click();assert.equal(d.querySelector('[data-mode="satellite"]').getAttribute('aria-pressed'),'true');const n=urls.length;esri.click();assert.equal(urls.length,n);
 
+ // Grouped Earth toolbar: imagery / map / region; regions are one select, not ten buttons.
+ const groups=[...d.querySelectorAll('.wo-tool-group .wo-tool-label')].map(x=>x.textContent);assert.deepEqual(groups,['Imagine','Hartă','Regiune']);
+ assert.ok(d.querySelector('.wo-g-image [data-mode="satellite"]'));assert.ok(d.querySelector('.wo-g-image input[type=date]'));
+ const reg=d.querySelector('.wo-region-select');assert.equal(reg.options.length,11);assert.ok([...reg.options].some(o=>o.textContent==='Constanța'));
+ assert.equal([...d.querySelectorAll('.wo-controls button')].some(b=>b.textContent==='Constanța'),false);
+ // Globe markers live on an unscaled overlay so zoom does not enlarge labels.
+ assert.ok(d.querySelector('.wo-globe-stage canvas.wo-globe-labels'));
+
  w.close();console.log('World Observatory: market period, real-data layers, region zoom, imagery date and private CSP tests passed');
 })().catch(e=>{console.error(e);process.exitCode=1});

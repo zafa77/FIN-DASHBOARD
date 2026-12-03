@@ -14,7 +14,7 @@ const anchor=root.querySelector('.zgi-head');if(anchor)anchor.after(world,map);e
 root.classList.add('wo-enabled');
 const overview=$('np-market-core');if(overview){const a=link('World markets / Earth observatory ↗','#np-world');a.classList.add('wo-world-entry');overview.querySelector('.np-hero-head')?.append(a)}
 const globeTools=E('div','np-controls wo-controls'),globelayout=E('div','wo-globe-layout'),globeStage=E('div','wo-globe-stage'),side=E('aside','wo-side'),canvas=E('canvas','wo-globe');
-canvas.width=560;canvas.height=560;canvas.tabIndex=0;canvas.setAttribute('aria-label','Glob interactiv. Trage pentru rotire sau folosește săgețile. Selectează o piață din lista laterală.');globeStage.append(canvas);globelayout.append(globeStage,side);world.append(globeTools,globelayout);
+canvas.width=560;canvas.height=560;canvas.tabIndex=0;canvas.setAttribute('aria-label','Glob interactiv. Trage pentru rotire sau folosește săgețile. Selectează o piață din lista laterală.');globeStage.append(canvas);const labelLayer=E('canvas','wo-globe-labels');labelLayer.setAttribute('aria-hidden','true');globeStage.append(labelLayer);globelayout.append(globeStage,side);world.append(globeTools,globelayout);
 let worldData=null,markets=[],active=null,period='1D',lon0=15*rad,tilt=18*rad,auto=true,hover=false,drag=null,texture=null,baseTexture=null,features=[],texStatus='Se încarcă limitele administrative',lastDraw=0,globeHits=[],ctx=null;
 try{ctx=canvas.getContext('2d',{alpha:true})}catch{}
 const toggle=button('Pauză rotație',()=>{auto=!auto;toggle.textContent=auto?'Pauză rotație':'Rotește';drawGlobe()});
@@ -35,7 +35,7 @@ countrySelect.addEventListener('change',()=>{const m=countries.find(c=>c.iso===c
 globeTools.append(button('Hartă politică',()=>{political=true;fallbackTexture()}),button('Satelit',()=>{political=false;loadTexture()}));
 const R=240,C=280,W=560,H=560,TW=4096,TH=2048;
 let zoom=1,dirtyTilt=false,frameDirty=true,lastTick=0,paintedPeriod='',paintedData=null;
-const setZoom=v=>{zoom=clamp(v,1,5);canvas.style.transform='scale('+zoom+')';if(gpu)gpu.canvas.style.transform='translate(-50%,-50%) scale('+zoom+')';zoomLabel.textContent=Math.round(zoom*100)+'%'};const zoomLabel=E('span','wo-zoom-label','100%');globeTools.append(button('− Zoom',()=>setZoom(zoom/1.2)),button('+ Zoom',()=>setZoom(zoom*1.2)),zoomLabel);canvas.addEventListener('wheel',e=>{e.preventDefault();setZoom(zoom*Math.exp(-e.deltaY*.0015))},{passive:false});
+const setZoom=v=>{zoom=clamp(v,1,5);canvas.style.transform='scale('+zoom+')';if(gpu)gpu.canvas.style.transform='translate(-50%,-50%) scale('+zoom+')';zoomLabel.textContent=Math.round(zoom*100)+'%';frameDirty=true;if(ctx)drawGlobe()};const zoomLabel=E('span','wo-zoom-label','100%');globeTools.append(button('− Zoom',()=>setZoom(zoom/1.2)),button('+ Zoom',()=>setZoom(zoom*1.2)),zoomLabel);canvas.addEventListener('wheel',e=>{e.preventDefault();setZoom(zoom*Math.exp(-e.deltaY*.0015))},{passive:false});
 const scratch=document.createElement('canvas');scratch.width=TW;scratch.height=TH;
 const rawPixels=[],latRows=[],lons=[],shades=[];let reusableFrame=null;
 let gpu=null;
@@ -105,9 +105,22 @@ function drawGlobe(){if(!ctx)return;ctx.clearRect(0,0,W,H);let gpuDrawn=false;tr
  else{ctx.beginPath();ctx.arc(C,C,R,0,Math.PI*2);ctx.fillStyle='#152a3a';ctx.fill();ctx.strokeStyle='#46687f';for(let i=-60;i<=60;i+=30){ctx.beginPath();let drawing=false;for(let j=-180;j<=180;j+=4){const p=project(j,i);if(p[2]>0){drawing?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]);drawing=true}else drawing=false}ctx.stroke()}}
  }
  ctx.beginPath();ctx.arc(C,C,R,0,Math.PI*2);ctx.strokeStyle='#7ea9c2';ctx.lineWidth=1;ctx.stroke();
- // Country markers are market locations, not precise boundaries or causal connections.
- globeHits=[];const labelPositions=[];for(const m of [...markets.filter(m=>m.iso!==active?.iso),...(active?[active]:[])]){const [x,y,z]=project(m.lon,m.lat);if(z<.055)continue;globeHits.push({m,x,y});const c=color[state(m)];ctx.beginPath();ctx.arc(x,y,m.iso===active?.iso?8:4.5,0,Math.PI*2);ctx.fillStyle=c;ctx.globalAlpha=.92;ctx.fill();ctx.globalAlpha=1;if(m.iso===active?.iso){ctx.beginPath();ctx.arc(x,y,13,0,Math.PI*2);ctx.strokeStyle=c;ctx.stroke()}if(m.iso!==active?.iso&&labelPositions.some(([a,b])=>Math.abs(a-x)<25&&Math.abs(b-y)<13))continue;labelPositions.push([x,y]);ctx.font='600 10px system-ui';ctx.textAlign='left';ctx.strokeStyle='#08111a';ctx.lineWidth=3;ctx.strokeText(m.iso,x+8,y-6);ctx.fillStyle='#e3eef7';ctx.fillText(m.iso,x+8,y-6)}
+// Country markers are market locations, not precise boundaries or causal connections.
+ // Country markers are drawn on an unscaled overlay so size and sharpness stay constant at any zoom.
+ globeHits=[];drawMarkers();
 }
+function drawMarkers(){
+ const lc=labelLayer.getContext?.('2d');if(!lc)return;const sw=globeStage.clientWidth,sh=globeStage.clientHeight,cw=canvas.offsetWidth||W;if(!sw||!sh)return;
+ const dpr=Math.min(window.devicePixelRatio||1,2);if(labelLayer.width!==Math.round(sw*dpr)||labelLayer.height!==Math.round(sh*dpr)){labelLayer.width=Math.round(sw*dpr);labelLayer.height=Math.round(sh*dpr)}
+ lc.setTransform(dpr,0,0,dpr,0,0);lc.clearRect(0,0,sw,sh);const k=cw/W,ox=canvas.offsetLeft,oy=canvas.offsetTop,toScreen=(x,y)=>[ox+(C+(x-C)*zoom)*k,oy+(C+(y-C)*zoom)*k];
+ const labelPositions=[];
+ for(const m of [...markets.filter(m=>m.iso!==active?.iso),...(active?[active]:[])]){const [x,y,z]=project(m.lon,m.lat);if(z<.055)continue;globeHits.push({m,x,y});const [X,Y]=toScreen(x,y);if(X<-20||Y<-20||X>sw+20||Y>sh+20)continue;const c=color[state(m)],on=m.iso===active?.iso;
+  lc.beginPath();lc.arc(X,Y,on?7:4.5,0,Math.PI*2);lc.fillStyle=c;lc.globalAlpha=.92;lc.fill();lc.globalAlpha=1;lc.lineWidth=1.2;lc.strokeStyle='#08111a';lc.stroke();
+  if(on){lc.beginPath();lc.arc(X,Y,12,0,Math.PI*2);lc.strokeStyle=c;lc.lineWidth=1.5;lc.stroke()}
+  if(!on&&labelPositions.some(([a,b])=>Math.abs(a-X)<30&&Math.abs(b-Y)<14))continue;labelPositions.push([X,Y]);
+  lc.font=(on?'700 12px':'600 10.5px')+' system-ui';lc.textAlign='left';lc.strokeStyle='#08111a';lc.lineWidth=3;lc.strokeText(m.iso,X+9,Y-7);lc.fillStyle=on?'#ffe2ad':'#e3eef7';lc.fillText(m.iso,X+9,Y-7)}
+}
+window.addEventListener('resize',()=>{if(ctx&&!root.hidden)drawGlobe()});
 function selectMarket(m,focus=false){if(!m)return;active=m;if(focus){auto=false;toggle.textContent='Rotește';lon0=m.lon*rad;tilt=clamp(m.lat,-70,70)*rad;setZoom(Math.max(zoom,m.iso==='ROU'?3:1.6));prepareSphere()}filterCountries();renderWorld()}
 function renderWorld(){if(paintedPeriod!==period||paintedData!==worldData){tintCountries();paintedPeriod=period;paintedData=worldData;}globeTools.querySelectorAll('[data-period]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.period===period)));gDetail.replaceChildren();if(active?.noQuote){gDetail.append(E('div','np-kicker',active.country+' / '+active.iso),E('h3','',active.name),E('p','wo-meta','Nu există încă o cotație automată validată pentru această piață.'));if(active.iso==='ROU')gDetail.append(link('BET · Bursa de Valori București ↗','https://www.bvb.ro/FinancialInstruments/Indices/Overview'))}else if(active){gDetail.append(E('div','np-kicker',active.country+' / '+active.iso),E('h3','',active.name),E('strong','wo-close',fnum(active.close)),E('small','wo-meta','Ultima închidere: '+stamp(active.asOf)+(state(active)==='missing'?' · neconfirmată':'')));const grid=E('div','wo-return-grid');for(const p of ['1D','1M','1Y']){const e=E('div','wo-return');e.dataset.state=!fresh(active.asOf,168)||worldData?.errors?.[active.iso]?'missing':Number.isFinite(active[p])?(active[p]>=0?'positive':'negative'):'missing';e.append(E('small','',p),E('b','',pct(active[p])),E('small','',active.bases?.[p]||'—'));grid.append(e)}gDetail.append(grid);const hist=(active.history||[]).filter(p=>Array.isArray(p)&&Number.isFinite(p[1]));if(hist.length>=2){const g=S('svg',{viewBox:'0 0 280 60','aria-label':'Ultimele închideri'},gDetail),lo=Math.min(...hist.map(p=>p[1])),hi=Math.max(...hist.map(p=>p[1]));S('polyline',{points:hist.map((p,i)=>(5+270*i/(hist.length-1))+','+(55-50*(p[1]-lo)/(hi-lo||1))).join(' '),fill:'none',stroke:'#9dd3ed','stroke-width':1.7},g)}}else gDetail.append(E('h3','','Date în așteptare'),E('p','wo-meta','Nu folosim valori demonstrative.'));
  gList.replaceChildren();for(const m of [...markets].sort((a,b)=>(b[period]??-Infinity)-(a[period]??-Infinity))){const b=button('',()=>selectMarket(m,true));b.className='wo-market-row';b.dataset.state=state(m);b.setAttribute('aria-pressed',String(m.iso===active?.iso));b.append(E('span','',m.country),E('b','',pct(m[period])));gList.append(b)}
@@ -169,7 +182,15 @@ if(esriPrivate){
 for(const [t,m] of [['Satelit HD · 2025','satellite'],['Satelit · 2016','archive2016'],['NASA · dată','daily'],['Lumini nocturne · 2016','night'],['Lumini nocturne · dată','nightDaily']]){const b=button(t,()=>setMode(m));b.dataset.mode=m;tools.append(b)}
 tools.append(dateInput,button('Verifică sursele',()=>refresh()),button('−',()=>earth?.zoomOut()),button('+',()=>earth?.zoomIn()));
 const archive=button('Arată și observații vechi',()=>{showArchive=!showArchive;archive.setAttribute('aria-pressed',String(showArchive));drawMap()});archive.setAttribute('aria-pressed','true');tools.append(archive);
-for(const [t,lat,lon,z] of [['Global',20,10,2],['Europa',48,15,4],['România',45.95,24.97,7],['București',44.4268,26.1025,12],['Constanța',44.1598,28.6348,12],['Marea Neagră',43.8,31,6],['Baltic AIS',59,21,6],['London',51.47,-.45,10],['Frankfurt',50.04,8.56,10],['New York',40.64,-73.78,10]])tools.append(button(t,()=>{if(earth)earth.flyTo([lat,lon],Math.min(z,SOURCES[mode].max),{duration:.65})}));
+// Toolbar grouped by purpose: imagery source, map actions, region presets (one select instead of ten buttons).
+{const REGIONS=[['Global',20,10,2],['Europa',48,15,4],['România',45.95,24.97,7],['București',44.4268,26.1025,12],['Constanța',44.1598,28.6348,12],['Marea Neagră',43.8,31,6],['Baltic AIS',59,21,6],['London',51.47,-.45,10],['Frankfurt',50.04,8.56,10],['New York',40.64,-73.78,10]];
+ const region=E('select','wo-region-select');region.setAttribute('aria-label','Mergi la regiune');region.append(E('option','','Alege regiunea'));region.options[0].value='';
+ REGIONS.forEach(([t],i)=>{const o=E('option','',t);o.value=String(i);region.append(o)});
+ region.addEventListener('change',()=>{const r=REGIONS[Number(region.value)];if(r&&earth)earth.flyTo([r[1],r[2]],Math.min(r[3],SOURCES[mode].max),{duration:.65})});
+ const group=(label,cls)=>{const g=E('div','wo-tool-group '+cls),l=E('span','wo-tool-label',label);g.setAttribute('role','group');g.setAttribute('aria-label',label);g.append(l);return g};
+ const gImage=group('Imagine','wo-g-image'),gMap=group('Hartă','wo-g-map'),gRegion=group('Regiune','wo-g-region');
+ for(const el of [...tools.children]){if(el.dataset?.mode||el.classList.contains('wo-esri-entry')||el===dateInput)gImage.append(el);else gMap.append(el)}
+ gRegion.append(region);tools.append(gImage,gMap,gRegion);}
 const filters=E('div','np-controls wo-controls');map.insertBefore(filters,mapLayout);for(const [id,t] of [['ships','Nave · Baltic'],['aircraft','Avioane · regiuni'],['thermal','FIRMS · termic'],['seismic','USGS · seismic']]){const b=button(t,()=>{layers[id]=!layers[id];b.setAttribute('aria-pressed',String(layers[id]));drawMap()});b.dataset.layer=id;b.setAttribute('aria-pressed',String(layers[id]));filters.append(b)}
 dateInput.addEventListener('change',()=>{if(['daily','nightDaily'].includes(mode)&&/^\d{4}-\d{2}-\d{2}$/.test(dateInput.value)&&dateInput.value>=dateInput.min&&dateInput.value<=dateInput.max)setMode(mode)});
 let intelTab='chokepoints',intelSelected={};
