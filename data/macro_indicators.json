@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02T15:45:57+00:00",
+  "updatedAt": "2026-12-03T16:09:16+00:00",
   "source": "Official BLS / NY Fed / U.S. Treasury / ECB / FRED",
   "sourceUrls": [
     "https://api.bls.gov/publicAPI/v2/timeseries/data/CUUR0000SA0",
@@ -17,7 +17,8 @@
     "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS2&cosd=2026-06-01",
     "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?field_tdr_date_value_month=202611&type=daily_treasury_yield_curve",
     "https://markets.newyorkfed.org/api/rates/unsecured/effr/search.json?startDate=2023-11-07&endDate=2026-12-01",
-    "https://markets.newyorkfed.org/api/rates/unsecured/effr/search.json?startDate=2023-11-08&endDate=2026-12-02"
+    "https://markets.newyorkfed.org/api/rates/unsecured/effr/search.json?startDate=2023-11-08&endDate=2026-12-02",
+    "https://markets.newyorkfed.org/api/rates/unsecured/effr/search.json?startDate=2023-11-09&endDate=2026-12-03"
   ],
   "cpi": {
     "asOf": "2026-09",
@@ -128,7 +129,7 @@
     "source": "U.S. Bureau of Labor Statistics"
   },
   "fed": {
-    "asOf": "2026-12-01",
+    "asOf": "2026-12-02",
     "lower": 3.75,
     "upper": 4.0,
     "deltaUpper12mPp": 0.0,
@@ -164,7 +165,7 @@
         "upper": 4.0
       },
       {
-        "date": "2026-12-01",
+        "date": "2026-12-02",
         "lower": 3.75,
         "upper": 4.0
       }
@@ -456,5 +457,7 @@
       "ECB": "EXR.D.[USD+JPY+GBP+CAD+SEK+CHF].EUR.SP00.A"
     }
   },
-  "warnings": {}
+  "warnings": {
+    "dxy": "The read operation timed out"
+  }
 }
