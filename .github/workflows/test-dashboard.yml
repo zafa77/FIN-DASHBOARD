@@ -9,6 +9,8 @@ on:
       - 'terminal.css'
       - 'dragon-terminal.js'
       - 'dragon-terminal.css'
+      - 'dragon-pulse.js'
+      - 'dragon-pulse.css'
       - 'assets/**'
       - 'neural-pulse.js'
       - 'neural-pulse.css'
@@ -59,6 +61,8 @@ jobs:
           node tests/terminal.cjs
           node --check dragon-terminal.js
           node tests/dragon-terminal.cjs
+          node --check dragon-pulse.js
+          node tests/dragon-pulse.cjs
           node --check neural-pulse.js
           node tests/neural-pulse.cjs
           node --check world-observatory.js
