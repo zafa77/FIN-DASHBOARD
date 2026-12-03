@@ -6,13 +6,15 @@ const names={overview:'Overview','quant-monitor':'Quant Monitor',heatmap:'Market
 const links=[...document.querySelectorAll('[data-zt-page]')];let current='';
 function route(scroll=true){
  const raw=location.hash.slice(1);const target=document.getElementById(raw);
- const page=Object.keys(pages).find(p=>pages[p].includes(raw)||pages[p].some(id=>target&&$(id)?.contains(target)))||'overview';
+ const workspace=raw==='np-earth-map'||(target&&$('np-earth-map')?.contains(target))?'earth':raw==='np-world'||(target&&$('np-world')?.contains(target))?'world':null;
+ const page=workspace?'zafa-intelligence':Object.keys(pages).find(p=>pages[p].includes(raw)||pages[p].some(id=>target&&$(id)?.contains(target)))||'overview';
+ const activePage=workspace||page;document.body.dataset.ztWorkspace=activePage;
  for(const [p,ids] of Object.entries(pages))for(const id of ids){const el=$(id);if(el){el.hidden=p!==page;el.classList.add('zt-screen')}}
- for(const a of links){if(a.dataset.ztPage===page)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
- $('zt-page-title').textContent=names[page];const changed=current!==page;current=page;
+ for(const a of links){if(a.dataset.ztPage===activePage)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
+ $('zt-page-title').textContent=workspace==='earth'?'Earth Intelligence':workspace==='world'?'Dragon Atlas':names[page];const changed=current!==activePage;current=activePage;
  if(scroll&&changed&&typeof window.scrollTo==='function')window.scrollTo(0,0);
  if(raw==='economic-calendar')$('economic-calendar')?.querySelector('details')?.setAttribute('open','');
- if(scroll&&raw&&raw!==page&&target&&typeof target.scrollIntoView==='function')target.scrollIntoView({block:'start'});
+ if(scroll&&raw&&raw!==page&&!workspace&&target&&typeof target.scrollIntoView==='function')target.scrollIntoView({block:'start'});
  // Existing SVG/canvas charts and TradingView widgets may need resize after a hidden workspace is shown.
  window.requestAnimationFrame?.(()=>window.dispatchEvent(new Event('resize')));
 }

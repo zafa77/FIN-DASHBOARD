@@ -20,7 +20,7 @@ const delay=ms=>new Promise(r=>setTimeout(r,ms));
  for(let i=0;i<50&&!d.querySelector('#zt-health .zt-health-row');i++)await delay(5);
  assert.equal(d.getElementById('overview').hidden,false);
  assert.equal(d.getElementById('quant-monitor').hidden,true);
- assert.equal(d.querySelectorAll('.zt-nav a').length,7);
+ assert.equal(d.querySelectorAll('.zt-nav a').length,9);
  assert.equal(d.querySelector('#zt-ai strong').textContent,'1 / 2');
  assert.equal(d.querySelector('#zt-breadth strong').textContent,'49%');
  assert.equal(d.querySelector('#zt-yield').dataset.state,'warn');
