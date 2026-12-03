@@ -1,10 +1,11 @@
 {
-  "updatedAt": "2026-12-03T16:09:16+00:00",
+  "updatedAt": "2026-12-03T17:30:18+00:00",
   "source": "Official BLS / NY Fed / U.S. Treasury / ECB / FRED",
   "sourceUrls": [
     "https://api.bls.gov/publicAPI/v2/timeseries/data/CUUR0000SA0",
     "https://data-api.ecb.europa.eu/service/data/EXR/D.USD+JPY+GBP+CAD+SEK+CHF.EUR.SP00.A?startPeriod=2026-04-10&format=csvdata",
     "https://data-api.ecb.europa.eu/service/data/EXR/D.USD+JPY+GBP+CAD+SEK+CHF.EUR.SP00.A?startPeriod=2026-04-11&format=csvdata",
+    "https://data-api.ecb.europa.eu/service/data/EXR/D.USD+JPY+GBP+CAD+SEK+CHF.EUR.SP00.A?startPeriod=2026-04-12&format=csvdata",
     "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPIAUCNS&cosd=2021-01-01",
     "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXCAUS&cosd=2026-04-07",
     "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXJPUS&cosd=2026-04-07",
@@ -184,15 +185,11 @@
     "source": "Federal Reserve Bank of New York – published target range"
   },
   "dxy": {
-    "asOf": "2026-12-02",
-    "value": 104.8,
-    "oneDayPts": 0.51,
-    "fiveDayPts": 0.76,
+    "asOf": "2026-12-03",
+    "value": 104.92,
+    "oneDayPts": 0.12,
+    "fiveDayPts": 1.18,
     "history": [
-      {
-        "date": "2026-09-03",
-        "value": 99.11
-      },
       {
         "date": "2026-09-04",
         "value": 99.07
@@ -448,6 +445,10 @@
       {
         "date": "2026-12-02",
         "value": 104.8
+      },
+      {
+        "date": "2026-12-03",
+        "value": 104.92
       }
     ],
     "source": "ECB daily reference FX rates; ICE basket formula (indicative, not official DXY)",
@@ -457,7 +458,5 @@
       "ECB": "EXR.D.[USD+JPY+GBP+CAD+SEK+CHF].EUR.SP00.A"
     }
   },
-  "warnings": {
-    "dxy": "The read operation timed out"
-  }
+  "warnings": {}
 }
