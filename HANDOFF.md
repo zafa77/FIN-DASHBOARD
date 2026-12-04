@@ -2,6 +2,14 @@
 
 Shared log for every AI or human contributor (ChatGPT, Claude, owner). Newest entry first. Check the latest `main` head before writing; never force-push.
 
+## 2026-12-04 · Claude (Opus 5.5) · cycle 5 · space theme everywhere, interactive agents
+
+### Changed
+- **Dragon Agents Observatory** (`dragon-agents.js/.css`) replaces the radial Agent source network view: tilted dotted world (Natural Earth), each agent a pearl circled by a small dragon, beams to real evidence locations (strongest FIRMS detections by FRP, IMF PortWatch chokepoints, ADS-B hubs, agency HQs), real AIS/ADS-B/FIRMS particles on the map, flowing particles only for agents with a fresh report (stale/unavailable = dim dashed + LIPSĂ). Hover tooltip with first fact; click selects the agent in the existing Agent Trace panel through the old accessible SVG node (kept, visually hidden). Live line cycles real facts with dates; bottom strip: ships, orbit, aircraft, US energy, maritime, travel, weather alerts, active agents (sparklines where history exists).
+- **Space theme**: no boxed panels anywhere; starfield shows through; main blocks framed only by corner brackets that brighten on hover; small tiles lift on hover; opaque blocks found by scanning every workspace made transparent (`dynasty-shell.css`).
+- Home constellation: hovering a star lifts it, lights its whole branch with faster sparkles, dims the rest; stars twinkle; chapter emblems lift on hover.
+- Test `tests/dragon-agents.cjs` added to CI.
+
 ## 2026-12-04 · Claude (Opus 5.5) · cycle 4 · single site in the Dragon Dynasty design
 
 Owner direction: no separate landing; the new design must be the only place to open every tab, the old look retired.

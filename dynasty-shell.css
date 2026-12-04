@@ -27,11 +27,26 @@ body:not([data-zt-workspace=home]) .dy-rail{display:none}
 .zt-clock{color:#b9b5a4;background:none;border-color:#d8b27433}
 .ticker-frame{background:none!important;border:1px solid #d8b27420!important;border-radius:2px!important}
 
-/* Glass panels everywhere */
-.wrap .card,.wrap .zt-panel,.wrap .zq-panel,.wrap .zt-kpi,.wrap .kpi,.wrap .macro-indicator-card,.wrap .bias-state-card,.wrap .zgi-disclosure,.wrap .table-wrap,.wrap .zt-insight,.wrap .np-panel,.wrap .np-card,.wrap .zgi-card,.wrap .wo-panel,.wrap .wo-card,.wrap #dp-board,.wrap details.zq-setup,.wrap .zt-screen>.card{background:var(--glass)!important;border:1px solid #d8b27424!important;border-radius:3px!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 24px 60px #00000070,inset 0 1px #f1d59d0d!important}
-.wrap .card:hover,.wrap .zt-kpi:hover,.wrap .macro-indicator-card:hover{border-color:#d8b27450!important}
-.wrap .card-h{border-bottom:1px solid #d8b2741c!important;background:none!important}
-
+/* Space theme: no boxes. Everything floats on the starfield; main blocks are framed only by
+ * corner brackets that light up on hover; small tiles lift toward the viewer. */
+:root{--card:transparent;--card2:rgba(241,213,157,.03);--np-surface:transparent;--np-bg:transparent;--k:#d8b2744d}
+.wrap section,.wrap article,.wrap [class*="panel"],.wrap [class*="card"],.wrap [class*="stage"],.wrap .np-detail,.wrap .table-wrap,.wrap .zgi-disclosure,.wrap #dp-board,.wrap details,.wrap .ticker-frame,.wrap .wo-side,.wrap .zt-insight,.wrap .kpi,.wrap .zt-kpi,.wrap .np-global-node,.wrap .np-quant-cell,.wrap .np-flow-card,.wrap .dragon-hero,.wrap .zgi-head,.wrap .zt-intro{background-color:transparent!important;background-image:none!important;border-color:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-radius:0!important}
+.wrap .np-panel,.wrap .card,.wrap .zt-panel,.wrap .zq-panel,.wrap .zgi-disclosure,.wrap #dp-board,.wrap .table-wrap,.wrap .macro-indicator-card,.wrap .bias-state-card,.wrap .zt-kpi,.wrap .kpi,.wrap .np-global-node,.wrap .np-quant-cell,.wrap .np-flow-card,.wrap .np-detail{position:relative;background:
+ linear-gradient(var(--k),var(--k)) left top/18px 1px no-repeat,
+ linear-gradient(var(--k),var(--k)) left top/1px 18px no-repeat,
+ linear-gradient(var(--k),var(--k)) right top/18px 1px no-repeat,
+ linear-gradient(var(--k),var(--k)) right top/1px 18px no-repeat,
+ linear-gradient(var(--k),var(--k)) left bottom/18px 1px no-repeat,
+ linear-gradient(var(--k),var(--k)) left bottom/1px 18px no-repeat,
+ linear-gradient(var(--k),var(--k)) right bottom/18px 1px no-repeat,
+ linear-gradient(var(--k),var(--k)) right bottom/1px 18px no-repeat !important;transition:transform .4s cubic-bezier(.2,.8,.2,1),filter .4s,--k .3s}
+.wrap .np-panel:hover,.wrap .card:hover,.wrap .zt-panel:hover,.wrap .zq-panel:hover,.wrap .zgi-disclosure:hover,.wrap #dp-board:hover,.wrap .table-wrap:hover,.wrap .np-detail:hover{--k:#f1d59dcc}
+.wrap .macro-indicator-card:hover,.wrap .bias-state-card:hover,.wrap .zt-kpi:hover,.wrap .kpi:hover,.wrap .np-global-node:hover,.wrap .np-quant-cell:hover,.wrap .np-flow-card:hover,.wrap .zt-insight:hover{--k:#f1d59d;transform:translateY(-6px);filter:drop-shadow(0 14px 26px #000c) drop-shadow(0 0 18px #f1d59d1c)}
+.wrap .card-h,.wrap .np-hero-head{border-bottom:1px solid #d8b2741a!important;background:none!important}
+.wrap tr{transition:background .2s,transform .2s}.wrap tbody tr:hover{background:linear-gradient(90deg,#f1d59d14,transparent 80%)!important}
+.wrap button,.wrap .button,.wrap a.np-button{transition:transform .2s,background .2s,border-color .2s}.wrap button:hover,.wrap .button:hover{transform:translateY(-2px)}
+.wrap svg text{fill:currentColor}
+@property --k{syntax:'<color>';inherits:true;initial-value:#d8b2744d}
 /* Typography: imperial serif headings, gold eyebrows */
 .wrap h1,.wrap h2,.wrap h3,.wrap .section-title,.wrap .zt-panel-head h2,.wrap .zt-panel-head h3{font-family:var(--serif)!important;color:#ece4cf!important;letter-spacing:-.3px}
 .wrap .section-head .section-title,.wrap h2.section-title,.wrap .section>h2{font-size:clamp(26px,2.5vw,40px)!important;line-height:1.05}
@@ -65,3 +80,7 @@ body:not([data-zt-workspace=home]) .dy-rail{display:none}
 /* The top navigation replaces the older in-page tab strip */
 .wrap .dragon-tabs{display:none!important}
 .wrap .zt-top{background:none!important;border:0!important;border-bottom:1px solid #d8b27422!important;box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none;border-radius:0!important}
+/* Remaining opaque blocks found by scanning every workspace: let the starfield through */
+.wrap .dragon-ribbon,.wrap .economic-calendar-summary,.wrap .zq-source,.wrap .public-weight-item,.wrap .sector-tv-quote,.wrap .quotes-widget,.wrap .np-macro-brief,.wrap .vix-live-quote,.wrap .vix-intraday-chart,.wrap .np-replay,.wrap .callout,.wrap .zgi-shell,.wrap .zt-agent-state,.wrap .wo-sector-intel,.wrap .wo-intel-detail,.wrap [class*="shell"],.wrap [class*="brief"]{background-color:transparent!important;background-image:none!important;box-shadow:none!important;border-color:#d8b2741f!important;border-radius:0!important}
+.wrap .np-macro-brief,.wrap .callout,.wrap .np-replay,.wrap .wo-intel-detail{background:
+ linear-gradient(var(--k),var(--k)) left top/18px 1px no-repeat,linear-gradient(var(--k),var(--k)) left top/1px 18px no-repeat,linear-gradient(var(--k),var(--k)) right bottom/18px 1px no-repeat,linear-gradient(var(--k),var(--k)) right bottom/1px 18px no-repeat!important;border:0!important}

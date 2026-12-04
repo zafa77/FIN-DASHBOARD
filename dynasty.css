@@ -79,3 +79,20 @@ main{position:relative;z-index:1}
 
 @media (max-width:900px){.dy-nav{display:none}.dy-chapter{grid-template-columns:1fr;min-height:auto;padding:10vh 20px}.dy-flip .dy-copy{order:0}.dy-emblem{max-height:none;max-width:560px;margin:0 auto}.dy-rail{display:none}.dy-today{position:static}.dy-manifest{min-height:auto;padding:16vh 20px}.dy-reveal{position:static}.dy-constellation{height:620px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.dy-copy,.dy-emblem{transition:none;opacity:1;transform:none}.dy-scroll-cue i{animation:none}.dy-reveal .w{color:#ece6d4;transition:none}}
+
+/* Constellation hover: the star lifts, its branch lights up, the rest recedes */
+.dy-star{transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.dy-star i{transition:transform .35s,box-shadow .35s}
+.dy-star a,.dy-star span{transition:color .25s,text-shadow .25s,letter-spacing .35s}
+.dy-star:hover,.dy-star:focus-within{transform:translate(-50%,-50%) translateY(-7px) scale(1.12);z-index:3}
+.dy-star:hover i,.dy-star:focus-within i{transform:scale(1.6);box-shadow:0 0 22px 7px #f1d59dcc}
+.dy-star:hover a,.dy-star:focus-within a{color:#fff3d6;text-shadow:0 0 14px #f1d59d99}
+.dy-stars.has-hover .dy-star:not(.lit){opacity:.32}
+.dy-star.lit a{color:#f6e6c2}
+.dy-star i{animation:dy-twinkle 3.6s ease-in-out infinite}.dy-star:nth-child(3n) i{animation-delay:-1.2s}.dy-star:nth-child(3n+1) i{animation-delay:-2.4s}
+@keyframes dy-twinkle{0%,100%{filter:brightness(1)}50%{filter:brightness(1.45)}}
+/* Home chapter emblems react to the pointer too */
+.dy-emblem{transition:opacity 1.2s ease,transform .6s cubic-bezier(.2,.8,.2,1),filter .6s}
+.dy-chapter.in .dy-emblem:hover{transform:translateY(-6px) scale(1.015);filter:drop-shadow(0 0 30px #f1d59d22)}
+.dy-link{transition:border-color .25s,letter-spacing .35s,color .25s}.dy-link:hover{letter-spacing:3px}
+@media (prefers-reduced-motion:reduce){.dy-star,.dy-star i,.dy-emblem{transition:none;animation:none}}

@@ -195,11 +195,12 @@ const TREE={id:'ZAFA',href:'#acasa',children:[
  {id:'Terminal privat',href:'./private.html',children:[['CFD Capital.com','./private.html#quant-monitor'],['Esri HD','./private.html#np-earth-map']]}
 ]};
 function Constellation(host){
- if(!host)return null;const cv=host.querySelector('canvas'),layer=host.querySelector('.dy-stars');const nodes=[],links=[];
+ if(!host)return null;const cv=host.querySelector('canvas'),layer=host.querySelector('.dy-stars');const nodes=[],links=[];let hovered=null;const lit=n=>{const set=new Set();if(!n)return set;set.add(n);let p=n.parent;while(p){set.add(p);p=p.parent}const add=k=>{set.add(k);k.kids.forEach(add)};n.kids.forEach(add);return set};let litSet=new Set();
  function add(n,parent,kind,ax,ay){const node={label:n.id||n[0],href:n.href||n[1],kind,x:ax,y:ay,parent,kids:[]};nodes.push(node);if(parent){links.push([parent,node]);parent.kids.push(node)}return node}
  const root=add(TREE,null,'root',.5,.5),H=TREE.children.length;
  TREE.children.forEach((hub,i)=>{const a=-Math.PI/2+i/H*TAU+.35,hx=.5+Math.cos(a)*.21,hy=.5+Math.sin(a)*.2,hn=add(hub,root,'hub',hx,hy);const m=hub.children.length;hub.children.forEach((leaf,j)=>{const b=a+(j-(m-1)/2)*.42,lx=hx+Math.cos(b)*.15,ly=hy+Math.sin(b)*.17;add(leaf,hn,'leaf',clamp(lx,.07,.93),clamp(ly,.05,.95))})});
  for(const n of nodes){const s=el('div','dy-star '+n.kind);s.setAttribute('role','listitem');const dot=el('i');s.append(dot);if(n.kind==='root'){s.append(el('span','',n.label))}else{const a=el('a','',n.label);a.href=n.href;if(/^https?:/.test(n.href)&&!n.href.includes(location.host)){a.rel='noopener'}s.append(a)}layer.append(s);n.el=s;
+  s.addEventListener('pointerenter',()=>{hovered=n;litSet=lit(n);layer.classList.add('has-hover');for(const m of nodes)m.el.classList.toggle('lit',litSet.has(m))});s.addEventListener('pointerleave',()=>{hovered=null;litSet=new Set();layer.classList.remove('has-hover');for(const m of nodes)m.el.classList.remove('lit')});
   let drag=null;s.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,nx:n.x,ny:n.y,kids:n.kids.map(k=>[k,k.x,k.y]),moved:false};s.setPointerCapture?.(e.pointerId);s.classList.add('dragging')});
   s.addEventListener('pointermove',e=>{if(!drag)return;const r=host.getBoundingClientRect(),dx=(e.clientX-drag.x)/r.width,dy=(e.clientY-drag.y)/r.height;if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>5)drag.moved=true;n.x=clamp(drag.nx+dx,.03,.97);n.y=clamp(drag.ny+dy,.04,.96);for(const [k,kx,ky] of drag.kids){k.x=clamp(kx+dx,.03,.97);k.y=clamp(ky+dy,.04,.96)}place()});
   const up=()=>{if(drag?.moved){s.dataset.justDragged='1';setTimeout(()=>delete s.dataset.justDragged,0)}drag=null;s.classList.remove('dragging')};s.addEventListener('pointerup',up);s.addEventListener('pointercancel',up);
@@ -207,9 +208,9 @@ function Constellation(host){
  function place(){for(const n of nodes){n.el.style.left=(n.x*100)+'%';n.el.style.top=(n.y*100)+'%'}}
  place();
  return {nodes,draw(t){const f=fit(cv);if(!f)return;const {ctx,w,h}=f;ctx.clearRect(0,0,w,h);ctx.globalCompositeOperation='lighter';
-  for(const [a,b] of links){const ax=a.x*w,ay=a.y*h,bx=b.x*w,by=b.y*h,mx=(ax+bx)/2+(by-ay)*.12,my=(ay+by)/2-(bx-ax)*.12,hub=a.kind==='root';
-   ctx.strokeStyle=hub?'rgba(241,213,157,.42)':'rgba(216,178,116,.26)';ctx.lineWidth=hub?1.5:1;ctx.beginPath();ctx.moveTo(ax,ay);ctx.quadraticCurveTo(mx,my,bx,by);ctx.stroke();
-   if(!reduce)for(let q=0;q<(hub?3:2);q++){const u=((t*.00018*(hub?1.3:1)+q/(hub?3:2)+(b.x+b.y))%1),x=(1-u)*(1-u)*ax+2*(1-u)*u*mx+u*u*bx,y=(1-u)*(1-u)*ay+2*(1-u)*u*my+u*u*by;const g=ctx.createRadialGradient(x,y,0,x,y,6);g.addColorStop(0,'rgba(255,240,205,.9)');g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.fillRect(x-6,y-6,12,12)}}
+  for(const [a,b] of links){const ax=a.x*w,ay=a.y*h,bx=b.x*w,by=b.y*h,mx=(ax+bx)/2+(by-ay)*.12,my=(ay+by)/2-(bx-ax)*.12,hub=a.kind==='root',on=hovered&&litSet.has(a)&&litSet.has(b),off=hovered&&!on;
+   ctx.strokeStyle=on?'rgba(255,236,190,.9)':off?'rgba(216,178,116,.08)':hub?'rgba(241,213,157,.42)':'rgba(216,178,116,.26)';ctx.lineWidth=on?2.2:hub?1.5:1;ctx.beginPath();ctx.moveTo(ax,ay);ctx.quadraticCurveTo(mx,my,bx,by);ctx.stroke();
+   if(!reduce&&!off)for(let q=0,nq=on?6:hub?3:2;q<nq;q++){const u=((t*.00018*(on?2.4:hub?1.3:1)+q/nq+(b.x+b.y))%1),x=(1-u)*(1-u)*ax+2*(1-u)*u*mx+u*u*bx,y=(1-u)*(1-u)*ay+2*(1-u)*u*my+u*u*by;const g=ctx.createRadialGradient(x,y,0,x,y,6);g.addColorStop(0,'rgba(255,240,205,.9)');g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.fillRect(x-6,y-6,12,12)}}
   ctx.globalCompositeOperation='source-over'}};
 }
 
