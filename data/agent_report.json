@@ -42,7 +42,7 @@
       "method": "Pearson of changes over common observation dates"
     }
   ],
-  "generatedAt": "2026-12-04T13:29:15.097920+00:00",
+  "generatedAt": "2026-12-04T19:05:06.834419+00:00",
   "agents": [
     {
       "id": "macro",
@@ -249,8 +249,8 @@
         {
           "id": "weather",
           "label": "Active severe/extreme US alerts",
-          "value": 58,
-          "asOf": "2026-12-04T11:32:18+00:00",
+          "value": 54,
+          "asOf": "2026-12-04T19:04:22+00:00",
           "source": "NOAA/NWS active severe/extreme alerts, US",
           "unit": "alerts",
           "usable": true
@@ -267,8 +267,7 @@
         }
       ],
       "status": "ready",
-      "mode": "rules_fallback",
-      "aiError": "ValueError"
+      "mode": "llm_selected"
     },
     {
       "id": "orbit",
@@ -277,8 +276,8 @@
         {
           "id": "orbit",
           "label": "VIIRS detections 24h",
-          "value": 7141,
-          "asOf": "2026-12-04T11:05:00+00:00",
+          "value": 28547,
+          "asOf": "2026-12-04T19:00:00+00:00",
           "source": "NASA FIRMS VIIRS NOAA-20 NRT, nominal/high confidence, 24h",
           "unit": "detections",
           "usable": true
@@ -305,7 +304,7 @@
           "id": "official",
           "label": "Fed press releases 24h",
           "value": 0,
-          "asOf": "2026-12-04T11:32:18+00:00",
+          "asOf": "2026-12-04T19:04:22+00:00",
           "source": "Federal Reserve official press RSS",
           "unit": "releases",
           "usable": true
@@ -331,8 +330,8 @@
         {
           "id": "energy",
           "label": "US48 hourly reported demand",
-          "value": 408121.0,
-          "asOf": "2026-12-04T10:00:00+00:00",
+          "value": 482555.0,
+          "asOf": "2026-12-04T18:00:00+00:00",
           "source": "EIA-930 US48 hourly reported demand",
           "unit": "MWh",
           "usable": true
@@ -420,8 +419,8 @@
         {
           "id": "passengers",
           "label": "US airport checkpoint screenings",
-          "value": 2060916,
-          "asOf": "2026-12-02",
+          "value": 2338973,
+          "asOf": "2026-12-03",
           "source": "TSA daily US checkpoint screenings",
           "unit": "people",
           "usable": true
