@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net https://fapi.binance.com; font-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>ZAFA · Dragon Dynasty</title>
+<meta name="description" content="ZAFA Research Terminal: macro, piețe, poziționare, Earth Intelligence și order flow, din surse verificate.">
+<link rel="icon" href="./assets/dragon-seal.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./dynasty.css?v=1">
+</head>
+<body>
+<a class="dy-skip" href="#dy-main">Sari la conținut</a>
+<canvas id="dy-sky" aria-hidden="true"></canvas>
+<header class="dy-top">
+ <a class="dy-brand" href="./dynasty.html" aria-label="ZAFA, acasă"><img src="./assets/dragon-seal.svg" alt="" width="26" height="26"><span>ZAFA</span></a>
+ <nav class="dy-nav" aria-label="Secțiuni">
+  <a href="#dy-command">Dragon Command</a><a href="#dy-jade">Jade Markets</a><a href="#dy-macro">Imperial Macro</a><a href="#dy-ninja">Ninja Flow</a><a href="#dy-atlas">Dragon Atlas</a><a href="#dy-earth">Earth</a><a href="#dy-orderflow">Orderflow</a><a href="#dy-map">Harta</a>
+ </nav>
+ <a class="dy-enter" href="./index.html#overview">Terminal ↗</a>
+</header>
+<nav class="dy-rail" aria-label="Progres secțiuni"></nav>
+<main id="dy-main">
+ <section class="dy-hero" id="dy-hero" data-rail="Început">
+  <canvas class="dy-dragon" id="dy-dragon" aria-hidden="true"></canvas>
+  <div class="dy-hero-copy">
+   <p class="dy-eyebrow">龍 · ZAFA RESEARCH TERMINAL</p>
+   <h1>Piața, sub ochiul dragonului.</h1>
+   <p class="dy-hero-sub">Macro, sectoare, poziționare, glob și order flow. Doar date verificate, cu dată și sursă.</p>
+  </div>
+  <a class="dy-scroll-cue" href="#dy-manifest"><span>Coboară</span><i aria-hidden="true"></i></a>
+ </section>
+
+ <section class="dy-manifest" id="dy-manifest" data-rail="Manifest">
+  <p class="dy-reveal" id="dy-manifest-text">Ce s-a mișcat, de ce, și ce urmează. Fiecare observație cu sursă și dată. Fără cifre inventate, fără animații care ascund lipsa datelor.</p>
+  <p class="dy-today" id="dy-today" role="status">Se citesc datele publicate…</p>
+ </section>
+
+ <section class="dy-chapter" id="dy-command" data-rail="Dragon Command">
+  <div class="dy-copy"><p class="dy-kicker">01 · 龍</p><h2>Dragon Command</h2><p class="dy-lede">Douăsprezece observații, șase piloni, o singură imagine a contextului.</p><p class="dy-fact" data-fact="command">—</p><a class="dy-link" href="./index.html#overview">Deschide Dragon Command ↗</a></div>
+  <canvas class="dy-emblem" data-emblem="command" aria-label="Inelul Dragon Pulse desenat din observațiile curente" role="img"></canvas>
+ </section>
+
+ <section class="dy-chapter dy-flip" id="dy-jade" data-rail="Jade Markets">
+  <div class="dy-copy"><p class="dy-kicker">02 · 玉</p><h2>Jade Markets</h2><p class="dy-lede">Unsprezece sectoare S&amp;P 500, fiecare o piatră de jad. Mărimea este ponderea, culoarea este luna.</p><p class="dy-fact" data-fact="jade">—</p><a class="dy-link" href="./index.html#heatmap">Deschide Jade Markets ↗</a></div>
+  <canvas class="dy-emblem" data-emblem="jade" aria-label="Sectoarele S&amp;P 500 pe orbită, după pondere și randament lunar" role="img"></canvas>
+ </section>
+
+ <section class="dy-chapter" id="dy-macro" data-rail="Imperial Macro">
+  <div class="dy-copy"><p class="dy-kicker">03 · 帝</p><h2>Imperial Macro</h2><p class="dy-lede">Volatilitatea scrisă cu pensula: fiecare tușă este o închidere Cboe.</p><p class="dy-fact" data-fact="macro">—</p><a class="dy-link" href="./index.html#macro">Deschide Imperial Macro ↗</a></div>
+  <canvas class="dy-emblem" data-emblem="macro" aria-label="Istoricul VIX desenat ca o tușă de pensulă" role="img"></canvas>
+ </section>
+
+ <section class="dy-chapter dy-flip" id="dy-ninja" data-rail="Ninja Flow">
+  <div class="dy-copy"><p class="dy-kicker">04 · 忍</p><h2>Ninja Flow</h2><p class="dy-lede">Shurikenul poziționării: fiecare lamă este un raport CFTC săptămânal pentru Nasdaq-100.</p><p class="dy-fact" data-fact="ninja">—</p><a class="dy-link" href="./index.html#cftc">Deschide Ninja Flow ↗</a></div>
+  <canvas class="dy-emblem" data-emblem="ninja" aria-label="Poziționarea Leveraged Funds pe NQ, raport cu raport" role="img"></canvas>
+ </section>
+
+ <section class="dy-chapter" id="dy-atlas" data-rail="Dragon Atlas">
+  <div class="dy-copy"><p class="dy-kicker">05 · 世</p><h2>Dragon Atlas</h2><p class="dy-lede">Bursele lumii pe un glob din puncte. Trage ca să rotești.</p><p class="dy-fact" data-fact="atlas">—</p><a class="dy-link" href="./index.html#np-world">Deschide Dragon Atlas ↗</a></div>
+  <canvas class="dy-emblem dy-grab" data-emblem="atlas" aria-label="Glob interactiv cu indicii bursieri, colorați după ultima ședință" role="img"></canvas>
+ </section>
+
+ <section class="dy-chapter dy-flip" id="dy-earth" data-rail="Earth Observatory">
+  <div class="dy-copy"><p class="dy-kicker">06 · 地</p><h2>Earth Observatory</h2><p class="dy-lede">Pământul noaptea: detecțiile termice NASA din ultimele 24 de ore și strâmtorile comerțului mondial.</p><p class="dy-fact" data-fact="earth">—</p><a class="dy-link" href="./index.html#np-earth-map">Deschide Earth Intelligence ↗</a></div>
+  <canvas class="dy-emblem dy-grab" data-emblem="earth" aria-label="Glob nocturn cu detecții termice NASA FIRMS și strâmtori maritime" role="img"></canvas>
+ </section>
+
+ <section class="dy-chapter" id="dy-orderflow" data-rail="Orderflow">
+  <div class="dy-copy"><p class="dy-kicker">07 · 流</p><h2>Orderflow Terminal</h2><p class="dy-lede">Footprint, DOM și hartă de lichiditate din date publice de bursă.</p><p class="dy-fact" data-fact="orderflow">—</p><a class="dy-link" href="https://zafa77.github.io/ZAFA-ORDERFLOW-TERMINAL/terminal.html">Deschide Orderflow Terminal ↗</a></div>
+  <canvas class="dy-emblem" data-emblem="orderflow" aria-label="Lumânări BTCUSDT orare de la Binance, schițate în tuș" role="img"></canvas>
+ </section>
+
+ <section class="dy-mapsec" id="dy-map" data-rail="Harta ZAFA">
+  <div class="dy-map-head"><p class="dy-kicker">地図 · HARTA</p><h2>Tot ZAFA, pe o singură constelație</h2><p class="dy-lede">Trage o stea unde vrei. Click pe un nume ca să intri.</p></div>
+  <div class="dy-constellation" id="dy-constellation"><canvas aria-hidden="true"></canvas><div class="dy-stars" role="list" aria-label="Instrumente ZAFA"></div></div>
+ </section>
+</main>
+<footer class="dy-foot">
+ <p>Doar informativ. Nu este consultanță de investiții și nu execută ordine.</p>
+ <p>Surse: Cboe, CFTC, SPDR, BLS, NY Fed, ECB, Yahoo Finance (cercetare EOD), NASA FIRMS, IMF PortWatch, Binance (date publice), Natural Earth. Datele sunt afișate cu data observației.</p>
+</footer>
+<script src="./dragon-pulse.js?v=1.2"></script>
+<script src="./dynasty.js?v=2"></script>
+</body>
+</html>

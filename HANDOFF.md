@@ -2,6 +2,25 @@
 
 Shared log for every AI or human contributor (ChatGPT, Claude, owner). Newest entry first. Check the latest `main` head before writing; never force-push.
 
+## 2026-12-04 · Claude (Opus 5.5) · cycle 3 · Dragon Dynasty landing
+
+### Added
+- `dynasty.html` / `dynasty.css` / `dynasty.js`: cinematic landing page (original procedural art, no third-party assets), inspired by the *experience* of andramarkets.com but not copying its code, graphics or marks.
+  - Hero: serpentine Chinese dragon assembled from ~5,500 gold particles chasing a flaming pearl; starfield with parallax.
+  - Scroll word-by-word manifesto, right-side section rail, chapter fade-ins.
+  - Seven data emblems drawn from published data: Dragon Pulse ring, S&P sector jade orbits (weight / 1M), VIX brush stroke, CFTC NQ shuriken, draggable dotted globe with 23 indices (1D), night globe with NASA FIRMS detections + IMF PortWatch chokepoints, BTCUSDT 1h ink candles (Binance public klines).
+  - Each chapter shows the real value with date and source as DOM text; missing data says "indisponibil", never a placeholder number.
+  - Draggable constellation hub linking every ZAFA route (dashboard, private terminal, Orderflow pages).
+- Own CSP (no inline script/style, `frame-src 'none'`); connects only to self, jsDelivr (Natural Earth) and Binance public API. No storage writes, no keys.
+- `tests/dynasty.cjs` (CSP, real-data facts with dates, offline honesty, Binance-blocked path, routes, XSS, no storage) wired into `test-dashboard.yml`.
+
+### Verified
+Local Chrome preview desktop + 390 px: all chapters render, no horizontal overflow, drag on constellation does not navigate, no console errors after fix (negative arc radius for western chokepoints; each animation job is now isolated).
+
+### Still open
+- `index.html` remains the entry page; dynasty.html is linked from nowhere yet (owner to decide).
+- Dragon emblem artwork is illustrative, not data.
+
 ## 2026-12-03 · Claude (Opus 5.5) · cycle 2 · Atlas + Earth visual QA
 
 ### Inspected live in Chrome
