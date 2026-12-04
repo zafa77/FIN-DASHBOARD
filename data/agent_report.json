@@ -31,10 +31,10 @@
     {
       "a": "DXY indicativ",
       "b": "Nasdaq-100 cash index",
-      "r": 0.15,
+      "r": 0.151,
       "n": 60,
-      "start": "2026-09-08",
-      "end": "2026-12-02",
+      "start": "2026-09-09",
+      "end": "2026-12-03",
       "sources": [
         "ECB/FRED",
         "Yahoo Finance ^NDX daily close (log change)"
@@ -42,7 +42,7 @@
       "method": "Pearson of changes over common observation dates"
     }
   ],
-  "generatedAt": "2026-12-03T22:07:27.847933+00:00",
+  "generatedAt": "2026-12-04T09:41:49.646924+00:00",
   "agents": [
     {
       "id": "macro",
@@ -214,8 +214,8 @@
         {
           "id": "attention",
           "label": "Wikipedia attention ratio",
-          "value": 1.62,
-          "asOf": "2026-12-02",
+          "value": 2.15,
+          "asOf": "2026-12-03",
           "source": "Wikimedia",
           "unit": "x",
           "usable": true
@@ -249,8 +249,8 @@
         {
           "id": "weather",
           "label": "Active severe/extreme US alerts",
-          "value": 63,
-          "asOf": "2026-12-03T22:06:44+00:00",
+          "value": 62,
+          "asOf": "2026-12-04T09:41:02+00:00",
           "source": "NOAA/NWS active severe/extreme alerts, US",
           "unit": "alerts",
           "usable": true
@@ -267,7 +267,8 @@
         }
       ],
       "status": "ready",
-      "mode": "llm_selected"
+      "mode": "rules_fallback",
+      "aiError": "ValueError"
     },
     {
       "id": "orbit",
@@ -276,8 +277,8 @@
         {
           "id": "orbit",
           "label": "VIIRS detections 24h",
-          "value": 33150,
-          "asOf": "2026-12-03T21:11:00+00:00",
+          "value": 6903,
+          "asOf": "2026-12-04T09:30:00+00:00",
           "source": "NASA FIRMS VIIRS NOAA-20 NRT, nominal/high confidence, 24h",
           "unit": "detections",
           "usable": true
@@ -304,7 +305,7 @@
           "id": "official",
           "label": "Fed press releases 24h",
           "value": 0,
-          "asOf": "2026-12-03T22:06:44+00:00",
+          "asOf": "2026-12-04T09:41:02+00:00",
           "source": "Federal Reserve official press RSS",
           "unit": "releases",
           "usable": true
@@ -330,8 +331,8 @@
         {
           "id": "energy",
           "label": "US48 hourly reported demand",
-          "value": 472449.0,
-          "asOf": "2026-12-03T21:00:00+00:00",
+          "value": 416134.0,
+          "asOf": "2026-12-04T08:00:00+00:00",
           "source": "EIA-930 US48 hourly reported demand",
           "unit": "MWh",
           "usable": true
@@ -384,8 +385,8 @@
         {
           "id": "volcurve",
           "label": "VIX3M minus VIX",
-          "value": 1.87,
-          "asOf": "2026-12-02",
+          "value": 1.85,
+          "asOf": "2026-12-03",
           "source": "Cboe daily volatility index closes",
           "unit": "pts",
           "usable": true
@@ -446,8 +447,8 @@
         {
           "id": "contracts",
           "label": "Sample of major federal contract actions",
-          "value": 89,
-          "asOf": "2026-12-01",
+          "value": 88,
+          "asOf": "2026-12-02",
           "source": "USAspending federal contract transactions, top 100 by positive obligation in 45 days, minimum $10m",
           "unit": "actions",
           "usable": true
