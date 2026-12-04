@@ -3,10 +3,9 @@
 <head>
 <meta name="zafa-private-mode" content="cloudflare">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-XkpzCfRo7ekmrCvXU5JY4kJqvuzAFYi7DwPQ11dmVck=' 'sha256-VhfSuGhgt+ViIPfvV56O6n1ugSW6qmIHn+P7HgSZHC4=' 'sha256-44JisN5+TQ2SnaRtYszCHGdIbCwSxauQYxDAnJSfToQ=' 'sha256-1Rg8JUONV1m9xhWxkjZSHEvghQyLoj7cd0n89y1J9To=' 'sha256-hCiELIaCxkr22cnly/ffpxN9TBVEmMf0+iVaxoubt7U='; style-src 'self' 'unsafe-inline'; connect-src 'self' https://zafa-cfd-gateway.andreizamfirescu2502.workers.dev https://cdn.jsdelivr.net https://earthquake.usgs.gov https://api.twelvedata.com; img-src 'self' data: https://gibs.earthdata.nasa.gov https://tiles.maps.eox.at https://ibasemaps-api.arcgis.com; font-src 'self' data:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-XkpzCfRo7ekmrCvXU5JY4kJqvuzAFYi7DwPQ11dmVck=' 'sha256-VhfSuGhgt+ViIPfvV56O6n1ugSW6qmIHn+P7HgSZHC4=' 'sha256-44JisN5+TQ2SnaRtYszCHGdIbCwSxauQYxDAnJSfToQ=' 'sha256-1Rg8JUONV1m9xhWxkjZSHEvghQyLoj7cd0n89y1J9To=' 'sha256-hCiELIaCxkr22cnly/ffpxN9TBVEmMf0+iVaxoubt7U='; style-src 'self' 'unsafe-inline'; connect-src 'self' https://zafa-cfd-gateway.andreizamfirescu2502.workers.dev https://cdn.jsdelivr.net https://earthquake.usgs.gov https://api.twelvedata.com https://fapi.binance.com; img-src 'self' data: https://gibs.earthdata.nasa.gov https://tiles.maps.eox.at https://ibasemaps-api.arcgis.com; font-src 'self' data:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0a0e19">
-<script src="./entry.js?v=1"></script>
 <title>ZAFA MARKET REBORN · Privat</title>
 <style>
 :root{--bg:#080d17;--card:#111827;--card2:#151f30;--line:#28354a;--ink:#eaf1fc;--muted:#93a6bc;--accent:#7eafff;--green:#46d5ac;--red:#fb7b84;--amber:#f7c46c}
@@ -369,12 +368,82 @@ body .private-feed,body #contributie,body .nav a[href="#contributie"]{display:no
 <link rel="stylesheet" href="./terminal.css?v=4">
 <link rel="stylesheet" href="./neural-pulse.css?v=2">
 <link rel="stylesheet" href="./vendor/leaflet-1.9.4/leaflet.css">
-<link rel="stylesheet" href="./world-observatory.css?v=8.3">
+<link rel="stylesheet" href="./world-observatory.css?v=9">
 <link rel="stylesheet" href="./dragon-terminal.css?v=1.1">
 <link rel="stylesheet" href="./dragon-pulse.css?v=1.1">
+<link rel="stylesheet" href="./dynasty.css?v=2">
+<link rel="stylesheet" href="./dynasty-shell.css?v=2">
 </head>
 <body class="no-key">
-<aside class="zt-sidebar" aria-label="Navigare terminal"><a class="zt-brand" href="#overview"><span class="zt-symbol" aria-hidden="true"><img src="./assets/dragon-seal.svg" alt=""></span><span><b>ZAFA</b><small>RESEARCH TERMINAL</small></span></a><nav class="zt-nav"><a href="#overview" data-zt-page="overview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z" stroke-linecap="round" stroke-linejoin="round"/></svg>Overview</a><div class="zt-nav-title">MARKETS</div><a href="#quant-monitor" data-zt-page="quant-monitor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l5-6 4 3 8-10 M16 5h4v4" stroke-linecap="round" stroke-linejoin="round"/></svg>Quant Monitor</a><a href="#heatmap" data-zt-page="heatmap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V10h4v10 M10 20V4h4v16 M17 20v-7h4v7" stroke-linecap="round" stroke-linejoin="round"/></svg>Market & Sectors</a><a href="#macro" data-zt-page="macro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4" stroke-linecap="round" stroke-linejoin="round"/></svg>Macro & Risk</a><a href="#cftc" data-zt-page="cftc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18 M5 10h14 M7 14h10 M9 18h6" stroke-linecap="round" stroke-linejoin="round"/></svg>Institutional Flow</a><div class="zt-nav-title">INTELLIGENCE</div><a href="#zafa-intelligence" data-zt-page="zafa-intelligence"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20 M2 12h20 M12 2c-6 5-6 15 0 20 M12 2c6 5 6 15 0 20" stroke-linecap="round" stroke-linejoin="round"/></svg>Global Intelligence</a><a href="#np-world" data-zt-page="world"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18 M5 7h14 M5 17h14"/></svg>Dragon Atlas</a><a href="#np-earth-map" data-zt-page="earth"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 8 9-5 9 5-9 5z M3 12l9 5 9-5 M3 16l9 5 9-5"/></svg>Earth Intelligence</a><div class="zt-nav-title">SYSTEM</div><a href="#instalare" data-zt-page="instalare"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v5H4z M4 14h16v5H4z M7 7h1 M7 16h1" stroke-linecap="round" stroke-linejoin="round"/></svg>Data & Settings</a></nav><div class="zt-sidebar-bottom"><a class="zt-dynasty-link" href="./dynasty.html">龍 Dragon Dynasty · pagina principală</a><b>Independent research</b>Surse verificabile · date cu latență declarată<br>Nu este terminal de execuție.</div></aside>
+<a class="dy-skip" href="#dy-home">Sari la conținut</a>
+<canvas id="dy-sky" aria-hidden="true"></canvas>
+<header class="dy-top dy-shell-top">
+ <a class="dy-brand" href="#acasa" aria-label="ZAFA, acasă"><img src="./assets/dragon-seal.svg" alt="" width="26" height="26"><span>ZAFA</span></a>
+ <nav class="dy-nav" aria-label="Secțiuni ZAFA"><a href="#acasa" data-zt-page="home">Acasă</a><a href="#overview" data-zt-page="overview">Dragon Command</a><a href="#quant-monitor" data-zt-page="quant-monitor">Shadow Quant</a><a href="#heatmap" data-zt-page="heatmap">Jade Markets</a><a href="#macro" data-zt-page="macro">Imperial Macro</a><a href="#cftc" data-zt-page="cftc">Ninja Flow</a><a href="#zafa-intelligence" data-zt-page="zafa-intelligence">Silk Road Intel</a><a href="#np-world" data-zt-page="world">Dragon Atlas</a><a href="#np-earth-map" data-zt-page="earth">Earth</a><a href="#instalare" data-zt-page="instalare">Setări</a></nav>
+ <a class="dy-enter" href="https://zafa77.github.io/ZAFA-ORDERFLOW-TERMINAL/terminal.html">Orderflow ↗</a>
+</header>
+<nav class="dy-rail" aria-label="Progres secțiuni"></nav>
+<main id="dy-home" class="dy-home">
+ <section class="dy-hero" id="dy-hero" data-rail="Început">
+  <canvas class="dy-dragon" id="dy-dragon" aria-hidden="true"></canvas>
+  <div class="dy-hero-copy">
+   <p class="dy-eyebrow">龍 · ZAFA RESEARCH TERMINAL</p>
+   <h1>Piața, sub ochiul dragonului.</h1>
+   <p class="dy-hero-sub">Macro, sectoare, poziționare, glob și order flow. Doar date verificate, cu dată și sursă.</p>
+  </div>
+  <a class="dy-scroll-cue" href="#dy-manifest"><span>Coboară</span><i aria-hidden="true"></i></a>
+ </section>
+
+ <section class="dy-manifest" id="dy-manifest" data-rail="Manifest">
+  <p class="dy-reveal" id="dy-manifest-text">Ce s-a mișcat, de ce, și ce urmează. Fiecare observație cu sursă și dată. Fără cifre inventate, fără animații care ascund lipsa datelor.</p>
+  <p class="dy-today" id="dy-today" role="status">Se citesc datele publicate…</p>
+ </section>
+
+ <section class="dy-chapter" id="dy-command" data-rail="Dragon Command">
+  <div class="dy-copy"><p class="dy-kicker">01 · 龍</p><h2>Dragon Command</h2><p class="dy-lede">Douăsprezece observații, șase piloni, o singură imagine a contextului.</p><p class="dy-fact" data-fact="command">—</p><a class="dy-link" href="#overview">Deschide Dragon Command ↗</a></div>
+  <canvas class="dy-emblem" data-emblem="command" aria-label="Inelul Dragon Pulse desenat din observațiile curente" role="img"></canvas>
+ </section>
+
+ <section class="dy-chapter dy-flip" id="dy-jade" data-rail="Jade Markets">
+  <div class="dy-copy"><p class="dy-kicker">02 · 玉</p><h2>Jade Markets</h2><p class="dy-lede">Unsprezece sectoare S&amp;P 500, fiecare o piatră de jad. Mărimea este ponderea, culoarea este luna.</p><p class="dy-fact" data-fact="jade">—</p><a class="dy-link" href="#heatmap">Deschide Jade Markets ↗</a></div>
+  <canvas class="dy-emblem" data-emblem="jade" aria-label="Sectoarele S&amp;P 500 pe orbită, după pondere și randament lunar" role="img"></canvas>
+ </section>
+
+ <section class="dy-chapter" id="dy-macro" data-rail="Imperial Macro">
+  <div class="dy-copy"><p class="dy-kicker">03 · 帝</p><h2>Imperial Macro</h2><p class="dy-lede">Volatilitatea scrisă cu pensula: fiecare tușă este o închidere Cboe.</p><p class="dy-fact" data-fact="macro">—</p><a class="dy-link" href="#macro">Deschide Imperial Macro ↗</a></div>
+  <canvas class="dy-emblem" data-emblem="macro" aria-label="Istoricul VIX desenat ca o tușă de pensulă" role="img"></canvas>
+ </section>
+
+ <section class="dy-chapter dy-flip" id="dy-ninja" data-rail="Ninja Flow">
+  <div class="dy-copy"><p class="dy-kicker">04 · 忍</p><h2>Ninja Flow</h2><p class="dy-lede">Shurikenul poziționării: fiecare lamă este un raport CFTC săptămânal pentru Nasdaq-100.</p><p class="dy-fact" data-fact="ninja">—</p><a class="dy-link" href="#cftc">Deschide Ninja Flow ↗</a></div>
+  <canvas class="dy-emblem" data-emblem="ninja" aria-label="Poziționarea Leveraged Funds pe NQ, raport cu raport" role="img"></canvas>
+ </section>
+
+ <section class="dy-chapter" id="dy-atlas" data-rail="Dragon Atlas">
+  <div class="dy-copy"><p class="dy-kicker">05 · 世</p><h2>Dragon Atlas</h2><p class="dy-lede">Bursele lumii pe un glob din puncte. Trage ca să rotești.</p><p class="dy-fact" data-fact="atlas">—</p><a class="dy-link" href="#np-world">Deschide Dragon Atlas ↗</a></div>
+  <canvas class="dy-emblem dy-grab" data-emblem="atlas" aria-label="Glob interactiv cu indicii bursieri, colorați după ultima ședință" role="img"></canvas>
+ </section>
+
+ <section class="dy-chapter dy-flip" id="dy-earth" data-rail="Earth Observatory">
+  <div class="dy-copy"><p class="dy-kicker">06 · 地</p><h2>Earth Observatory</h2><p class="dy-lede">Pământul noaptea: detecțiile termice NASA din ultimele 24 de ore și strâmtorile comerțului mondial.</p><p class="dy-fact" data-fact="earth">—</p><a class="dy-link" href="#np-earth-map">Deschide Earth Intelligence ↗</a></div>
+  <canvas class="dy-emblem dy-grab" data-emblem="earth" aria-label="Glob nocturn cu detecții termice NASA FIRMS și strâmtori maritime" role="img"></canvas>
+ </section>
+
+ <section class="dy-chapter" id="dy-orderflow" data-rail="Orderflow">
+  <div class="dy-copy"><p class="dy-kicker">07 · 流</p><h2>Orderflow Terminal</h2><p class="dy-lede">Footprint, DOM și hartă de lichiditate din date publice de bursă.</p><p class="dy-fact" data-fact="orderflow">—</p><a class="dy-link" href="https://zafa77.github.io/ZAFA-ORDERFLOW-TERMINAL/terminal.html">Deschide Orderflow Terminal ↗</a></div>
+  <canvas class="dy-emblem" data-emblem="orderflow" aria-label="Lumânări BTCUSDT orare de la Binance, schițate în tuș" role="img"></canvas>
+ </section>
+
+ <section class="dy-mapsec" id="dy-map" data-rail="Harta ZAFA">
+  <div class="dy-map-head"><p class="dy-kicker">地図 · HARTA</p><h2>Tot ZAFA, pe o singură constelație</h2><p class="dy-lede">Trage o stea unde vrei. Click pe un nume ca să intri.</p></div>
+  <div class="dy-constellation" id="dy-constellation"><canvas aria-hidden="true"></canvas><div class="dy-stars" role="list" aria-label="Instrumente ZAFA"></div></div>
+ </section>
+<footer class="dy-foot">
+ <p>Doar informativ. Nu este consultanță de investiții și nu execută ordine.</p>
+ <p>Surse: Cboe, CFTC, SPDR, BLS, NY Fed, ECB, Yahoo Finance (cercetare EOD), NASA FIRMS, IMF PortWatch, Binance (date publice), Natural Earth. Datele sunt afișate cu data observației.</p>
+</footer>
+</main>
+
 <div class="wrap">
 <header class="zt-top"><div class="zt-breadcrumb"><span>ZAFA MARKET REBORN</span><span>/</span><b id="zt-page-title">Overview</b></div><div class="zt-top-actions"><span class="zt-clock" id="clock">București —</span><span class="zt-clock" id="zt-ny-clock"></span><button class="zt-small-button" id="zt-refresh" type="button">↻ Actualizează</button></div></header>
 <div class="ticker-frame" aria-label="Cotații automate TradingView">
@@ -1932,13 +2001,14 @@ setInterval(()=>{if(lastFetched&&Date.now()-lastFetched.getTime()>60*60*1000){do
 <script src="./quant-panel.js?v=9"></script>
 <script src="./global-intelligence.js?v=6"></script>
 <script src="./market-agents.js?v=2"></script>
-<script src="./terminal.js?v=7"></script>
+<script src="./terminal.js?v=8"></script>
 <script src="./private-cfd-chart.js?v=2"></script>
 <script src="./neural-pulse.js?v=3"></script>
 <script src="./vendor/leaflet-1.9.4/leaflet.js"></script>
-<script src="./world-observatory.js?v=8.3"></script>
+<script src="./world-observatory.js?v=9.2"></script>
 <script src="./research-sources.js?v=1"></script>
 <script src="./dragon-terminal.js?v=1.1"></script>
 <script src="./dragon-pulse.js?v=1.2"></script>
+<script src="./dynasty.js?v=3"></script>
 </body>
 </html>

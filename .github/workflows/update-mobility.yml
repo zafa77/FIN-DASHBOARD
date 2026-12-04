@@ -27,6 +27,8 @@ jobs:
         with:
           python-version: '3.12'
       - run: python scripts/update_mobility.py
+        env:
+          AISSTREAM_API_KEY: ${{ secrets.AISSTREAM_API_KEY }}
       - run: |
           git add data/mobility.json
           git diff --cached --quiet && exit 0

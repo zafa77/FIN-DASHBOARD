@@ -18,9 +18,20 @@ w.eval(fs.readFileSync('terminal.js','utf8'));
 const delay=ms=>new Promise(r=>setTimeout(r,ms));
 (async()=>{
  for(let i=0;i<50&&!d.querySelector('#zt-health .zt-health-row');i++)await delay(5);
+ // Fresh visit: Dragon Dynasty home is the single entry, workspaces hidden.
+ assert.equal(d.getElementById('dy-home').hidden,false);
+ assert.equal(d.querySelector('.wrap').hidden,true);
+ assert.equal(d.body.dataset.ztWorkspace,'home');
+ assert.equal(d.querySelector('[data-zt-page="home"]').getAttribute('aria-current'),'page');
+ assert.equal(d.querySelectorAll('.dy-shell-top [data-zt-page]').length,10,'every tab reachable from the top navigation');
+ assert.equal(d.querySelector('.zt-sidebar'),null,'old sidebar removed');
+ w.location.hash='#dy-jade';w.dispatchEvent(new w.Event('hashchange'));
+ assert.equal(d.getElementById('dy-home').hidden,false,'landing anchors stay on home');
+ w.location.hash='#overview';w.dispatchEvent(new w.Event('hashchange'));
+ assert.equal(d.getElementById('dy-home').hidden,true);
+ assert.equal(d.querySelector('.wrap').hidden,false);
  assert.equal(d.getElementById('overview').hidden,false);
  assert.equal(d.getElementById('quant-monitor').hidden,true);
- assert.equal(d.querySelectorAll('.zt-nav a').length,9);
  assert.equal(d.querySelector('#zt-ai strong').textContent,'1 / 2');
  assert.equal(d.querySelector('#zt-breadth strong').textContent,'49%');
  assert.equal(d.querySelector('#zt-yield').dataset.state,'warn');

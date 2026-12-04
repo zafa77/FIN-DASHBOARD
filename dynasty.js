@@ -188,9 +188,9 @@ const EMBLEMS={
 };
 
 // ---------------------------------------------------------------- constellation hub
-const TREE={id:'ZAFA',href:'./index.html#overview',children:[
- {id:'Market Intelligence',href:'./index.html#overview',children:[['Dragon Command','./index.html#overview'],['Shadow Quant','./index.html#quant-monitor'],['Jade Markets','./index.html#heatmap'],['Imperial Macro','./index.html#macro'],['Ninja Flow','./index.html#cftc'],['Calendar economic','./index.html#economic-calendar']]},
- {id:'Silk Road Intelligence',href:'./index.html#zafa-intelligence',children:[['Agenți de cercetare','./index.html#zafa-agents'],['Dragon Atlas','./index.html#np-world'],['Earth Observatory','./index.html#np-earth-map'],['Surse & setări','./index.html#instalare']]},
+const TREE={id:'ZAFA',href:'#acasa',children:[
+ {id:'Market Intelligence',href:'#overview',children:[['Dragon Command','#overview'],['Shadow Quant','#quant-monitor'],['Jade Markets','#heatmap'],['Imperial Macro','#macro'],['Ninja Flow','#cftc'],['Calendar economic','#economic-calendar']]},
+ {id:'Silk Road Intelligence',href:'#zafa-intelligence',children:[['Agenți de cercetare','#zafa-agents'],['Dragon Atlas','#np-world'],['Earth Observatory','#np-earth-map'],['Surse & setări','#instalare']]},
  {id:'Orderflow',href:'https://zafa77.github.io/ZAFA-ORDERFLOW-TERMINAL/',children:[['Terminal','https://zafa77.github.io/ZAFA-ORDERFLOW-TERMINAL/terminal.html'],['Liquidity Map','https://zafa77.github.io/ZAFA-ORDERFLOW-TERMINAL/liquidity.html'],['Academy','https://zafa77.github.io/ZAFA-ORDERFLOW-TERMINAL/academy.html'],['Calendar','https://zafa77.github.io/ZAFA-ORDERFLOW-TERMINAL/calendar.html'],['Community','https://zafa77.github.io/ZAFA-ORDERFLOW-TERMINAL/community.html']]},
  {id:'Terminal privat',href:'./private.html',children:[['CFD Capital.com','./private.html#quant-monitor'],['Esri HD','./private.html#np-earth-map']]}
 ]};
@@ -217,7 +217,7 @@ function Constellation(host){
 function setupReveal(){const p=$('#dy-manifest-text');if(!p)return;const words=p.textContent.trim().split(/\s+/);p.replaceChildren();words.forEach((w,i)=>{const s=el('span','w'+(/^(sursă|dată\.|inventate,|datelor\.)$/i.test(w)?' gold':''),w);p.append(s,document.createTextNode(i<words.length-1?' ':''))});
  const spans=[...p.querySelectorAll('.w')],sec=$('#dy-manifest');const upd=()=>{if(reduce){spans.forEach(s=>s.classList.add('on'));return}const r=sec.getBoundingClientRect(),prog=clamp((innerHeight*.75-r.top)/(r.height*.7),0,1),n=Math.round(prog*spans.length);spans.forEach((s,i)=>s.classList.toggle('on',i<n))};W.addEventListener('scroll',upd,{passive:true});upd()}
 function setupRail(){const rail=$('.dy-rail'),secs=$$('[data-rail]'),links=[];for(const s of secs){const a=el('a');a.href='#'+s.id;a.setAttribute('aria-label',s.dataset.rail);a.append(el('span','',s.dataset.rail));rail?.append(a);links.push([s,a])}
- const navs=$$('.dy-nav a');const upd=()=>{let cur=secs[0];for(const s of secs)if(s.getBoundingClientRect().top<innerHeight*.45)cur=s;for(const [s,a] of links)a.setAttribute('aria-current',String(s===cur));for(const a of navs)a.setAttribute('aria-current',String(a.getAttribute('href')==='#'+cur.id));const hero=$('#dy-dragon');if(hero)hero.style.opacity=String(clamp(1-(W.scrollY||0)/(innerHeight*.9),0,1))};W.addEventListener('scroll',upd,{passive:true});upd()}
+ const upd=()=>{let cur=secs[0];for(const s of secs)if(s.getBoundingClientRect().top<innerHeight*.45)cur=s;for(const [s,a] of links)a.setAttribute('aria-current',String(s===cur));const hero=$('#dy-dragon');if(hero)hero.style.opacity=String(clamp(1-(W.scrollY||0)/(innerHeight*.9),0,1))};W.addEventListener('scroll',upd,{passive:true});upd()}
 
 // ---------------------------------------------------------------- scheduler (one rAF, visible work only)
 const jobs=[];const visible=new WeakMap();

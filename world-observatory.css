@@ -35,3 +35,9 @@
 .wo-tool-label{font:600 9px/1 system-ui,sans-serif;letter-spacing:1.6px;text-transform:uppercase;color:#d0ae77;margin-right:3px}
 .wo-region-select{min-width:150px;background:#152536;color:#e3edf6;border:1px solid #37536a;border-radius:4px;padding:7px 8px;font:12px system-ui}
 .wo-region-select:focus-visible{outline:2px solid #f1d59d;outline-offset:1px}
+
+/* Dragon Dynasty: Andra-style relief globe floating in the starfield */
+.wo-globe-stage{background:radial-gradient(ellipse at 50% 50%,#ffffff08 0%,transparent 60%)!important;border:0!important;min-height:min(78vh,760px)}
+.wo-globe-stage:before,.wo-globe-stage:after{display:none!important}
+.wo-globe,.wo-globe-gpu{width:min(100%,760px)!important}
+.wo-globe-stage{box-shadow:none!important}

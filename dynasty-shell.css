@@ -1,0 +1,67 @@
+/* ZAFA Dragon Dynasty shell: one site, one visual system.
+ * Loaded last: re-skins every existing workspace (Overview, Quant, Markets, Macro, Flow, Intelligence, Atlas, Earth, Settings)
+ * without touching their logic. Starfield (#dy-sky) shows through glass panels. */
+:root{--bg:#050807;--card:rgba(11,20,20,.66);--card2:rgba(17,30,30,.72);--line:#d8b27424;--ink:#f2ecdc;--muted:#a3b1ab;--accent:#f1d59d;--green:#73dbb3;--red:#f08380;--amber:#e5b467;--zt-side:0px;--zt-blue:#cdbf9a;
+ --np-bg:transparent;--np-surface:rgba(11,20,20,.66);--np-line:#d8b2742e;--np-blue:#e2c48c;--np-teal:#73dbb3;--np-red:#f08380;--np-amber:#e5b467;--glass:linear-gradient(180deg,rgba(14,25,24,.74),rgba(6,11,11,.74))}
+html,body{background:#050807!important}
+body{font-family:var(--sans)}
+body:before{z-index:0}
+.dy-skip:focus{left:8px}
+
+/* Top navigation: the single place to open every tab */
+.dy-shell-top{gap:20px;background:linear-gradient(180deg,#050807f5,#050807c4 72%,#05080700);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.dy-shell-top .dy-nav{display:flex!important;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none;max-width:100%}
+.dy-shell-top .dy-nav::-webkit-scrollbar{display:none}
+.dy-shell-top .dy-nav a{padding:8px 11px;white-space:nowrap;border-bottom:1px solid transparent;font-size:12px;letter-spacing:.3px;color:#c9c8bb;opacity:.85;text-decoration:none}
+.dy-shell-top .dy-nav a:hover{opacity:1;color:var(--gold-l)}
+.dy-shell-top .dy-nav a[aria-current=page]{opacity:1;color:var(--gold-l);border-bottom-color:var(--gold-l)}
+body:not([data-zt-workspace=home]) .dy-rail{display:none}
+
+/* Workspace container */
+.wrap{position:relative;z-index:1;margin:0 auto!important;max-width:1640px;padding:96px clamp(16px,3.4vw,56px) 70px!important;background:none!important;min-height:100vh}
+.wrap[hidden],.dy-home[hidden]{display:none!important}
+.zt-top{border-bottom:1px solid #d8b27422;padding:6px 0 18px;margin-bottom:22px;align-items:flex-end}
+.zt-breadcrumb{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.zt-breadcrumb span{font-size:10px;letter-spacing:4px;color:var(--gold);text-transform:uppercase}.zt-breadcrumb span+span{display:none}
+#zt-page-title{font:600 clamp(32px,3.6vw,58px)/1 var(--serif);color:#ece4cf;letter-spacing:-1px}
+.zt-clock{color:#b9b5a4;background:none;border-color:#d8b27433}
+.ticker-frame{background:none!important;border:1px solid #d8b27420!important;border-radius:2px!important}
+
+/* Glass panels everywhere */
+.wrap .card,.wrap .zt-panel,.wrap .zq-panel,.wrap .zt-kpi,.wrap .kpi,.wrap .macro-indicator-card,.wrap .bias-state-card,.wrap .zgi-disclosure,.wrap .table-wrap,.wrap .zt-insight,.wrap .np-panel,.wrap .np-card,.wrap .zgi-card,.wrap .wo-panel,.wrap .wo-card,.wrap #dp-board,.wrap details.zq-setup,.wrap .zt-screen>.card{background:var(--glass)!important;border:1px solid #d8b27424!important;border-radius:3px!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 24px 60px #00000070,inset 0 1px #f1d59d0d!important}
+.wrap .card:hover,.wrap .zt-kpi:hover,.wrap .macro-indicator-card:hover{border-color:#d8b27450!important}
+.wrap .card-h{border-bottom:1px solid #d8b2741c!important;background:none!important}
+
+/* Typography: imperial serif headings, gold eyebrows */
+.wrap h1,.wrap h2,.wrap h3,.wrap .section-title,.wrap .zt-panel-head h2,.wrap .zt-panel-head h3{font-family:var(--serif)!important;color:#ece4cf!important;letter-spacing:-.3px}
+.wrap .section-head .section-title,.wrap h2.section-title,.wrap .section>h2{font-size:clamp(26px,2.5vw,40px)!important;line-height:1.05}
+.wrap .eyebrow,.wrap .zt-eyebrow,.wrap .zq-label,.wrap .kpi-label,.wrap .zt-kpi-label{color:var(--gold)!important;letter-spacing:2.5px!important;text-transform:uppercase;font-size:10px!important}
+.wrap .section-sub,.wrap .small-note,.wrap .zq-caption{color:#93a19b!important}
+.wrap .kpi-value,.wrap .zt-kpi b,.wrap .num{font-variant-numeric:tabular-nums}
+.wrap a{color:var(--gold-l)}
+.wrap .up,.wrap .pos,.wrap .green{color:var(--jade)!important}.wrap .down,.wrap .neg,.wrap .red{color:var(--neg)!important}
+
+/* Controls */
+.wrap button,.wrap .button,.wrap .zt-small-button,.wrap select,.wrap input[type=search],.wrap input[type=text]{background:#0a1212cc!important;border:1px solid #d8b27455!important;color:#efe2c3!important;border-radius:2px!important;font-family:var(--sans)}
+.wrap button:hover,.wrap .button:hover{background:#d8b2741f!important;border-color:var(--gold-l)!important}
+.wrap button[aria-pressed=true],.wrap button.active,.wrap button[aria-selected=true]{background:#d8b27433!important;color:#fff3d6!important;border-color:var(--gold-l)!important}
+.wrap table th{color:var(--gold)!important;font-weight:500;letter-spacing:1.2px;text-transform:uppercase;font-size:10.5px;background:none!important;border-color:#d8b27426!important}
+.wrap table td{border-color:#ffffff0d!important}
+.wrap table tr:hover td{background:#d8b2740d}
+.wrap .tag{border-color:#d8b27444!important;color:#e7d3a7!important;background:#d8b27412!important}
+
+/* Workspace entrance, like the home chapters */
+.wrap .zt-screen:not([hidden]){animation:dy-rise .7s cubic-bezier(.2,.7,.2,1) both}
+@keyframes dy-rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+@media (max-width:900px){
+ .dy-shell-top{flex-wrap:wrap;gap:6px 12px;padding:10px 14px 6px}
+ .dy-shell-top .dy-nav{order:3;width:100%;margin:0}
+ .dy-shell-top .dy-enter{margin-left:auto}
+ .wrap{padding-top:112px!important}
+ .dy-home .dy-hero{padding-top:110px}
+}
+@media (prefers-reduced-motion:reduce){.wrap .zt-screen:not([hidden]){animation:none}}
+/* The top navigation replaces the older in-page tab strip */
+.wrap .dragon-tabs{display:none!important}
+.wrap .zt-top{background:none!important;border:0!important;border-bottom:1px solid #d8b27422!important;box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none;border-radius:0!important}

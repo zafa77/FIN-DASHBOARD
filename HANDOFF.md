@@ -2,6 +2,22 @@
 
 Shared log for every AI or human contributor (ChatGPT, Claude, owner). Newest entry first. Check the latest `main` head before writing; never force-push.
 
+## 2026-12-04 · Claude (Opus 5.5) · cycle 4 · single site in the Dragon Dynasty design
+
+Owner direction: no separate landing; the new design must be the only place to open every tab, the old look retired.
+
+### Changed
+- `index.html` is now one site: the Dragon Dynasty home (`#acasa`, also empty hash and `#dy-*` anchors) plus every workspace. Old sidebar and in-page tab strip removed; one fixed top navigation (`.dy-shell-top`, `[data-zt-page]`) opens Acasă, Dragon Command, Shadow Quant, Jade Markets, Imperial Macro, Ninja Flow, Silk Road Intel, Dragon Atlas, Earth, Setări and Orderflow.
+- `terminal.js` routing: home mode hides `.wrap`; workspace routes hide `#dy-home`. All existing workspace logic unchanged.
+- `dynasty-shell.css` (loaded last) re-skins every workspace: starfield through glass panels, serif headings, gold eyebrows, gold controls, entrance animation.
+- `dynasty.html` now only redirects to `./#acasa`; `entry.js` removed.
+- Dragon Atlas globe: new default **Relief** mode (NASA GIBS BlueMarble_ShadedRelief_Bathymetry converted to grey land / black ocean), countries tinted green/red by the selected period with intensity proportional to |return| (multiply blend keeps relief), neutral lighting from upper-left, white atmosphere. Satellite and political modes kept.
+- Ships: `scripts/update_mobility.py` can collect a **global** AIS snapshot from aisstream.io (stdlib WebSocket client, 75 s window, one latest position per vessel, no identifiers) when the repo secret `AISSTREAM_API_KEY` exists; Fintraffic Baltic kept and merged. Without the secret behaviour is unchanged (Baltic only). Map no longer truncates ships at 2 000 points.
+- Private build CSP allows `https://fapi.binance.com` (public klines on the home page).
+
+### Owner action needed
+- Global ships require a free aisstream.io key added as GitHub secret `AISSTREAM_API_KEY` (Settings → Secrets and variables → Actions). Not tested live without the key.
+
 ## 2026-12-04 · Claude (Opus 5.5) · cycle 3 · Dragon Dynasty landing
 
 ### Added

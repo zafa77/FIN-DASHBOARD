@@ -6,6 +6,10 @@ const names={overview:'Overview','quant-monitor':'Quant Monitor',heatmap:'Market
 const links=[...document.querySelectorAll('[data-zt-page]')];let current='';
 function route(scroll=true){
  const raw=location.hash.slice(1);const target=document.getElementById(raw);
+ // Dragon Dynasty home: empty hash, #acasa or any landing anchor (#dy-*) shows the cinematic home instead of a workspace.
+ const home=$('dy-home'),wrap=document.querySelector('.wrap'),isHome=!!home&&(!raw||raw==='acasa'||raw.startsWith('dy-')||(target&&home.contains(target)));
+ if(home){home.hidden=!isHome;if(wrap)wrap.hidden=isHome}
+ if(isHome){document.body.dataset.ztWorkspace='home';for(const a of links){if(a.dataset.ztPage==='home')a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}if(scroll&&current!=='home'&&raw!=='acasa'&&!raw.startsWith('dy-')&&typeof window.scrollTo==='function')window.scrollTo(0,0);if(scroll&&raw==='acasa'&&typeof window.scrollTo==='function')window.scrollTo(0,0);current='home';window.requestAnimationFrame?.(()=>window.dispatchEvent(new Event('resize')));return}
  const workspace=raw==='np-earth-map'||(target&&$('np-earth-map')?.contains(target))?'earth':raw==='np-world'||(target&&$('np-world')?.contains(target))?'world':null;
  const page=workspace?'zafa-intelligence':Object.keys(pages).find(p=>pages[p].includes(raw)||pages[p].some(id=>target&&$(id)?.contains(target)))||'overview';
  const activePage=workspace||page;document.body.dataset.ztWorkspace=activePage;
