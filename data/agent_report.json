@@ -42,7 +42,7 @@
       "method": "Pearson of changes over common observation dates"
     }
   ],
-  "generatedAt": "2026-12-04T11:33:13.519608+00:00",
+  "generatedAt": "2026-12-04T13:29:15.097920+00:00",
   "agents": [
     {
       "id": "macro",
@@ -267,7 +267,8 @@
         }
       ],
       "status": "ready",
-      "mode": "llm_selected"
+      "mode": "rules_fallback",
+      "aiError": "ValueError"
     },
     {
       "id": "orbit",
@@ -464,8 +465,7 @@
         }
       ],
       "status": "ready",
-      "mode": "rules_fallback",
-      "aiError": "ValueError"
+      "mode": "llm_selected"
     }
   ],
   "supervisor": {
