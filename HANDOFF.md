@@ -2,6 +2,15 @@
 
 Shared log for every AI or human contributor (ChatGPT, Claude, owner). Newest entry first. Check the latest `main` head before writing; never force-push.
 
+## 2026-12-04 · Claude (Opus 5.5) · cycle 6 · pearl, Jade Galaxy, Ninja Dojo
+
+### Changed
+- Home hero: the visitor's pointer holds the flaming pearl; the dragon chases it along its own trail (autonomous path resumes after 3.5 s idle; off with reduced motion).
+- Home manifest: text and status line share one sticky block (`.dy-pin`), so they can no longer overlap.
+- **Jade Galaxy** (`jade-galaxy.js`, `jade-dojo.css`) at the top of Jade Markets (#heatmap): sectors as stones on value orbits; radius = return for D (1D), W (2W) or M (1M) on labelled rings, gold dashed ring = 0% (inside = negative, crimson; outside = positive, jade); size = SPDR weight. Hover tooltip, click/list for details, keyboard ←/→ for period. Momentum table kept behind "Vezi tabelul detaliat". Home Jade emblem reuses the same renderer (1M) with label collision avoidance.
+- **Ninja Dojo** (`ninja-dojo.js`) at the top of Ninja Flow (#cftc): Asset Managers (jade) vs Leveraged Funds (crimson) ninjas standing on / hanging under katanas at net %OI for the selected CFTC TFF week; draggable shuriken timeline over all reports, ←/→, Play, NQ/ES; clicking throws a shuriken at the clan with the largest weekly change and shows the real pp change. Motion is decorative; values and dates are from data/cot_tff.json.
+- Test `tests/jade-dojo.cjs` added to CI.
+
 ## 2026-12-04 · Claude (Opus 5.5) · cycle 5 · space theme everywhere, interactive agents
 
 ### Changed

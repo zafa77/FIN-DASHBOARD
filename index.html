@@ -368,8 +368,9 @@ body .private-feed,body #contributie,body .nav a[href="#contributie"]{display:no
 <link rel="stylesheet" href="./world-observatory.css?v=9">
 <link rel="stylesheet" href="./dragon-terminal.css?v=1.1">
 <link rel="stylesheet" href="./dragon-pulse.css?v=1.1">
-<link rel="stylesheet" href="./dynasty.css?v=3">
+<link rel="stylesheet" href="./dynasty.css?v=5">
 <link rel="stylesheet" href="./dragon-agents.css?v=2">
+<link rel="stylesheet" href="./jade-dojo.css?v=1">
 <link rel="stylesheet" href="./dynasty-shell.css?v=4">
 </head>
 <body class="no-key">
@@ -388,13 +389,16 @@ body .private-feed,body #contributie,body .nav a[href="#contributie"]{display:no
    <p class="dy-eyebrow">龍 · ZAFA RESEARCH TERMINAL</p>
    <h1>Piața, sub ochiul dragonului.</h1>
    <p class="dy-hero-sub">Macro, sectoare, poziționare, glob și order flow. Doar date verificate, cu dată și sursă.</p>
+   <p class="dy-hero-hint"><i aria-hidden="true"></i>Mișcă mouse-ul: perla te urmează, dragonul o vânează.</p>
   </div>
   <a class="dy-scroll-cue" href="#dy-manifest"><span>Coboară</span><i aria-hidden="true"></i></a>
  </section>
 
  <section class="dy-manifest" id="dy-manifest" data-rail="Manifest">
+  <div class="dy-pin">
   <p class="dy-reveal" id="dy-manifest-text">Ce s-a mișcat, de ce, și ce urmează. Fiecare observație cu sursă și dată. Fără cifre inventate, fără animații care ascund lipsa datelor.</p>
   <p class="dy-today" id="dy-today" role="status">Se citesc datele publicate…</p>
+  </div>
  </section>
 
  <section class="dy-chapter" id="dy-command" data-rail="Dragon Command">
@@ -403,7 +407,7 @@ body .private-feed,body #contributie,body .nav a[href="#contributie"]{display:no
  </section>
 
  <section class="dy-chapter dy-flip" id="dy-jade" data-rail="Jade Markets">
-  <div class="dy-copy"><p class="dy-kicker">02 · 玉</p><h2>Jade Markets</h2><p class="dy-lede">Unsprezece sectoare S&amp;P 500, fiecare o piatră de jad. Mărimea este ponderea, culoarea este luna.</p><p class="dy-fact" data-fact="jade">—</p><a class="dy-link" href="#heatmap">Deschide Jade Markets ↗</a></div>
+  <div class="dy-copy"><p class="dy-kicker">02 · 玉</p><h2>Jade Markets</h2><p class="dy-lede">Unsprezece sectoare S&amp;P 500, fiecare o piatră de jad pe orbita randamentului pe 1 lună: în interiorul inelului auriu 0% scad, în afara lui cresc. Mărimea este ponderea. În Jade Markets alegi D, W sau M.</p><p class="dy-fact" data-fact="jade">—</p><a class="dy-link" href="#heatmap">Deschide Jade Markets ↗</a></div>
   <canvas class="dy-emblem" data-emblem="jade" aria-label="Sectoarele S&amp;P 500 pe orbită, după pondere și randament lunar" role="img"></canvas>
  </section>
 
@@ -2016,6 +2020,8 @@ setInterval(()=>{if(lastFetched&&Date.now()-lastFetched.getTime()>60*60*1000){do
 <script src="./dragon-terminal.js?v=1.1"></script>
 <script src="./dragon-pulse.js?v=1.2"></script>
 <script src="./dragon-agents.js?v=3"></script>
-<script src="./dynasty.js?v=4"></script>
+<script src="./jade-galaxy.js?v=1"></script>
+<script src="./ninja-dojo.js?v=1"></script>
+<script src="./dynasty.js?v=6"></script>
 </body>
 </html>

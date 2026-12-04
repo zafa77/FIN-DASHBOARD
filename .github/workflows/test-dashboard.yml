@@ -17,6 +17,9 @@ on:
       - 'dynasty-shell.css'
       - 'dragon-agents.js'
       - 'dragon-agents.css'
+      - 'jade-galaxy.js'
+      - 'ninja-dojo.js'
+      - 'jade-dojo.css'
       - 'assets/**'
       - 'neural-pulse.js'
       - 'neural-pulse.css'
@@ -73,6 +76,9 @@ jobs:
           node tests/dynasty.cjs
           node --check dragon-agents.js
           node tests/dragon-agents.cjs
+          node --check jade-galaxy.js
+          node --check ninja-dojo.js
+          node tests/jade-dojo.cjs
           node --check neural-pulse.js
           node tests/neural-pulse.cjs
           node --check world-observatory.js
