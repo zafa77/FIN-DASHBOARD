@@ -42,7 +42,7 @@
       "method": "Pearson of changes over common observation dates"
     }
   ],
-  "generatedAt": "2026-12-04T19:10:22.813297+00:00",
+  "generatedAt": "2026-12-04T19:25:17.002021+00:00",
   "agents": [
     {
       "id": "macro",
@@ -250,7 +250,7 @@
           "id": "weather",
           "label": "Active severe/extreme US alerts",
           "value": 55,
-          "asOf": "2026-12-04T19:09:40+00:00",
+          "asOf": "2026-12-04T19:24:28+00:00",
           "source": "NOAA/NWS active severe/extreme alerts, US",
           "unit": "alerts",
           "usable": true
@@ -304,7 +304,7 @@
           "id": "official",
           "label": "Fed press releases 24h",
           "value": 0,
-          "asOf": "2026-12-04T19:09:39+00:00",
+          "asOf": "2026-12-04T19:24:28+00:00",
           "source": "Federal Reserve official press RSS",
           "unit": "releases",
           "usable": true
@@ -437,8 +437,7 @@
         }
       ],
       "status": "ready",
-      "mode": "rules_fallback",
-      "aiError": "HTTP 429"
+      "mode": "llm_selected"
     },
     {
       "id": "contracts",
