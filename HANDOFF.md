@@ -18,7 +18,7 @@ Shared log for every AI or human contributor (ChatGPT, Claude, owner). Newest en
 Local Chrome preview desktop + 390 px: all chapters render, no horizontal overflow, drag on constellation does not navigate, no console errors after fix (negative arc radius for western chokepoints; each animation job is now isolated).
 
 ### Still open
-- `index.html` remains the entry page; dynasty.html is linked from nowhere yet (owner to decide).
+- ~~Entry page~~ → done (owner approved 2026-12-04): `entry.js` sends a fresh visit to the root/`index.html` without a route to `dynasty.html`. Dashboard stays reachable via any `#route`, `?terminal`, or a link from another ZAFA page; `private.html` untouched. Sidebar has a link back to Dragon Dynasty (desktop). Tests: `tests/entry.cjs`.
 - Dragon emblem artwork is illustrative, not data.
 
 ## 2026-12-03 · Claude (Opus 5.5) · cycle 2 · Atlas + Earth visual QA

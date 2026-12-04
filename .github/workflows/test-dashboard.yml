@@ -14,6 +14,7 @@ on:
       - 'dynasty.html'
       - 'dynasty.js'
       - 'dynasty.css'
+      - 'entry.js'
       - 'assets/**'
       - 'neural-pulse.js'
       - 'neural-pulse.css'
@@ -68,6 +69,8 @@ jobs:
           node tests/dragon-pulse.cjs
           node --check dynasty.js
           node tests/dynasty.cjs
+          node --check entry.js
+          node tests/entry.cjs
           node --check neural-pulse.js
           node tests/neural-pulse.cjs
           node --check world-observatory.js
