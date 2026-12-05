@@ -5,10 +5,10 @@
     {
       "a": "VIX",
       "b": "DXY indicativ",
-      "r": -0.056,
+      "r": -0.04,
       "n": 60,
-      "start": "2026-09-10",
-      "end": "2026-12-03",
+      "start": "2026-09-11",
+      "end": "2026-12-04",
       "sources": [
         "Cboe",
         "ECB/FRED"
@@ -18,10 +18,10 @@
     {
       "a": "VIX",
       "b": "Nasdaq-100 cash index",
-      "r": -0.91,
+      "r": -0.912,
       "n": 60,
-      "start": "2026-09-09",
-      "end": "2026-12-03",
+      "start": "2026-09-10",
+      "end": "2026-12-04",
       "sources": [
         "Cboe",
         "Yahoo Finance ^NDX daily close (log change)"
@@ -42,7 +42,7 @@
       "method": "Pearson of changes over common observation dates"
     }
   ],
-  "generatedAt": "2026-12-05T02:27:51.501235+00:00",
+  "generatedAt": "2026-12-05T03:48:37.889462+00:00",
   "agents": [
     {
       "id": "macro",
@@ -96,8 +96,8 @@
         {
           "id": "net",
           "label": "CFTC net/OI",
-          "value": -1.05,
-          "asOf": "2026-11-24",
+          "value": -4.593,
+          "asOf": "2026-12-01",
           "source": "CFTC",
           "unit": "%",
           "usable": true
@@ -105,8 +105,8 @@
         {
           "id": "delta",
           "label": "CFTC net/OI change",
-          "value": 2.917,
-          "asOf": "2026-11-24",
+          "value": -3.543,
+          "asOf": "2026-12-01",
           "source": "CFTC",
           "unit": "pp",
           "usable": true
@@ -119,8 +119,8 @@
             "net",
             "delta"
           ],
-          "text": "Poziționarea netă a fondurilor cu levier s-a îmbunătățit.",
-          "direction": "positive"
+          "text": "Poziționarea netă nu s-a îmbunătățit. CFTC este săptămânal, nu intraday.",
+          "direction": "negative"
         }
       ],
       "status": "ready",
@@ -133,7 +133,7 @@
         {
           "id": "breadth",
           "label": "NDX advances",
-          "value": 37.0,
+          "value": 39.0,
           "asOf": "2026-12-04",
           "source": "Yahoo/Nasdaq breadth",
           "unit": "%",
@@ -177,8 +177,8 @@
         {
           "id": "vix",
           "label": "VIX close",
-          "value": 18.46,
-          "asOf": "2026-12-03",
+          "value": 21.67,
+          "asOf": "2026-12-04",
           "source": "Cboe",
           "unit": "pts",
           "usable": true
@@ -186,8 +186,8 @@
         {
           "id": "vix5",
           "label": "VIX change 5D",
-          "value": -8.34,
-          "asOf": "2026-12-03",
+          "value": -2.14,
+          "asOf": "2026-12-04",
           "source": "Cboe",
           "unit": "pts",
           "usable": true
@@ -214,8 +214,8 @@
         {
           "id": "attention",
           "label": "Wikipedia attention ratio",
-          "value": 2.15,
-          "asOf": "2026-12-03",
+          "value": 2.45,
+          "asOf": "2026-12-04",
           "source": "Wikimedia",
           "unit": "x",
           "usable": true
@@ -232,8 +232,7 @@
         }
       ],
       "status": "ready",
-      "mode": "rules_fallback",
-      "aiError": "ValueError"
+      "mode": "llm_selected"
     },
     {
       "id": "news",
@@ -250,8 +249,8 @@
         {
           "id": "weather",
           "label": "Active severe/extreme US alerts",
-          "value": 65,
-          "asOf": "2026-12-05T02:27:13+00:00",
+          "value": 59,
+          "asOf": "2026-12-05T03:47:55+00:00",
           "source": "NOAA/NWS active severe/extreme alerts, US",
           "unit": "alerts",
           "usable": true
@@ -277,16 +276,25 @@
         {
           "id": "orbit",
           "label": "VIIRS detections 24h",
-          "value": 28547,
-          "asOf": "2026-12-04T19:00:00+00:00",
+          "value": 1459,
+          "asOf": "2026-12-05T00:58:00+00:00",
           "source": "NASA FIRMS VIIRS NOAA-20 NRT, nominal/high confidence, 24h",
           "unit": "detections",
-          "usable": false
+          "usable": true
         }
       ],
-      "notes": [],
-      "status": "unavailable",
-      "mode": "rules"
+      "notes": [
+        {
+          "id": "context",
+          "ids": [
+            "orbit"
+          ],
+          "text": "Anomaliile termice pot include incendii și activitate industrială; nu reprezintă direct producție de petrol sau gaze.",
+          "direction": "neutral"
+        }
+      ],
+      "status": "ready",
+      "mode": "llm_selected"
     },
     {
       "id": "official",
@@ -296,7 +304,7 @@
           "id": "official",
           "label": "Fed press releases 24h",
           "value": 1,
-          "asOf": "2026-12-05T02:27:13+00:00",
+          "asOf": "2026-12-05T03:47:55+00:00",
           "source": "Federal Reserve official press RSS",
           "unit": "releases",
           "usable": true
@@ -322,8 +330,8 @@
         {
           "id": "energy",
           "label": "US48 hourly reported demand",
-          "value": 490679.0,
-          "asOf": "2026-12-05T01:00:00+00:00",
+          "value": 489873.0,
+          "asOf": "2026-12-05T02:00:00+00:00",
           "source": "EIA-930 US48 hourly reported demand",
           "unit": "MWh",
           "usable": true
@@ -376,8 +384,8 @@
         {
           "id": "volcurve",
           "label": "VIX3M minus VIX",
-          "value": 1.85,
-          "asOf": "2026-12-03",
+          "value": 0.87,
+          "asOf": "2026-12-04",
           "source": "Cboe daily volatility index closes",
           "unit": "pts",
           "usable": true
@@ -462,14 +470,14 @@
   "supervisor": {
     "summary": "Context mixt; există factori favorabili și nefavorabili.",
     "positive": [
-      "Institutional Agent: Poziționarea netă a fondurilor cu levier s-a îmbunătățit.",
       "Risk Agent: Volatilitatea implicită a scăzut, dar nu garantează creșterea Nasdaq."
     ],
     "negative": [
+      "Institutional Agent: Poziționarea netă nu s-a îmbunătățit. CFTC este săptămânal, nu intraday.",
       "Market Agent: Participare slabă la ultima închidere.",
       "Market Agent: Tehnologia este sub presiune lunar."
     ],
-    "ready": 12,
+    "ready": 13,
     "total": 15,
     "execution": "Fără confirmare CFD live. Nu este semnal de intrare și nu reprezintă probabilitate predictivă."
   },
