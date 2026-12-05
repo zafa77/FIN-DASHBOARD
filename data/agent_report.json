@@ -42,7 +42,7 @@
       "method": "Pearson of changes over common observation dates"
     }
   ],
-  "generatedAt": "2026-12-05T15:55:35.508559+00:00",
+  "generatedAt": "2026-12-05T18:55:18.908980+00:00",
   "agents": [
     {
       "id": "macro",
@@ -249,8 +249,8 @@
         {
           "id": "weather",
           "label": "Active severe/extreme US alerts",
-          "value": 56,
-          "asOf": "2026-12-05T13:21:10+00:00",
+          "value": 50,
+          "asOf": "2026-12-05T18:54:36+00:00",
           "source": "NOAA/NWS active severe/extreme alerts, US",
           "unit": "alerts",
           "usable": true
@@ -276,8 +276,8 @@
         {
           "id": "orbit",
           "label": "VIIRS detections 24h",
-          "value": 9804,
-          "asOf": "2026-12-05T12:34:00+00:00",
+          "value": 29265,
+          "asOf": "2026-12-05T18:51:00+00:00",
           "source": "NASA FIRMS VIIRS NOAA-20 NRT, nominal/high confidence, 24h",
           "unit": "detections",
           "usable": true
@@ -304,7 +304,7 @@
           "id": "official",
           "label": "Fed press releases 24h",
           "value": 1,
-          "asOf": "2026-12-05T13:21:10+00:00",
+          "asOf": "2026-12-05T18:54:36+00:00",
           "source": "Federal Reserve official press RSS",
           "unit": "releases",
           "usable": true
@@ -330,8 +330,8 @@
         {
           "id": "energy",
           "label": "US48 hourly reported demand",
-          "value": 400900.0,
-          "asOf": "2026-12-05T12:00:00+00:00",
+          "value": 463039.0,
+          "asOf": "2026-12-05T18:00:00+00:00",
           "source": "EIA-930 US48 hourly reported demand",
           "unit": "MWh",
           "usable": true
@@ -464,8 +464,7 @@
         }
       ],
       "status": "ready",
-      "mode": "rules_fallback",
-      "aiError": "ValueError"
+      "mode": "llm_selected"
     }
   ],
   "supervisor": {
