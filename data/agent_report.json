@@ -42,7 +42,7 @@
       "method": "Pearson of changes over common observation dates"
     }
   ],
-  "generatedAt": "2026-12-06T20:54:53.270015+00:00",
+  "generatedAt": "2026-12-06T21:53:46.712917+00:00",
   "agents": [
     {
       "id": "macro",
@@ -249,16 +249,25 @@
         {
           "id": "weather",
           "label": "Active severe/extreme US alerts",
-          "value": 70,
-          "asOf": "2026-12-06T13:30:18+00:00",
+          "value": 71,
+          "asOf": "2026-12-06T21:53:08+00:00",
           "source": "NOAA/NWS active severe/extreme alerts, US",
           "unit": "alerts",
-          "usable": false
+          "usable": true
         }
       ],
-      "notes": [],
-      "status": "unavailable",
-      "mode": "rules"
+      "notes": [
+        {
+          "id": "context",
+          "ids": [
+            "weather"
+          ],
+          "text": "Alertele meteo sunt context operațional; numărul lor nu măsoară pierderi economice sau direcția Nasdaq.",
+          "direction": "neutral"
+        }
+      ],
+      "status": "ready",
+      "mode": "llm_selected"
     },
     {
       "id": "orbit",
@@ -267,16 +276,25 @@
         {
           "id": "orbit",
           "label": "VIIRS detections 24h",
-          "value": 10231,
-          "asOf": "2026-12-06T12:15:00+00:00",
+          "value": 31138,
+          "asOf": "2026-12-06T21:51:00+00:00",
           "source": "NASA FIRMS VIIRS NOAA-20 NRT, nominal/high confidence, 24h",
           "unit": "detections",
-          "usable": false
+          "usable": true
         }
       ],
-      "notes": [],
-      "status": "unavailable",
-      "mode": "rules"
+      "notes": [
+        {
+          "id": "context",
+          "ids": [
+            "orbit"
+          ],
+          "text": "Anomaliile termice pot include incendii și activitate industrială; nu reprezintă direct producție de petrol sau gaze.",
+          "direction": "neutral"
+        }
+      ],
+      "status": "ready",
+      "mode": "llm_selected"
     },
     {
       "id": "official",
@@ -286,15 +304,24 @@
           "id": "official",
           "label": "Fed press releases 24h",
           "value": 0,
-          "asOf": "2026-12-06T13:30:17+00:00",
+          "asOf": "2026-12-06T21:53:08+00:00",
           "source": "Federal Reserve official press RSS",
           "unit": "releases",
-          "usable": false
+          "usable": true
         }
       ],
-      "notes": [],
-      "status": "unavailable",
-      "mode": "rules"
+      "notes": [
+        {
+          "id": "context",
+          "ids": [
+            "official"
+          ],
+          "text": "Monitorizare a comunicatelor oficiale; numărul comunicatelor nu reprezintă sentiment sau surpriză monetară.",
+          "direction": "neutral"
+        }
+      ],
+      "status": "ready",
+      "mode": "llm_selected"
     },
     {
       "id": "energy",
@@ -303,8 +330,8 @@
         {
           "id": "energy",
           "label": "US48 hourly reported demand",
-          "value": 400963.0,
-          "asOf": "2026-12-06T12:00:00+00:00",
+          "value": 457989.0,
+          "asOf": "2026-12-06T21:00:00+00:00",
           "source": "EIA-930 US48 hourly reported demand",
           "unit": "MWh",
           "usable": true
@@ -420,7 +447,7 @@
           "id": "contracts",
           "label": "Sample of major federal contract actions",
           "value": 88,
-          "asOf": "2026-12-02",
+          "asOf": "2026-12-03",
           "source": "USAspending federal contract transactions, top 100 by positive obligation in 45 days, minimum $10m",
           "unit": "actions",
           "usable": true
@@ -450,7 +477,7 @@
       "Market Agent: Participare slabă la ultima închidere.",
       "Market Agent: Tehnologia este sub presiune lunar."
     ],
-    "ready": 10,
+    "ready": 13,
     "total": 15,
     "execution": "Fără confirmare CFD live. Nu este semnal de intrare și nu reprezintă probabilitate predictivă."
   },
