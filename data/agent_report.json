@@ -42,7 +42,7 @@
       "method": "Pearson of changes over common observation dates"
     }
   ],
-  "generatedAt": "2026-12-06T00:32:31.937615+00:00",
+  "generatedAt": "2026-12-06T03:16:42.920885+00:00",
   "agents": [
     {
       "id": "macro",
@@ -249,8 +249,8 @@
         {
           "id": "weather",
           "label": "Active severe/extreme US alerts",
-          "value": 78,
-          "asOf": "2026-12-05T21:54:57+00:00",
+          "value": 71,
+          "asOf": "2026-12-06T03:15:41+00:00",
           "source": "NOAA/NWS active severe/extreme alerts, US",
           "unit": "alerts",
           "usable": true
@@ -276,8 +276,8 @@
         {
           "id": "orbit",
           "label": "VIIRS detections 24h",
-          "value": 33278,
-          "asOf": "2026-12-05T20:33:00+00:00",
+          "value": 1452,
+          "asOf": "2026-12-06T00:39:00+00:00",
           "source": "NASA FIRMS VIIRS NOAA-20 NRT, nominal/high confidence, 24h",
           "unit": "detections",
           "usable": true
@@ -304,7 +304,7 @@
           "id": "official",
           "label": "Fed press releases 24h",
           "value": 0,
-          "asOf": "2026-12-05T21:54:56+00:00",
+          "asOf": "2026-12-06T03:15:41+00:00",
           "source": "Federal Reserve official press RSS",
           "unit": "releases",
           "usable": true
@@ -330,8 +330,8 @@
         {
           "id": "energy",
           "label": "US48 hourly reported demand",
-          "value": 452327.0,
-          "asOf": "2026-12-05T21:00:00+00:00",
+          "value": 467007.0,
+          "asOf": "2026-12-06T02:00:00+00:00",
           "source": "EIA-930 US48 hourly reported demand",
           "unit": "MWh",
           "usable": true
@@ -450,21 +450,12 @@
           "asOf": "2026-12-02",
           "source": "USAspending federal contract transactions, top 100 by positive obligation in 45 days, minimum $10m",
           "unit": "actions",
-          "usable": true
+          "usable": false
         }
       ],
-      "notes": [
-        {
-          "id": "context",
-          "ids": [
-            "contracts"
-          ],
-          "text": "Top 100 tranzacții contractuale ordonate după obligație pozitivă, minimum 10 mil. USD, ultimele 45 de zile; nu totalul federal și nu un semnal intraday.",
-          "direction": "neutral"
-        }
-      ],
-      "status": "ready",
-      "mode": "llm_selected"
+      "notes": [],
+      "status": "unavailable",
+      "mode": "rules"
     }
   ],
   "supervisor": {
@@ -477,7 +468,7 @@
       "Market Agent: Participare slabă la ultima închidere.",
       "Market Agent: Tehnologia este sub presiune lunar."
     ],
-    "ready": 13,
+    "ready": 12,
     "total": 15,
     "execution": "Fără confirmare CFD live. Nu este semnal de intrare și nu reprezintă probabilitate predictivă."
   },
