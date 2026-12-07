@@ -18,7 +18,7 @@
     {
       "a": "VIX",
       "b": "Nasdaq-100 cash index",
-      "r": -0.912,
+      "r": -0.911,
       "n": 60,
       "start": "2026-09-10",
       "end": "2026-12-04",
@@ -42,7 +42,7 @@
       "method": "Pearson of changes over common observation dates"
     }
   ],
-  "generatedAt": "2026-12-07T15:23:05.517232+00:00",
+  "generatedAt": "2026-12-07T23:52:04.292448+00:00",
   "agents": [
     {
       "id": "macro",
@@ -186,7 +186,7 @@
         {
           "id": "vix5",
           "label": "VIX change 5D",
-          "value": -2.14,
+          "value": -2.09,
           "asOf": "2026-12-04",
           "source": "Cboe",
           "unit": "pts",
@@ -249,8 +249,8 @@
         {
           "id": "weather",
           "label": "Active severe/extreme US alerts",
-          "value": 39,
-          "asOf": "2026-12-07T15:22:22+00:00",
+          "value": 37,
+          "asOf": "2026-12-07T23:51:23+00:00",
           "source": "NOAA/NWS active severe/extreme alerts, US",
           "unit": "alerts",
           "usable": true
@@ -276,8 +276,8 @@
         {
           "id": "orbit",
           "label": "VIIRS detections 24h",
-          "value": 20747,
-          "asOf": "2026-12-07T11:46:00+00:00",
+          "value": 36016,
+          "asOf": "2026-12-07T23:08:00+00:00",
           "source": "NASA FIRMS VIIRS NOAA-20 NRT, nominal/high confidence, 24h",
           "unit": "detections",
           "usable": true
@@ -304,7 +304,7 @@
           "id": "official",
           "label": "Fed press releases 24h",
           "value": 0,
-          "asOf": "2026-12-07T15:22:21+00:00",
+          "asOf": "2026-12-07T23:51:23+00:00",
           "source": "Federal Reserve official press RSS",
           "unit": "releases",
           "usable": true
@@ -330,8 +330,8 @@
         {
           "id": "energy",
           "label": "US48 hourly reported demand",
-          "value": 484971.0,
-          "asOf": "2026-12-07T14:00:00+00:00",
+          "value": 493750.0,
+          "asOf": "2026-12-07T22:00:00+00:00",
           "source": "EIA-930 US48 hourly reported demand",
           "unit": "MWh",
           "usable": true
