@@ -5,10 +5,10 @@
     {
       "a": "VIX",
       "b": "DXY indicativ",
-      "r": -0.04,
+      "r": -0.063,
       "n": 60,
-      "start": "2026-09-11",
-      "end": "2026-12-04",
+      "start": "2026-09-14",
+      "end": "2026-12-07",
       "sources": [
         "Cboe",
         "ECB/FRED"
@@ -20,8 +20,8 @@
       "b": "Nasdaq-100 cash index",
       "r": -0.911,
       "n": 60,
-      "start": "2026-09-10",
-      "end": "2026-12-04",
+      "start": "2026-09-11",
+      "end": "2026-12-07",
       "sources": [
         "Cboe",
         "Yahoo Finance ^NDX daily close (log change)"
@@ -42,7 +42,7 @@
       "method": "Pearson of changes over common observation dates"
     }
   ],
-  "generatedAt": "2026-12-08T05:02:39.130929+00:00",
+  "generatedAt": "2026-12-08T07:52:39.067760+00:00",
   "agents": [
     {
       "id": "macro",
@@ -133,8 +133,8 @@
         {
           "id": "breadth",
           "label": "NDX advances",
-          "value": 39.604,
-          "asOf": "2026-12-04",
+          "value": 29.703,
+          "asOf": "2026-12-07",
           "source": "Yahoo/Nasdaq breadth",
           "unit": "%",
           "usable": true
@@ -177,8 +177,8 @@
         {
           "id": "vix",
           "label": "VIX close",
-          "value": 21.67,
-          "asOf": "2026-12-04",
+          "value": 23.26,
+          "asOf": "2026-12-07",
           "source": "Cboe",
           "unit": "pts",
           "usable": true
@@ -186,8 +186,8 @@
         {
           "id": "vix5",
           "label": "VIX change 5D",
-          "value": -2.09,
-          "asOf": "2026-12-04",
+          "value": 1.41,
+          "asOf": "2026-12-07",
           "source": "Cboe",
           "unit": "pts",
           "usable": true
@@ -200,8 +200,8 @@
             "vix",
             "vix5"
           ],
-          "text": "Volatilitatea implicită a scăzut, dar nu garantează creșterea Nasdaq.",
-          "direction": "positive"
+          "text": "Volatilitatea nu confirmă o schimbare puternică.",
+          "direction": "neutral"
         }
       ],
       "status": "ready",
@@ -249,8 +249,8 @@
         {
           "id": "weather",
           "label": "Active severe/extreme US alerts",
-          "value": 40,
-          "asOf": "2026-12-08T05:01:47+00:00",
+          "value": 45,
+          "asOf": "2026-12-08T07:51:47+00:00",
           "source": "NOAA/NWS active severe/extreme alerts, US",
           "unit": "alerts",
           "usable": true
@@ -276,8 +276,8 @@
         {
           "id": "orbit",
           "label": "VIIRS detections 24h",
-          "value": 2079,
-          "asOf": "2026-12-08T01:36:00+00:00",
+          "value": 5763,
+          "asOf": "2026-12-08T06:37:00+00:00",
           "source": "NASA FIRMS VIIRS NOAA-20 NRT, nominal/high confidence, 24h",
           "unit": "detections",
           "usable": true
@@ -304,7 +304,7 @@
           "id": "official",
           "label": "Fed press releases 24h",
           "value": 0,
-          "asOf": "2026-12-08T05:01:46+00:00",
+          "asOf": "2026-12-08T07:51:46+00:00",
           "source": "Federal Reserve official press RSS",
           "unit": "releases",
           "usable": true
@@ -330,8 +330,8 @@
         {
           "id": "energy",
           "label": "US48 hourly reported demand",
-          "value": 491464.0,
-          "asOf": "2026-12-08T04:00:00+00:00",
+          "value": 466707.0,
+          "asOf": "2026-12-08T06:00:00+00:00",
           "source": "EIA-930 US48 hourly reported demand",
           "unit": "MWh",
           "usable": true
@@ -468,10 +468,8 @@
     }
   ],
   "supervisor": {
-    "summary": "Context mixt; există factori favorabili și nefavorabili.",
-    "positive": [
-      "Risk Agent: Volatilitatea implicită a scăzut, dar nu garantează creșterea Nasdaq."
-    ],
+    "summary": "Context parțial nefavorabil riscului.",
+    "positive": [],
     "negative": [
       "Institutional Agent: Poziționarea netă nu s-a îmbunătățit. CFTC este săptămânal, nu intraday.",
       "Market Agent: Participare slabă la ultima închidere.",
