@@ -42,7 +42,7 @@
       "method": "Pearson of changes over common observation dates"
     }
   ],
-  "generatedAt": "2026-12-08T08:12:16.362777+00:00",
+  "generatedAt": "2026-12-08T18:28:10.736172+00:00",
   "agents": [
     {
       "id": "macro",
@@ -250,7 +250,7 @@
           "id": "weather",
           "label": "Active severe/extreme US alerts",
           "value": 48,
-          "asOf": "2026-12-08T08:11:32+00:00",
+          "asOf": "2026-12-08T18:27:29+00:00",
           "source": "NOAA/NWS active severe/extreme alerts, US",
           "unit": "alerts",
           "usable": true
@@ -276,8 +276,8 @@
         {
           "id": "orbit",
           "label": "VIIRS detections 24h",
-          "value": 5763,
-          "asOf": "2026-12-08T06:37:00+00:00",
+          "value": 38996,
+          "asOf": "2026-12-08T17:53:00+00:00",
           "source": "NASA FIRMS VIIRS NOAA-20 NRT, nominal/high confidence, 24h",
           "unit": "detections",
           "usable": true
@@ -304,7 +304,7 @@
           "id": "official",
           "label": "Fed press releases 24h",
           "value": 0,
-          "asOf": "2026-12-08T08:11:32+00:00",
+          "asOf": "2026-12-08T18:27:29+00:00",
           "source": "Federal Reserve official press RSS",
           "unit": "releases",
           "usable": true
@@ -330,8 +330,8 @@
         {
           "id": "energy",
           "label": "US48 hourly reported demand",
-          "value": 446434.0,
-          "asOf": "2026-12-08T07:00:00+00:00",
+          "value": 495030.0,
+          "asOf": "2026-12-08T17:00:00+00:00",
           "source": "EIA-930 US48 hourly reported demand",
           "unit": "MWh",
           "usable": true
@@ -357,8 +357,8 @@
         {
           "id": "maritime",
           "label": "Reported daily port calls",
-          "value": 4825,
-          "asOf": "2026-11-27",
+          "value": 4680,
+          "asOf": "2026-12-04",
           "source": "IMF PortWatch daily reported-port aggregate",
           "unit": "calls",
           "usable": true
@@ -419,8 +419,8 @@
         {
           "id": "passengers",
           "label": "US airport checkpoint screenings",
-          "value": 2394801,
-          "asOf": "2026-12-06",
+          "value": 2274775,
+          "asOf": "2026-12-07",
           "source": "TSA daily US checkpoint screenings",
           "unit": "people",
           "usable": true
