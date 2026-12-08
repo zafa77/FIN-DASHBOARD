@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-08T21:57:53+00:00",
+  "checkedAt": "2026-12-08T22:03:06+00:00",
   "lastAttemptAt": {
     "orbit": "2026-12-08T21:57:43+00:00"
   },
@@ -48,7 +48,7 @@
     },
     "weather": {
       "source": "NOAA/NWS active severe/extreme alerts, US",
-      "asOf": "2026-12-08T21:57:43+00:00",
+      "asOf": "2026-12-08T22:02:54+00:00",
       "value": 54,
       "items": [
         {
@@ -88,7 +88,7 @@
     },
     "official": {
       "source": "Federal Reserve official press RSS",
-      "asOf": "2026-12-08T21:57:43+00:00",
+      "asOf": "2026-12-08T22:02:54+00:00",
       "latestPublication": "2026-12-04T21:30:00+00:00",
       "value": 0,
       "items": [
