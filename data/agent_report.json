@@ -42,7 +42,7 @@
       "method": "Pearson of changes over common observation dates"
     }
   ],
-  "generatedAt": "2026-12-09T07:41:47.752868+00:00",
+  "generatedAt": "2026-12-09T11:57:03.508395+00:00",
   "agents": [
     {
       "id": "macro",
@@ -244,21 +244,12 @@
           "asOf": "2026-12-09T07:40:44+00:00",
           "source": "NOAA/NWS active severe/extreme alerts, US",
           "unit": "alerts",
-          "usable": true
+          "usable": false
         }
       ],
-      "notes": [
-        {
-          "id": "context",
-          "ids": [
-            "weather"
-          ],
-          "text": "Alertele meteo sunt context operațional; numărul lor nu măsoară pierderi economice sau direcția Nasdaq.",
-          "direction": "neutral"
-        }
-      ],
-      "status": "ready",
-      "mode": "llm_selected"
+      "notes": [],
+      "status": "unavailable",
+      "mode": "rules"
     },
     {
       "id": "orbit",
@@ -298,21 +289,12 @@
           "asOf": "2026-12-09T07:40:43+00:00",
           "source": "Federal Reserve official press RSS",
           "unit": "releases",
-          "usable": true
+          "usable": false
         }
       ],
-      "notes": [
-        {
-          "id": "context",
-          "ids": [
-            "official"
-          ],
-          "text": "Monitorizare a comunicatelor oficiale; numărul comunicatelor nu reprezintă sentiment sau surpriză monetară.",
-          "direction": "neutral"
-        }
-      ],
-      "status": "ready",
-      "mode": "llm_selected"
+      "notes": [],
+      "status": "unavailable",
+      "mode": "rules"
     },
     {
       "id": "energy",
@@ -466,7 +448,7 @@
       "Market Agent: Tehnologia este sub presiune lunar.",
       "Risk Agent: Volatilitatea implicită a crescut; atenție la risc."
     ],
-    "ready": 12,
+    "ready": 10,
     "total": 15,
     "execution": "Fără confirmare CFD live. Nu este semnal de intrare și nu reprezintă probabilitate predictivă."
   },
