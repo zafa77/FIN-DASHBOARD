@@ -42,7 +42,7 @@
       "method": "Pearson of changes over common observation dates"
     }
   ],
-  "generatedAt": "2026-12-09T07:04:24.500779+00:00",
+  "generatedAt": "2026-12-09T07:41:47.752868+00:00",
   "agents": [
     {
       "id": "macro",
@@ -133,8 +133,8 @@
         {
           "id": "tech",
           "label": "XLK 1M",
-          "value": -3.107,
-          "asOf": "2026-12-07",
+          "value": -3.209,
+          "asOf": "2026-12-08",
           "source": "State Street NAV",
           "unit": "%",
           "usable": true
@@ -209,12 +209,21 @@
           "asOf": "2026-12-08",
           "source": "Wikimedia",
           "unit": "x",
-          "usable": false
+          "usable": true
         }
       ],
-      "notes": [],
-      "status": "unavailable",
-      "mode": "rules"
+      "notes": [
+        {
+          "id": "interest",
+          "ids": [
+            "attention"
+          ],
+          "text": "Interesul public față de subiectul monitorizat este contextual; nu măsoară ordine sau fluxuri de capital.",
+          "direction": "neutral"
+        }
+      ],
+      "status": "ready",
+      "mode": "llm_selected"
     },
     {
       "id": "news",
@@ -232,7 +241,7 @@
           "id": "weather",
           "label": "Active severe/extreme US alerts",
           "value": 64,
-          "asOf": "2026-12-09T07:03:45+00:00",
+          "asOf": "2026-12-09T07:40:44+00:00",
           "source": "NOAA/NWS active severe/extreme alerts, US",
           "unit": "alerts",
           "usable": true
@@ -258,7 +267,7 @@
         {
           "id": "orbit",
           "label": "VIIRS detections 24h",
-          "value": 4928,
+          "value": 5672,
           "asOf": "2026-12-09T06:19:00+00:00",
           "source": "NASA FIRMS VIIRS NOAA-20 NRT, nominal/high confidence, 24h",
           "unit": "detections",
@@ -286,7 +295,7 @@
           "id": "official",
           "label": "Fed press releases 24h",
           "value": 0,
-          "asOf": "2026-12-09T07:03:45+00:00",
+          "asOf": "2026-12-09T07:40:43+00:00",
           "source": "Federal Reserve official press RSS",
           "unit": "releases",
           "usable": true
@@ -312,7 +321,7 @@
         {
           "id": "energy",
           "label": "US48 hourly reported demand",
-          "value": 462623.0,
+          "value": 462995.0,
           "asOf": "2026-12-09T06:00:00+00:00",
           "source": "EIA-930 US48 hourly reported demand",
           "unit": "MWh",
@@ -457,7 +466,7 @@
       "Market Agent: Tehnologia este sub presiune lunar.",
       "Risk Agent: Volatilitatea implicită a crescut; atenție la risc."
     ],
-    "ready": 11,
+    "ready": 12,
     "total": 15,
     "execution": "Fără confirmare CFD live. Nu este semnal de intrare și nu reprezintă probabilitate predictivă."
   },
