@@ -5,10 +5,10 @@
     {
       "a": "VIX",
       "b": "DXY indicativ",
-      "r": -0.063,
+      "r": -0.065,
       "n": 60,
-      "start": "2026-09-14",
-      "end": "2026-12-07",
+      "start": "2026-09-15",
+      "end": "2026-12-08",
       "sources": [
         "Cboe",
         "ECB/FRED"
@@ -20,8 +20,8 @@
       "b": "Nasdaq-100 cash index",
       "r": -0.911,
       "n": 60,
-      "start": "2026-09-11",
-      "end": "2026-12-07",
+      "start": "2026-09-14",
+      "end": "2026-12-08",
       "sources": [
         "Cboe",
         "Yahoo Finance ^NDX daily close (log change)"
@@ -42,7 +42,7 @@
       "method": "Pearson of changes over common observation dates"
     }
   ],
-  "generatedAt": "2026-12-09T04:48:48.464058+00:00",
+  "generatedAt": "2026-12-09T07:04:24.500779+00:00",
   "agents": [
     {
       "id": "macro",
@@ -168,8 +168,8 @@
         {
           "id": "vix",
           "label": "VIX close",
-          "value": 23.26,
-          "asOf": "2026-12-07",
+          "value": 21.83,
+          "asOf": "2026-12-08",
           "source": "Cboe",
           "unit": "pts",
           "usable": true
@@ -177,8 +177,8 @@
         {
           "id": "vix5",
           "label": "VIX change 5D",
-          "value": 1.41,
-          "asOf": "2026-12-07",
+          "value": 2.75,
+          "asOf": "2026-12-08",
           "source": "Cboe",
           "unit": "pts",
           "usable": true
@@ -191,8 +191,8 @@
             "vix",
             "vix5"
           ],
-          "text": "Volatilitatea nu confirmă o schimbare puternică.",
-          "direction": "neutral"
+          "text": "Volatilitatea implicită a crescut; atenție la risc.",
+          "direction": "negative"
         }
       ],
       "status": "ready",
@@ -209,21 +209,12 @@
           "asOf": "2026-12-08",
           "source": "Wikimedia",
           "unit": "x",
-          "usable": true
+          "usable": false
         }
       ],
-      "notes": [
-        {
-          "id": "interest",
-          "ids": [
-            "attention"
-          ],
-          "text": "Interesul public față de subiectul monitorizat este contextual; nu măsoară ordine sau fluxuri de capital.",
-          "direction": "neutral"
-        }
-      ],
-      "status": "ready",
-      "mode": "llm_selected"
+      "notes": [],
+      "status": "unavailable",
+      "mode": "rules"
     },
     {
       "id": "news",
@@ -241,7 +232,7 @@
           "id": "weather",
           "label": "Active severe/extreme US alerts",
           "value": 64,
-          "asOf": "2026-12-09T04:48:07+00:00",
+          "asOf": "2026-12-09T07:03:45+00:00",
           "source": "NOAA/NWS active severe/extreme alerts, US",
           "unit": "alerts",
           "usable": true
@@ -267,8 +258,8 @@
         {
           "id": "orbit",
           "label": "VIIRS detections 24h",
-          "value": 2758,
-          "asOf": "2026-12-09T01:15:00+00:00",
+          "value": 4928,
+          "asOf": "2026-12-09T06:19:00+00:00",
           "source": "NASA FIRMS VIIRS NOAA-20 NRT, nominal/high confidence, 24h",
           "unit": "detections",
           "usable": true
@@ -295,7 +286,7 @@
           "id": "official",
           "label": "Fed press releases 24h",
           "value": 0,
-          "asOf": "2026-12-09T04:48:07+00:00",
+          "asOf": "2026-12-09T07:03:45+00:00",
           "source": "Federal Reserve official press RSS",
           "unit": "releases",
           "usable": true
@@ -321,8 +312,8 @@
         {
           "id": "energy",
           "label": "US48 hourly reported demand",
-          "value": 508767.0,
-          "asOf": "2026-12-09T03:00:00+00:00",
+          "value": 462623.0,
+          "asOf": "2026-12-09T06:00:00+00:00",
           "source": "EIA-930 US48 hourly reported demand",
           "unit": "MWh",
           "usable": true
@@ -339,8 +330,7 @@
         }
       ],
       "status": "ready",
-      "mode": "rules_fallback",
-      "aiError": "ValueError"
+      "mode": "llm_selected"
     },
     {
       "id": "maritime",
@@ -429,8 +419,7 @@
         }
       ],
       "status": "ready",
-      "mode": "rules_fallback",
-      "aiError": "HTTP 429"
+      "mode": "llm_selected"
     },
     {
       "id": "contracts",
@@ -465,9 +454,10 @@
     "positive": [],
     "negative": [
       "Institutional Agent: Poziționarea netă nu s-a îmbunătățit. CFTC este săptămânal, nu intraday.",
-      "Market Agent: Tehnologia este sub presiune lunar."
+      "Market Agent: Tehnologia este sub presiune lunar.",
+      "Risk Agent: Volatilitatea implicită a crescut; atenție la risc."
     ],
-    "ready": 12,
+    "ready": 11,
     "total": 15,
     "execution": "Fără confirmare CFD live. Nu este semnal de intrare și nu reprezintă probabilitate predictivă."
   },
