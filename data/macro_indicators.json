@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T00:21:42+00:00",
+  "updatedAt": "2026-12-09T01:30:17+00:00",
   "source": "Official BLS / NY Fed / U.S. Treasury / ECB / FRED",
   "sourceUrls": [
     "https://api.bls.gov/publicAPI/v2/timeseries/data/CUUR0000SA0",
@@ -466,5 +466,7 @@
       "ECB": "EXR.D.[USD+JPY+GBP+CAD+SEK+CHF].EUR.SP00.A"
     }
   },
-  "warnings": {}
+  "warnings": {
+    "dxy": "The read operation timed out"
+  }
 }
