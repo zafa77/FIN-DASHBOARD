@@ -31,10 +31,10 @@
     {
       "a": "DXY indicativ",
       "b": "Nasdaq-100 cash index",
-      "r": 0.163,
+      "r": 0.17,
       "n": 60,
-      "start": "2026-09-11",
-      "end": "2026-12-07",
+      "start": "2026-09-14",
+      "end": "2026-12-08",
       "sources": [
         "ECB/FRED",
         "Yahoo Finance ^NDX daily close (log change)"
@@ -42,7 +42,7 @@
       "method": "Pearson of changes over common observation dates"
     }
   ],
-  "generatedAt": "2026-12-08T22:03:42.825509+00:00",
+  "generatedAt": "2026-12-09T04:48:48.464058+00:00",
   "agents": [
     {
       "id": "macro",
@@ -61,7 +61,7 @@
           "id": "fed",
           "label": "Fed target upper",
           "value": 4.0,
-          "asOf": "2026-12-04",
+          "asOf": "2026-12-07",
           "source": "NY Fed/FRED",
           "unit": "%",
           "usable": true
@@ -69,25 +69,16 @@
         {
           "id": "dxy",
           "label": "DXY indicative 5D",
-          "value": 0.31,
-          "asOf": "2026-12-07",
+          "value": 0.57,
+          "asOf": "2026-12-08",
           "source": "ECB/FRED",
           "unit": "pts",
-          "usable": true
+          "usable": false
         }
       ],
-      "notes": [
-        {
-          "id": "dollar",
-          "ids": [
-            "dxy"
-          ],
-          "text": "Dolarul indicativ este un factor de context, nu o relație cauzală garantată.",
-          "direction": "neutral"
-        }
-      ],
-      "status": "ready",
-      "mode": "llm_selected"
+      "notes": [],
+      "status": "unavailable",
+      "mode": "rules"
     },
     {
       "id": "position",
@@ -133,8 +124,8 @@
         {
           "id": "breadth",
           "label": "NDX advances",
-          "value": 29.703,
-          "asOf": "2026-12-07",
+          "value": 51.4851,
+          "asOf": "2026-12-08",
           "source": "Yahoo/Nasdaq breadth",
           "unit": "%",
           "usable": true
@@ -155,8 +146,8 @@
           "ids": [
             "breadth"
           ],
-          "text": "Participare slabă la ultima închidere.",
-          "direction": "negative"
+          "text": "Participare echilibrată la ultima închidere.",
+          "direction": "neutral"
         },
         {
           "id": "leadership",
@@ -214,8 +205,8 @@
         {
           "id": "attention",
           "label": "Wikipedia attention ratio",
-          "value": 1.41,
-          "asOf": "2026-12-07",
+          "value": 1.14,
+          "asOf": "2026-12-08",
           "source": "Wikimedia",
           "unit": "x",
           "usable": true
@@ -249,8 +240,8 @@
         {
           "id": "weather",
           "label": "Active severe/extreme US alerts",
-          "value": 54,
-          "asOf": "2026-12-08T22:02:54+00:00",
+          "value": 64,
+          "asOf": "2026-12-09T04:48:07+00:00",
           "source": "NOAA/NWS active severe/extreme alerts, US",
           "unit": "alerts",
           "usable": true
@@ -276,8 +267,8 @@
         {
           "id": "orbit",
           "label": "VIIRS detections 24h",
-          "value": 43840,
-          "asOf": "2026-12-08T21:18:00+00:00",
+          "value": 2758,
+          "asOf": "2026-12-09T01:15:00+00:00",
           "source": "NASA FIRMS VIIRS NOAA-20 NRT, nominal/high confidence, 24h",
           "unit": "detections",
           "usable": true
@@ -304,7 +295,7 @@
           "id": "official",
           "label": "Fed press releases 24h",
           "value": 0,
-          "asOf": "2026-12-08T22:02:54+00:00",
+          "asOf": "2026-12-09T04:48:07+00:00",
           "source": "Federal Reserve official press RSS",
           "unit": "releases",
           "usable": true
@@ -330,8 +321,8 @@
         {
           "id": "energy",
           "label": "US48 hourly reported demand",
-          "value": 470666.0,
-          "asOf": "2026-12-08T21:00:00+00:00",
+          "value": 508767.0,
+          "asOf": "2026-12-09T03:00:00+00:00",
           "source": "EIA-930 US48 hourly reported demand",
           "unit": "MWh",
           "usable": true
@@ -348,7 +339,8 @@
         }
       ],
       "status": "ready",
-      "mode": "llm_selected"
+      "mode": "rules_fallback",
+      "aiError": "ValueError"
     },
     {
       "id": "maritime",
@@ -384,8 +376,8 @@
         {
           "id": "volcurve",
           "label": "VIX3M minus VIX",
-          "value": 0.54,
-          "asOf": "2026-12-07",
+          "value": 0.99,
+          "asOf": "2026-12-08",
           "source": "Cboe daily volatility index closes",
           "unit": "pts",
           "usable": true
@@ -437,7 +429,8 @@
         }
       ],
       "status": "ready",
-      "mode": "llm_selected"
+      "mode": "rules_fallback",
+      "aiError": "HTTP 429"
     },
     {
       "id": "contracts",
@@ -472,10 +465,9 @@
     "positive": [],
     "negative": [
       "Institutional Agent: Poziționarea netă nu s-a îmbunătățit. CFTC este săptămânal, nu intraday.",
-      "Market Agent: Participare slabă la ultima închidere.",
       "Market Agent: Tehnologia este sub presiune lunar."
     ],
-    "ready": 13,
+    "ready": 12,
     "total": 15,
     "execution": "Fără confirmare CFD live. Nu este semnal de intrare și nu reprezintă probabilitate predictivă."
   },
