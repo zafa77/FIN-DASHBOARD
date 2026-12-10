@@ -5,10 +5,10 @@
     {
       "a": "VIX",
       "b": "DXY indicativ",
-      "r": -0.065,
+      "r": -0.057,
       "n": 60,
-      "start": "2026-09-15",
-      "end": "2026-12-08",
+      "start": "2026-09-16",
+      "end": "2026-12-09",
       "sources": [
         "Cboe",
         "ECB/FRED"
@@ -18,10 +18,10 @@
     {
       "a": "VIX",
       "b": "Nasdaq-100 cash index",
-      "r": -0.911,
+      "r": -0.912,
       "n": 60,
-      "start": "2026-09-14",
-      "end": "2026-12-08",
+      "start": "2026-09-15",
+      "end": "2026-12-09",
       "sources": [
         "Cboe",
         "Yahoo Finance ^NDX daily close (log change)"
@@ -42,7 +42,7 @@
       "method": "Pearson of changes over common observation dates"
     }
   ],
-  "generatedAt": "2026-12-10T10:26:15.273837+00:00",
+  "generatedAt": "2026-12-10T10:44:12.918555+00:00",
   "agents": [
     {
       "id": "macro",
@@ -133,8 +133,8 @@
         {
           "id": "breadth",
           "label": "NDX advances",
-          "value": 51.4851,
-          "asOf": "2026-12-08",
+          "value": 58.4158,
+          "asOf": "2026-12-09",
           "source": "Yahoo/Nasdaq breadth",
           "unit": "%",
           "usable": true
@@ -177,8 +177,8 @@
         {
           "id": "vix",
           "label": "VIX close",
-          "value": 21.83,
-          "asOf": "2026-12-08",
+          "value": 20.73,
+          "asOf": "2026-12-09",
           "source": "Cboe",
           "unit": "pts",
           "usable": true
@@ -186,8 +186,8 @@
         {
           "id": "vix5",
           "label": "VIX change 5D",
-          "value": 2.75,
-          "asOf": "2026-12-08",
+          "value": 2.52,
+          "asOf": "2026-12-09",
           "source": "Cboe",
           "unit": "pts",
           "usable": true
@@ -250,7 +250,7 @@
           "id": "weather",
           "label": "Active severe/extreme US alerts",
           "value": 60,
-          "asOf": "2026-12-10T10:25:32+00:00",
+          "asOf": "2026-12-10T10:43:34+00:00",
           "source": "NOAA/NWS active severe/extreme alerts, US",
           "unit": "alerts",
           "usable": true
@@ -304,7 +304,7 @@
           "id": "official",
           "label": "Fed press releases 24h",
           "value": 2,
-          "asOf": "2026-12-10T10:25:31+00:00",
+          "asOf": "2026-12-10T10:43:33+00:00",
           "source": "Federal Reserve official press RSS",
           "unit": "releases",
           "usable": true
@@ -330,7 +330,7 @@
         {
           "id": "energy",
           "label": "US48 hourly reported demand",
-          "value": 440721.0,
+          "value": 440734.0,
           "asOf": "2026-12-10T09:00:00+00:00",
           "source": "EIA-930 US48 hourly reported demand",
           "unit": "MWh",
@@ -464,7 +464,8 @@
         }
       ],
       "status": "ready",
-      "mode": "llm_selected"
+      "mode": "rules_fallback",
+      "aiError": "ValueError"
     }
   ],
   "supervisor": {
