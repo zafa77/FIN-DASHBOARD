@@ -42,7 +42,7 @@
       "method": "Pearson of changes over common observation dates"
     }
   ],
-  "generatedAt": "2026-12-09T21:00:37.512076+00:00",
+  "generatedAt": "2026-12-10T00:57:30.091067+00:00",
   "agents": [
     {
       "id": "macro",
@@ -240,8 +240,8 @@
         {
           "id": "weather",
           "label": "Active severe/extreme US alerts",
-          "value": 49,
-          "asOf": "2026-12-09T20:59:49+00:00",
+          "value": 76,
+          "asOf": "2026-12-10T00:56:43+00:00",
           "source": "NOAA/NWS active severe/extreme alerts, US",
           "unit": "alerts",
           "usable": true
@@ -271,22 +271,12 @@
           "asOf": "2026-12-09T20:58:00+00:00",
           "source": "NASA FIRMS VIIRS NOAA-20 NRT, nominal/high confidence, 24h",
           "unit": "detections",
-          "usable": true
+          "usable": false
         }
       ],
-      "notes": [
-        {
-          "id": "context",
-          "ids": [
-            "orbit"
-          ],
-          "text": "Anomaliile termice pot include incendii și activitate industrială; nu reprezintă direct producție de petrol sau gaze.",
-          "direction": "neutral"
-        }
-      ],
-      "status": "ready",
-      "mode": "rules_fallback",
-      "aiError": "ValueError"
+      "notes": [],
+      "status": "unavailable",
+      "mode": "rules"
     },
     {
       "id": "official",
@@ -296,7 +286,7 @@
           "id": "official",
           "label": "Fed press releases 24h",
           "value": 2,
-          "asOf": "2026-12-09T20:59:48+00:00",
+          "asOf": "2026-12-10T00:56:43+00:00",
           "source": "Federal Reserve official press RSS",
           "unit": "releases",
           "usable": true
@@ -322,8 +312,8 @@
         {
           "id": "energy",
           "label": "US48 hourly reported demand",
-          "value": 470565.0,
-          "asOf": "2026-12-09T20:00:00+00:00",
+          "value": 506629.0,
+          "asOf": "2026-12-09T23:00:00+00:00",
           "source": "EIA-930 US48 hourly reported demand",
           "unit": "MWh",
           "usable": true
@@ -467,7 +457,7 @@
       "Market Agent: Tehnologia este sub presiune lunar.",
       "Risk Agent: Volatilitatea implicită a crescut; atenție la risc."
     ],
-    "ready": 12,
+    "ready": 11,
     "total": 15,
     "execution": "Fără confirmare CFD live. Nu este semnal de intrare și nu reprezintă probabilitate predictivă."
   },
