@@ -1,7 +1,7 @@
 {
   "report": "CFTC Traders in Financial Futures (TFF) — Futures Only",
   "asOf": "2026-12-01",
-  "updatedAt": "2026-12-10T00:52:20+00:00",
+  "updatedAt": "2026-12-10T09:58:10+00:00",
   "sourceUrls": [
     "https://www.cftc.gov/files/dea/history/fut_fin_txt_2026.zip",
     "https://www.cftc.gov/dea/newcot/FinFutWk.txt"
