@@ -5,10 +5,10 @@
     {
       "a": "VIX",
       "b": "DXY indicativ",
-      "r": -0.057,
+      "r": -0.02,
       "n": 60,
-      "start": "2026-09-16",
-      "end": "2026-12-09",
+      "start": "2026-09-17",
+      "end": "2026-12-10",
       "sources": [
         "Cboe",
         "ECB/FRED"
@@ -31,10 +31,10 @@
     {
       "a": "DXY indicativ",
       "b": "Nasdaq-100 cash index",
-      "r": 0.163,
+      "r": 0.146,
       "n": 60,
-      "start": "2026-09-15",
-      "end": "2026-12-09",
+      "start": "2026-09-16",
+      "end": "2026-12-10",
       "sources": [
         "ECB/FRED",
         "Yahoo Finance ^NDX daily close (log change)"
@@ -42,7 +42,7 @@
       "method": "Pearson of changes over common observation dates"
     }
   ],
-  "generatedAt": "2026-12-11T05:54:10.355198+00:00",
+  "generatedAt": "2026-12-11T11:46:03.772168+00:00",
   "agents": [
     {
       "id": "macro",
@@ -51,17 +51,17 @@
         {
           "id": "cpi",
           "label": "CPI YoY",
-          "value": 3.74,
-          "asOf": "2026-09",
+          "value": 3.68,
+          "asOf": "2026-11",
           "source": "BLS/FRED",
           "unit": "%",
-          "usable": false
+          "usable": true
         },
         {
           "id": "fed",
           "label": "Fed target upper",
           "value": 4.0,
-          "asOf": "2026-12-08",
+          "asOf": "2026-12-09",
           "source": "NY Fed/FRED",
           "unit": "%",
           "usable": true
@@ -69,14 +69,23 @@
         {
           "id": "dxy",
           "label": "DXY indicative 5D",
-          "value": -0.16,
-          "asOf": "2026-12-09",
+          "value": -0.03,
+          "asOf": "2026-12-10",
           "source": "ECB/FRED",
           "unit": "pts",
           "usable": true
         }
       ],
       "notes": [
+        {
+          "id": "policy",
+          "ids": [
+            "cpi",
+            "fed"
+          ],
+          "text": "Inflația și dobânda oferă context de politică monetară, nu un semnal intraday.",
+          "direction": "neutral"
+        },
         {
           "id": "dollar",
           "ids": [
@@ -133,7 +142,7 @@
         {
           "id": "breadth",
           "label": "NDX advances",
-          "value": 4.9505,
+          "value": 5.0,
           "asOf": "2026-12-10",
           "source": "Yahoo/Nasdaq breadth",
           "unit": "%",
@@ -218,21 +227,12 @@
           "asOf": "2026-12-10",
           "source": "Wikimedia",
           "unit": "x",
-          "usable": true
+          "usable": false
         }
       ],
-      "notes": [
-        {
-          "id": "interest",
-          "ids": [
-            "attention"
-          ],
-          "text": "Interesul public față de subiectul monitorizat este contextual; nu măsoară ordine sau fluxuri de capital.",
-          "direction": "neutral"
-        }
-      ],
-      "status": "ready",
-      "mode": "llm_selected"
+      "notes": [],
+      "status": "unavailable",
+      "mode": "rules"
     },
     {
       "id": "news",
@@ -249,8 +249,8 @@
         {
           "id": "weather",
           "label": "Active severe/extreme US alerts",
-          "value": 47,
-          "asOf": "2026-12-11T05:53:33+00:00",
+          "value": 49,
+          "asOf": "2026-12-11T11:45:15+00:00",
           "source": "NOAA/NWS active severe/extreme alerts, US",
           "unit": "alerts",
           "usable": true
@@ -276,8 +276,8 @@
         {
           "id": "orbit",
           "label": "VIIRS detections 24h",
-          "value": 4266,
-          "asOf": "2026-12-11T05:40:00+00:00",
+          "value": 10499,
+          "asOf": "2026-12-11T08:58:00+00:00",
           "source": "NASA FIRMS VIIRS NOAA-20 NRT, nominal/high confidence, 24h",
           "unit": "detections",
           "usable": true
@@ -307,21 +307,12 @@
           "asOf": "2026-12-11T05:53:32+00:00",
           "source": "Federal Reserve official press RSS",
           "unit": "releases",
-          "usable": true
+          "usable": false
         }
       ],
-      "notes": [
-        {
-          "id": "context",
-          "ids": [
-            "official"
-          ],
-          "text": "Monitorizare a comunicatelor oficiale; numărul comunicatelor nu reprezintă sentiment sau surpriză monetară.",
-          "direction": "neutral"
-        }
-      ],
-      "status": "ready",
-      "mode": "llm_selected"
+      "notes": [],
+      "status": "unavailable",
+      "mode": "rules"
     },
     {
       "id": "energy",
@@ -330,8 +321,8 @@
         {
           "id": "energy",
           "label": "US48 hourly reported demand",
-          "value": 468753.0,
-          "asOf": "2026-12-11T05:00:00+00:00",
+          "value": 452558.0,
+          "asOf": "2026-12-11T10:00:00+00:00",
           "source": "EIA-930 US48 hourly reported demand",
           "unit": "MWh",
           "usable": true
@@ -476,7 +467,7 @@
       "Market Agent: Tehnologia este sub presiune lunar.",
       "Risk Agent: Volatilitatea implicită a crescut; atenție la risc."
     ],
-    "ready": 13,
+    "ready": 11,
     "total": 15,
     "execution": "Fără confirmare CFD live. Nu este semnal de intrare și nu reprezintă probabilitate predictivă."
   },
