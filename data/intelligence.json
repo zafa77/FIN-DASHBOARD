@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-11T03:34:10+00:00",
+  "checkedAt": "2026-12-11T03:47:07+00:00",
   "lastAttemptAt": {
     "orbit": "2026-12-11T03:33:57+00:00"
   },
@@ -32,23 +32,23 @@
           "ratio": 0.97
         },
         {
+          "name": "Nvidia",
+          "date": "2026-12-10",
+          "views": 11576,
+          "ratio": 0.85
+        },
+        {
           "name": "Advanced Micro Devices",
           "date": "2026-12-10",
           "views": 104,
           "ratio": 0.85
-        },
-        {
-          "name": "Nvidia",
-          "date": "2026-12-09",
-          "views": 9264,
-          "ratio": 0.67
         }
       ],
       "expectedHours": 96
     },
     "weather": {
       "source": "NOAA/NWS active severe/extreme alerts, US",
-      "asOf": "2026-12-11T03:33:57+00:00",
+      "asOf": "2026-12-11T03:46:56+00:00",
       "value": 49,
       "items": [
         {
@@ -84,7 +84,7 @@
     },
     "official": {
       "source": "Federal Reserve official press RSS",
-      "asOf": "2026-12-11T03:33:57+00:00",
+      "asOf": "2026-12-11T03:46:55+00:00",
       "latestPublication": "2026-12-10T16:45:00+00:00",
       "value": 1,
       "items": [
@@ -3780,7 +3780,7 @@
     "energy": {
       "source": "EIA-930 US48 hourly reported demand",
       "asOf": "2026-12-11T02:00:00+00:00",
-      "value": 513862.0,
+      "value": 512292.0,
       "unit": "MWh",
       "history": [
         [
@@ -3961,19 +3961,19 @@
         ],
         [
           "2026-12-10T23:00:00+00:00",
-          509695.0
+          509802.0
         ],
         [
           "2026-12-11T00:00:00+00:00",
-          513909.0
+          514097.0
         ],
         [
           "2026-12-11T01:00:00+00:00",
-          518065.0
+          518229.0
         ],
         [
           "2026-12-11T02:00:00+00:00",
-          513862.0
+          512292.0
         ]
       ],
       "expectedHours": 12
