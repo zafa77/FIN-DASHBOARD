@@ -18,10 +18,10 @@
     {
       "a": "VIX",
       "b": "Nasdaq-100 cash index",
-      "r": -0.916,
+      "r": -0.915,
       "n": 60,
-      "start": "2026-09-16",
-      "end": "2026-12-10",
+      "start": "2026-09-17",
+      "end": "2026-12-11",
       "sources": [
         "Cboe",
         "Yahoo Finance ^NDX daily close (log change)"
@@ -42,7 +42,7 @@
       "method": "Pearson of changes over common observation dates"
     }
   ],
-  "generatedAt": "2026-12-11T23:32:38.504275+00:00",
+  "generatedAt": "2026-12-12T03:26:46.118586+00:00",
   "agents": [
     {
       "id": "macro",
@@ -105,8 +105,8 @@
         {
           "id": "net",
           "label": "CFTC net/OI",
-          "value": -4.593,
-          "asOf": "2026-12-01",
+          "value": -0.692,
+          "asOf": "2026-12-08",
           "source": "CFTC",
           "unit": "%",
           "usable": true
@@ -114,8 +114,8 @@
         {
           "id": "delta",
           "label": "CFTC net/OI change",
-          "value": -3.543,
-          "asOf": "2026-12-01",
+          "value": 3.901,
+          "asOf": "2026-12-08",
           "source": "CFTC",
           "unit": "pp",
           "usable": true
@@ -128,8 +128,8 @@
             "net",
             "delta"
           ],
-          "text": "Poziționarea netă nu s-a îmbunătățit. CFTC este săptămânal, nu intraday.",
-          "direction": "negative"
+          "text": "Poziționarea netă a fondurilor cu levier s-a îmbunătățit.",
+          "direction": "positive"
         }
       ],
       "status": "ready",
@@ -186,8 +186,8 @@
         {
           "id": "vix",
           "label": "VIX close",
-          "value": 26.23,
-          "asOf": "2026-12-10",
+          "value": 23.25,
+          "asOf": "2026-12-11",
           "source": "Cboe",
           "unit": "pts",
           "usable": true
@@ -195,8 +195,8 @@
         {
           "id": "vix5",
           "label": "VIX change 5D",
-          "value": 7.77,
-          "asOf": "2026-12-10",
+          "value": 1.58,
+          "asOf": "2026-12-11",
           "source": "Cboe",
           "unit": "pts",
           "usable": true
@@ -209,8 +209,8 @@
             "vix",
             "vix5"
           ],
-          "text": "Volatilitatea implicită a crescut; atenție la risc.",
-          "direction": "negative"
+          "text": "Volatilitatea nu confirmă o schimbare puternică.",
+          "direction": "neutral"
         }
       ],
       "status": "ready",
@@ -223,7 +223,7 @@
         {
           "id": "attention",
           "label": "Wikipedia attention ratio",
-          "value": 1.04,
+          "value": 1.0,
           "asOf": "2026-12-10",
           "source": "Wikimedia",
           "unit": "x",
@@ -258,8 +258,8 @@
         {
           "id": "weather",
           "label": "Active severe/extreme US alerts",
-          "value": 67,
-          "asOf": "2026-12-11T23:31:56+00:00",
+          "value": 70,
+          "asOf": "2026-12-12T03:26:08+00:00",
           "source": "NOAA/NWS active severe/extreme alerts, US",
           "unit": "alerts",
           "usable": true
@@ -285,8 +285,8 @@
         {
           "id": "orbit",
           "label": "VIIRS detections 24h",
-          "value": 35983,
-          "asOf": "2026-12-11T22:01:00+00:00",
+          "value": 2695,
+          "asOf": "2026-12-12T00:28:00+00:00",
           "source": "NASA FIRMS VIIRS NOAA-20 NRT, nominal/high confidence, 24h",
           "unit": "detections",
           "usable": true
@@ -313,7 +313,7 @@
           "id": "official",
           "label": "Fed press releases 24h",
           "value": 1,
-          "asOf": "2026-12-11T23:31:55+00:00",
+          "asOf": "2026-12-12T03:26:07+00:00",
           "source": "Federal Reserve official press RSS",
           "unit": "releases",
           "usable": true
@@ -339,8 +339,8 @@
         {
           "id": "energy",
           "label": "US48 hourly reported demand",
-          "value": 480392.0,
-          "asOf": "2026-12-11T22:00:00+00:00",
+          "value": 497306.0,
+          "asOf": "2026-12-12T02:00:00+00:00",
           "source": "EIA-930 US48 hourly reported demand",
           "unit": "MWh",
           "usable": true
@@ -393,8 +393,8 @@
         {
           "id": "volcurve",
           "label": "VIX3M minus VIX",
-          "value": -0.4,
-          "asOf": "2026-12-10",
+          "value": 0.97,
+          "asOf": "2026-12-11",
           "source": "Cboe daily volatility index closes",
           "unit": "pts",
           "usable": true
@@ -473,17 +473,18 @@
         }
       ],
       "status": "ready",
-      "mode": "llm_selected"
+      "mode": "rules_fallback",
+      "aiError": "ValueError"
     }
   ],
   "supervisor": {
-    "summary": "Context parțial nefavorabil riscului.",
-    "positive": [],
+    "summary": "Context mixt; există factori favorabili și nefavorabili.",
+    "positive": [
+      "Institutional Agent: Poziționarea netă a fondurilor cu levier s-a îmbunătățit."
+    ],
     "negative": [
-      "Institutional Agent: Poziționarea netă nu s-a îmbunătățit. CFTC este săptămânal, nu intraday.",
       "Market Agent: Participare slabă la ultima închidere.",
-      "Market Agent: Tehnologia este sub presiune lunar.",
-      "Risk Agent: Volatilitatea implicită a crescut; atenție la risc."
+      "Market Agent: Tehnologia este sub presiune lunar."
     ],
     "ready": 13,
     "total": 15,
