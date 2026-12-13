@@ -42,7 +42,7 @@
       "method": "Pearson of changes over common observation dates"
     }
   ],
-  "generatedAt": "2026-12-13T02:14:53.584201+00:00",
+  "generatedAt": "2026-12-13T04:53:16.194591+00:00",
   "agents": [
     {
       "id": "macro",
@@ -142,7 +142,7 @@
         {
           "id": "breadth",
           "label": "NDX advances",
-          "value": 59.0,
+          "value": 58.4158,
           "asOf": "2026-12-11",
           "source": "Yahoo/Nasdaq breadth",
           "unit": "%",
