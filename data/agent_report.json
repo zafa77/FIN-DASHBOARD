@@ -42,7 +42,7 @@
       "method": "Pearson of changes over common observation dates"
     }
   ],
-  "generatedAt": "2026-12-13T23:49:12.696800+00:00",
+  "generatedAt": "2026-12-14T14:07:18.021430+00:00",
   "agents": [
     {
       "id": "macro",
@@ -223,8 +223,8 @@
         {
           "id": "attention",
           "label": "Wikipedia attention ratio",
-          "value": 1.06,
-          "asOf": "2026-12-12",
+          "value": 0.86,
+          "asOf": "2026-12-13",
           "source": "Wikimedia",
           "unit": "x",
           "usable": true
@@ -258,8 +258,8 @@
         {
           "id": "weather",
           "label": "Active severe/extreme US alerts",
-          "value": 101,
-          "asOf": "2026-12-13T23:48:35+00:00",
+          "value": 116,
+          "asOf": "2026-12-14T14:06:27+00:00",
           "source": "NOAA/NWS active severe/extreme alerts, US",
           "unit": "alerts",
           "usable": true
@@ -285,8 +285,8 @@
         {
           "id": "orbit",
           "label": "VIIRS detections 24h",
-          "value": 35831,
-          "asOf": "2026-12-13T21:23:00+00:00",
+          "value": 13892,
+          "asOf": "2026-12-14T11:25:00+00:00",
           "source": "NASA FIRMS VIIRS NOAA-20 NRT, nominal/high confidence, 24h",
           "unit": "detections",
           "usable": true
@@ -313,7 +313,7 @@
           "id": "official",
           "label": "Fed press releases 24h",
           "value": 0,
-          "asOf": "2026-12-13T23:48:35+00:00",
+          "asOf": "2026-12-14T14:06:26+00:00",
           "source": "Federal Reserve official press RSS",
           "unit": "releases",
           "usable": true
@@ -339,8 +339,8 @@
         {
           "id": "energy",
           "label": "US48 hourly reported demand",
-          "value": 479577.0,
-          "asOf": "2026-12-13T23:00:00+00:00",
+          "value": 478530.0,
+          "asOf": "2026-12-14T13:00:00+00:00",
           "source": "EIA-930 US48 hourly reported demand",
           "unit": "MWh",
           "usable": true
@@ -370,21 +370,12 @@
           "asOf": "2026-12-04",
           "source": "IMF PortWatch daily reported-port aggregate",
           "unit": "calls",
-          "usable": true
+          "usable": false
         }
       ],
-      "notes": [
-        {
-          "id": "context",
-          "ids": [
-            "maritime"
-          ],
-          "text": "Traficul portuar agregat este publicat cu întârziere; nu măsoară direct producția industrială sau fluxul de capital.",
-          "direction": "neutral"
-        }
-      ],
-      "status": "ready",
-      "mode": "llm_selected"
+      "notes": [],
+      "status": "unavailable",
+      "mode": "rules"
     },
     {
       "id": "volcurve",
@@ -428,8 +419,8 @@
         {
           "id": "passengers",
           "label": "US airport checkpoint screenings",
-          "value": 2482798,
-          "asOf": "2026-12-10",
+          "value": 2258258,
+          "asOf": "2026-12-13",
           "source": "TSA daily US checkpoint screenings",
           "unit": "people",
           "usable": true
@@ -446,7 +437,8 @@
         }
       ],
       "status": "ready",
-      "mode": "llm_selected"
+      "mode": "rules_fallback",
+      "aiError": "HTTP 429"
     },
     {
       "id": "contracts",
@@ -455,7 +447,7 @@
         {
           "id": "contracts",
           "label": "Sample of major federal contract actions",
-          "value": 79,
+          "value": 82,
           "asOf": "2026-12-11",
           "source": "USAspending federal contract transactions, top 100 by positive obligation in 45 days, minimum $10m",
           "unit": "actions",
@@ -473,7 +465,8 @@
         }
       ],
       "status": "ready",
-      "mode": "llm_selected"
+      "mode": "rules_fallback",
+      "aiError": "HTTP 429"
     }
   ],
   "supervisor": {
@@ -484,7 +477,7 @@
     "negative": [
       "Market Agent: Tehnologia este sub presiune lunar."
     ],
-    "ready": 13,
+    "ready": 12,
     "total": 15,
     "execution": "Fără confirmare CFD live. Nu este semnal de intrare și nu reprezintă probabilitate predictivă."
   },
