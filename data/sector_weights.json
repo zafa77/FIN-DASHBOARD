@@ -1,20 +1,20 @@
 {
   "source": "State Street — SPY daily holdings (SPX proxy)",
   "sourceUrl": "https://www.ssga.com/us/en/intermediary/etfs/state-street-spdr-sp-500-etf-trust-spy",
-  "asOf": "2026-12-10",
-  "fetchedAt": "2026-12-12T11:57:47+00:00",
+  "asOf": "2026-12-11",
+  "fetchedAt": "2026-12-15T07:42:49+00:00",
   "weights": {
     "XLB": 1.77,
-    "XLC": 9.27,
-    "XLE": 3.68,
-    "XLF": 12.67,
-    "XLI": 8.48,
-    "XLK": 34.28,
-    "XLP": 5.38,
+    "XLC": 9.34,
+    "XLE": 3.49,
+    "XLF": 12.54,
+    "XLI": 8.51,
+    "XLK": 34.6,
+    "XLP": 5.32,
     "XLRE": 1.94,
-    "XLU": 2.19,
-    "XLV": 10.67,
-    "XLY": 9.69
+    "XLU": 2.13,
+    "XLV": 10.63,
+    "XLY": 9.74
   },
   "type": "issuer-holdings-proxy"
 }
