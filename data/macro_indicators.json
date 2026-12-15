@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T10:17:18+00:00",
+  "updatedAt": "2026-12-15T11:00:01+00:00",
   "source": "Official BLS / NY Fed / U.S. Treasury / ECB / FRED",
   "sourceUrls": [
     "https://api.bls.gov/publicAPI/v2/timeseries/data/CUUR0000SA0",
@@ -13,6 +13,7 @@
     "https://data-api.ecb.europa.eu/service/data/EXR/D.USD+JPY+GBP+CAD+SEK+CHF.EUR.SP00.A?startPeriod=2026-04-19&format=csvdata",
     "https://data-api.ecb.europa.eu/service/data/EXR/D.USD+JPY+GBP+CAD+SEK+CHF.EUR.SP00.A?startPeriod=2026-04-20&format=csvdata",
     "https://data-api.ecb.europa.eu/service/data/EXR/D.USD+JPY+GBP+CAD+SEK+CHF.EUR.SP00.A?startPeriod=2026-04-21&format=csvdata",
+    "https://data-api.ecb.europa.eu/service/data/EXR/D.USD+JPY+GBP+CAD+SEK+CHF.EUR.SP00.A?startPeriod=2026-04-24&format=csvdata",
     "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPIAUCNS&cosd=2021-01-01",
     "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXCAUS&cosd=2026-04-07",
     "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXJPUS&cosd=2026-04-07",
@@ -33,7 +34,8 @@
     "https://markets.newyorkfed.org/api/rates/unsecured/effr/search.json?startDate=2023-11-15&endDate=2026-12-09",
     "https://markets.newyorkfed.org/api/rates/unsecured/effr/search.json?startDate=2023-11-16&endDate=2026-12-10",
     "https://markets.newyorkfed.org/api/rates/unsecured/effr/search.json?startDate=2023-11-17&endDate=2026-12-11",
-    "https://markets.newyorkfed.org/api/rates/unsecured/effr/search.json?startDate=2023-11-18&endDate=2026-12-12"
+    "https://markets.newyorkfed.org/api/rates/unsecured/effr/search.json?startDate=2023-11-18&endDate=2026-12-12",
+    "https://markets.newyorkfed.org/api/rates/unsecured/effr/search.json?startDate=2023-11-21&endDate=2026-12-15"
   ],
   "cpi": {
     "asOf": "2026-11",
@@ -144,7 +146,7 @@
     "source": "U.S. Bureau of Labor Statistics"
   },
   "fed": {
-    "asOf": "2026-12-10",
+    "asOf": "2026-12-11",
     "lower": 4.0,
     "upper": 4.25,
     "deltaUpper12mPp": 0.5,
@@ -183,6 +185,11 @@
         "date": "2026-12-10",
         "lower": 4.0,
         "upper": 4.25
+      },
+      {
+        "date": "2026-12-11",
+        "lower": 4.0,
+        "upper": 4.25
       }
     ],
     "lastPolicyChange": "2026-12-10",
@@ -199,15 +206,11 @@
     "source": "Federal Reserve Bank of New York – published target range"
   },
   "dxy": {
-    "asOf": "2026-12-11",
-    "value": 105.19,
-    "oneDayPts": 0.3,
-    "fiveDayPts": -0.01,
+    "asOf": "2026-12-14",
+    "value": 105.81,
+    "oneDayPts": 0.62,
+    "fiveDayPts": 1.13,
     "history": [
-      {
-        "date": "2026-09-14",
-        "value": 99.48
-      },
       {
         "date": "2026-09-15",
         "value": 99.62
@@ -463,6 +466,10 @@
       {
         "date": "2026-12-11",
         "value": 105.19
+      },
+      {
+        "date": "2026-12-14",
+        "value": 105.81
       }
     ],
     "source": "ECB daily reference FX rates; ICE basket formula (indicative, not official DXY)",
