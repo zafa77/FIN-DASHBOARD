@@ -42,7 +42,7 @@
       "method": "Pearson of changes over common observation dates"
     }
   ],
-  "generatedAt": "2026-12-15T16:12:44.051636+00:00",
+  "generatedAt": "2026-12-15T16:47:02.969525+00:00",
   "agents": [
     {
       "id": "macro",
@@ -151,8 +151,8 @@
         {
           "id": "tech",
           "label": "XLK 1M",
-          "value": -8.696,
-          "asOf": "2026-12-10",
+          "value": -11.829,
+          "asOf": "2026-12-14",
           "source": "State Street NAV",
           "unit": "%",
           "usable": true
@@ -258,8 +258,8 @@
         {
           "id": "weather",
           "label": "Active severe/extreme US alerts",
-          "value": 82,
-          "asOf": "2026-12-15T16:12:07+00:00",
+          "value": 79,
+          "asOf": "2026-12-15T16:46:22+00:00",
           "source": "NOAA/NWS active severe/extreme alerts, US",
           "unit": "alerts",
           "usable": true
@@ -285,8 +285,8 @@
         {
           "id": "orbit",
           "label": "VIIRS detections 24h",
-          "value": 43051,
-          "asOf": "2026-12-15T13:57:00+00:00",
+          "value": 43347,
+          "asOf": "2026-12-15T14:46:00+00:00",
           "source": "NASA FIRMS VIIRS NOAA-20 NRT, nominal/high confidence, 24h",
           "unit": "detections",
           "usable": true
@@ -313,7 +313,7 @@
           "id": "official",
           "label": "Fed press releases 24h",
           "value": 0,
-          "asOf": "2026-12-15T16:12:06+00:00",
+          "asOf": "2026-12-15T16:46:22+00:00",
           "source": "Federal Reserve official press RSS",
           "unit": "releases",
           "usable": true
@@ -339,8 +339,8 @@
         {
           "id": "energy",
           "label": "US48 hourly reported demand",
-          "value": 516238.0,
-          "asOf": "2026-12-15T15:00:00+00:00",
+          "value": 514864.0,
+          "asOf": "2026-12-15T16:00:00+00:00",
           "source": "EIA-930 US48 hourly reported demand",
           "unit": "MWh",
           "usable": true
