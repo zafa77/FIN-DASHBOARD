@@ -20,8 +20,8 @@
       "b": "Nasdaq-100 cash index",
       "r": -0.915,
       "n": 60,
-      "start": "2026-09-17",
-      "end": "2026-12-11",
+      "start": "2026-09-18",
+      "end": "2026-12-14",
       "sources": [
         "Cboe",
         "Yahoo Finance ^NDX daily close (log change)"
@@ -42,7 +42,7 @@
       "method": "Pearson of changes over common observation dates"
     }
   ],
-  "generatedAt": "2026-12-14T14:52:13.470883+00:00",
+  "generatedAt": "2026-12-15T07:43:45.672800+00:00",
   "agents": [
     {
       "id": "macro",
@@ -186,8 +186,8 @@
         {
           "id": "vix",
           "label": "VIX close",
-          "value": 23.25,
-          "asOf": "2026-12-11",
+          "value": 24.61,
+          "asOf": "2026-12-14",
           "source": "Cboe",
           "unit": "pts",
           "usable": true
@@ -195,8 +195,8 @@
         {
           "id": "vix5",
           "label": "VIX change 5D",
-          "value": 1.58,
-          "asOf": "2026-12-11",
+          "value": 1.35,
+          "asOf": "2026-12-14",
           "source": "Cboe",
           "unit": "pts",
           "usable": true
@@ -223,8 +223,8 @@
         {
           "id": "attention",
           "label": "Wikipedia attention ratio",
-          "value": 0.86,
-          "asOf": "2026-12-13",
+          "value": 1.24,
+          "asOf": "2026-12-14",
           "source": "Wikimedia",
           "unit": "x",
           "usable": true
@@ -258,8 +258,8 @@
         {
           "id": "weather",
           "label": "Active severe/extreme US alerts",
-          "value": 116,
-          "asOf": "2026-12-14T14:06:27+00:00",
+          "value": 105,
+          "asOf": "2026-12-15T07:43:01+00:00",
           "source": "NOAA/NWS active severe/extreme alerts, US",
           "unit": "alerts",
           "usable": true
@@ -285,8 +285,8 @@
         {
           "id": "orbit",
           "label": "VIIRS detections 24h",
-          "value": 13892,
-          "asOf": "2026-12-14T11:25:00+00:00",
+          "value": 8583,
+          "asOf": "2026-12-15T07:41:00+00:00",
           "source": "NASA FIRMS VIIRS NOAA-20 NRT, nominal/high confidence, 24h",
           "unit": "detections",
           "usable": true
@@ -313,7 +313,7 @@
           "id": "official",
           "label": "Fed press releases 24h",
           "value": 0,
-          "asOf": "2026-12-14T14:06:26+00:00",
+          "asOf": "2026-12-15T07:43:01+00:00",
           "source": "Federal Reserve official press RSS",
           "unit": "releases",
           "usable": true
@@ -339,8 +339,8 @@
         {
           "id": "energy",
           "label": "US48 hourly reported demand",
-          "value": 478530.0,
-          "asOf": "2026-12-14T13:00:00+00:00",
+          "value": 465589.0,
+          "asOf": "2026-12-15T06:00:00+00:00",
           "source": "EIA-930 US48 hourly reported demand",
           "unit": "MWh",
           "usable": true
@@ -384,8 +384,8 @@
         {
           "id": "volcurve",
           "label": "VIX3M minus VIX",
-          "value": 0.97,
-          "asOf": "2026-12-11",
+          "value": 0.45,
+          "asOf": "2026-12-14",
           "source": "Cboe daily volatility index closes",
           "unit": "pts",
           "usable": true
@@ -447,7 +447,7 @@
         {
           "id": "contracts",
           "label": "Sample of major federal contract actions",
-          "value": 82,
+          "value": 85,
           "asOf": "2026-12-11",
           "source": "USAspending federal contract transactions, top 100 by positive obligation in 45 days, minimum $10m",
           "unit": "actions",
