@@ -42,7 +42,7 @@
       "method": "Pearson of changes over common observation dates"
     }
   ],
-  "generatedAt": "2026-12-15T14:24:09.548388+00:00",
+  "generatedAt": "2026-12-15T16:12:44.051636+00:00",
   "agents": [
     {
       "id": "macro",
@@ -61,7 +61,7 @@
           "id": "fed",
           "label": "Fed target upper",
           "value": 4.25,
-          "asOf": "2026-12-11",
+          "asOf": "2026-12-14",
           "source": "NY Fed/FRED",
           "unit": "%",
           "usable": true
@@ -142,8 +142,8 @@
         {
           "id": "breadth",
           "label": "NDX advances",
-          "value": 58.4158,
-          "asOf": "2026-12-11",
+          "value": 47.5248,
+          "asOf": "2026-12-15",
           "source": "Yahoo/Nasdaq breadth",
           "unit": "%",
           "usable": true
@@ -258,8 +258,8 @@
         {
           "id": "weather",
           "label": "Active severe/extreme US alerts",
-          "value": 92,
-          "asOf": "2026-12-15T11:27:30+00:00",
+          "value": 82,
+          "asOf": "2026-12-15T16:12:07+00:00",
           "source": "NOAA/NWS active severe/extreme alerts, US",
           "unit": "alerts",
           "usable": true
@@ -285,8 +285,8 @@
         {
           "id": "orbit",
           "label": "VIIRS detections 24h",
-          "value": 11003,
-          "asOf": "2026-12-15T10:59:00+00:00",
+          "value": 43051,
+          "asOf": "2026-12-15T13:57:00+00:00",
           "source": "NASA FIRMS VIIRS NOAA-20 NRT, nominal/high confidence, 24h",
           "unit": "detections",
           "usable": true
@@ -313,7 +313,7 @@
           "id": "official",
           "label": "Fed press releases 24h",
           "value": 0,
-          "asOf": "2026-12-15T11:27:29+00:00",
+          "asOf": "2026-12-15T16:12:06+00:00",
           "source": "Federal Reserve official press RSS",
           "unit": "releases",
           "usable": true
@@ -339,8 +339,8 @@
         {
           "id": "energy",
           "label": "US48 hourly reported demand",
-          "value": 437730.0,
-          "asOf": "2026-12-15T10:00:00+00:00",
+          "value": 516238.0,
+          "asOf": "2026-12-15T15:00:00+00:00",
           "source": "EIA-930 US48 hourly reported demand",
           "unit": "MWh",
           "usable": true
@@ -366,16 +366,25 @@
         {
           "id": "maritime",
           "label": "Reported daily port calls",
-          "value": 4680,
-          "asOf": "2026-12-04",
+          "value": 4696,
+          "asOf": "2026-12-11",
           "source": "IMF PortWatch daily reported-port aggregate",
           "unit": "calls",
-          "usable": false
+          "usable": true
         }
       ],
-      "notes": [],
-      "status": "unavailable",
-      "mode": "rules"
+      "notes": [
+        {
+          "id": "context",
+          "ids": [
+            "maritime"
+          ],
+          "text": "Traficul portuar agregat este publicat cu întârziere; nu măsoară direct producția industrială sau fluxul de capital.",
+          "direction": "neutral"
+        }
+      ],
+      "status": "ready",
+      "mode": "llm_selected"
     },
     {
       "id": "volcurve",
@@ -402,7 +411,8 @@
         }
       ],
       "status": "ready",
-      "mode": "llm_selected"
+      "mode": "rules_fallback",
+      "aiError": "HTTP 429"
     },
     {
       "id": "shortvolume",
@@ -419,8 +429,8 @@
         {
           "id": "passengers",
           "label": "US airport checkpoint screenings",
-          "value": 2258258,
-          "asOf": "2026-12-13",
+          "value": 2280950,
+          "asOf": "2026-12-14",
           "source": "TSA daily US checkpoint screenings",
           "unit": "people",
           "usable": true
@@ -477,7 +487,7 @@
     "negative": [
       "Market Agent: Tehnologia este sub presiune lunar."
     ],
-    "ready": 12,
+    "ready": 13,
     "total": 15,
     "execution": "Fără confirmare CFD live. Nu este semnal de intrare și nu reprezintă probabilitate predictivă."
   },
