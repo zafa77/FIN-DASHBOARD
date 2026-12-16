@@ -5,10 +5,10 @@
     {
       "a": "VIX",
       "b": "DXY indicativ",
-      "r": -0.017,
+      "r": -0.014,
       "n": 60,
-      "start": "2026-09-21",
-      "end": "2026-12-14",
+      "start": "2026-09-22",
+      "end": "2026-12-15",
       "sources": [
         "Cboe",
         "ECB/FRED"
@@ -42,7 +42,7 @@
       "method": "Pearson of changes over common observation dates"
     }
   ],
-  "generatedAt": "2026-12-16T05:58:12.359785+00:00",
+  "generatedAt": "2026-12-16T08:48:40.641076+00:00",
   "agents": [
     {
       "id": "macro",
@@ -69,8 +69,8 @@
         {
           "id": "dxy",
           "label": "DXY indicative 5D",
-          "value": 1.13,
-          "asOf": "2026-12-14",
+          "value": 1.18,
+          "asOf": "2026-12-15",
           "source": "ECB/FRED",
           "unit": "pts",
           "usable": true
