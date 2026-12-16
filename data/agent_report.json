@@ -18,10 +18,10 @@
     {
       "a": "VIX",
       "b": "Nasdaq-100 cash index",
-      "r": -0.915,
+      "r": -0.932,
       "n": 60,
-      "start": "2026-09-18",
-      "end": "2026-12-14",
+      "start": "2026-09-21",
+      "end": "2026-12-15",
       "sources": [
         "Cboe",
         "Yahoo Finance ^NDX daily close (log change)"
@@ -31,10 +31,10 @@
     {
       "a": "DXY indicativ",
       "b": "Nasdaq-100 cash index",
-      "r": 0.109,
+      "r": 0.143,
       "n": 60,
-      "start": "2026-09-18",
-      "end": "2026-12-14",
+      "start": "2026-09-21",
+      "end": "2026-12-15",
       "sources": [
         "ECB/FRED",
         "Yahoo Finance ^NDX daily close (log change)"
@@ -42,7 +42,7 @@
       "method": "Pearson of changes over common observation dates"
     }
   ],
-  "generatedAt": "2026-12-16T10:13:08.694886+00:00",
+  "generatedAt": "2026-12-16T17:15:29.061493+00:00",
   "agents": [
     {
       "id": "macro",
@@ -258,8 +258,8 @@
         {
           "id": "weather",
           "label": "Active severe/extreme US alerts",
-          "value": 66,
-          "asOf": "2026-12-16T10:12:11+00:00",
+          "value": 59,
+          "asOf": "2026-12-16T17:14:37+00:00",
           "source": "NOAA/NWS active severe/extreme alerts, US",
           "unit": "alerts",
           "usable": true
@@ -285,8 +285,8 @@
         {
           "id": "orbit",
           "label": "VIIRS detections 24h",
-          "value": 12731,
-          "asOf": "2026-12-16T09:04:00+00:00",
+          "value": 43602,
+          "asOf": "2026-12-16T14:29:00+00:00",
           "source": "NASA FIRMS VIIRS NOAA-20 NRT, nominal/high confidence, 24h",
           "unit": "detections",
           "usable": true
@@ -313,7 +313,7 @@
           "id": "official",
           "label": "Fed press releases 24h",
           "value": 0,
-          "asOf": "2026-12-16T10:12:10+00:00",
+          "asOf": "2026-12-16T17:14:36+00:00",
           "source": "Federal Reserve official press RSS",
           "unit": "releases",
           "usable": true
@@ -339,8 +339,8 @@
         {
           "id": "energy",
           "label": "US48 hourly reported demand",
-          "value": 468778.0,
-          "asOf": "2026-12-16T09:00:00+00:00",
+          "value": 536517.0,
+          "asOf": "2026-12-16T16:00:00+00:00",
           "source": "EIA-930 US48 hourly reported demand",
           "unit": "MWh",
           "usable": true
@@ -429,8 +429,8 @@
         {
           "id": "passengers",
           "label": "US airport checkpoint screenings",
-          "value": 2280950,
-          "asOf": "2026-12-14",
+          "value": 2019973,
+          "asOf": "2026-12-15",
           "source": "TSA daily US checkpoint screenings",
           "unit": "people",
           "usable": true
