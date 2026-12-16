@@ -42,7 +42,7 @@
       "method": "Pearson of changes over common observation dates"
     }
   ],
-  "generatedAt": "2026-12-16T20:01:53.915998+00:00",
+  "generatedAt": "2026-12-16T21:22:42.142451+00:00",
   "agents": [
     {
       "id": "macro",
@@ -142,8 +142,8 @@
         {
           "id": "breadth",
           "label": "NDX advances",
-          "value": 28.7129,
-          "asOf": "2026-12-14",
+          "value": 74.0,
+          "asOf": "2026-12-16",
           "source": "Yahoo/Nasdaq breadth",
           "unit": "%",
           "usable": true
@@ -164,8 +164,8 @@
           "ids": [
             "breadth"
           ],
-          "text": "Participare slabă la ultima închidere.",
-          "direction": "negative"
+          "text": "Participare largă la ultima închidere.",
+          "direction": "positive"
         },
         {
           "id": "leadership",
@@ -411,8 +411,7 @@
         }
       ],
       "status": "ready",
-      "mode": "rules_fallback",
-      "aiError": "HTTP 429"
+      "mode": "llm_selected"
     },
     {
       "id": "shortvolume",
@@ -482,10 +481,10 @@
   "supervisor": {
     "summary": "Context mixt; există factori favorabili și nefavorabili.",
     "positive": [
-      "Institutional Agent: Poziționarea netă a fondurilor cu levier s-a îmbunătățit."
+      "Institutional Agent: Poziționarea netă a fondurilor cu levier s-a îmbunătățit.",
+      "Market Agent: Participare largă la ultima închidere."
     ],
     "negative": [
-      "Market Agent: Participare slabă la ultima închidere.",
       "Market Agent: Tehnologia este sub presiune lunar.",
       "Risk Agent: Volatilitatea implicită a crescut; atenție la risc."
     ],
