@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-16T19:56:53+00:00",
+  "checkedAt": "2026-12-16T20:01:24+00:00",
   "lastAttemptAt": {
     "orbit": "2026-12-16T19:56:30+00:00"
   },
@@ -48,8 +48,8 @@
     },
     "weather": {
       "source": "NOAA/NWS active severe/extreme alerts, US",
-      "asOf": "2026-12-16T19:56:31+00:00",
-      "value": 72,
+      "asOf": "2026-12-16T20:01:17+00:00",
+      "value": 70,
       "items": [
         {
           "name": "Flood Warning",
@@ -60,7 +60,7 @@
           "count": 11
         },
         {
-          "name": "High Wind Warning",
+          "name": "Winter Storm Watch",
           "count": 8
         },
         {
@@ -68,7 +68,7 @@
           "count": 8
         },
         {
-          "name": "Winter Storm Watch",
+          "name": "High Wind Warning",
           "count": 7
         },
         {
@@ -80,7 +80,7 @@
           "count": 3
         },
         {
-          "name": "Snow Squall Warning",
+          "name": "Storm Warning",
           "count": 2
         }
       ],
@@ -88,7 +88,7 @@
     },
     "official": {
       "source": "Federal Reserve official press RSS",
-      "asOf": "2026-12-16T19:56:30+00:00",
+      "asOf": "2026-12-16T20:01:07+00:00",
       "latestPublication": "2026-12-11T16:00:00+00:00",
       "value": 0,
       "items": [
