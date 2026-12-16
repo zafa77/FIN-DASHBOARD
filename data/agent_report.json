@@ -18,10 +18,10 @@
     {
       "a": "VIX",
       "b": "Nasdaq-100 cash index",
-      "r": -0.915,
+      "r": -0.932,
       "n": 60,
-      "start": "2026-09-18",
-      "end": "2026-12-14",
+      "start": "2026-09-21",
+      "end": "2026-12-15",
       "sources": [
         "Cboe",
         "Yahoo Finance ^NDX daily close (log change)"
@@ -42,7 +42,7 @@
       "method": "Pearson of changes over common observation dates"
     }
   ],
-  "generatedAt": "2026-12-15T16:47:02.969525+00:00",
+  "generatedAt": "2026-12-16T04:46:59.869876+00:00",
   "agents": [
     {
       "id": "macro",
@@ -186,8 +186,8 @@
         {
           "id": "vix",
           "label": "VIX close",
-          "value": 24.61,
-          "asOf": "2026-12-14",
+          "value": 25.4,
+          "asOf": "2026-12-15",
           "source": "Cboe",
           "unit": "pts",
           "usable": true
@@ -195,8 +195,8 @@
         {
           "id": "vix5",
           "label": "VIX change 5D",
-          "value": 1.35,
-          "asOf": "2026-12-14",
+          "value": 3.57,
+          "asOf": "2026-12-15",
           "source": "Cboe",
           "unit": "pts",
           "usable": true
@@ -209,8 +209,8 @@
             "vix",
             "vix5"
           ],
-          "text": "Volatilitatea nu confirmă o schimbare puternică.",
-          "direction": "neutral"
+          "text": "Volatilitatea implicită a crescut; atenție la risc.",
+          "direction": "negative"
         }
       ],
       "status": "ready",
@@ -223,8 +223,8 @@
         {
           "id": "attention",
           "label": "Wikipedia attention ratio",
-          "value": 1.24,
-          "asOf": "2026-12-14",
+          "value": 1.11,
+          "asOf": "2026-12-15",
           "source": "Wikimedia",
           "unit": "x",
           "usable": true
@@ -258,8 +258,8 @@
         {
           "id": "weather",
           "label": "Active severe/extreme US alerts",
-          "value": 79,
-          "asOf": "2026-12-15T16:46:22+00:00",
+          "value": 69,
+          "asOf": "2026-12-16T04:46:14+00:00",
           "source": "NOAA/NWS active severe/extreme alerts, US",
           "unit": "alerts",
           "usable": true
@@ -285,8 +285,8 @@
         {
           "id": "orbit",
           "label": "VIIRS detections 24h",
-          "value": 43347,
-          "asOf": "2026-12-15T14:46:00+00:00",
+          "value": 6092,
+          "asOf": "2026-12-16T02:21:00+00:00",
           "source": "NASA FIRMS VIIRS NOAA-20 NRT, nominal/high confidence, 24h",
           "unit": "detections",
           "usable": true
@@ -313,7 +313,7 @@
           "id": "official",
           "label": "Fed press releases 24h",
           "value": 0,
-          "asOf": "2026-12-15T16:46:22+00:00",
+          "asOf": "2026-12-16T04:46:13+00:00",
           "source": "Federal Reserve official press RSS",
           "unit": "releases",
           "usable": true
@@ -339,8 +339,8 @@
         {
           "id": "energy",
           "label": "US48 hourly reported demand",
-          "value": 514864.0,
-          "asOf": "2026-12-15T16:00:00+00:00",
+          "value": 510045.0,
+          "asOf": "2026-12-16T04:00:00+00:00",
           "source": "EIA-930 US48 hourly reported demand",
           "unit": "MWh",
           "usable": true
@@ -393,8 +393,8 @@
         {
           "id": "volcurve",
           "label": "VIX3M minus VIX",
-          "value": 0.45,
-          "asOf": "2026-12-14",
+          "value": 0.43,
+          "asOf": "2026-12-15",
           "source": "Cboe daily volatility index closes",
           "unit": "pts",
           "usable": true
@@ -457,7 +457,7 @@
         {
           "id": "contracts",
           "label": "Sample of major federal contract actions",
-          "value": 85,
+          "value": 86,
           "asOf": "2026-12-11",
           "source": "USAspending federal contract transactions, top 100 by positive obligation in 45 days, minimum $10m",
           "unit": "actions",
@@ -485,7 +485,8 @@
       "Institutional Agent: Poziționarea netă a fondurilor cu levier s-a îmbunătățit."
     ],
     "negative": [
-      "Market Agent: Tehnologia este sub presiune lunar."
+      "Market Agent: Tehnologia este sub presiune lunar.",
+      "Risk Agent: Volatilitatea implicită a crescut; atenție la risc."
     ],
     "ready": 13,
     "total": 15,
