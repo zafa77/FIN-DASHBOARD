@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <title>ZAFA · Earth Terminal</title>
 <link rel="icon" href="./assets/dragon-seal.svg">
-<link rel="stylesheet" href="./earth.css?v=5">
+<link rel="stylesheet" href="./earth.css?v=7">
 </head>
 <body>
 <a class="ea-skip" href="#ea-side">Sari la liste</a>
@@ -18,6 +18,7 @@
  <span class="ea-clock" id="ea-clock" aria-live="off"><i aria-hidden="true"></i><span>—</span></span>
  <div class="ea-layers" id="ea-layers" role="group" aria-label="Straturi"></div>
  <button type="button" class="ea-btn ea-links-btn" id="ea-links-open" aria-expanded="false" aria-controls="ea-links" disabled>Legături</button>
+ <button type="button" class="ea-btn ea-links-btn" id="ea-mk-open" aria-expanded="false" aria-controls="ea-mk" disabled>Burse</button>
  <a class="ea-back" href="./positioning.html">Positioning ↗</a>
 </header>
 
@@ -74,6 +75,16 @@
  <div id="ea-detail"></div>
 </aside>
 
+<aside class="ea-links ea-mk" id="ea-mk" aria-labelledby="ea-mk-title" hidden>
+ <button type="button" class="ea-close" id="ea-mk-close" aria-label="Închide bursele">×</button>
+ <p class="ea-d-kicker">Burse · închideri zilnice</p>
+ <h2 class="ea-d-title" id="ea-mk-title">Bursele lumii</h2>
+ <div class="ea-links-topics" id="ea-mk-periods" role="group" aria-label="Perioadă"></div>
+ <p class="ea-links-sum" id="ea-mk-sum" aria-live="polite"></p>
+ <div class="ea-mk-detail" id="ea-mk-detail"></div>
+ <ul class="ea-links-rows" id="ea-mk-rows"></ul>
+ <p class="ea-d-note" id="ea-mk-note"></p>
+</aside>
 <aside class="ea-links" id="ea-links" aria-labelledby="ea-links-title" hidden>
  <button type="button" class="ea-close" id="ea-links-close" aria-label="Închide legăturile">×</button>
  <p class="ea-d-kicker">Legături · tot ce se leagă de un subiect</p>
@@ -103,5 +114,6 @@
 <script src="./earth.js?v=13"></script>
 <script src="./earth-agents.js?v=8"></script>
 <script src="./earth-links.js?v=2"></script>
+<script src="./earth-markets.js?v=1"></script>
 </body>
 </html>

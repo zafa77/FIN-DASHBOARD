@@ -364,7 +364,7 @@ body .private-feed,body #contributie,body .nav a[href="#contributie"]{display:no
 @media(max-width:850px){#quant-monitor .zq-charts,#quant-monitor .zq-prob-bars{grid-template-columns:1fr}#quant-monitor .zq-chart{height:205px}}
 @media(max-width:480px){#quant-monitor .zq-panel{padding:10px}#quant-monitor .zq-chart{height:190px}}
 </style>
-<script src="./zafa-boot.js?v=2"></script>
+<script src="./zafa-boot.js?v=3"></script>
 <link rel="stylesheet" href="./global-intelligence.css?v=2">
 <link rel="stylesheet" href="./terminal.css?v=4">
 <link rel="stylesheet" href="./neural-pulse.css?v=2">
@@ -382,7 +382,7 @@ body .private-feed,body #contributie,body .nav a[href="#contributie"]{display:no
 <canvas id="dy-sky" aria-hidden="true"></canvas>
 <header class="dy-top dy-shell-top">
  <a class="dy-brand" href="#acasa" aria-label="ZAFA, acasă"><img src="./assets/dragon-seal.svg" alt="" width="26" height="26"><span>ZAFA</span></a>
- <nav class="dy-nav" aria-label="Secțiuni ZAFA"><a href="#acasa" data-zt-page="home">Acasă</a><div class="dy-grp"><button type="button" class="dy-grp-btn" aria-expanded="false" aria-haspopup="true">Piețe</button><div class="dy-menu"><a href="#overview" data-zt-page="overview"><b>Dragon Command</b><small>Imaginea de ansamblu a pieței</small></a><a href="#quant-monitor" data-zt-page="quant-monitor"><b>Shadow Quant</b><small>Nasdaq: sesiuni, lățime, impuls</small></a><a href="#heatmap" data-zt-page="heatmap"><b>Jade Markets</b><small>Sectoarele S&amp;P 500</small></a><a href="#macro" data-zt-page="macro"><b>Imperial Macro</b><small>Volatilitate, dobânzi, inflație</small></a><a href="#cftc" data-zt-page="cftc"><b>Ninja Flow</b><small>Fondurile pe NQ și ES (CFTC)</small></a><a href="./positioning.html" class="dy-nav-new"><b>Positioning ↗</b><small>Speculatorii pe 44 de piețe</small></a><a href="./rates.html" class="dy-nav-new"><b>Rates ↗</b><small>Curbe, bănci centrale, cursuri</small></a><a href="./crypto.html" class="dy-nav-new"><b>Crypto ↗</b><small>Top 100 și Fear &amp; Greed</small></a></div></div><div class="dy-grp"><button type="button" class="dy-grp-btn" aria-expanded="false" aria-haspopup="true">Lume</button><div class="dy-menu"><a href="./earth.html" class="dy-nav-new"><b>Earth 3D ↗</b><small>Glob cu sateliți, nave, agenți</small></a><a href="./pulse.html" class="dy-nav-new"><b>Puls ↗</b><small>Ce citește lumea, ce anunță instituțiile</small></a><a href="#np-world" data-zt-page="world"><b>Dragon Atlas</b><small>Bursele lumii pe glob</small></a><a href="#np-earth-map" data-zt-page="earth"><b>Earth</b><small>Hartă: incendii, strâmtori, porturi</small></a><a href="#zafa-intelligence" data-zt-page="zafa-intelligence"><b>Silk Road Intel</b><small>Semnale alternative și agenți</small></a></div></div><a href="./sources.html" class="dy-nav-new">Surse</a><a href="#instalare" data-zt-page="instalare">Setări</a></nav>
+ <nav class="dy-nav" aria-label="Secțiuni ZAFA"><a href="#acasa" data-zt-page="home">Acasă</a><div class="dy-grp"><button type="button" class="dy-grp-btn" aria-expanded="false" aria-haspopup="true">Piețe</button><div class="dy-menu"><a href="#overview" data-zt-page="overview"><b>Dragon Command</b><small>Imaginea de ansamblu a pieței</small></a><a href="#quant-monitor" data-zt-page="quant-monitor"><b>Shadow Quant</b><small>Nasdaq: sesiuni, lățime, impuls</small></a><a href="#heatmap" data-zt-page="heatmap"><b>Jade Markets</b><small>Sectoarele S&amp;P 500</small></a><a href="#macro" data-zt-page="macro"><b>Imperial Macro</b><small>Volatilitate, dobânzi, inflație</small></a><a href="#cftc" data-zt-page="cftc"><b>Ninja Flow</b><small>Fondurile pe NQ și ES (CFTC)</small></a><a href="./positioning.html" class="dy-nav-new"><b>Positioning ↗</b><small>Speculatorii pe 44 de piețe</small></a><a href="./rates.html" class="dy-nav-new"><b>Rates ↗</b><small>Curbe, bănci centrale, cursuri</small></a><a href="./crypto.html" class="dy-nav-new"><b>Crypto ↗</b><small>Top 100 și Fear &amp; Greed</small></a></div></div><div class="dy-grp"><button type="button" class="dy-grp-btn" aria-expanded="false" aria-haspopup="true">Lume</button><div class="dy-menu"><a href="./earth.html" class="dy-nav-new"><b>Earth 3D ↗</b><small>Glob: sateliți, nave, incendii, burse</small></a><a href="./pulse.html" class="dy-nav-new"><b>Puls ↗</b><small>Ce citește lumea, ce anunță instituțiile</small></a><a href="#zafa-intelligence" data-zt-page="zafa-intelligence"><b>Silk Road Intel</b><small>Semnale alternative și agenți</small></a></div></div><a href="./sources.html" class="dy-nav-new">Surse</a><a href="#instalare" data-zt-page="instalare">Setări</a><span hidden><a href="#np-world" data-zt-page="world" tabindex="-1">Dragon Atlas</a><a href="#np-earth-map" data-zt-page="earth" tabindex="-1">Earth</a></span></nav>
  <a class="dy-enter" href="https://zafa77.github.io/ZAFA-ORDERFLOW-TERMINAL/terminal.html">Orderflow ↗</a>
 </header>
 <nav class="dy-rail" aria-label="Progres secțiuni"></nav>
@@ -436,12 +436,12 @@ body .private-feed,body #contributie,body .nav a[href="#contributie"]{display:no
  </section>
 
  <section class="dy-chapter" id="dy-atlas" data-rail="Dragon Atlas">
-  <div class="dy-copy"><p class="dy-kicker">05 · 世</p><h2>Dragon Atlas</h2><p class="dy-lede">Bursele lumii pe un glob din puncte. Trage ca să rotești.</p><p class="dy-fact" data-fact="atlas">—</p><a class="dy-link" href="#np-world">Deschide Dragon Atlas ↗</a></div>
+  <div class="dy-copy"><p class="dy-kicker">05 · 世</p><h2>Dragon Atlas</h2><p class="dy-lede">Bursele lumii pe un glob din puncte. Trage ca să rotești.</p><p class="dy-fact" data-fact="atlas">—</p><a class="dy-link" href="./earth.html#burse">Deschide bursele pe Earth 3D ↗</a></div>
   <canvas class="dy-emblem dy-grab" data-emblem="atlas" aria-label="Glob interactiv cu indicii bursieri, colorați după ultima ședință" role="img"></canvas>
  </section>
 
  <section class="dy-chapter dy-flip" id="dy-earth" data-rail="Earth Observatory">
-  <div class="dy-copy"><p class="dy-kicker">06 · 地</p><h2>Earth Observatory</h2><p class="dy-lede">Pământul noaptea: detecțiile termice NASA din ultimele 24 de ore și strâmtorile comerțului mondial.</p><p class="dy-fact" data-fact="earth">—</p><a class="dy-link" href="#np-earth-map">Deschide Earth Intelligence ↗</a></div>
+  <div class="dy-copy"><p class="dy-kicker">06 · 地</p><h2>Earth Observatory</h2><p class="dy-lede">Pământul noaptea: detecțiile termice NASA din ultimele 24 de ore și strâmtorile comerțului mondial.</p><p class="dy-fact" data-fact="earth">—</p><a class="dy-link" href="./earth.html">Deschide Earth 3D ↗</a></div>
   <canvas class="dy-emblem dy-grab" data-emblem="earth" aria-label="Glob nocturn cu detecții termice NASA FIRMS și strâmtori maritime" role="img"></canvas>
  </section>
 
@@ -2040,7 +2040,7 @@ setInterval(()=>{if(lastFetched&&Date.now()-lastFetched.getTime()>60*60*1000){do
 <script src="./private-cfd-chart.js?v=2"></script>
 <script src="./neural-pulse.js?v=6"></script>
 <script src="./vendor/leaflet-1.9.4/leaflet.js"></script>
-<script src="./world-observatory.js?v=10.3"></script>
+<script src="./world-observatory.js?v=11"></script>
 <script src="./research-sources.js?v=1"></script>
 <script src="./dragon-terminal.js?v=1.1"></script>
 <script src="./dragon-pulse.js?v=1.2"></script>

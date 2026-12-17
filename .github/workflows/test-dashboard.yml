@@ -26,6 +26,8 @@ on:
       - 'crypto.js'
       - 'crypto.css'
       - 'tests/crypto.cjs'
+      - 'earth-markets.js'
+      - 'tests/earth-markets.cjs'
       - 'pulse.html'
       - 'pulse.js'
       - 'pulse.css'
@@ -133,6 +135,8 @@ jobs:
           node tests/crypto.cjs
           python -m py_compile scripts/update_crypto.py
           python -I tests/mobility_ais.py
+          node --check earth-markets.js
+          node tests/earth-markets.cjs
           node --check pulse.js
           node tests/pulse.cjs
           python -m py_compile scripts/update_pulse.py

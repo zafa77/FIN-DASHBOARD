@@ -3,6 +3,8 @@
 (()=>{
 'use strict';
 const root=document.getElementById('zafa-intelligence');if(!root)return;
+// Public site: these two sections moved into Earth 3D (earth.html). Keep the legacy stage hidden and build nothing.
+if(!document.querySelector('meta[name="zafa-private-mode"]')){root.classList.add('wo-enabled');return}
 const $=id=>document.getElementById(id),E=(tag,cls,t)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(t!==undefined)n.textContent=t;return n},S=(tag,attrs,p)=>{const n=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));p?.append(n);return n};
 const fnum=(v,d=2)=>Number.isFinite(v)?v.toLocaleString('ro-RO',{maximumFractionDigits:d}):'—',pct=v=>Number.isFinite(v)?(v>0?'+':'')+fnum(v)+'%':'—',stamp=v=>typeof v==='string'?v.replace('T',' ').slice(0,16):'—',fresh=(t,h)=>{const a=(Date.now()-Date.parse(t))/3600000;return Number.isFinite(a)&&a>=0&&a<=h},clamp=(x,l,h)=>Math.max(l,Math.min(h,x)),rad=Math.PI/180;
 const link=(text,href)=>{const a=E('a','np-link',text);a.href=href;return a},button=(t,fn)=>{const b=E('button','np-button',t);b.type='button';b.addEventListener('click',fn);return b};

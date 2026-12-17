@@ -2,6 +2,14 @@
 
 Shared log for every AI or human contributor (ChatGPT, Claude, owner). Newest entry first. Check the latest `main` head before writing; never force-push.
 
+## Cycle 20 - Dragon Atlas and the old Earth map merged into Earth 3D
+
+- Owner asked for fewer pages. Public site: the two sections built by `world-observatory.js` (`#np-world`, `#np-earth-map`) are gone; the script returns early unless `meta[name="zafa-private-mode"]` exists (it still adds `wo-enabled` so the legacy stage stays hidden). The private terminal keeps both, because the Esri HD map lives there.
+- `earth-markets.js` adds the only thing Dragon Atlas had that Earth 3D lacked: world stock indices (`data/world_markets.json`, Yahoo, personal use only). "Burse" button in the top bar, panel with 1D/1M/1Y, ranked list, detail with sparkline, dots on the globe. Markets listed in the file's `errors` are labelled "închidere veche", never estimated. `earth.html#burse` opens the panel.
+- `zafa-boot.js` `moved()`: public `#np-world` -> `./earth.html#burse`, `#np-earth-map` -> `./earth.html`. Menu "Lume" is now Earth 3D, Puls, Silk Road Intel. The two `[data-zt-page]` anchors stay in the nav inside `<span hidden>` because terminal.js routing and its test use them.
+- Home chapters 05/06 link to Earth 3D. The constellation in `dynasty.js` still uses the old hashes (redirected) because `tests/dynasty.cjs` pins its link pattern.
+- Tests: `tests/earth-markets.cjs`, redirect cases in `tests/zafa-boot.cjs`.
+
 ## Cycle 19 - Puls (public attention and official announcements)
 
 - `pulse.html` / `pulse.js` / `pulse.css`, linked from the Lume menu group (no new top-level button). Checked live in Chrome on desktop and at phone width (filters, selection, replay, no console errors).
