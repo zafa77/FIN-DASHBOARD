@@ -2,6 +2,23 @@
 
 Shared log for every AI or human contributor (ChatGPT, Claude, owner). Newest entry first. Check the latest `main` head before writing; never force-push.
 
+## 2026-12-17 · Claude (Opus 5.5) · cycle 8 · Earth 3D terminal
+
+Added
+- `earth.html` / `earth.js` / `earth.css`: standalone WebGL globe, strict CSP, no storage, no external requests. Linked from the nav ("Earth 3D ↗").
+- Day/night shader blends NASA Blue Marble (`assets/earth/day.jpg`) and Black Marble 2016 (`assets/earth/night.jpg`) by the computed sub-solar point; both 4096×2048 from GIBS WMS (EPSG:4326, layers BlueMarble_NextGeneration and VIIRS_Black_Marble), public domain.
+- Satellites propagated in the browser from public orbital elements (two-body + J2 secular drift, GMST rotation). Click = orbit ring + ground track, altitude/speed/period, next pass over București (>10°), "Follow".
+- Layers: AIS ships (Baltic), ADS-B aircraft (sample around hubs), NASA FIRMS fires (shown up to the chosen time), IMF PortWatch chokepoints (static coordinate table in earth.js, 7-day change, daily history sparkline).
+- Time bar: −12 h…+12 h slider, 1×/60×/600×, "Acum". Satellites and Sun move with time; other layers stay at their publish time (stated on the page).
+- `scripts/update_satellites.py` + `.github/workflows/update-satellites.yml` (every 6 h): CelesTrak GP JSON groups, SatNOGS TLE fallback; drops elements older than 30 days or perigee < 120 km.
+- `tests/earth.cjs` (vm, no jsdom): ISS altitude/speed/period, J2 regression, GEO, solstices/equinox, GMST J2000, pass prediction, ingestion drops bad rows, CSP/no storage/no external URLs, published data shape. Wired into test-dashboard.yml.
+
+Verified
+- Chrome desktop: no console errors; 1,419 satellites, 632 ships, 839 aircraft, 500 fires, 28 chokepoints; ISS 420 km / 92.9 min; time slider and chokepoint drawer work. Phone 390 px: no horizontal overflow; drawer stays closed at start below 900 px.
+
+Notes
+- Local run of the collector could not reach CelesTrak (timeout), so the first committed file is the SatNOGS fallback (most satellites in "Altele"); CI should replace it with CelesTrak groups.
+
 ## 2026-12-17 · Claude (Opus 5.5) · cycle 7 · Positioning terminal
 
 Owner direction: raise the site toward the level of andramarkets.com (interactive terminals, linked charts, heatmaps, maps). Inspiration only: no code, graphics or text copied.
