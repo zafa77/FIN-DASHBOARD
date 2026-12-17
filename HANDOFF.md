@@ -2,6 +2,13 @@
 
 Shared log for every AI or human contributor (ChatGPT, Claude, owner). Newest entry first. Check the latest `main` head before writing; never force-push.
 
+## Cycle 18 - Grouped top menu
+
+- Owner feedback: too many buttons at the top. The top navigation now has five entries: Acasă, Piețe (dropdown), Lume (dropdown), Surse, Setări, plus the Orderflow button.
+  - Markup: `.dy-grp > button.dy-grp-btn + .dy-menu > a` (each link has `<b>` name and `<small>` plain description). All ten `[data-zt-page]` links are still inside `.dy-shell-top`, so `terminal.js` routing and `tests/terminal.cjs` are unchanged.
+  - Behaviour in `zafa-boot.js` (`menus()`): click toggles, hover opens on desktop (CSS), Escape / outside click / picking a link closes. The group button is highlighted when one of its links is the current page (`:has`).
+  - New pages go inside a group, not as a new top-level button.
+
 ## Cycle 17 - Surse page, faster home, cleaner top, linked charts
 
 - **Surse** (`sources.html`, `sources.js`, `sources.css`): every source with what it feeds, licence, commercial use (yes / with conditions / non-commercial / own account), the date found in the published file and a freshness badge re-checked in the browser. Filters by domain and by commercial use, search, a "waiting" panel (SEC EDGAR, Kystverket via BarentsWatch).

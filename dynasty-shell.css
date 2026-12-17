@@ -104,3 +104,20 @@ body .wrap>header.zt-top #zt-page-title{font-size:30px!important;line-height:1.1
 #spx-heat .heat-cell.zl-on{outline:2px solid #f1d59d;outline-offset:1px}
 .jg-row.lk{background:#d8b27414}
 .np-bubble.np-linked .np-bubble-body{fill-opacity:.32;stroke-width:2.5}
+/* Grouped top menu: five entries instead of fifteen */
+.dy-shell-top .dy-nav{overflow:visible;gap:4px;align-items:center}
+.dy-grp{position:relative}
+.dy-grp-btn{font:inherit;font-size:12px;letter-spacing:.3px;color:#c9c8bb;opacity:.85;background:none;border:0;border-bottom:1px solid transparent;padding:8px 11px;cursor:pointer;white-space:nowrap}
+.dy-grp-btn::after{content:"";display:inline-block;margin-left:6px;border:4px solid transparent;border-top-color:currentColor;border-bottom-width:0;vertical-align:middle;opacity:.7}
+.dy-grp:hover .dy-grp-btn,.dy-grp.open .dy-grp-btn,.dy-grp-btn:focus-visible{opacity:1;color:var(--gold-l,#f1d59d)}
+.dy-grp:has(a[aria-current=page]) .dy-grp-btn{opacity:1;color:var(--gold-l,#f1d59d);border-bottom-color:var(--gold-l,#f1d59d)}
+.dy-menu{display:none;position:absolute;top:100%;left:0;z-index:60;min-width:270px;padding:8px;background:#070d0cf7;border:1px solid #d8b27440;box-shadow:0 18px 40px #000a;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.dy-grp.open .dy-menu,.dy-grp:focus-within .dy-menu{display:block}
+@media (hover:hover){.dy-grp:hover .dy-menu{display:block}}
+.dy-shell-top .dy-nav .dy-menu a{display:block;padding:9px 11px;border-bottom:0;border-left:2px solid transparent;white-space:normal}
+.dy-shell-top .dy-nav .dy-menu a b{display:block;font-weight:600;font-size:12.5px;color:#ece6d6}
+.dy-shell-top .dy-nav .dy-menu a small{display:block;font-size:11px;color:#8a9a94;margin-top:2px;letter-spacing:0}
+.dy-shell-top .dy-nav .dy-menu a:hover,.dy-shell-top .dy-nav .dy-menu a:focus-visible{background:#d8b27412;border-left-color:#d8b27488}
+.dy-shell-top .dy-nav .dy-menu a[aria-current=page]{border-left-color:var(--gold-l,#f1d59d);border-bottom-color:transparent;background:#d8b2741a}
+.dy-shell-top .dy-nav .dy-menu a.dy-nav-new b{color:var(--gold-l,#f1d59d)}
+@media (max-width:900px){.dy-shell-top .dy-nav{position:relative}.dy-grp{position:static}.dy-menu{left:0;right:0;min-width:0}}

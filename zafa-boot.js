@@ -47,4 +47,15 @@ function widgets(){
 }
 if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',widgets);else widgets();
 W.ZafaBoot={key:key,shared:shared,ttl:TTL};
+/* Top menu groups: open on click (hover also opens on desktop via CSS); Escape, outside click or picking a link closes. */
+function menus(){
+ var groups=[].slice.call(D.querySelectorAll('.dy-grp'));if(!groups.length)return;
+ function close(except){groups.forEach(function(g){if(g!==except){g.classList.remove('open');var b=g.querySelector('.dy-grp-btn');if(b)b.setAttribute('aria-expanded','false')}})}
+ groups.forEach(function(g){var b=g.querySelector('.dy-grp-btn');if(!b)return;
+  b.addEventListener('click',function(e){e.stopPropagation();var on=!g.classList.contains('open');close(g);g.classList.toggle('open',on);b.setAttribute('aria-expanded',String(on))});
+  g.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('a'))close()})});
+ D.addEventListener('click',function(){close()});
+ D.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+}
+if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',menus);else menus();
 })(window,document);
