@@ -1,13 +1,9 @@
 {
   "source": "Cboe VIX daily historical close",
   "sourceUrl": "https://cdn-api.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv",
-  "updatedAt": "2026-12-16T19:56:19+00:00",
-  "asOf": "2026-12-15",
+  "updatedAt": "2026-12-17T02:44:03+00:00",
+  "asOf": "2026-12-16",
   "observations": [
-    {
-      "date": "2026-08-12",
-      "close": 14.55
-    },
     {
       "date": "2026-08-13",
       "close": 14.63
@@ -363,6 +359,10 @@
     {
       "date": "2026-12-15",
       "close": 25.4
+    },
+    {
+      "date": "2026-12-16",
+      "close": 23.77
     }
   ]
 }
