@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; font-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>ZAFA · Puls</title>
+<link rel="icon" href="./assets/dragon-seal.svg">
+<link rel="stylesheet" href="./positioning.css?v=1">
+<link rel="stylesheet" href="./pulse.css?v=1">
+</head>
+<body>
+<canvas id="ps-sky" aria-hidden="true"></canvas>
+<a class="ps-skip" href="#ps-main">Sari la terminal</a>
+<header class="ps-top">
+ <a class="ps-brand" href="./index.html#acasa"><img src="./assets/dragon-seal.svg" alt="" width="22" height="22"><span>ZAFA</span></a>
+ <span class="ps-sep" aria-hidden="true">/</span>
+ <span class="ps-page">Puls</span>
+ <span class="ps-live" id="pu-live"><i aria-hidden="true"></i><span>Se încarcă datele…</span></span>
+ <div class="ps-chips" id="pu-chips"></div>
+ <a class="ps-back" href="./index.html#acasa">Acasă ↗</a>
+</header>
+<div class="ps-tape" id="pu-tape" aria-label="Subiecte departe de normal"><div class="ps-tape-run" id="pu-tape-run"></div></div>
+
+<main id="ps-main" class="ps-main">
+ <section class="ps-intro">
+  <p class="ps-eyebrow">龍 · ATENȚIA PUBLICULUI · ANUNȚURI OFICIALE · WIKIMEDIA · FED · BCE · SEC · EIA</p>
+  <h1>Puls. <span>Despre ce citește lumea și ce anunță instituțiile.</span></h1>
+  <p class="ps-lead">48 de subiecte economice urmărite zi de zi pe Wikipedia, fiecare comparat doar cu propriul lui normal. Când oamenii caută brusc „recesiune” sau „retrageri din bănci”, se vede aici. Alegi un subiect oriunde și toate panourile îl urmăresc.</p>
+ </section>
+
+ <section class="ps-heroes" id="pu-heroes" aria-label="Cele mai aprinse subiecte"></section>
+
+ <section class="ps-controls" aria-label="Control">
+  <div class="ps-groups" id="pu-groups" role="group" aria-label="Domeniu"></div>
+  <div class="ps-time">
+   <button type="button" class="ps-btn" id="pu-play" aria-pressed="false">▶ Redă</button>
+   <input type="range" id="pu-range" min="0" max="0" value="0" aria-label="Ziua afișată">
+   <output id="pu-day" for="pu-range">—</output>
+   <button type="button" class="ps-btn" id="pu-last">Ultima zi</button>
+  </div>
+ </section>
+
+ <section class="ps-grid pu-grid">
+  <article class="ps-panel pu-heat">
+   <header><h2>Harta atenției · 90 de zile</h2><p>Fiecare rând e un subiect, fiecare coloană o zi. Auriu: mai citit decât normalul lui (mediana celor 28 de zile dinainte). Albastru: mai puțin. Clic ca să alegi subiectul și ziua.</p></header>
+   <div class="ps-canvas-wrap"><canvas id="pu-heat" role="img" aria-label="Harta atenției pe subiecte și zile"></canvas></div>
+   <div class="ps-legend"><span>de 3 ori mai puțin</span><i class="pu-leg"></i><span>de 3 ori mai mult</span></div>
+  </article>
+
+  <article class="ps-panel pu-detail">
+   <header class="ps-detail-head" id="pu-detail-head"></header>
+   <div class="ps-canvas-wrap"><canvas id="pu-line" role="img" aria-label="Vizualizări zilnice ale subiectului selectat"></canvas></div>
+   <div class="pu-facts" id="pu-facts"></div>
+  </article>
+
+  <article class="ps-panel pu-scatter">
+   <header><h2>Azi vs săptămâna</h2><p>Orizontal: ziua aleasă față de normal. Vertical: ultimele 7 zile față de normal. Sus-dreapta: interes care ține, nu doar o zi. Mărimea arată numărul de vizualizări.</p></header>
+   <div class="ps-canvas-wrap"><canvas id="pu-scatter" role="img" aria-label="Atenția de azi față de cea pe 7 zile"></canvas></div>
+  </article>
+
+  <article class="ps-panel pu-rank">
+   <header><h2 id="pu-rank-title">Clasamentul zilei</h2><p>Toate subiectele din domeniul ales, de la cel mai peste normal la cel mai sub.</p></header>
+   <div class="pu-bars" id="pu-bars"></div>
+  </article>
+
+  <article class="ps-panel pu-official">
+   <header><h2>Anunțuri oficiale</h2><p id="pu-off-sub">Ultimele comunicate, direct de la instituții. Doar titlul, data și linkul către pagina lor.</p></header>
+   <div class="ps-groups" id="pu-off-chips" role="group" aria-label="Instituție"></div>
+   <ol class="pu-news" id="pu-news"></ol>
+  </article>
+ </section>
+
+ <footer class="ps-foot" id="pu-foot"></footer>
+</main>
+<div class="ps-tip" id="pu-tip" role="status" hidden></div>
+<script src="./pulse.js?v=1"></script>
+</body>
+</html>

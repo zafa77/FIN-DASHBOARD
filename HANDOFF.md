@@ -2,6 +2,16 @@
 
 Shared log for every AI or human contributor (ChatGPT, Claude, owner). Newest entry first. Check the latest `main` head before writing; never force-push.
 
+## Cycle 19 - Puls (public attention and official announcements)
+
+- `pulse.html` / `pulse.js` / `pulse.css`. NOT yet linked from the menu: Chrome was disconnected, so the page was only checked by tests (maths, data shape, a stub-DOM boot smoke), never looked at. After a visual check on desktop and phone, add it to the Lume group in index.html: `<a href="./pulse.html" class="dy-nav-new"><b>Puls ↗</b><small>Ce citește lumea, ce anunță instituțiile</small></a>` (no new top-level button).
+  - 48 economic topics (list in `scripts/update_pulse.py`, `TOPICS`) as daily English Wikipedia user views for 180 days. Every topic is compared with the median of its own previous 28 days (needs 14 known days, else empty).
+  - Panels share one selected topic and one day: heatmap (90 days), detail line, "day vs 7 days" scatter, ranking, hero cards, tape. Time slider, play, arrow keys.
+  - Official announcements: Fed, ECB, SEC, EIA press feeds; title, date and link only; links must be https on the publisher's own site, at most 30 days old.
+- `scripts/update_pulse.py` -> `data/pulse.json` (`sections.attention`, `sections.official`; a failed section keeps its last good copy, a failed topic or feed is left out). Workflow `update-pulse.yml`, every 4 hours.
+- GDELT was planned for news volume but answers HTTP 429 both from the owner's PC and from GitHub Actions (the older `news` feed in intelligence.json fails the same way), so it is not used here.
+- Tests: `tests/pulse.cjs`, `tests/pulse_feed.py` in test-dashboard CI. Surse register has two new rows.
+
 ## Cycle 18 - Grouped top menu
 
 - Owner feedback: too many buttons at the top. The top navigation now has five entries: Acasă, Piețe (dropdown), Lume (dropdown), Surse, Setări, plus the Orderflow button.

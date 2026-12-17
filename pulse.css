@@ -1,0 +1,31 @@
+/* ZAFA Puls: attention heat (gold = above the topic's own normal, blue = below) */
+.pu-grid{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);grid-template-areas:"heat detail" "heat scatter" "rank official"}
+.pu-heat{grid-area:heat}.pu-detail{grid-area:detail}.pu-scatter{grid-area:scatter}.pu-rank{grid-area:rank}.pu-official{grid-area:official}
+.pu-leg{background:linear-gradient(90deg,#4f8fd6,#18211f 50%,#f1c15a)!important;flex-basis:140px!important}
+.pu-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+.pu-facts div{border:1px solid var(--line);padding:8px 9px;font:11px var(--mono);color:var(--muted)}
+.pu-facts b{display:block;font:600 15px var(--mono);color:var(--ivory);margin-top:3px}
+.pu-facts b.hot{color:#f1c15a}.pu-facts b.cold{color:#7fb2ea}
+.pu-wiki{font:11px var(--mono);color:var(--gold-l);text-decoration:none;border-bottom:1px solid #d8b27455}
+.ps-detail-head .big.hot{color:#f1c15a}.ps-detail-head .big.cold{color:#7fb2ea}
+.ps-hero .v.hot{color:#f1c15a}.ps-hero .v.cold{color:#7fb2ea}
+.pu-bars{display:grid;gap:3px;max-height:560px;overflow:auto;padding-right:4px}
+.pu-bar{display:grid;grid-template-columns:170px minmax(0,1fr) 58px;gap:8px;align-items:center;background:none;border:0;border-left:2px solid transparent;color:inherit;font:12px var(--sans);text-align:left;padding:4px 6px;cursor:pointer}
+.pu-bar:hover{background:#ffffff08}
+.pu-bar[aria-pressed=true]{border-left-color:var(--gold);background:#d8b27414}
+.pu-bar span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pu-bar i{position:relative;display:block;height:8px;background:#ffffff0a}
+.pu-bar i::before{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:#ffffff33}
+.pu-bar i b{position:absolute;top:0;bottom:0;display:block}
+.pu-bar em{font:11.5px var(--mono);font-style:normal;text-align:right}
+.pu-bar em.hot{color:#f1c15a}.pu-bar em.cold{color:#7fb2ea}
+.pu-official .ps-groups{margin:4px 0 10px}
+.pu-news{list-style:none;margin:0;padding:0;max-height:540px;overflow:auto}
+.pu-news li{display:grid;grid-template-columns:54px minmax(0,1fr);gap:4px 10px;padding:9px 2px;border-top:1px solid var(--line)}
+.pu-news li:first-child{border-top:0}
+.pu-src{font:10px var(--mono);letter-spacing:1px;color:var(--gold);border:1px solid #d8b27455;padding:2px 4px;text-align:center;align-self:start}
+.pu-news a{color:var(--ivory);text-decoration:none;font-size:13px;line-height:1.4}
+.pu-news a:hover{color:var(--gold-l);text-decoration:underline}
+.pu-news time{grid-column:2;font:10.5px var(--mono);color:var(--dim)}
+@media (max-width:1100px){.pu-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"detail" "heat" "scatter" "rank" "official"}}
+@media (max-width:640px){.pu-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.pu-bar{grid-template-columns:120px minmax(0,1fr) 52px}.ps-heroes{grid-template-columns:repeat(2,minmax(0,1fr))}}
