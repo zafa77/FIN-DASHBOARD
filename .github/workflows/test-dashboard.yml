@@ -22,6 +22,11 @@ on:
       - 'rates.css'
       - 'tests/rates.cjs'
       - 'data/rates.json'
+      - 'crypto.html'
+      - 'crypto.js'
+      - 'crypto.css'
+      - 'tests/crypto.cjs'
+      - 'data/crypto.json'
       - 'earth.html'
       - 'earth.js'
       - 'earth.css'
@@ -108,6 +113,9 @@ jobs:
           node --check rates.js
           node tests/rates.cjs
           python -m py_compile scripts/update_rates.py
+          node --check crypto.js
+          node tests/crypto.cjs
+          python -m py_compile scripts/update_crypto.py
           node --check earth.js
           node tests/earth.cjs
           node --check earth-agents.js

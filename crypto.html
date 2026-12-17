@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; font-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>ZAFA · Crypto Terminal</title>
+<link rel="icon" href="./assets/dragon-seal.svg">
+<link rel="stylesheet" href="./positioning.css?v=1">
+<link rel="stylesheet" href="./crypto.css?v=1">
+</head>
+<body>
+<canvas id="ps-sky" aria-hidden="true"></canvas>
+<a class="ps-skip" href="#ps-main">Sari la terminal</a>
+<header class="ps-top">
+ <a class="ps-brand" href="./index.html#acasa"><img src="./assets/dragon-seal.svg" alt="" width="22" height="22"><span>ZAFA</span></a>
+ <span class="ps-sep" aria-hidden="true">/</span>
+ <span class="ps-page">Crypto</span>
+ <span class="ps-live" id="cr-live"><i aria-hidden="true"></i><span>Se încarcă datele…</span></span>
+ <div class="ps-chips" id="cr-chips"></div>
+ <a class="ps-back" href="./rates.html">Rates ↗</a>
+</header>
+<div class="ps-tape" id="cr-tape" aria-label="Cele mai mari mișcări"><div class="ps-tape-run" id="cr-tape-run"></div></div>
+
+<main id="ps-main" class="ps-main">
+ <section class="ps-intro">
+  <p class="ps-eyebrow">龍 · TOP 100 · FEAR &amp; GREED DIN 2018 · COINLORE · ALTERNATIVE.ME</p>
+  <h1>Piața crypto. <span>Cine conduce, cine urmează, cât de frică e.</span></h1>
+  <p class="ps-lead">Primele 100 de monede după capitalizare, într-o hartă, un grafic de moment și un tabel legate între ele: alegi o monedă oriunde și toate panourile o urmăresc. Dedesubt, sentimentul pieței zi de zi din 2018.</p>
+ </section>
+
+ <section class="ps-heroes cr-heroes" id="cr-heroes" aria-label="Repere"></section>
+
+ <section class="ps-controls" aria-label="Control">
+  <div class="cr-seg" role="group" aria-label="Perioada">
+   <span>Perioada</span>
+   <button type="button" class="ps-btn" data-per="1h" aria-pressed="false">1 oră</button>
+   <button type="button" class="ps-btn" data-per="24h" aria-pressed="true">24 ore</button>
+   <button type="button" class="ps-btn" data-per="7d" aria-pressed="false">7 zile</button>
+  </div>
+  <div class="cr-seg" role="group" aria-label="Mărimea pe hartă">
+   <span>Mărimea</span>
+   <button type="button" class="ps-btn" data-size="mcap" aria-pressed="true">Capitalizare</button>
+   <button type="button" class="ps-btn" data-size="vol" aria-pressed="false">Volum 24h</button>
+  </div>
+  <label class="cr-check"><input type="checkbox" id="cr-stable"> Arată stablecoins</label>
+ </section>
+
+ <section class="ps-grid cr-grid">
+  <article class="ps-panel cr-map">
+   <header><h2>Harta pieței</h2><p id="cr-map-sub">Fiecare dreptunghi e o monedă; mărimea arată capitalizarea, culoarea schimbarea de preț. Clic pe o monedă ca s-o urmărești peste tot.</p></header>
+   <div class="ps-canvas-wrap"><canvas id="cr-map" role="img" aria-label="Harta pieței crypto"></canvas></div>
+  </article>
+
+  <article class="ps-panel cr-coin">
+   <header><h2 id="cr-coin-title">Moneda selectată</h2><p id="cr-coin-sub"></p></header>
+   <div id="cr-coin-body"></div>
+  </article>
+
+  <article class="ps-panel cr-scatter">
+   <header><h2>Moment vs trend</h2><p>Orizontal: schimbarea pe 24 de ore. Vertical: pe 7 zile. Mărimea bulei arată capitalizarea. Sus-dreapta: urcă și pe termen scurt, și pe o săptămână.</p></header>
+   <div class="ps-canvas-wrap"><canvas id="cr-scatter" role="img" aria-label="Schimbarea pe 24 de ore față de 7 zile"></canvas></div>
+  </article>
+
+  <article class="ps-panel cr-breadth">
+   <header><h2 id="cr-breadth-title">Lățimea pieței</h2><p>Câte monede din top 100 (fără stablecoins) au crescut, câte au scăzut și cum se distribuie mișcările. Linia aurie e Bitcoin.</p></header>
+   <div class="ps-canvas-wrap"><canvas id="cr-breadth" role="img" aria-label="Distribuția schimbărilor de preț"></canvas></div>
+   <div class="cr-breadth-stats" id="cr-breadth-stats"></div>
+   <div class="cr-movers" id="cr-movers"></div>
+  </article>
+
+  <article class="ps-panel cr-fng">
+   <header><h2>Fear &amp; Greed · din 2018</h2><p id="cr-fng-sub">Indicele sentimentului pieței crypto, de la 0 (frică extremă) la 100 (lăcomie extremă). Sursa: alternative.me.</p></header>
+   <div class="cr-fng-top"><div class="ps-canvas-wrap cr-gauge-wrap"><canvas id="cr-gauge" role="img" aria-label="Valoarea de azi a indicelui"></canvas></div><div class="cr-fng-stats" id="cr-fng-stats"></div></div>
+   <div class="ps-canvas-wrap"><canvas id="cr-fng" role="img" aria-label="Istoricul indicelui Fear and Greed"></canvas></div>
+   <div class="ps-canvas-wrap"><canvas id="cr-cal" role="img" aria-label="Calendarul indicelui Fear and Greed, zi cu zi"></canvas></div>
+  </article>
+
+  <article class="ps-panel cr-table">
+   <header><h2>Top 100</h2><p>Clic pe un titlu de coloană ca să sortezi; clic pe un rând ca să selectezi moneda.</p></header>
+   <input type="search" id="cr-q" class="cr-q" placeholder="Caută: bitcoin, SOL, eth…" aria-label="Caută monedă" autocomplete="off">
+   <div class="cr-table-wrap"><table id="cr-tab"><thead><tr>
+    <th data-k="rank" scope="col">#</th><th data-k="name" scope="col">Moneda</th><th data-k="price" scope="col">Preț</th>
+    <th data-k="ch1h" scope="col">1 oră</th><th data-k="ch24h" scope="col">24 ore</th><th data-k="ch7d" scope="col">7 zile</th>
+    <th data-k="mcap" scope="col">Capitalizare</th><th data-k="vol" scope="col">Volum 24h</th><th data-k="turn" scope="col">Volum / cap.</th>
+   </tr></thead><tbody></tbody></table></div>
+  </article>
+ </section>
+
+ <footer class="ps-foot" id="cr-foot"></footer>
+</main>
+<div class="ps-tip" id="cr-tip" role="status" hidden></div>
+<script src="./crypto.js?v=1"></script>
+</body>
+</html>

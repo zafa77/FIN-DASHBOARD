@@ -2,6 +2,17 @@
 
 Shared log for every AI or human contributor (ChatGPT, Claude, owner). Newest entry first. Check the latest `main` head before writing; never force-push.
 
+## Cycle 15 - Crypto terminal (CoinLore, alternative.me)
+
+- New page `crypto.html` (+ `crypto.js`, `crypto.css` on top of `positioning.css`), linked as `Crypto ↗` in the site menu.
+- Collector `scripts/update_crypto.py` writes `data/crypto.json`; workflow `update-crypto.yml` every 3 hours.
+  - CoinLore top 100 (price, 1h/24h/7d, market cap, volume, supply) and global stats; free API, attribution to CoinLore.
+  - alternative.me Fear & Greed full daily history since 2018; attribution shown next to the data.
+  - Stablecoins and gold tokens flagged (`STABLE` set) and kept out of market breadth.
+  - `snapshots`: one real market-wide observation per UTC day (cap, dominance, breadth, BTC/ETH, F&G), up to 400 days; never back-filled.
+- Page: squarified treemap (size by cap or volume, colour by 1h/24h/7d), selected-coin panel, 24h vs 7d scatter, breadth histogram with risers/fallers, F&G gauge + history + day calendar, sortable searchable top-100 table. Selection in any panel drives all; URL hash `#SYM@period`.
+- Replaces the need for the non-commercial CoinGecko feed on this page (research-sources still uses it).
+
 ## Cycle 14 - Earthquakes on Earth (USGS)
 
 - `scripts/update_intelligence.py` adds `quakes()`: USGS M2.5+ last 7 days (public domain) to `data/quakes.json` each hourly run; a failure keeps the old file.
