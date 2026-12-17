@@ -4,7 +4,7 @@ Shared log for every AI or human contributor (ChatGPT, Claude, owner). Newest en
 
 ## Cycle 19 - Puls (public attention and official announcements)
 
-- `pulse.html` / `pulse.js` / `pulse.css`. NOT yet linked from the menu: Chrome was disconnected, so the page was only checked by tests (maths, data shape, a stub-DOM boot smoke), never looked at. After a visual check on desktop and phone, add it to the Lume group in index.html: `<a href="./pulse.html" class="dy-nav-new"><b>Puls ↗</b><small>Ce citește lumea, ce anunță instituțiile</small></a>` (no new top-level button).
+- `pulse.html` / `pulse.js` / `pulse.css`, linked from the Lume menu group (no new top-level button). Checked live in Chrome on desktop and at phone width (filters, selection, replay, no console errors).
   - 48 economic topics (list in `scripts/update_pulse.py`, `TOPICS`) as daily English Wikipedia user views for 180 days. Every topic is compared with the median of its own previous 28 days (needs 14 known days, else empty).
   - Panels share one selected topic and one day: heatmap (90 days), detail line, "day vs 7 days" scatter, ranking, hero cards, tape. Time slider, play, arrow keys.
   - Official announcements: Fed, ECB, SEC, EIA press feeds; title, date and link only; links must be https on the publisher's own site, at most 30 days old.
