@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-17T01:28:13.800602+00:00",
+  "checkedAt": "2026-12-17T08:37:44.052169+00:00",
   "feeds": {
     "stablecoins": {
       "source": "DefiLlama",
@@ -7,13 +7,13 @@
       "items": [
         {
           "label": "USD stablecoin supply",
-          "value": 279.77564847285,
+          "value": 279.77942470667,
           "unit": "mld. USD",
           "detail": "Capitalizare agregată, nu lichiditate disponibilă pe Nasdaq"
         },
         {
           "label": "Schimbare 7 zile",
-          "value": -0.34019157338660566,
+          "value": -0.3388464286567805,
           "unit": "%",
           "detail": "Față de observația anterioară cu cel puțin 7 zile"
         }
@@ -257,29 +257,29 @@
         ],
         [
           "2026-12-17T00:00:00+00:00",
-          279.77564847285
+          279.77942470667
         ]
       ]
     },
     "crypto": {
       "source": "CoinGecko",
-      "asOf": "2026-12-17T01:25:48+00:00",
+      "asOf": "2026-12-17T08:37:00+00:00",
       "items": [
         {
           "label": "Crypto market cap",
-          "value": 1.680144618558583,
+          "value": 1.700964454467507,
           "unit": "tril. USD",
           "detail": ""
         },
         {
           "label": "Bitcoin dominance",
-          "value": 53.38459635813919,
+          "value": 53.38878422228432,
           "unit": "%",
           "detail": ""
         },
         {
           "label": "Capitalizare 24h",
-          "value": -2.680600830066324,
+          "value": -1.7935152666167569,
           "unit": "%",
           "detail": ""
         }
@@ -288,62 +288,62 @@
     },
     "polymarket": {
       "source": "Polymarket Gamma",
-      "asOf": "2026-12-17T01:28:11.802149+00:00",
+      "asOf": "2026-12-17T08:37:42.435253+00:00",
       "items": [
         {
-          "label": "Will no Fed rate cuts happen in 2027?",
-          "value": 60.0,
+          "label": "Will no Fed rate cuts happen in 2026?",
+          "value": 99.65,
           "unit": "%",
-          "detail": "Preț indicativ YES · expirare 2028-01-01 · nu probabilitate certă"
+          "detail": "Preț indicativ YES · expirare 2027-01-01 · nu probabilitate certă"
         },
         {
-          "label": "Will 1 Fed rate cut happen in 2027?",
-          "value": 15.5,
+          "label": "Will 1 Fed rate cut happen in 2026?",
+          "value": 0.15,
           "unit": "%",
-          "detail": "Preț indicativ YES · expirare 2028-01-01 · nu probabilitate certă"
+          "detail": "Preț indicativ YES · expirare 2027-01-01 · nu probabilitate certă"
         },
         {
-          "label": "Will 2 Fed rate cuts happen in 2027?",
-          "value": 12.7,
+          "label": "Will 2 Fed rate cuts happen in 2026?",
+          "value": 0.05,
           "unit": "%",
-          "detail": "Preț indicativ YES · expirare 2028-01-01 · nu probabilitate certă"
+          "detail": "Preț indicativ YES · expirare 2027-01-01 · nu probabilitate certă"
         },
         {
-          "label": "Will 3 Fed rate cuts happen in 2027?",
-          "value": 6.5,
+          "label": "Will 3 Fed rate cuts happen in 2026?",
+          "value": 0.05,
           "unit": "%",
-          "detail": "Preț indicativ YES · expirare 2028-01-01 · nu probabilitate certă"
+          "detail": "Preț indicativ YES · expirare 2027-01-01 · nu probabilitate certă"
         },
         {
-          "label": "Will 4 Fed rate cuts happen in 2027?",
-          "value": 3.4000000000000004,
+          "label": "Will 4 Fed rate cuts happen in 2026?",
+          "value": 0.05,
           "unit": "%",
-          "detail": "Preț indicativ YES · expirare 2028-01-01 · nu probabilitate certă"
+          "detail": "Preț indicativ YES · expirare 2027-01-01 · nu probabilitate certă"
         },
         {
-          "label": "Will 5 Fed rate cuts happen in 2027?",
-          "value": 2.0500000000000003,
+          "label": "Will 5 Fed rate cuts happen in 2026?",
+          "value": 0.05,
           "unit": "%",
-          "detail": "Preț indicativ YES · expirare 2028-01-01 · nu probabilitate certă"
+          "detail": "Preț indicativ YES · expirare 2027-01-01 · nu probabilitate certă"
         },
         {
-          "label": "Will 6 Fed rate cuts happen in 2027?",
-          "value": 0.5499999999999999,
+          "label": "Will 6 Fed rate cuts happen in 2026?",
+          "value": 0.05,
           "unit": "%",
-          "detail": "Preț indicativ YES · expirare 2028-01-01 · nu probabilitate certă"
+          "detail": "Preț indicativ YES · expirare 2027-01-01 · nu probabilitate certă"
         },
         {
-          "label": "Will 7 Fed rate cuts happen in 2027?",
-          "value": 0.5,
+          "label": "Will 7 Fed rate cuts happen in 2026?",
+          "value": 0.05,
           "unit": "%",
-          "detail": "Preț indicativ YES · expirare 2028-01-01 · nu probabilitate certă"
+          "detail": "Preț indicativ YES · expirare 2027-01-01 · nu probabilitate certă"
         }
       ],
       "history": []
     },
     "kalshi": {
       "source": "Kalshi public market data",
-      "asOf": "2026-12-17T01:28:11.319673+00:00",
+      "asOf": "2026-12-17T08:37:42.095838+00:00",
       "items": [
         {
           "label": "Will the upper bound of the federal funds rate be above 6.00% following the Fed's Apr 28, 2027 meeting?",
