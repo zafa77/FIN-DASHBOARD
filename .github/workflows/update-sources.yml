@@ -1,0 +1,48 @@
+name: ATLAS - sources register (dates read from published data files)
+on:
+  push:
+    paths:
+      - 'scripts/update_sources_status.py'
+      - '.github/workflows/update-sources.yml'
+  schedule:
+    - cron: '50 * * * *'
+  workflow_dispatch:
+concurrency:
+  group: zafa-sources-register
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  sources-register:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/update_sources_status.py
+      - name: Publish only when a source date or state changed
+        run: |
+          python - <<'PY'
+          import json,subprocess,sys
+          new=json.load(open('data/sources.json',encoding='utf-8'))
+          try: old=json.loads(subprocess.run(['git','show','HEAD:data/sources.json'],capture_output=True,text=True,encoding='utf-8').stdout)
+          except Exception: old={}
+          strip=lambda d:{k:v for k,v in d.items() if k!='builtAt'}
+          open('changed.flag','w').write('1' if strip(new)!=strip(old) else '0')
+          PY
+          if [ "$(cat changed.flag)" != "1" ]; then git checkout -- data/sources.json 2>/dev/null || true; echo 'No source date changed'; exit 0; fi
+          rm -f changed.flag
+          git add data/sources.json
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'data: sources register'
+          for attempt in 1 2 3 4; do
+            git pull --rebase origin main || exit 1
+            if git push origin HEAD:main; then exit 0; fi
+            sleep $((attempt * 3))
+          done
+          exit 1

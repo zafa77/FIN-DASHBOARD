@@ -86,3 +86,21 @@ body:not([data-zt-workspace=home]) .dy-rail{display:none}
  linear-gradient(var(--k),var(--k)) left top/18px 1px no-repeat,linear-gradient(var(--k),var(--k)) left top/1px 18px no-repeat,linear-gradient(var(--k),var(--k)) right bottom/18px 1px no-repeat,linear-gradient(var(--k),var(--k)) right bottom/1px 18px no-repeat!important;border:0!important}
 
 .dy-nav a.dy-nav-new{color:var(--gold-l,#f1d59d);opacity:1}
+
+/* Compact top of every workspace: one data ribbon, smaller title, content starts sooner. */
+.wrap>.ticker-frame{display:none}
+.wrap>header.zt-top{min-height:0;height:auto;padding-top:0;padding-bottom:0;margin-bottom:8px;align-items:center}
+body .wrap>header.zt-top #zt-page-title{font-size:30px!important;line-height:1.1!important}
+.wrap>.dragon-ribbon{scrollbar-width:none}.wrap>.dragon-ribbon::-webkit-scrollbar{display:none}
+.wrap>.dragon-ribbon{margin-top:4px;margin-bottom:6px}
+.zt-cfd-grid[hidden]{display:none!important}
+/* Linked charts: one selection shared by every chart on the page */
+.zl-note{margin:8px 0 14px;font-size:12px;line-height:1.5;color:#9fb0a8;border-left:2px solid #d8b27466;padding-left:10px;max-width:880px}
+#sector-momentum-tbody tr[data-sector-symbol]{cursor:pointer;transition:background .15s}
+#sector-momentum-tbody tr.zl-hover{background:#d8b2740f}
+#sector-momentum-tbody tr.zl-on{background:#d8b2741f;box-shadow:inset 3px 0 0 #d8b274}
+#spx-heat .heat-cell{transition:outline-color .15s,transform .15s}
+#spx-heat .heat-cell.zl-hover{outline:1px solid #f1d59d99;outline-offset:1px}
+#spx-heat .heat-cell.zl-on{outline:2px solid #f1d59d;outline-offset:1px}
+.jg-row.lk{background:#d8b27414}
+.np-bubble.np-linked .np-bubble-body{fill-opacity:.32;stroke-width:2.5}

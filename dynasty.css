@@ -105,3 +105,27 @@ main{position:relative;z-index:1}
 .dy-hero-hint i{width:9px;height:9px;border-radius:50%;background:#fff3d6;box-shadow:0 0 12px 4px #f1b46a;animation:dy-cue 2.2s ease-in-out infinite}
 @media (hover:none){.dy-hero-hint{display:none}}
 @media (prefers-reduced-motion:reduce){.dy-hero-hint{display:none}}
+
+/* Terminals strip on the landing page */
+.dy-terms{position:relative;z-index:1;padding:9vh clamp(20px,5vw,80px) 7vh}
+.dy-terms-head{max-width:720px;margin-bottom:28px}
+.dy-terms-head h2{font:500 clamp(28px,3.2vw,44px)/1.1 var(--serif);color:var(--ivory,#f2ecdc);margin:0;letter-spacing:-.5px}
+.dy-terms-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.dy-term{display:flex;flex-direction:column;text-decoration:none;color:inherit;border:1px solid #ffffff1c;background:linear-gradient(180deg,#0c1614cc,#070d0ccc);padding:20px 18px 16px;min-height:250px;position:relative;transition:border-color .25s,transform .35s cubic-bezier(.2,.8,.2,1),background .25s}
+.dy-term::before{content:"";position:absolute;left:0;top:0;width:34px;height:1px;background:var(--gold,#d8b274);transition:width .35s}
+.dy-term:hover,.dy-term:focus-visible{border-color:#d8b27488;transform:translateY(-3px);background:linear-gradient(180deg,#111d1acc,#08100fcc)}
+.dy-term:hover::before,.dy-term:focus-visible::before{width:100%}
+.dy-term-k{font-size:10.5px;letter-spacing:3px;color:var(--gold,#d8b274);margin:0 0 12px}
+.dy-term h3{font:500 21px/1.2 var(--serif);color:#f2ecdc;margin:0}
+.dy-term-d{font-size:13px;line-height:1.5;color:var(--muted,#9aaba4);margin:10px 0 0}
+.dy-term-v{font:600 19px/1.2 "JetBrains Mono",Consolas,monospace;color:#73dbb3;margin:auto 0 0;padding-top:16px;font-variant-numeric:tabular-nums}
+.dy-term-s{font-size:11.5px;line-height:1.45;color:#8a9a94;margin:6px 0 0;font-variant-numeric:tabular-nums}
+.dy-term-go{font-size:10.5px;letter-spacing:2px;text-transform:uppercase;color:#f1d59d;margin-top:14px}
+.dy-term-v[hidden]+.dy-term-s[hidden]+.dy-term-go{margin-top:auto}
+.dy-foot a{color:#f1d59d}
+/* Shorter landing: less empty black between chapters */
+@media (min-width:901px){.dy-manifest{min-height:112vh;padding-top:20vh;padding-bottom:12vh}.dy-chapter{min-height:80vh;padding-top:7vh;padding-bottom:7vh}.dy-emblem{max-height:66vh}.dy-mapsec{padding-top:9vh}}
+@media (max-width:1250px){.dy-terms-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:820px){.dy-terms-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dy-term{min-height:0}}
+@media (max-width:520px){.dy-terms-grid{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.dy-term,.dy-term::before{transition:none}.dy-term:hover{transform:none}}

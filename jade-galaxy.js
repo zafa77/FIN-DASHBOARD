@@ -56,8 +56,10 @@ const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==u
 const wrap=el('div','jg-wrap');wrap.id='jade-galaxy';
 const head=el('div','jg-head'),title=el('div','jg-title');title.append(el('p','jg-kicker','玉 · JADE GALAXY'),el('h3','','Sectoarele pe orbita randamentului'),el('p','jg-sub','Distanța față de soare este randamentul: în interiorul inelului auriu 0% = scădere, în afara lui = creștere. Mărimea pietrei = ponderea în S&P 500.'));
 const tabs=el('div','jg-tabs');tabs.setAttribute('role','tablist');
+// Linked selection: sector, horizon and hover are shared with the rotation map, the weights and the table.
+let linkHover=null;const emit=d=>{try{W.dispatchEvent(new W.CustomEvent('zafa-link',{detail:Object.assign({topic:'sector',src:'jade'},d)}))}catch{}};
 let period='1M',hover=null,selected=null,data={sectors:undefined,weights:undefined},hits=[],intro=0,start=null;
-for(const [p,lab] of [['1D','D · 1 zi'],['2W','W · 2 săpt.'],['1M','M · 1 lună']]){const b=el('button','jg-tab',lab);b.type='button';b.dataset.period=p;b.setAttribute('role','tab');b.addEventListener('click',()=>{period=p;start=null;sync()});tabs.append(b)}
+for(const [p,lab] of [['1D','D · 1 zi'],['2W','W · 2 săpt.'],['1M','M · 1 lună']]){const b=el('button','jg-tab',lab);b.type='button';b.dataset.period=p;b.setAttribute('role','tab');b.addEventListener('click',()=>{period=p;start=null;sync();emit({period})});tabs.append(b)}
 head.append(title,tabs);
 const body=el('div','jg-body'),cv=el('canvas','jg-canvas');cv.setAttribute('role','img');cv.tabIndex=0;
 const side=el('aside','jg-side');const list=el('ol','jg-list');const detail=el('div','jg-detail');side.append(detail,list);
@@ -65,29 +67,31 @@ const tip=el('div','jg-tip');tip.hidden=true;
 body.append(cv,side,tip);const foot=el('p','jg-foot');
 const toggle=el('button','jg-table-toggle','Vezi tabelul detaliat');toggle.type='button';
 wrap.append(head,body,foot,toggle);
-const anchor=section.querySelector('.section-head');if(anchor)anchor.after(wrap);else section.prepend(wrap);
+const anchor=section.querySelector('.zl-note')||section.querySelector('.section-head');if(anchor)anchor.after(wrap);else section.prepend(wrap);
 const table=document.getElementById('sector-momentum');if(table){table.classList.add('jg-collapsed');toggle.setAttribute('aria-expanded','false');toggle.addEventListener('click',()=>{const open=table.classList.toggle('jg-collapsed')===false;toggle.setAttribute('aria-expanded',String(open));toggle.textContent=open?'Ascunde tabelul':'Vezi tabelul detaliat'})}else toggle.hidden=true;
 function sync(){
  tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.period===period)));
  const sec=data.sectors?.sectors||{},wt=data.weights?.weights||{},keys=Object.keys(sec).filter(k=>isNum(sec[k]?.[period])).sort((a,b)=>sec[b][period]-sec[a][period]);
  cv.setAttribute('aria-label','Galaxia sectoarelor, '+PERIODS[period]+': '+keys.map(k=>k+' '+fmt(sec[k][period],1)).join(', '));
- list.replaceChildren();for(const k of keys){const li=el('li','jg-row');li.dataset.k=k;li.tabIndex=0;const v=sec[k][period];li.append(el('b','',k),el('span','',NAMES[k]||''),el('em',v>=0?'up':'dn',fmt(v,2)));li.addEventListener('mouseenter',()=>{hover=k});li.addEventListener('mouseleave',()=>{hover=null});li.addEventListener('click',()=>{selected=k;sync()});li.addEventListener('keydown',e=>{if(e.key==='Enter'){selected=k;sync()}});if(k===selected)li.classList.add('on');list.append(li)}
+ if(!selected||!sec[selected])selected=keys[0]||null;
+ list.replaceChildren();for(const k of keys){const li=el('li','jg-row');li.dataset.k=k;li.tabIndex=0;const v=sec[k][period];li.append(el('b','',k),el('span','',NAMES[k]||''),el('em',v>=0?'up':'dn',fmt(v,2)));li.addEventListener('mouseenter',()=>{hover=k;emit({hover:k})});li.addEventListener('mouseleave',()=>{hover=null;emit({hover:null})});li.addEventListener('click',()=>{selected=k;sync();emit({k})});li.addEventListener('keydown',e=>{if(e.key==='Enter'){selected=k;sync();emit({k})}});if(k===linkHover)li.classList.add('lk');if(k===selected)li.classList.add('on');list.append(li)}
  if(!selected||!sec[selected])selected=keys[0]||null;
  detail.replaceChildren();if(selected){const s=sec[selected];detail.append(el('small','',selected+' · '+(NAMES[selected]||'')));const big=el('strong',(s[period]>=0?'up':'dn'),fmt(s[period],2));detail.append(big,el('span','',PERIODS[period]));const g=el('div','jg-trio');for(const p of ['1D','2W','1M']){const c=el('div','');c.append(el('small','',p),el('b',isNum(s[p])?(s[p]>=0?'up':'dn'):'',fmt(s[p],2)));g.append(c)}detail.append(g,el('span','jg-weight','Pondere S&P 500: '+(isNum(wt[selected])?wt[selected].toLocaleString('ro-RO',{maximumFractionDigits:2})+'%':'—')))}
  foot.textContent=data.sectors?'SPDR NAV la '+(data.sectors.asOf||'—')+' · ponderi '+(data.weights?.asOf||'—')+' · '+keys.length+' sectoare · închideri zilnice, nu cotații live':data.sectors===null?'Date sectoriale indisponibile.':'Se încarcă…';
 }
 function fit(){const r=cv.getBoundingClientRect(),w=Math.max(1,r.width),h=Math.max(1,r.height);if(cv.width!==Math.round(w*DPR)||cv.height!==Math.round(h*DPR)){cv.width=Math.round(w*DPR);cv.height=Math.round(h*DPR)}const ctx=cv.getContext?.('2d');if(ctx)ctx.setTransform(DPR,0,0,DPR,0,0);return ctx?{ctx,w,h}:null}
 function frame(t){
- if(!section.hidden&&!section.closest('[hidden]')){const f=fit();if(f){if(start===null)start=t;intro=reduce?1:1-Math.pow(1-clamp((t-start)/900,0,1),3);hits=render(f.ctx,f.w,f.h,t,{...data,period,hover,selected,intro})}}
+ if(!section.hidden&&!section.closest('[hidden]')){const f=fit();if(f){if(start===null)start=t;intro=reduce?1:1-Math.pow(1-clamp((t-start)/900,0,1),3);hits=render(f.ctx,f.w,f.h,t,{...data,period,hover:hover||linkHover,selected,intro})}}
  if(!reduce)requestAnimationFrame(frame);
 }
 const pick=e=>{const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let best=null;for(const s of hits){if(Math.hypot(s.x-x,s.y-y)<=Math.max(s.size,10)+3)best=s}return best};
-cv.addEventListener('pointermove',e=>{const s=pick(e);hover=s?.k||null;cv.style.cursor=s?'pointer':'default';if(s){const r=body.getBoundingClientRect(),sec=data.sectors.sectors[s.k];tip.replaceChildren(el('b','',s.k+' · '+(NAMES[s.k]||'')),el('span',s.v>=0?'up':'dn',PERIODS[period]+': '+fmt(s.v,2)),el('small','','1D '+fmt(sec['1D'],2)+' · 2W '+fmt(sec['2W'],2)+' · 1M '+fmt(sec['1M'],2)));tip.hidden=false;tip.style.left=clamp(e.clientX-r.left+14,6,r.width-220)+'px';tip.style.top=clamp(e.clientY-r.top+12,6,r.height-80)+'px'}else tip.hidden=true});
-cv.addEventListener('pointerleave',()=>{hover=null;tip.hidden=true});
-cv.addEventListener('click',e=>{const s=pick(e);if(s){selected=s.k;sync()}});
-cv.addEventListener('keydown',e=>{const ks=['1D','2W','1M'];if(e.key==='ArrowRight'||e.key==='ArrowLeft'){period=ks[(ks.indexOf(period)+(e.key==='ArrowRight'?1:2))%3];start=null;sync()}});
+cv.addEventListener('pointermove',e=>{const s=pick(e),hk=s?.k||null;if(hk!==hover)emit({hover:hk});hover=hk;cv.style.cursor=s?'pointer':'default';if(s){const r=body.getBoundingClientRect(),sec=data.sectors.sectors[s.k];tip.replaceChildren(el('b','',s.k+' · '+(NAMES[s.k]||'')),el('span',s.v>=0?'up':'dn',PERIODS[period]+': '+fmt(s.v,2)),el('small','','1D '+fmt(sec['1D'],2)+' · 2W '+fmt(sec['2W'],2)+' · 1M '+fmt(sec['1M'],2)));tip.hidden=false;tip.style.left=clamp(e.clientX-r.left+14,6,r.width-220)+'px';tip.style.top=clamp(e.clientY-r.top+12,6,r.height-80)+'px'}else tip.hidden=true});
+cv.addEventListener('pointerleave',()=>{if(hover)emit({hover:null});hover=null;tip.hidden=true});
+cv.addEventListener('click',e=>{const s=pick(e);if(s){selected=s.k;sync();emit({k:s.k})}});
+cv.addEventListener('keydown',e=>{const ks=['1D','2W','1M'];if(e.key==='ArrowRight'||e.key==='ArrowLeft'){period=ks[(ks.indexOf(period)+(e.key==='ArrowRight'?1:2))%3];start=null;sync();emit({period})}});
+W.addEventListener('zafa-link',e=>{const d=e.detail;if(!d||d.topic!=='sector'||d.src==='jade')return;if('hover' in d){linkHover=d.hover||null;list.querySelectorAll('.jg-row').forEach(li=>li.classList.toggle('lk',li.dataset.k===linkHover))}let ch=false;if(d.period&&PERIODS[d.period]&&d.period!==period){period=d.period;start=null;ch=true}if(d.k&&d.k!==selected&&data.sectors?.sectors?.[d.k]){selected=d.k;ch=true}if(ch){sync();if(reduce)frame(0)}});
 const get=async u=>{try{const r=await fetch(u,{cache:'no-store'});return r.ok?await r.json():null}catch{return null}};
-Promise.all([get('./data/sector_performance.json?v='+Date.now()),get('./data/sector_weights.json?v='+Date.now())]).then(([s,w])=>{data={sectors:s,weights:w};sync();if(reduce)frame(0)});
+Promise.all([get('./data/sector_performance.json?v='+Date.now()),get('./data/sector_weights.json?v='+Date.now())]).then(([s,w])=>{data={sectors:s,weights:w};sync();if(selected)emit({k:selected,period});if(reduce)frame(0)});
 sync();if(!reduce)requestAnimationFrame(frame);
 W.ZafaJadeGalaxy.workspace={get period(){return period},set period(p){period=p;sync()},get selected(){return selected},sync};
 })();

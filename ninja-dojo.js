@@ -23,18 +23,20 @@ const cv=el('canvas','nd-canvas');cv.tabIndex=0;cv.setAttribute('role','img');
 const read=el('div','nd-read');read.setAttribute('role','status');
 const foot=el('p','nd-foot');
 wrap.append(head,cv,read,foot);
-const anchor=section.querySelector('.section-head');if(anchor)anchor.after(wrap);else section.prepend(wrap);
+const anchor=section.querySelector('.zl-note')||section.querySelector('.section-head');if(anchor)anchor.after(wrap);else section.prepend(wrap);
 
+// Linked selection: market (NQ/ES) and report date are shared with the other CFTC panels on the page.
+let quiet=false;const emit=d=>{if(quiet)return;try{W.dispatchEvent(new W.CustomEvent('zafa-link',{detail:Object.assign({topic:'cot',src:'dojo'},d)}))}catch{}};
 let cot=undefined,market='NQ',idx=-1,shown=-1,anim=1,playing=false,lastStep=0,drag=false,shurikens=[],slashes=[],smoke=[],Wd=0,Hd=0,spin=0;
 const rows=()=>(cot?.markets?.[market]?.observations||[]).filter(o=>isNum(o?.assetManagers?.netPctOI)&&isNum(o?.leveragedFunds?.netPctOI));
-function setIdx(i,puff=true){const r=rows();if(!r.length)return;const n=clamp(i,0,r.length-1);if(n!==idx){if(puff&&idx>=0)for(let k=0;k<2;k++)smoke.push({x:Wd*(k?.72:.28),y:Hd*.45,t:performance.now()});shown=idx<0?n:idx;idx=n;anim=0;readout()}}
+function setIdx(i,puff=true){const r=rows();if(!r.length)return;const n=clamp(i,0,r.length-1);if(n!==idx){if(puff&&idx>=0)for(let k=0;k<2;k++)smoke.push({x:Wd*(k?.72:.28),y:Hd*.45,t:performance.now()});shown=idx<0?n:idx;idx=n;anim=0;readout();emit({date:r[n].date})}}
 function readout(){
  const r=rows(),c=r[idx],p=r[idx-1];read.replaceChildren();if(!c){read.textContent=cot===null?'Raport CFTC indisponibil.':'Se încarcă rapoartele CFTC…';return}
  for(const [key,clan,who,col] of CLANS){const box=el('div','nd-clan');box.style.setProperty('--c','rgb('+col.join(',')+')');const v=c[key].netPctOI,d=p?v-p[key].netPctOI:null;box.append(el('small','',clan+' · '+who),el('b','',pct(v)),el('span','',(v>=0?'net long':'net short')+' · '+(d===null?'primul raport din serie':pp(d)+' față de săptămâna anterioară')),el('em','','long '+(c[key].long||0).toLocaleString('ro-RO')+' · short '+(c[key].short||0).toLocaleString('ro-RO')+' contracte'));read.append(box)}
  const name=cot.markets[market].name||market;foot.textContent='CFTC TFF · '+name+' · raport din '+c.date+' ('+(idx+1)+'/'+r.length+') · open interest '+(c.openInterest||0).toLocaleString('ro-RO')+' · poziționare săptămânală, nu flux de ordine';
  cv.setAttribute('aria-label','Dojo CFTC '+market+' '+c.date+': Asset Managers '+pct(c.assetManagers.netPctOI)+', Leveraged Funds '+pct(c.leveragedFunds.netPctOI)+'. Săgeți stânga/dreapta pentru alte rapoarte.');
 }
-function markets(){mk.replaceChildren();for(const k of Object.keys(cot?.markets||{})){const b=el('button','nd-mk',k);b.type='button';b.setAttribute('aria-pressed',String(k===market));b.title=cot.markets[k].name||k;b.addEventListener('click',()=>{market=k;idx=-1;setIdx(rows().length-1,false);markets()});mk.append(b)}}
+function markets(){mk.replaceChildren();for(const k of Object.keys(cot?.markets||{})){const b=el('button','nd-mk',k);b.type='button';b.setAttribute('aria-pressed',String(k===market));b.title=cot.markets[k].name||k;b.addEventListener('click',()=>{market=k;idx=-1;emit({market:k});setIdx(rows().length-1,false);markets()});mk.append(b)}}
 // ---------------------------------------------------------------- drawing helpers (original silhouettes)
 function bamboo(ctx,x,h,s,t){ctx.strokeStyle='rgba(20,34,30,.9)';ctx.lineWidth=s;let y=Hd;ctx.beginPath();ctx.moveTo(x,y);const sway=reduce?0:Math.sin(t*.0006+x)*6;ctx.quadraticCurveTo(x+sway*.5,Hd-h/2,x+sway,Hd-h);ctx.stroke();for(let k=1;k<6;k++){const yy=Hd-h*k/6,xx=x+sway*k/6;ctx.fillStyle='rgba(30,52,44,.9)';ctx.fillRect(xx-s*.7,yy,s*1.4,1.5);if(k%2){ctx.beginPath();ctx.moveTo(xx,yy);ctx.quadraticCurveTo(xx+18,yy-10,xx+34,yy-4);ctx.quadraticCurveTo(xx+18,yy-4,xx,yy);ctx.fill()}}}
 function ninja(ctx,x,y,s,col,face,t,hang){
@@ -106,5 +108,6 @@ play.addEventListener('click',()=>{playing=!playing;play.textContent=playing?'�
 function loop(t){if(!section.hidden&&!section.closest('[hidden]'))draw(t);if(!reduce)requestAnimationFrame(loop)}
 (async()=>{try{const r=await fetch('./data/cot_tff.json?v='+Date.now(),{cache:'no-store'});cot=r.ok?await r.json():null}catch{cot=null}markets();setIdx(rows().length-1,false);if(!rows().length)readout();if(reduce)draw(0)})();
 readout();if(!reduce)requestAnimationFrame(loop);
+W.addEventListener('zafa-link',e=>{const d=e.detail;if(!d||d.topic!=='cot'||d.src==='dojo')return;if(!cot){if(d.market==='NQ'||d.market==='ES')market=d.market;return}quiet=true;try{if(d.market&&cot.markets?.[d.market]&&d.market!==market){market=d.market;idx=-1;setIdx(rows().length-1,false);markets()}if(d.date){const i=rows().findIndex(o=>o.date===d.date);if(i>=0)setIdx(i,false)}}finally{quiet=false}});
 W.ZafaNinjaDojo={get index(){return idx},setIdx,get market(){return market},rows,throwAt};
 })();

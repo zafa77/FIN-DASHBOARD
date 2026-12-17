@@ -1,0 +1,32 @@
+/* ZAFA Surse: layout on top of positioning.css */
+.so-heroes{grid-template-columns:repeat(5,minmax(0,1fr))}
+.so-controls{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center}
+.so-seg{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.so-seg>span{font:11px var(--mono);color:var(--dim);letter-spacing:.4px;margin-right:4px}
+.so-search{margin-left:auto}
+.so-search input{background:#0b1513;border:1px solid var(--line2);color:var(--ivory);font:13px var(--sans);padding:8px 12px;border-radius:3px;width:260px;max-width:100%}
+.so-search input::placeholder{color:var(--dim)}
+.so-list{display:grid;gap:14px;margin-top:14px}
+.so-group h2,.so-wait h2{font:500 19px var(--serif);color:var(--ivory);margin:0 0 4px}
+.so-group h2 span{font:12px var(--mono);color:var(--dim);margin-left:6px}
+.so-sub{color:var(--muted);font:13px/1.5 var(--sans);margin:0 0 8px}
+.so-row{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1.3fr) minmax(0,.8fr);gap:18px;padding:13px 2px;border-top:1px solid var(--line)}
+.so-rows .so-row:first-child{border-top:0}
+.so-name a,.so-name b{color:var(--gold-l);font:600 14.5px var(--sans);text-decoration:none}
+.so-name a:hover{text-decoration:underline}
+.so-row p{margin:4px 0 0;color:var(--muted);font:13px/1.5 var(--sans)}
+.so-pages{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px!important}
+.so-pages span{font:10.5px var(--mono);color:var(--muted);border:1px solid var(--line2);padding:2px 6px;border-radius:2px}
+.so-badge{display:inline-block;font:600 10.5px var(--mono);letter-spacing:.5px;text-transform:uppercase;padding:3px 7px;border-radius:2px;border:1px solid var(--line2);color:var(--ivory)}
+.so-yes,.so-ok{color:var(--jade);border-color:#73dbb355;background:#73dbb312}
+.so-cond,.so-late{color:var(--gold-l);border-color:#d8b27466;background:#d8b27414}
+.so-no,.so-miss{color:#f0908b;border-color:#e0645f66;background:#e0645f14}
+.so-own,.so-fix{color:var(--muted)}
+.so-note{color:var(--dim)!important;font-size:12.5px!important}
+.so-date{text-align:right}
+.so-when{font:13px var(--mono)!important;color:var(--ivory)!important}
+.so-age{font:12px var(--mono)!important;color:var(--dim)!important}
+.so-wait{margin-top:14px}
+.so-row-wait .so-date{text-align:left}
+@media (max-width:980px){.so-heroes{grid-template-columns:repeat(2,minmax(0,1fr))}.so-search{margin-left:0;width:100%}.so-search input{width:100%}}
+@media (max-width:700px){.so-row{grid-template-columns:minmax(0,1fr);gap:8px}.so-date{text-align:left}}

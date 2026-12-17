@@ -361,6 +361,7 @@ body .private-feed,body #contributie,body .nav a[href="#contributie"]{display:no
 @media(max-width:850px){#quant-monitor .zq-charts,#quant-monitor .zq-prob-bars{grid-template-columns:1fr}#quant-monitor .zq-chart{height:205px}}
 @media(max-width:480px){#quant-monitor .zq-panel{padding:10px}#quant-monitor .zq-chart{height:190px}}
 </style>
+<script src="./zafa-boot.js?v=1"></script>
 <link rel="stylesheet" href="./global-intelligence.css?v=2">
 <link rel="stylesheet" href="./terminal.css?v=4">
 <link rel="stylesheet" href="./neural-pulse.css?v=2">
@@ -368,17 +369,17 @@ body .private-feed,body #contributie,body .nav a[href="#contributie"]{display:no
 <link rel="stylesheet" href="./world-observatory.css?v=9">
 <link rel="stylesheet" href="./dragon-terminal.css?v=1.1">
 <link rel="stylesheet" href="./dragon-pulse.css?v=1.1">
-<link rel="stylesheet" href="./dynasty.css?v=5">
+<link rel="stylesheet" href="./dynasty.css?v=6">
 <link rel="stylesheet" href="./dragon-agents.css?v=2">
 <link rel="stylesheet" href="./jade-dojo.css?v=1">
-<link rel="stylesheet" href="./dynasty-shell.css?v=5">
+<link rel="stylesheet" href="./dynasty-shell.css?v=9">
 </head>
 <body class="no-key">
 <a class="dy-skip" href="#dy-home">Sari la conținut</a>
 <canvas id="dy-sky" aria-hidden="true"></canvas>
 <header class="dy-top dy-shell-top">
  <a class="dy-brand" href="#acasa" aria-label="ZAFA, acasă"><img src="./assets/dragon-seal.svg" alt="" width="26" height="26"><span>ZAFA</span></a>
- <nav class="dy-nav" aria-label="Secțiuni ZAFA"><a href="#acasa" data-zt-page="home">Acasă</a><a href="#overview" data-zt-page="overview">Dragon Command</a><a href="#quant-monitor" data-zt-page="quant-monitor">Shadow Quant</a><a href="#heatmap" data-zt-page="heatmap">Jade Markets</a><a href="#macro" data-zt-page="macro">Imperial Macro</a><a href="#cftc" data-zt-page="cftc">Ninja Flow</a><a href="./positioning.html" class="dy-nav-new">Positioning ↗</a><a href="./rates.html" class="dy-nav-new">Rates ↗</a><a href="./crypto.html" class="dy-nav-new">Crypto ↗</a><a href="./earth.html" class="dy-nav-new">Earth 3D ↗</a><a href="#zafa-intelligence" data-zt-page="zafa-intelligence">Silk Road Intel</a><a href="#np-world" data-zt-page="world">Dragon Atlas</a><a href="#np-earth-map" data-zt-page="earth">Earth</a><a href="#instalare" data-zt-page="instalare">Setări</a></nav>
+ <nav class="dy-nav" aria-label="Secțiuni ZAFA"><a href="#acasa" data-zt-page="home">Acasă</a><a href="#overview" data-zt-page="overview">Dragon Command</a><a href="#quant-monitor" data-zt-page="quant-monitor">Shadow Quant</a><a href="#heatmap" data-zt-page="heatmap">Jade Markets</a><a href="#macro" data-zt-page="macro">Imperial Macro</a><a href="#cftc" data-zt-page="cftc">Ninja Flow</a><a href="./positioning.html" class="dy-nav-new">Positioning ↗</a><a href="./rates.html" class="dy-nav-new">Rates ↗</a><a href="./crypto.html" class="dy-nav-new">Crypto ↗</a><a href="./sources.html" class="dy-nav-new">Surse ↗</a><a href="./earth.html" class="dy-nav-new">Earth 3D ↗</a><a href="#zafa-intelligence" data-zt-page="zafa-intelligence">Silk Road Intel</a><a href="#np-world" data-zt-page="world">Dragon Atlas</a><a href="#np-earth-map" data-zt-page="earth">Earth</a><a href="#instalare" data-zt-page="instalare">Setări</a></nav>
  <a class="dy-enter" href="https://zafa77.github.io/ZAFA-ORDERFLOW-TERMINAL/terminal.html">Orderflow ↗</a>
 </header>
 <nav class="dy-rail" aria-label="Progres secțiuni"></nav>
@@ -394,7 +395,17 @@ body .private-feed,body #contributie,body .nav a[href="#contributie"]{display:no
   <a class="dy-scroll-cue" href="#dy-manifest"><span>Coboară</span><i aria-hidden="true"></i></a>
  </section>
 
- <section class="dy-manifest" id="dy-manifest" data-rail="Manifest">
+ <section class="dy-terms" id="dy-terminals" data-rail="Terminale">
+ <div class="dy-terms-head"><p class="dy-kicker">TERMINALE</p><h2>Cinci terminale, aceleași reguli</h2><p class="dy-lede">Fiecare se deschide pe pagina lui. Cifrele de mai jos sunt citite din datele publicate, cu data lor.</p></div>
+ <div class="dy-terms-grid">
+  <a class="dy-term" href="./earth.html" data-term="earth"><p class="dy-term-k">EARTH 3D</p><h3>Pământul, acum</h3><p class="dy-term-d">Sateliți pe orbită, nave, avioane, incendii, cutremure și strâmtori, pe un glob cu zi și noapte.</p><p class="dy-term-v" data-v hidden></p><p class="dy-term-s" data-s hidden></p><span class="dy-term-go">Deschide ↗</span></a>
+  <a class="dy-term" href="./positioning.html" data-term="positioning"><p class="dy-term-k">POSITIONING</p><h3>Cine e aglomerat</h3><p class="dy-term-d">Speculatorii pe 44 de piețe futures, comparați cu propriul lor istoric de 3 ani.</p><p class="dy-term-v" data-v hidden></p><p class="dy-term-s" data-s hidden></p><span class="dy-term-go">Deschide ↗</span></a>
+  <a class="dy-term" href="./rates.html" data-term="rates"><p class="dy-term-k">RATES</p><h3>Prețul banilor</h3><p class="dy-term-d">Curba SUA, ratele a 39 de bănci centrale, inflația și cursurile, pe un singur cursor de timp.</p><p class="dy-term-v" data-v hidden></p><p class="dy-term-s" data-s hidden></p><span class="dy-term-go">Deschide ↗</span></a>
+  <a class="dy-term" href="./crypto.html" data-term="crypto"><p class="dy-term-k">CRYPTO</p><h3>Cine conduce piața</h3><p class="dy-term-d">Primele 100 de monede pe o hartă, plus frica și lăcomia zi de zi din 2018.</p><p class="dy-term-v" data-v hidden></p><p class="dy-term-s" data-s hidden></p><span class="dy-term-go">Deschide ↗</span></a>
+  <a class="dy-term" href="./sources.html" data-term="sources"><p class="dy-term-k">SURSE</p><h3>De unde vine fiecare cifră</h3><p class="dy-term-d">Fiecare sursă, cu data ultimei actualizări, licența și ce ai voie să faci cu datele.</p><p class="dy-term-v" data-v hidden></p><p class="dy-term-s" data-s hidden></p><span class="dy-term-go">Deschide ↗</span></a>
+ </div>
+</section>
+<section class="dy-manifest" id="dy-manifest" data-rail="Manifest">
   <div class="dy-pin">
   <p class="dy-reveal" id="dy-manifest-text">Ce s-a mișcat, de ce, și ce urmează. Fiecare observație cu sursă și dată. Fără cifre inventate, fără animații care ascund lipsa datelor.</p>
   <p class="dy-today" id="dy-today" role="status">Se citesc datele publicate…</p>
@@ -442,7 +453,7 @@ body .private-feed,body #contributie,body .nav a[href="#contributie"]{display:no
  </section>
 <footer class="dy-foot">
  <p>Doar informativ. Nu este consultanță de investiții și nu execută ordine.</p>
- <p>Surse: Cboe, CFTC, SPDR, BLS, NY Fed, ECB, Yahoo Finance (cercetare EOD), NASA FIRMS, IMF PortWatch, Binance (date publice), Natural Earth. Datele sunt afișate cu data observației.</p>
+ <p>Datele sunt afișate cu data observației. Lista completă, cu licențe și date: <a href="./sources.html">Surse ↗</a>.</p>
 </footer>
 </main>
 
@@ -450,7 +461,7 @@ body .private-feed,body #contributie,body .nav a[href="#contributie"]{display:no
 <header class="zt-top"><div class="zt-breadcrumb"><span>ZAFA MARKET REBORN</span><span>/</span><b id="zt-page-title">Overview</b></div><div class="zt-top-actions"><span class="zt-clock" id="clock">București —</span><span class="zt-clock" id="zt-ny-clock"></span><button class="zt-small-button" id="zt-refresh" type="button">↻ Actualizează</button></div></header>
 <div class="ticker-frame" aria-label="Cotații automate TradingView">
  <div class="tradingview-widget-container" style="height:76px"><div class="tradingview-widget-container__widget"></div>
- <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>
+ <script type="application/json" data-tv-src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js">
  {"symbols":[{"proName":"OANDA:SPX500USD","title":"US500 CFD · OANDA"},{"proName":"OANDA:NAS100USD","title":"NAS100 CFD · OANDA"},{"proName":"CAPITALCOM:VIX","title":"VIX CFD · Capital.com"}],"showSymbolLogo":true,"colorTheme":"dark","isTransparent":false,"displayMode":"adaptive","locale":"en"}
  </script></div>
 </div>
@@ -541,7 +552,7 @@ body .private-feed,body #contributie,body .nav a[href="#contributie"]{display:no
   <div class="zq-tools"><label for="zq-mode" class="zq-caption">Sesiune</label><select id="zq-mode"><option value="auto">Automat</option><option value="extended">Overnight + NY (21:00–16:00)</option><option value="rth">NY RTH (09:30–16:00)</option></select></div>
  </div>
  <div class="zq-source"><span class="zq-state" id="zq-state" role="status">CFD Nasdaq · conectare API</span><button id="zq-connect" type="button">Verifică acum</button></div>
- <div id="zq-tv-chart" class="tradingview-widget-container" style="height:300px;width:100%;margin-bottom:12px"><div class="tradingview-widget-container__widget" style="height:100%;width:100%"></div><script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>{"autosize":true,"symbol":"CAPITALCOM:NAS100","interval":"5","timezone":"Europe/Bucharest","theme":"dark","style":"1","locale":"en","allow_symbol_change":false,"hide_side_toolbar":true}</script></div>
+ <div id="zq-tv-chart" class="tradingview-widget-container" style="height:300px;width:100%;margin-bottom:12px"><div class="tradingview-widget-container__widget" style="height:100%;width:100%"></div><script type="application/json" data-tv-src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js">{"autosize":true,"symbol":"CAPITALCOM:NAS100","interval":"5","timezone":"Europe/Bucharest","theme":"dark","style":"1","locale":"en","allow_symbol_change":false,"hide_side_toolbar":true}</script></div>
  <article id="zq-private-chart" class="zt-panel" hidden style="margin-bottom:12px"><div class="zt-panel-head"><h2>NAS100 · DEMO CFD · M5</h2><label>Interval <select id="zq-private-range"><option value="36">3 ore</option><option value="72" selected>6 ore</option><option value="288">24 ore</option></select></label></div><p id="zq-private-meta" class="zt-context-meta" role="status">Se verifică datele.</p><div id="zq-private-plot" style="width:100%;min-height:230px;position:relative"></div><p id="zq-private-hover" class="zt-context-meta">Selectează o lumânare pentru OHLC.</p></article><details class="zq-setup" id="cfd-private-setup"><summary>Capital.com · acces privat online</summary><p id="cfd-feed-status" role="status">Se verifică statusul brokerului.</p><p>Fluxul CFD numeric este disponibil prin conexiunea privată autentificată. Nu publicăm cotațiile brokerului. Nu este necesară instalarea Python.</p><div class="zq-tools"><a href="./private.html#quant-monitor" target="_blank" rel="noopener noreferrer">Deschide terminalul privat online</a><a href="https://github.com/zafa77/FIN-DASHBOARD/actions/workflows/capital-health.yml" target="_blank" rel="noopener noreferrer">Verificări GitHub</a></div></details>
  <div class="zq-legend"><span><i style="background:#526d93"></i>Bandă P10–P90</span><span><i style="background:#7eafff"></i>Mediană P50</span><span><i style="background:#f7c46c"></i>Sesiunea curentă</span><span id="zq-basis"></span></div>
  <div id="zq-charts" class="zq-charts">
@@ -573,6 +584,7 @@ body .private-feed,body #contributie,body .nav a[href="#contributie"]{display:no
   <div><h2 class="section-title">01 / Sector Rotation & AI</h2><p class="section-sub">Ponderi sectoriale, tendință 1D / 2W / 1M și cotații ETF din sesiune — fără grafice suplimentare.</p></div>
   <span class="tag">11 sectoare · 7 teme</span>
  </div>
+<p class="zl-note">Grafice legate: alegi un sector în galaxie, pe harta de rotație, în tabel sau în ponderi și se selectează în toate. Orizontul D / W / M se schimbă împreună.</p>
  <div class="card public-sector-weights" id="public-sector-weights" style="margin-top:16px">
   <div class="card-h"><strong>Ponderi sectoriale S&P 500</strong><span id="public-weights-date">Data ultimei actualizări</span></div>
   <div class="sector-pie-layout">
@@ -610,7 +622,7 @@ body .private-feed,body #contributie,body .nav a[href="#contributie"]{display:no
     <div class="sector-tv-quote" aria-label="Cotație TradingView XLK în sesiunea curentă">
       <div class="tradingview-widget-container" style="height:100%;width:100%">
         <div class="tradingview-widget-container__widget"></div>
-        <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js" async>{"symbol":"AMEX:XLK","width":"100%","colorTheme":"dark","isTransparent":true,"locale":"en"}</script>
+        <script type="application/json" data-tv-src="https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js">{"symbol":"AMEX:XLK","width":"100%","colorTheme":"dark","isTransparent":true,"locale":"en"}</script>
       </div>
     </div>
   </td>
@@ -624,7 +636,7 @@ body .private-feed,body #contributie,body .nav a[href="#contributie"]{display:no
     <div class="sector-tv-quote" aria-label="Cotație TradingView XLF în sesiunea curentă">
       <div class="tradingview-widget-container" style="height:100%;width:100%">
         <div class="tradingview-widget-container__widget"></div>
-        <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js" async>{"symbol":"AMEX:XLF","width":"100%","colorTheme":"dark","isTransparent":true,"locale":"en"}</script>
+        <script type="application/json" data-tv-src="https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js">{"symbol":"AMEX:XLF","width":"100%","colorTheme":"dark","isTransparent":true,"locale":"en"}</script>
       </div>
     </div>
   </td>
@@ -638,7 +650,7 @@ body .private-feed,body #contributie,body .nav a[href="#contributie"]{display:no
     <div class="sector-tv-quote" aria-label="Cotație TradingView XLV în sesiunea curentă">
       <div class="tradingview-widget-container" style="height:100%;width:100%">
         <div class="tradingview-widget-container__widget"></div>
-        <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js" async>{"symbol":"AMEX:XLV","width":"100%","colorTheme":"dark","isTransparent":true,"locale":"en"}</script>
+        <script type="application/json" data-tv-src="https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js">{"symbol":"AMEX:XLV","width":"100%","colorTheme":"dark","isTransparent":true,"locale":"en"}</script>
       </div>
     </div>
   </td>
@@ -652,7 +664,7 @@ body .private-feed,body #contributie,body .nav a[href="#contributie"]{display:no
     <div class="sector-tv-quote" aria-label="Cotație TradingView XLY în sesiunea curentă">
       <div class="tradingview-widget-container" style="height:100%;width:100%">
         <div class="tradingview-widget-container__widget"></div>
-        <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js" async>{"symbol":"AMEX:XLY","width":"100%","colorTheme":"dark","isTransparent":true,"locale":"en"}</script>
+        <script type="application/json" data-tv-src="https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js">{"symbol":"AMEX:XLY","width":"100%","colorTheme":"dark","isTransparent":true,"locale":"en"}</script>
       </div>
     </div>
   </td>
@@ -666,7 +678,7 @@ body .private-feed,body #contributie,body .nav a[href="#contributie"]{display:no
     <div class="sector-tv-quote" aria-label="Cotație TradingView XLC în sesiunea curentă">
       <div class="tradingview-widget-container" style="height:100%;width:100%">
         <div class="tradingview-widget-container__widget"></div>
-        <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js" async>{"symbol":"AMEX:XLC","width":"100%","colorTheme":"dark","isTransparent":true,"locale":"en"}</script>
+        <script type="application/json" data-tv-src="https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js">{"symbol":"AMEX:XLC","width":"100%","colorTheme":"dark","isTransparent":true,"locale":"en"}</script>
       </div>
     </div>
   </td>
@@ -680,7 +692,7 @@ body .private-feed,body #contributie,body .nav a[href="#contributie"]{display:no
     <div class="sector-tv-quote" aria-label="Cotație TradingView XLI în sesiunea curentă">
       <div class="tradingview-widget-container" style="height:100%;width:100%">
         <div class="tradingview-widget-container__widget"></div>
-        <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js" async>{"symbol":"AMEX:XLI","width":"100%","colorTheme":"dark","isTransparent":true,"locale":"en"}</script>
+        <script type="application/json" data-tv-src="https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js">{"symbol":"AMEX:XLI","width":"100%","colorTheme":"dark","isTransparent":true,"locale":"en"}</script>
       </div>
     </div>
   </td>
@@ -694,7 +706,7 @@ body .private-feed,body #contributie,body .nav a[href="#contributie"]{display:no
     <div class="sector-tv-quote" aria-label="Cotație TradingView XLP în sesiunea curentă">
       <div class="tradingview-widget-container" style="height:100%;width:100%">
         <div class="tradingview-widget-container__widget"></div>
-        <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js" async>{"symbol":"AMEX:XLP","width":"100%","colorTheme":"dark","isTransparent":true,"locale":"en"}</script>
+        <script type="application/json" data-tv-src="https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js">{"symbol":"AMEX:XLP","width":"100%","colorTheme":"dark","isTransparent":true,"locale":"en"}</script>
       </div>
     </div>
   </td>
@@ -708,7 +720,7 @@ body .private-feed,body #contributie,body .nav a[href="#contributie"]{display:no
     <div class="sector-tv-quote" aria-label="Cotație TradingView XLE în sesiunea curentă">
       <div class="tradingview-widget-container" style="height:100%;width:100%">
         <div class="tradingview-widget-container__widget"></div>
-        <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js" async>{"symbol":"AMEX:XLE","width":"100%","colorTheme":"dark","isTransparent":true,"locale":"en"}</script>
+        <script type="application/json" data-tv-src="https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js">{"symbol":"AMEX:XLE","width":"100%","colorTheme":"dark","isTransparent":true,"locale":"en"}</script>
       </div>
     </div>
   </td>
@@ -722,7 +734,7 @@ body .private-feed,body #contributie,body .nav a[href="#contributie"]{display:no
     <div class="sector-tv-quote" aria-label="Cotație TradingView XLU în sesiunea curentă">
       <div class="tradingview-widget-container" style="height:100%;width:100%">
         <div class="tradingview-widget-container__widget"></div>
-        <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js" async>{"symbol":"AMEX:XLU","width":"100%","colorTheme":"dark","isTransparent":true,"locale":"en"}</script>
+        <script type="application/json" data-tv-src="https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js">{"symbol":"AMEX:XLU","width":"100%","colorTheme":"dark","isTransparent":true,"locale":"en"}</script>
       </div>
     </div>
   </td>
@@ -736,7 +748,7 @@ body .private-feed,body #contributie,body .nav a[href="#contributie"]{display:no
     <div class="sector-tv-quote" aria-label="Cotație TradingView XLRE în sesiunea curentă">
       <div class="tradingview-widget-container" style="height:100%;width:100%">
         <div class="tradingview-widget-container__widget"></div>
-        <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js" async>{"symbol":"AMEX:XLRE","width":"100%","colorTheme":"dark","isTransparent":true,"locale":"en"}</script>
+        <script type="application/json" data-tv-src="https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js">{"symbol":"AMEX:XLRE","width":"100%","colorTheme":"dark","isTransparent":true,"locale":"en"}</script>
       </div>
     </div>
   </td>
@@ -750,7 +762,7 @@ body .private-feed,body #contributie,body .nav a[href="#contributie"]{display:no
     <div class="sector-tv-quote" aria-label="Cotație TradingView XLB în sesiunea curentă">
       <div class="tradingview-widget-container" style="height:100%;width:100%">
         <div class="tradingview-widget-container__widget"></div>
-        <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js" async>{"symbol":"AMEX:XLB","width":"100%","colorTheme":"dark","isTransparent":true,"locale":"en"}</script>
+        <script type="application/json" data-tv-src="https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js">{"symbol":"AMEX:XLB","width":"100%","colorTheme":"dark","isTransparent":true,"locale":"en"}</script>
       </div>
     </div>
   </td>
@@ -769,7 +781,7 @@ body .private-feed,body #contributie,body .nav a[href="#contributie"]{display:no
  <div class="card public-ai-quote-card" id="public-sector-quotes" style="margin-top:16px">
   <div class="card-h"><strong>AI & Growth · cotații tematice</strong><span>7 ETF-uri · TradingView, fără grafice</span></div>
   <div class="public-ai-quote-body"><div class="quotes-widget"><div class="tradingview-widget-container" style="height:100%;width:100%"><div class="tradingview-widget-container__widget"></div>
-<script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-market-quotes.js" async>
+<script type="application/json" data-tv-src="https://s3.tradingview.com/external-embedding/embed-widget-market-quotes.js">
 {"width":"100%","height":"100%","symbolsGroups":[{"name":"AI · growth","symbols":[{"name":"NASDAQ:SMH","displayName":"SMH · Semiconductors"},{"name":"NASDAQ:SOXX","displayName":"SOXX · Semiconductors"},{"name":"AMEX:IGV","displayName":"IGV · Software"},{"name":"NASDAQ:BOTZ","displayName":"BOTZ · Robotics / AI"},{"name":"NASDAQ:SKYY","displayName":"SKYY · Cloud"},{"name":"NASDAQ:CIBR","displayName":"CIBR · Cybersecurity"},{"name":"AMEX:URA","displayName":"URA · Uranium"}]}],"showSymbolLogo":false,"isTransparent":false,"colorTheme":"dark","locale":"en"}
 </script></div></div></div>
  </div>
@@ -797,7 +809,7 @@ body .private-feed,body #contributie,body .nav a[href="#contributie"]{display:no
         <div class="vix-single-widget">
           <div class="tradingview-widget-container" style="height:100%;width:100%">
             <div class="tradingview-widget-container__widget"></div>
-            <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js" async>
+            <script type="application/json" data-tv-src="https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js">
             {"symbol":"CAPITALCOM:VIX","width":"100%","colorTheme":"dark","isTransparent":true,"locale":"en"}
             </script>
           </div>
@@ -814,7 +826,7 @@ body .private-feed,body #contributie,body .nav a[href="#contributie"]{display:no
    <div class="vix-intraday-chart" id="vix-live-proxy">
     <div class="tradingview-widget-container" style="height:100%;width:100%">
      <div class="tradingview-widget-container__widget" style="height:100%;width:100%"></div>
-     <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>
+     <script type="application/json" data-tv-src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js">
 {"autosize":true,"symbol":"CAPITALCOM:VIX","interval":"5","timezone":"America/New_York","theme":"dark","style":"1","locale":"en","backgroundColor":"#111827","gridColor":"rgba(85,117,160,0.10)","allow_symbol_change":false,"details":false,"hide_side_toolbar":true,"hide_top_toolbar":false,"hide_legend":false,"hide_volume":true,"withdateranges":true,"watchlist":[],"studies":[],"calendar":false}
      </script>
     </div>
@@ -927,6 +939,7 @@ body .private-feed,body #contributie,body .nav a[href="#contributie"]{display:no
     <a class="source" href="./positioning.html">Terminal Positioning · 44 piețe ↗</a>
     <a class="source" href="https://www.cftc.gov/MarketReports/CommitmentsofTraders/HistoricalCompressed/index.htm" target="_blank" rel="noopener">Raport oficial CFTC ↗</a>
   </div>
+<p class="zl-note">Grafice legate: NQ / ES se schimbă în toate cele trei panouri, iar săptămâna aleasă în dojo mută și cursorul din „Institutional positioning” (și invers).</p>
   <div class="cot-bar card">
     <div>
       <div class="eyebrow">CONTRACTE CONSOLIDATE CME</div>
@@ -1337,12 +1350,25 @@ function histReturn(t,n){
 }
 const showReturn=(v,n=2)=>Number.isFinite(v)?f(v,n)+'%':'—';
 const colour=v=>!Number.isFinite(v)?'#192638':v>=0?'rgba(29,149,101,'+(0.2+Math.min(Math.abs(v)/6,.48))+')':'rgba(200,65,78,'+(0.2+Math.min(Math.abs(v)/6,.48))+')';
+// Linked sector selection: table rows and S&P weight tiles follow, and drive, the galaxy and the rotation map.
+window.ZafaSectorLink=(function(){
+ let on=null,hov=null;
+ const nodes=()=>[...document.querySelectorAll('#sector-momentum-tbody tr[data-sector-symbol],#spx-heat .heat-cell[data-link-key]')];
+ const key=n=>n.dataset.sectorSymbol||n.dataset.linkKey;
+ const refresh=()=>nodes().forEach(n=>{n.classList.toggle('zl-on',key(n)===on);n.classList.toggle('zl-hover',key(n)===hov)});
+ const send=d=>{try{window.dispatchEvent(new CustomEvent('zafa-link',{detail:Object.assign({topic:'sector',src:'table'},d)}))}catch(e){}};
+ const find=e=>e.target&&e.target.closest?e.target.closest('#sector-momentum-tbody tr[data-sector-symbol],#spx-heat .heat-cell[data-link-key]'):null;
+ document.addEventListener('mouseover',e=>{const n=find(e),k=n?key(n):null;if(k!==hov){hov=k;refresh();send({hover:k})}});
+ document.addEventListener('click',e=>{const n=find(e);if(!n||n.tagName==='A'||e.target.closest('a,button'))return;on=key(n);refresh();send({k:on})});
+ window.addEventListener('zafa-link',e=>{const d=e.detail;if(!d||d.topic!=='sector'||d.src==='table')return;if('hover' in d)hov=d.hover||null;if(d.k)on=d.k;refresh()});
+ return {refresh};
+})();
 function renderNative(){
  const make=(host,items,weighted)=>{
   const e=document.getElementById(host);if(!e)return;e.replaceChildren();
   for(const [name,ticker,weight] of items){
    const q=prices[ticker],v=q?Number(q.change):NaN,a=document.createElement('a');
-   a.className='heat-cell';a.href='https://www.tradingview.com/symbols/'+ticker+'/';a.target='_blank';a.rel='noopener';
+   a.className='heat-cell';a.dataset.linkKey=ticker;a.href='https://www.tradingview.com/symbols/'+ticker+'/';a.target='_blank';a.rel='noopener';
    a.style.background=colour(v);a.style.flexBasis=(weighted?Math.max(12,weight*2.25):23)+'%';
    const h=document.createElement('strong');h.textContent=ticker;
    const b=document.createElement('b');b.textContent=showReturn(v);
@@ -1351,6 +1377,7 @@ function renderNative(){
   }
  };
  make('spx-heat',sectors,true);
+ if(window.ZafaSectorLink)window.ZafaSectorLink.refresh();
  make('growth-heat',[
   ['Technology','XLK',0],['Semiconductori AI','SMH',0],['Semiconductori','SOXX',0],['Software','IGV',0],
   ['Robotică AI','BOTZ',0],['Cloud','SKYY',0],['Cybersecurity','CIBR',0],['Uranium','URA',0],
@@ -1595,8 +1622,9 @@ setInterval(()=>{if(lastFetched&&Date.now()-lastFetched.getTime()>60*60*1000){do
    }
    renderChart(rows);
  }
- function setMarket(which){
+ function setMarket(which,silent){
    if(!["NQ","ES"].includes(which))return;
+   if(!silent)try{window.dispatchEvent(new CustomEvent("zafa-link",{detail:{topic:"cot",src:"cftc",market:which}}))}catch(e){}
    market=which;
    document.querySelectorAll("[data-cot-market]").forEach(b=>{
      const active=b.dataset.cotMarket===which;b.classList.toggle("active",active);b.setAttribute("aria-pressed",String(active));
@@ -1604,6 +1632,7 @@ setInterval(()=>{if(lastFetched&&Date.now()-lastFetched.getTime()>60*60*1000){do
    render();
  }
  document.querySelectorAll("[data-cot-market]").forEach(b=>b.addEventListener("click",()=>setMarket(b.dataset.cotMarket)));
+ window.addEventListener("zafa-link",e=>{const d=e.detail;if(d&&d.topic==="cot"&&d.src!=="cftc"&&d.market&&d.market!==market)setMarket(d.market,true)});
  async function loadCFTC(){
    try{
      const r=await fetch("./data/cot_tff.json?v="+Date.now(),{cache:"no-store"});
@@ -2012,17 +2041,18 @@ setInterval(()=>{if(lastFetched&&Date.now()-lastFetched.getTime()>60*60*1000){do
 <script src="./quant-panel.js?v=9"></script>
 <script src="./global-intelligence.js?v=6"></script>
 <script src="./market-agents.js?v=2"></script>
-<script src="./terminal.js?v=8"></script>
+<script src="./terminal.js?v=9"></script>
 <script src="./private-cfd-chart.js?v=2"></script>
-<script src="./neural-pulse.js?v=3"></script>
+<script src="./neural-pulse.js?v=6"></script>
 <script src="./vendor/leaflet-1.9.4/leaflet.js"></script>
 <script src="./world-observatory.js?v=10.2"></script>
 <script src="./research-sources.js?v=1"></script>
 <script src="./dragon-terminal.js?v=1.1"></script>
 <script src="./dragon-pulse.js?v=1.2"></script>
 <script src="./dragon-agents.js?v=3"></script>
-<script src="./jade-galaxy.js?v=1"></script>
-<script src="./ninja-dojo.js?v=1"></script>
+<script src="./jade-galaxy.js?v=2"></script>
+<script src="./ninja-dojo.js?v=2"></script>
+<script src="./home-terminals.js?v=1"></script>
 <script src="./dynasty.js?v=6"></script>
 </body>
 </html>

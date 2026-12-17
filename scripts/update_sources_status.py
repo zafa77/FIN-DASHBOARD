@@ -1,0 +1,151 @@
+"""Builds data/sources.json: one register of every data source the site uses, with the
+date actually found in the published data file. No network access; reads data/*.json only.
+The `commercial` field is the maintainer's reading of each provider's public terms on the
+`reviewed` date, not legal advice."""
+import json
+from datetime import datetime, timezone
+from pathlib import Path
+
+OUT = Path("data/sources.json")
+REVIEWED = "2026-12-17"
+# commercial: yes = allowed, attribution at most; cond = allowed with stated conditions;
+# no = personal / non-commercial only; own = the owner's own account, never published.
+# (id, group, name, feeds what, pages, licence, commercial, note, url, file, path, error key, max age hours)
+R = [
+ ("cftc","Piețe","CFTC, Commitments of Traders","Poziționarea speculatorilor pe 44 de piețe futures",["Positioning","Ninja Flow","Earth · Legături"],"Lucrare a guvernului SUA, domeniu public","yes","","https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm","positioning.json","asOf",None,24*11),
+ ("yahoo","Piețe","Yahoo Finance","Indici bursieri pe țări, lățimea Nasdaq-100, sesiuni NQ pentru cercetare",["Acasă","Quant Monitor"],"Termenii Yahoo: uz personal","no","Pentru uz comercial e nevoie de o licență de date plătită.","https://finance.yahoo.com/","world_markets.json","checkedAt",None,24*4),
+ ("cboe","Piețe","Cboe","Închideri VIX, VIX9D, VIX3M, VVIX, OVX",["Acasă","Earth · Legături"],"Termenii Cboe: uz personal, fără redistribuire comercială","no","","https://www.cboe.com/tradable_products/vix/vix_historical_data/","vix_30d.json","asOf",None,24*5),
+ ("ssga","Piețe","State Street (SPDR)","Randamentul sectoarelor și ponderile SPY",["Jade Galaxy"],"Termenii State Street: uz informativ","no","","https://www.ssga.com/","sector_performance.json","asOf",None,24*5),
+ ("tradingview","Piețe","TradingView","Graficele și cotațiile din widgeturi",["Acasă"],"Widgeturi oficiale, afișate de TradingView cu atribuire","cond","Datele rămân la TradingView; site-ul nu le stochează.","https://www.tradingview.com/widget/",None,None,None,None),
+ ("fed","Rate și macro","Federal Reserve Board, H.15","Curba randamentelor SUA, rata Fed, randamente reale",["Rates"],"Domeniu public; se citează Board-ul","yes","","https://www.federalreserve.gov/releases/h15/","rates.json","sections.curve.asOf","curve",24*6),
+ ("bis","Rate și macro","BIS","Ratele de politică ale 39 de bănci centrale",["Rates"],"Termenii BIS: se citează BIS ca sursă","yes","","https://data.bis.org/topics/CBPOL","rates.json","sections.policy.asOf","policy",24*10),
+ ("infl","Rate și macro","Eurostat, BLS, ONS","Inflația anuală: UE, zona euro, 27 de țări, SUA, Marea Britanie",["Rates"],"Eurostat: reutilizare liberă cu sursa; BLS: domeniu public; ONS: Open Government Licence","yes","","https://ec.europa.eu/eurostat","rates.json","sections.inflation.asOf","inflation",24*75),
+ ("ecb","Rate și macro","Banca Centrală Europeană","14 cursuri de referință față de euro; DXY orientativ",["Rates","Acasă"],"Statistici BCE: reutilizare liberă, comercială sau nu","yes","","https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/","rates.json","sections.fx.asOf","fx",24*5),
+ ("eia","Rate și macro","U.S. EIA","Petrol WTI și Brent, gaz Henry Hub; cererea orară de electricitate",["Rates","Earth · Legături"],"Domeniu public; se citează EIA","yes","","https://www.eia.gov/opendata/","rates.json","sections.energy.asOf","energy",24*9),
+ ("macro","Rate și macro","BLS și New York Fed","Inflația CPI SUA și intervalul țintă al Fed",["Acasă"],"Domeniu public","yes","FRED e folosit doar ca rezervă; termenii FRED limitează uzul comercial.","https://www.bls.gov/cpi/","macro_indicators.json","updatedAt",None,24*4),
+ ("celestrak","Lume","CelesTrak","Elementele orbitale pentru ~12.800 de sateliți",["Earth"],"Date publice ale U.S. Space Force, distribuite de CelesTrak","cond","Fără licență scrisă publicată; de confirmat cu CelesTrak înainte de uz comercial.","https://celestrak.org/NORAD/documentation/gp-data-formats.php","satellites.json","updatedAt",None,30),
+ ("firms","Lume","NASA FIRMS","Detecțiile termice din ultimele 24 de ore",["Earth","Acasă"],"Date NASA, reutilizare liberă cu atribuire","yes","","https://firms.modaps.eosdis.nasa.gov/","fires.json","asOf",None,8),
+ ("gibs","Lume","NASA GIBS","Imaginile Blue Marble și luminile de noapte Black Marble",["Earth","Acasă"],"Date NASA, reutilizare liberă cu atribuire","yes","","https://www.earthdata.nasa.gov/engage/open-data-services-software/earthdata-developer-portal/gibs-api",None,None,None,None),
+ ("s2","Lume","Sentinel-2 cloudless 2016, EOX","Imaginea detaliată la zoom mare",["Earth"],"CC BY 4.0 (conține date Copernicus Sentinel modificate, 2016)","yes","Edițiile de după 2016 sunt doar necomerciale și nu sunt folosite.","https://s2maps.eu/",None,None,None,None),
+ ("usgs","Lume","USGS","Cutremure de magnitudine 2,5+ din ultimele 7 zile",["Earth"],"Lucrare a guvernului SUA, domeniu public","yes","","https://earthquake.usgs.gov/earthquakes/feed/","quakes.json","asOf",None,4),
+ ("fintraffic","Lume","Fintraffic","Pozițiile navelor din Marea Baltică",["Earth","Acasă"],"CC BY 4.0","yes","","https://www.digitraffic.fi/en/marine-traffic/","mobility.json","feeds.ships.asOf","ships",2),
+ ("adsb","Lume","adsb.lol","Avioane mari de linie în jurul a 16 aeroporturi",["Earth","Acasă"],"ODbL 1.0","cond","Cere atribuire, iar baza de date derivată rămâne deschisă sub aceeași licență.","https://www.adsb.lol/docs/open-data/api/","mobility.json","feeds.aircraft.asOf","aircraft",2),
+ ("portwatch","Lume","IMF PortWatch","Tranzitele prin 28 de strâmtori și escalele în porturi",["Earth","Earth · Legături","Acasă"],"Termenii IMF: uz necomercial","no","","https://portwatch.imf.org/","intelligence.json","feeds.chokepoints.asOf","chokepoints",24*9),
+ ("noaa","Lume","NOAA / National Weather Service","Alertele meteo severe active în SUA",["Earth · Legături","Acasă"],"Lucrare a guvernului SUA, domeniu public","yes","","https://www.weather.gov/documentation/services-web-api","intelligence.json","feeds.weather.asOf","weather",4),
+ ("eia930","Lume","U.S. EIA, Form 930","Cererea orară de electricitate pe regiuni",["Earth · Legături","Acasă"],"Domeniu public; se citează EIA","yes","","https://www.eia.gov/electricity/gridmonitor/","intelligence.json","feeds.energy.asOf","energy",8),
+ ("tsa","Lume","TSA","Pasagerii verificați zilnic în aeroporturile SUA",["Earth · Legături","Acasă"],"Lucrare a guvernului SUA, domeniu public","yes","","https://www.tsa.gov/travel/passenger-volumes","intelligence.json","feeds.passengers.asOf","passengers",24*5),
+ ("usaspending","Lume","USAspending","Contracte federale mari din ultimele 45 de zile",["Acasă"],"Lucrare a guvernului SUA, domeniu public","yes","","https://www.usaspending.gov/","intelligence.json","feeds.contracts.asOf","contracts",24*6),
+ ("wikimedia","Lume","Wikimedia","Atenția publicului: vizualizări zilnice de pagini",["Acasă"],"Date de trafic CC0","yes","","https://wikimedia.org/api/rest_v1/","intelligence.json","feeds.attention.asOf","attention",24*4),
+ ("fedrss","Lume","Federal Reserve, comunicate","Titlurile comunicatelor oficiale",["Acasă"],"Domeniu public","yes","","https://www.federalreserve.gov/feeds/feeds.htm","intelligence.json","feeds.official.asOf","official",6),
+ ("naturalearth","Lume","Natural Earth","Contururile țărilor pe glob",["Acasă","Earth"],"Domeniu public","yes","","https://www.naturalearthdata.com/",None,None,None,None),
+ ("coinlore","Crypto","CoinLore","Primele 100 de monede și statisticile pieței",["Crypto"],"API public gratuit, cu atribuire","yes","","https://www.coinlore.com/cryptocurrency-data-api","crypto.json","sections.coins.asOf","coins",8),
+ ("fng","Crypto","alternative.me","Indicele Fear & Greed, zilnic din 2018",["Crypto"],"API gratuit; atribuire afișată lângă date","yes","","https://alternative.me/crypto/fear-and-greed-index/","crypto.json","sections.fng.asOf","fng",48),
+ ("coingecko","Crypto","CoinGecko","Capitalizarea globală și dominanța BTC, în pagina de cercetare",["Acasă · Cercetare"],"Plan gratuit: uz personal, cu atribuire","no","Pagina Crypto nu îl folosește.","https://www.coingecko.com/en/api","research_sources.json","feeds.crypto.asOf","crypto",8),
+ ("defillama","Crypto","DefiLlama","Capitalizarea stablecoin-urilor",["Acasă · Cercetare"],"Termenii DefiLlama pentru API-ul gratuit","no","","https://defillama.com/docs/api","research_sources.json","feeds.stablecoins.asOf","stablecoins",48),
+ ("predict","Crypto","Polymarket și Kalshi","Probabilități din piețe de predicție",["Acasă · Cercetare"],"Termenii platformelor: uz informativ","no","Doar afișare; Polymarket nu e accesibil din România.","https://docs.polymarket.com/","research_sources.json","feeds.kalshi.asOf","kalshi",8),
+ ("capital","Cont propriu","Capital.com, cont demo","Starea conexiunii CFD; graficul privat",["Terminal privat"],"Contul proprietarului","own","Pe site apare doar starea conexiunii; cotațiile nu se publică.","https://capital.com/","cfd_connection.json","checkedAt",None,24*4),
+]
+WAITING = [
+ ("SEC EDGAR, Form 4","Tranzacțiile directorilor de companii","Lucrare a guvernului SUA, domeniu public","SEC cere un contact declarat: secretul SEC_USER_AGENT pe GitHub."),
+ ("Kystverket prin BarentsWatch","Navele de pe coasta Norvegiei","NLOD 2.0","Cere un cont gratuit BarentsWatch și două secrete pe GitHub."),
+]
+
+def dig(o, path):
+    for k in path.split("."):
+        if not isinstance(o, dict) or k not in o: return None
+        o = o[k]
+    return o
+
+def parse(v):
+    """Accepts YYYY-MM, YYYY-MM-DD or ISO date-time; returns (iso string as published, epoch seconds or None)."""
+    if not isinstance(v, str) or not v: return None, None
+    s = v.strip()
+    try:
+        if len(s) == 7: t = datetime(int(s[:4]), int(s[5:7]), 1, tzinfo=timezone.utc)
+        elif len(s) == 10: t = datetime(int(s[:4]), int(s[5:7]), int(s[8:10]), tzinfo=timezone.utc)
+        else:
+            t = datetime.fromisoformat(s.replace("Z", "+00:00"))
+            if t.tzinfo is None: t = t.replace(tzinfo=timezone.utc)
+        return s, t.timestamp()
+    except ValueError:
+        return s, None
+
+def highlights(cache):
+    """A few headline figures for the home page cards, copied from the published files with their dates.
+    A figure that cannot be read is simply left out; nothing is estimated."""
+    H = {}
+    def load(f):
+        return cache.get(f)
+    try:
+        q = load("quakes.json"); f = load("fires.json"); sat = load("satellites.json")
+        e = {}
+        if sat and isinstance(sat.get("sats"), list): e["satellites"] = len(sat["sats"])
+        if q and isinstance(q.get("events"), list) and q["events"]:
+            e["quakes"] = len(q["events"]); e["maxMag"] = max(x[3] for x in q["events"] if isinstance(x[3], (int, float)))
+        if f and isinstance(f.get("detections"), int): e["fires"] = f["detections"]
+        if e: e["asOf"] = (q or {}).get("asOf") or (f or {}).get("asOf"); H["earth"] = e
+    except (KeyError, TypeError, ValueError, IndexError): pass
+    try:
+        p = load("positioning.json")
+        H["positioning"] = {"markets": len(p["contracts"]), "weeks": len(p["weeks"]), "asOf": p["asOf"]}
+    except (KeyError, TypeError): pass
+    try:
+        r = load("rates.json")["sections"]; c = r["curve"]; i = c["tenors"].index("10Y"); j = c["tenors"].index("2Y")
+        row = c["values"][-1]
+        h = {"us10y": row[i], "us2y": row[j], "asOf": c["dates"][-1]}
+        for cur in r.get("fx", {}).get("currencies", []):
+            if cur.get("code") == "RON" and cur.get("values"): h["eurron"] = cur["values"][-1]; h["fxAsOf"] = cur.get("asOf")
+        H["rates"] = h
+    except (KeyError, TypeError, ValueError, IndexError): pass
+    try:
+        c = load("crypto.json")["sections"]
+        btc = next(x for x in c["coins"]["rows"] if x[1] == "BTC")
+        h = {"btc": btc[3], "btc24h": btc[5], "asOf": c["coins"]["asOf"]}
+        if c.get("fng") and c["fng"].get("values"): h["fng"] = c["fng"]["values"][-1]; h["fngAsOf"] = c["fng"]["dates"][-1]
+        H["crypto"] = h
+    except (KeyError, TypeError, ValueError, IndexError, StopIteration): pass
+    return H
+
+def build(now=None, base=Path("data")):
+    now = now or datetime.now(timezone.utc)
+    cache = {}
+    rows = []
+    for (sid, group, name, what, pages, lic, com, note, url, f, path, ek, max_h) in R:
+        row = {"id": sid, "group": group, "name": name, "what": what, "pages": pages, "licence": lic,
+               "commercial": com, "note": note, "url": url, "file": f, "asOf": None, "state": "static"}
+        if f:
+            if f not in cache:
+                try: cache[f] = json.loads((base / f).read_text(encoding="utf-8"))
+                except (OSError, ValueError): cache[f] = None
+            d = cache[f]
+            if d is None:
+                row["state"] = "missing"
+            else:
+                raw, ts = parse(dig(d, path))
+                row["asOf"] = raw
+                err = isinstance(d.get("errors"), dict) and ek and d["errors"].get(ek)
+                if raw is None: row["state"] = "missing"
+                elif err: row["state"] = "kept"      # last good data kept, last refresh failed
+                elif ts is not None and max_h and (now.timestamp() - ts) > max_h * 3600: row["state"] = "late"
+                else: row["state"] = "ok"
+                row["maxAgeHours"] = max_h
+        rows.append(row)
+    for f in ("quakes.json", "fires.json", "satellites.json", "positioning.json", "rates.json", "crypto.json"):
+        if f not in cache:
+            try: cache[f] = json.loads((base / f).read_text(encoding="utf-8"))
+            except (OSError, ValueError): cache[f] = None
+    hl = highlights(cache)
+    hl["sources"] = {"count": len(rows), "fresh": sum(1 for r in rows if r["state"] == "ok"), "dated": sum(1 for r in rows if r["file"])}
+    return {"version": 1, "builtAt": now.replace(microsecond=0).isoformat(), "reviewed": REVIEWED, "highlights": hl,
+            "sources": rows, "waiting": [{"name": a, "what": b, "licence": c, "need": d} for a, b, c, d in WAITING]}
+
+def main():
+    out = build()
+    tmp = OUT.with_suffix(".tmp")
+    tmp.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    tmp.replace(OUT)
+    c = {}
+    for r in out["sources"]: c[r["state"]] = c.get(r["state"], 0) + 1
+    print(len(out["sources"]), "sources", c)
+
+if __name__ == "__main__": main()

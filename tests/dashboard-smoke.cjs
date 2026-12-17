@@ -75,8 +75,8 @@ async function scenario(withKey) {
   }
   await until(()=>doc.querySelectorAll('#spx-heat .heat-cell').length===11,'SPX map');
   assert.equal(doc.querySelectorAll('#growth-heat .heat-cell').length,10,'Growth map items');
-  const sectorQuotes=[...doc.querySelectorAll('#sector-momentum-tbody .sector-tv-quote script[src*="embed-widget-single-quote"]')];
-  const themeQuote=doc.querySelector('#public-sector-quotes script[src*="embed-widget-market-quotes"]');
+  const sectorQuotes=[...doc.querySelectorAll('#sector-momentum-tbody .sector-tv-quote script[data-tv-src*="embed-widget-single-quote"]')];
+  const themeQuote=doc.querySelector('#public-sector-quotes script[data-tv-src*="embed-widget-market-quotes"]');
   assert.equal(sectorQuotes.length,11,'11 intraday single-quote widgets embedded inside the momentum rows');
   assert.ok(themeQuote,'AI quote list remains available');
   const symbols=sectorQuotes.map(script=>JSON.parse(script.textContent).symbol);
@@ -134,7 +134,7 @@ async function scenario(withKey) {
   assert.equal(xlkRow.querySelectorAll('.sector-tv-quote').length,1,'Intraday quote and historical returns share one sector row');
 
   assert.ok(doc.getElementById('sector-momentum-note').textContent.includes('NAV'),'Return type is disclosed');
-  const vixPriceWidget=doc.querySelector('.vix-single-widget script[src*="embed-widget-single-quote"]');
+  const vixPriceWidget=doc.querySelector('.vix-single-widget script[data-tv-src*="embed-widget-single-quote"]');
   assert.ok(vixPriceWidget,'VIX has numeric intraday broker quote');
   assert.equal(JSON.parse(vixPriceWidget.textContent).symbol,'CAPITALCOM:VIX','VIX quote broker source');
   assert.ok(doc.querySelector('#vix-current.vix-official-value'),'Historical official VIX close labeled separately');
@@ -243,8 +243,8 @@ async function scenario(withKey) {
   assert.equal(doc.getElementById('sector-pie-center-value').textContent,'100%','Toggle pie selection off');
   const macro=doc.getElementById('macro');
   assert.ok(macro.querySelector('#vix-history-chart'),'Native Cboe VIX chart is inside Macro');
-  assert.ok(![...macro.querySelectorAll('script[src*="embed-widget-symbol-overview"]')].some(s=>s.textContent.includes('TVC:VIX')),'Restricted VIX embed is absent');
-  const cf=macro.querySelector('#vix-live-proxy script[src*="embed-widget-advanced-chart"]');
+  assert.ok(![...macro.querySelectorAll('script[data-tv-src*="embed-widget-symbol-overview"]')].some(s=>s.textContent.includes('TVC:VIX')),'Restricted VIX embed is absent');
+  const cf=macro.querySelector('#vix-live-proxy script[data-tv-src*="embed-widget-advanced-chart"]');
   assert.ok(cf,'Broker VIX intraday chart embedded');
   const options=JSON.parse(cf.textContent);
   assert.equal(options.symbol,'CAPITALCOM:VIX','Capital.com volatility CFD proxy');

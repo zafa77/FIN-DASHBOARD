@@ -1,0 +1,31 @@
+/* Home page: one real figure on each terminal card, read from data/sources.json (highlights).
+   A figure that is missing leaves the card with its description only. */
+(function(W,D){'use strict';
+var MON=['ian','feb','mar','apr','mai','iun','iul','aug','sep','oct','nov','dec'];
+function n(v,d){return typeof v==='number'&&isFinite(v)?v.toLocaleString('ro-RO',{minimumFractionDigits:d||0,maximumFractionDigits:d||0}):null}
+function day(v){if(typeof v!=='string'||v.length<10)return '';var m=+v.slice(5,7);return m>=1&&m<=12?(+v.slice(8,10))+' '+MON[m-1]+' '+v.slice(0,4):''}
+function join(a){return a.filter(Boolean).join(' · ')}
+function lines(h){
+ var o={},e=h.earth,p=h.positioning,r=h.rates,c=h.crypto,s=h.sources;
+ if(e&&n(e.satellites))o.earth=[n(e.satellites)+' sateliți',join([n(e.quakes)&&n(e.quakes)+' cutremure în 7 zile'+(n(e.maxMag,1)?', maxim M'+n(e.maxMag,1):''),n(e.fires)&&n(e.fires)+' detecții termice în 24 h'])];
+ if(p&&n(p.markets))o.positioning=[n(p.markets)+' piețe',join([n(p.weeks)&&n(p.weeks)+' săptămâni de istoric',day(p.asOf)&&'raportul din '+day(p.asOf)])];
+ if(r&&n(r.us10y,2))o.rates=['SUA 10 ani '+n(r.us10y,2)+'%',join([n(r.us2y,2)&&'2 ani '+n(r.us2y,2)+'%',n(r.eurron,4)&&'EUR/RON '+n(r.eurron,4),day(r.asOf)])];
+ if(c&&n(c.btc))o.crypto=['BTC '+n(c.btc)+' $',join([n(c.btc24h,1)&&(c.btc24h>0?'+':'')+n(c.btc24h,1)+'% în 24 h',n(c.fng)&&'Fear & Greed '+n(c.fng),day(c.asOf)])];
+ if(s&&n(s.count))o.sources=[n(s.count)+' surse',n(s.fresh)&&n(s.dated)?n(s.fresh)+' din '+n(s.dated)+' la zi':''];
+ return o;
+}
+function fill(o){
+ [].forEach.call(D.querySelectorAll('.dy-term[data-term]'),function(a){
+  var L=o[a.getAttribute('data-term')];if(!L)return;
+  var v=a.querySelector('[data-v]'),s=a.querySelector('[data-s]');
+  if(v&&L[0]){v.textContent=L[0];v.hidden=false}
+  if(s&&L[1]){s.textContent=L[1];s.hidden=false}
+ });
+}
+function boot(){
+ if(!D.querySelector('.dy-term'))return;
+ W.fetch('./data/sources.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.highlights)fill(lines(j.highlights))}).catch(function(){});
+}
+W.ZafaHomeTerminals={lines:lines,day:day};
+if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',boot);else boot();
+})(window,document);

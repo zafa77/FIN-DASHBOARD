@@ -2,6 +2,20 @@
 
 Shared log for every AI or human contributor (ChatGPT, Claude, owner). Newest entry first. Check the latest `main` head before writing; never force-push.
 
+## Cycle 17 - Surse page, faster home, cleaner top, linked charts
+
+- **Surse** (`sources.html`, `sources.js`, `sources.css`): every source with what it feeds, licence, commercial use (yes / with conditions / non-commercial / own account), the date found in the published file and a freshness badge re-checked in the browser. Filters by domain and by commercial use, search, a "waiting" panel (SEC EDGAR, Kystverket via BarentsWatch).
+  - `scripts/update_sources_status.py` holds the register (32 sources) and reads dates only from `data/*.json`; writes `data/sources.json` (`sources`, `waiting`, `highlights`). The commercial column is a reading of public terms on the `reviewed` date, not legal advice: re-check before changing it.
+  - `.github/workflows/update-sources.yml` runs hourly and commits only when something other than `builtAt` changed.
+- **Speed** (`zafa-boot.js`, loaded first on index.html): same-origin `data/*.json` GETs are shared for 240 s (each caller gets a clone, failures are not kept), and the 16 TradingView widgets start only when scrolled near (`<script type="application/json" data-tv-src=...>`). Local measure of the home page: 6.7 s / 111 requests / 6.5 MB before, about 0.2-0.3 s / 50 requests / 2.5 MB after. New widgets must use `data-tv-src`, not `src`.
+- **Home**: new "Terminale" strip (`home-terminals.js`) with one real figure per terminal, read from `data/sources.json` highlights; a missing figure leaves the card with its description only. Chapters are shorter on desktop; footer links to Surse; nav has `Surse`.
+- **Workspace top**: the duplicate ticker band is hidden, header is compact, the public Market Core shows Nasdaq-100 breadth instead of an empty CFD price ("NECONFIRMAT" is gone), and the four empty CFD cells are hidden on the public page (they still show in the private terminal).
+- **Linked charts**: one window event, `zafa-link`, detail `{topic, src, ...}`.
+  - `topic:'sector'` (`k`, `period`, `hover`): Jade Galaxy, the sector rotation map, the sector table rows and the S&P weight tiles select, hover and change horizon together.
+  - `topic:'cot'` (`market`, `date`): Ninja Dojo, "Institutional positioning" and the CFTC figures share NQ/ES; the dojo week and the replay slider follow each other by report date.
+  - A widget ignores its own `src` and never re-emits what it received, so there are no loops.
+- Tests: `tests/sources.cjs`, `tests/zafa-boot.cjs`, `tests/home-terminals.cjs` in test-dashboard CI; dashboard-smoke selectors use `data-tv-src`.
+
 ## Cycle 16 - Norwegian ships (Kystverket AIS)
 
 - `scripts/update_mobility.py`: new `ais_norway()` reads the Kystverket open AIS stream (TCP 153.44.253.27:5631, NLOD 2.0, no registration) for 60 s, sends a newline every 2 s to keep it open.

@@ -56,6 +56,7 @@ function privateQuote(){
  accessDot.dataset.state=current?'ok':c?.busy?'loading':'warn';
  accessLabel.textContent=!c?.privateMode?'Terminal privat':c?.busy?'CFD · verificare':current?'CFD · recent':ready?'CFD · conectat':c?.error?'CFD · eroare':'Conectează CFD';
  for(const item of Object.values(quoteCells)){item.val.textContent='—';item.desc.textContent='Date indisponibile';item.val.dataset.state='warn'}
+ quoteGrid.hidden=!c?.privateMode;
  if(!ready){quoteInfo.textContent=!c?.privateMode?'Deschide terminalul privat pentru date numerice CFD.':c?.error?'Conexiune indisponibilă · '+c.error:'Introdu ACCESS_TOKEN o singură dată în sesiunea curentă.';return}
  quoteCells.close.val.textContent=num(last[4],2);quoteCells.close.desc.textContent='Bară '+date(new Date(last[0]+300000).toISOString())+' UTC';quoteCells.close.val.dataset.state=current?'ok':'warn';
  const tail=bars.slice(-7),continuous=tail.length===7&&tail.every((b,i)=>!i||b[0]-tail[i-1][0]===300000);

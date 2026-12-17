@@ -26,6 +26,15 @@ on:
       - 'crypto.js'
       - 'crypto.css'
       - 'tests/crypto.cjs'
+      - 'sources.html'
+      - 'sources.js'
+      - 'sources.css'
+      - 'tests/sources.cjs'
+      - 'scripts/update_sources_status.py'
+      - 'zafa-boot.js'
+      - 'tests/zafa-boot.cjs'
+      - 'home-terminals.js'
+      - 'tests/home-terminals.cjs'
       - 'data/crypto.json'
       - 'earth.html'
       - 'earth.js'
@@ -117,6 +126,13 @@ jobs:
           node tests/crypto.cjs
           python -m py_compile scripts/update_crypto.py
           python -I tests/mobility_ais.py
+          node --check sources.js
+          node tests/sources.cjs
+          python -m py_compile scripts/update_sources_status.py
+          node --check zafa-boot.js
+          node tests/zafa-boot.cjs
+          node --check home-terminals.js
+          node tests/home-terminals.cjs
           node --check earth.js
           node tests/earth.cjs
           node --check earth-agents.js

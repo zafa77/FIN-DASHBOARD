@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; font-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>ZAFA · Surse</title>
+<link rel="icon" href="./assets/dragon-seal.svg">
+<link rel="stylesheet" href="./positioning.css?v=1">
+<link rel="stylesheet" href="./sources.css?v=1">
+</head>
+<body>
+<canvas id="ps-sky" aria-hidden="true"></canvas>
+<a class="ps-skip" href="#ps-main">Sari la surse</a>
+<header class="ps-top">
+ <a class="ps-brand" href="./index.html#acasa"><img src="./assets/dragon-seal.svg" alt="" width="22" height="22"><span>ZAFA</span></a>
+ <span class="ps-sep" aria-hidden="true">/</span>
+ <span class="ps-page">Surse</span>
+ <span class="ps-live" id="so-live"><i aria-hidden="true"></i><span>Se încarcă registrul…</span></span>
+ <div class="ps-chips" id="so-chips"></div>
+ <a class="ps-back" href="./index.html#acasa">Acasă ↗</a>
+</header>
+
+<main id="ps-main" class="ps-main">
+ <section class="ps-intro">
+  <p class="ps-eyebrow">龍 · DE UNDE VINE FIECARE CIFRĂ · DATA · LICENȚA</p>
+  <h1>Surse. <span>Cine publică datele, din ce zi sunt și ce ai voie să faci cu ele.</span></h1>
+  <p class="ps-lead">Fiecare cifră de pe site vine dintr-o sursă publică numită aici. Data este cea găsită în fișierul publicat, nu ora la care ai deschis pagina. Dacă o sursă nu răspunde, site-ul păstrează ultimele date bune și spune asta.</p>
+ </section>
+
+ <section class="ps-heroes so-heroes" id="so-heroes" aria-label="Rezumat"></section>
+
+ <section class="ps-controls so-controls" aria-label="Filtre">
+  <div class="so-seg" role="group" aria-label="Domeniu" id="so-groups"></div>
+  <div class="so-seg" role="group" aria-label="Uz comercial" id="so-com">
+   <span>Uz comercial</span>
+   <button type="button" class="ps-btn" data-com="" aria-pressed="true">Toate</button>
+   <button type="button" class="ps-btn" data-com="yes" aria-pressed="false">Permis</button>
+   <button type="button" class="ps-btn" data-com="cond" aria-pressed="false">Cu condiții</button>
+   <button type="button" class="ps-btn" data-com="no" aria-pressed="false">Doar necomercial</button>
+  </div>
+  <label class="so-search"><span class="ps-sr">Caută o sursă</span><input type="search" id="so-q" placeholder="Caută: NASA, inflație, Earth…" autocomplete="off"></label>
+ </section>
+
+ <section class="so-list" id="so-list" aria-live="polite"></section>
+
+ <section class="ps-panel so-wait">
+  <h2>În așteptare</h2>
+  <p class="so-sub">Surse pregătite în cod, care pornesc când proprietarul site-ului adaugă accesul cerut de furnizor.</p>
+  <div id="so-wait"></div>
+ </section>
+
+ <footer class="ps-foot" id="so-foot"></footer>
+</main>
+<script src="./sources.js?v=1"></script>
+</body>
+</html>
