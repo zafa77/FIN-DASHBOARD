@@ -30,7 +30,7 @@ function elements(r){
 }
 function eci(el,ms){
  const dt=(ms-el.ep)/1000,M=el.M0+el.n0*dt,e=el.e;let E=M;
- for(let i=0;i<8;i++)E-= (E-e*Math.sin(E)-M)/(1-e*Math.cos(E));
+ const it=e<0.02?3:8;for(let i=0;i<it;i++)E-= (E-e*Math.sin(E)-M)/(1-e*Math.cos(E));
  const cE=Math.cos(E),sE=Math.sin(E),r=el.a*(1-e*cE),nu=Math.atan2(Math.sqrt(1-e*e)*sE,cE-e);
  const O=el.raan+el.raanDot*dt,u=el.argp+el.argpDot*dt+nu;
  const cO=Math.cos(O),sO=Math.sin(O),ci=Math.cos(el.inc),si=Math.sin(el.inc),cu=Math.cos(u),su=Math.sin(u);
@@ -149,10 +149,10 @@ function buildStatic(){
  if(S.layers.choke){DATA.choke.forEach(k=>{const c=hex(k.change7d>=5?'#73dbb3':k.change7d<=-5?'#e0645f':'#d8b274');pushPt(a,k.v,c,1,9,1)})}
  statCount=a.length/STRIDE;if(gl){gl.bindBuffer(gl.ARRAY_BUFFER,buf.stat);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(a),gl.DYNAMIC_DRAW)}
 }
-let satArr=new Float32Array(0),satVisibleCount=0,satTime=-1;
+let satArr=new Float32Array(0),satVisibleCount=0,satTime=-1,satReal=0;
 function updateSats(){
  const n=DATA.sats.length;if(satPos.length!==n*3)satPos=new Float32Array(n*3);if(satArr.length!==n*STRIDE)satArr=new Float32Array(n*STRIDE);
- if(Math.abs(S.sim-satTime)<200&&!dirty)return;satTime=S.sim;
+ const rt=performance.now();if(!dirty&&satTime>=0&&(Math.abs(S.sim-satTime)<200||(S.speed===1&&rt-satReal<90&&Math.abs(S.sim-satTime)<2000)))return;satTime=S.sim;satReal=rt;
  const th=gmst(S.sim),c=Math.cos(th),s=Math.sin(th);let k=0;
  for(let i=0;i<n;i++){const el=DATA.sats[i],p=eci(el,S.sim),X=p[0]*c+p[1]*s,Y=-p[0]*s+p[1]*c,Z=p[2];
   const gx=X/RE,gy=Z/RE,gz=-Y/RE;satPos[i*3]=gx;satPos[i*3+1]=gy;satPos[i*3+2]=gz;

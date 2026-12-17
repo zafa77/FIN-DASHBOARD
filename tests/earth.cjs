@@ -75,6 +75,6 @@ assert.ok(Array.isArray(d.fields)&&d.fields.length===11,'fields documented');
 assert.ok(d.source&&d.updatedAt&&Array.isArray(d.sats)&&d.sats.length>=200,'enough satellites published');
 const parsed=d.sats.map(E.elements).filter(Boolean);
 assert.ok(parsed.length/d.sats.length>0.98,'published elements parse');
-const bad=parsed.filter(s=>{const a=E.satState(s,s.ep).alt;return !(a>100&&a<60000)});
+const bad=parsed.filter(s=>{const a=E.satState(s,s.ep).alt;return !(s.perigee>100&&a>=s.perigee-5&&a<=s.apogee+5&&s.apogee<500000)});
 assert.equal(bad.length,0,'all published satellites at a plausible altitude');
 console.log('earth ok: '+d.sats.length+' satellites from '+d.source+', updated '+d.updatedAt);

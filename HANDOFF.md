@@ -17,7 +17,8 @@ Verified
 - Chrome desktop: no console errors; 1,419 satellites, 632 ships, 839 aircraft, 500 fires, 28 chokepoints; ISS 420 km / 92.9 min; time slider and chokepoint drawer work. Phone 390 px: no horizontal overflow; drawer stays closed at start below 900 px.
 
 Notes
-- Local run of the collector could not reach CelesTrak (timeout), so the first committed file is the SatNOGS fallback (most satellites in "Altele"); CI should replace it with CelesTrak groups.
+- Local runs cannot reach CelesTrak (timeout) and fall back to SatNOGS; CI reaches CelesTrak (12,775 satellites incl. 11,145 Starlink, ~1.5 MB). At 1× positions refresh ~11×/s; >100 fps at 600× in Chrome desktop.
+- MMS 1-4 are real highly elliptical orbits (apogee ~171,000 km); the data test checks altitude within perigee/apogee, not a fixed band.
 
 ## 2026-12-17 · Claude (Opus 5.5) · cycle 7 · Positioning terminal
 
