@@ -87,9 +87,35 @@ def decode_position(line):
     else:return None
     if not valid_coords(lon,lat) or (abs(lon-181)<1e-6 or abs(lat-91)<1e-6):return None
     return (mmsi,round(lon,4),round(lat,4),round(sog/10,1) if sog<1023 else None,round(cog/10,1) if cog<3600 else None,tag)
+def barentswatch(now,cid,secret):
+    """Same Kystverket open AIS (NLOD 2.0) via the BarentsWatch Live AIS API; needs a free BarentsWatch API client."""
+    body=urlencode({"client_id":cid,"client_secret":secret,"scope":"ais","grant_type":"client_credentials"}).encode()
+    with urlopen(Request("https://id.barentswatch.no/connect/token",data=body,headers={"Content-Type":"application/x-www-form-urlencoded","User-Agent":"ZAFA-Research/1.0"}),timeout=30) as r:
+        tok=json.loads(r.read(200_000))["access_token"]
+    since=datetime.fromtimestamp(now-1800,timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    with urlopen(Request("https://live.ais.barentswatch.no/v1/latest/ais?"+urlencode({"since":since}),headers={"Authorization":"Bearer "+tok,"Accept":"application/json","Accept-Encoding":"gzip","User-Agent":"ZAFA-Research/1.0"}),timeout=60) as r:
+        raw=r.read(40_000_001)
+        if r.headers.get("Content-Encoding","").lower()=="gzip":raw=gzip.decompress(raw)
+    if len(raw)>40_000_000:raise ValueError("response too large")
+    latest={}
+    for m in json.loads(raw):
+        try:
+            if str(m.get("type","")).lower()!="position":continue
+            lon,lat=m.get("longitude"),m.get("latitude")
+            if not valid_coords(lon,lat) or not -10<=lon<=45 or not 55<=lat<=82:continue
+            t=datetime.fromisoformat(str(m["msgtime"]).replace("Z","+00:00")).timestamp()
+            if not 0<=now-t<=1800:continue
+            sog=m.get("speedOverGround");cog=m.get("courseOverGround")
+            k=m.get("mmsi")
+            if k in latest and latest[k][2]>=t:continue
+            latest[k]=[round(lon,4),round(lat,4),int(t),round(sog,1) if isinstance(sog,(int,float)) and 0<=sog<=102 else None,round(cog,1) if isinstance(cog,(int,float)) and 0<=cog<360 else None,"N"]
+        except (KeyError,ValueError,TypeError):continue
+    pts=sorted(latest.values(),key=lambda x:x[2],reverse=True)
+    if len(pts)<20:raise ValueError("BarentsWatch returned too few positions")
+    return pts
 def ais_norway(now,seconds=60):
     """Kystverket open AIS stream (NLOD 2.0), Norwegian coastal receivers; one latest position per vessel."""
-    sock=socket.create_connection(KYST,timeout=20);sock.settimeout(3)
+    sock=socket.create_connection(KYST,timeout=8);sock.settimeout(3)
     buf=b"";latest={};t0=time.time();last_ping=t0;lines=0
     try:
         while time.time()-t0<seconds:
@@ -193,8 +219,13 @@ def ships(now):
         except Exception as e:
             print("global AIS unavailable:",type(e).__name__)
     norway=None
-    try:norway=ais_norway(now)
-    except Exception as e:print("Kystverket unavailable:",type(e).__name__,str(e)[:80]);err=err or e
+    bw_id=os.environ.get("BARENTSWATCH_CLIENT_ID","").strip();bw_secret=os.environ.get("BARENTSWATCH_CLIENT_SECRET","").strip()
+    if bw_id and bw_secret:
+        try:norway=barentswatch(now,bw_id,bw_secret)
+        except Exception as e:print("BarentsWatch unavailable:",type(e).__name__)
+    if norway is None:
+        try:norway=ais_norway(now)
+        except Exception as e:print("Kystverket stream unavailable:",type(e).__name__,str(e)[:80])
     if baltic or norway:
         bp=baltic["points"] if baltic else [];np_=norway or []
         pts=sorted(bp+np_,key=lambda x:x[2],reverse=True)[:6000]

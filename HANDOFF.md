@@ -9,7 +9,8 @@ Shared log for every AI or human contributor (ChatGPT, Claude, owner). Newest en
   - Ships feed now merges Baltic (Fintraffic) and Norway: points get a 6th field `B`/`N`, `regions` counts, source/licence list both, cap 6000 points. Either source alone still publishes.
 - Earth drawer shows the ship's source; home observatory label "Baltica + Norvegia".
 - Test `tests/mobility_ais.py` (reference AIVDM messages) runs in test-dashboard CI.
-- The stream port is blocked from the owner's PC network; it is only exercised in GitHub Actions.
+- The raw TCP stream timed out both from the owner's PC and from GitHub Actions (first CI run: `TimeoutError`), so it is now only a fallback with an 8 s connect timeout.
+- Main route: BarentsWatch Live AIS API (same Kystverket data, NLOD 2.0) via `barentswatch()`; needs a free BarentsWatch account + API client, stored as GitHub secrets `BARENTSWATCH_CLIENT_ID` / `BARENTSWATCH_CLIENT_SECRET` (not set yet). Without them the ships feed stays Baltic-only.
 
 ## Cycle 15 - Crypto terminal (CoinLore, alternative.me)
 
