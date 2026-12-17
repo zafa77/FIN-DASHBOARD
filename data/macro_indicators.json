@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T01:01:32+00:00",
+  "updatedAt": "2026-12-17T18:41:03+00:00",
   "source": "Official BLS / NY Fed / U.S. Treasury / ECB / FRED",
   "sourceUrls": [
     "https://api.bls.gov/publicAPI/v2/timeseries/data/CUUR0000SA0",
@@ -150,7 +150,7 @@
     "source": "U.S. Bureau of Labor Statistics"
   },
   "fed": {
-    "asOf": "2026-12-15",
+    "asOf": "2026-12-16",
     "lower": 4.0,
     "upper": 4.25,
     "deltaUpper12mPp": 0.5,
@@ -191,7 +191,7 @@
         "upper": 4.25
       },
       {
-        "date": "2026-12-15",
+        "date": "2026-12-16",
         "lower": 4.0,
         "upper": 4.25
       }
@@ -483,5 +483,7 @@
       "ECB": "EXR.D.[USD+JPY+GBP+CAD+SEK+CHF].EUR.SP00.A"
     }
   },
-  "warnings": {}
+  "warnings": {
+    "dxy": "Source older than last published observation"
+  }
 }
