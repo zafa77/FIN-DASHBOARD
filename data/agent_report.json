@@ -42,7 +42,7 @@
       "method": "Pearson of changes over common observation dates"
     }
   ],
-  "generatedAt": "2026-12-17T16:53:07.232790+00:00",
+  "generatedAt": "2026-12-17T18:50:58.837579+00:00",
   "agents": [
     {
       "id": "macro",
@@ -61,7 +61,7 @@
           "id": "fed",
           "label": "Fed target upper",
           "value": 4.25,
-          "asOf": "2026-12-15",
+          "asOf": "2026-12-16",
           "source": "NY Fed/FRED",
           "unit": "%",
           "usable": true
@@ -73,7 +73,7 @@
           "asOf": "2026-12-16",
           "source": "ECB/FRED",
           "unit": "pts",
-          "usable": true
+          "usable": false
         }
       ],
       "notes": [
@@ -84,14 +84,6 @@
             "fed"
           ],
           "text": "Inflația și dobânda oferă context de politică monetară, nu un semnal intraday.",
-          "direction": "neutral"
-        },
-        {
-          "id": "dollar",
-          "ids": [
-            "dxy"
-          ],
-          "text": "Dolarul indicativ este un factor de context, nu o relație cauzală garantată.",
           "direction": "neutral"
         }
       ],
@@ -142,8 +134,8 @@
         {
           "id": "breadth",
           "label": "NDX advances",
-          "value": 65.3465,
-          "asOf": "2026-12-16",
+          "value": 89.1089,
+          "asOf": "2026-12-17",
           "source": "Yahoo/Nasdaq breadth",
           "unit": "%",
           "usable": true
@@ -258,8 +250,8 @@
         {
           "id": "weather",
           "label": "Active severe/extreme US alerts",
-          "value": 76,
-          "asOf": "2026-12-17T16:52:22+00:00",
+          "value": 80,
+          "asOf": "2026-12-17T18:50:15+00:00",
           "source": "NOAA/NWS active severe/extreme alerts, US",
           "unit": "alerts",
           "usable": true
@@ -285,8 +277,8 @@
         {
           "id": "orbit",
           "label": "VIIRS detections 24h",
-          "value": 39690,
-          "asOf": "2026-12-17T14:09:00+00:00",
+          "value": 45348,
+          "asOf": "2026-12-17T18:24:00+00:00",
           "source": "NASA FIRMS VIIRS NOAA-20 NRT, nominal/high confidence, 24h",
           "unit": "detections",
           "usable": true
@@ -313,7 +305,7 @@
           "id": "official",
           "label": "Fed press releases 24h",
           "value": 2,
-          "asOf": "2026-12-17T16:52:21+00:00",
+          "asOf": "2026-12-17T18:50:14+00:00",
           "source": "Federal Reserve official press RSS",
           "unit": "releases",
           "usable": true
@@ -339,8 +331,8 @@
         {
           "id": "energy",
           "label": "US48 hourly reported demand",
-          "value": 533945.0,
-          "asOf": "2026-12-17T16:00:00+00:00",
+          "value": 527744.0,
+          "asOf": "2026-12-17T17:00:00+00:00",
           "source": "EIA-930 US48 hourly reported demand",
           "unit": "MWh",
           "usable": true
