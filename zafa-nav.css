@@ -1,0 +1,45 @@
+/* ZAFA shared top menu on the terminal pages: same look as the home page menu. */
+.zn{position:relative;flex:none;margin-left:6px;font-family:Inter,"Segoe UI",system-ui,-apple-system,sans-serif}
+.zn-list{display:flex;align-items:center;gap:4px}
+.zn-a,.zn-btn{font:inherit;font-size:12px;letter-spacing:.3px;color:#c9c8bb;opacity:.85;background:none;border:0;border-bottom:1px solid transparent;padding:8px 11px;cursor:pointer;white-space:nowrap;text-decoration:none}
+.zn-btn:after{content:"";display:inline-block;margin-left:6px;border:4px solid transparent;border-top-color:currentColor;border-bottom-width:0;vertical-align:middle;opacity:.7}
+.zn-a:hover,.zn-grp:hover .zn-btn,.zn-grp.open .zn-btn,.zn-btn:focus-visible{opacity:1;color:#f1d59d}
+.zn-a[aria-current=page],.zn-grp.cur .zn-btn{opacity:1;color:#f1d59d;border-bottom-color:#f1d59d}
+.zn-grp{position:relative}
+.zn-menu{display:none;position:absolute;top:100%;right:0;z-index:60;min-width:270px;padding:8px;background:#070d0cf7;border:1px solid #d8b27440;box-shadow:0 18px 40px #000a;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.zn-grp.open .zn-menu,.zn-grp:focus-within .zn-menu{display:block}
+@media (hover:hover){.zn-grp:hover .zn-menu{display:block}}
+.zn-menu a{display:block;padding:9px 11px;border-left:2px solid transparent;text-decoration:none}
+.zn-menu a b{display:block;font-weight:600;font-size:12.5px;color:#ece6d6}
+.zn-menu a small{display:block;font-size:11px;color:#8a9a94;margin-top:2px}
+.zn-menu a:hover,.zn-menu a:focus-visible{background:#d8b27412;border-left-color:#d8b27488}
+.zn-menu a[aria-current=page]{border-left-color:#f1d59d;background:#d8b2741a}
+.zn-menu a[aria-current=page] b{color:#f1d59d}
+.zn-burger{display:none;font:inherit;font-size:11px;letter-spacing:2px;text-transform:uppercase;border:1px solid #d8b27466;padding:6px 10px;color:#f1d59d;background:none;cursor:pointer;white-space:nowrap}
+.zn-burger:hover,.zn.open .zn-burger{background:#d8b2741a}
+/* narrow screens (and Earth, whose bar is full of layer chips, below 1500px): one "Meniu" button, everything in one panel */
+@media (max-width:1180px){
+ .zn .zn-burger{display:block}
+ .zn .zn-list{display:none;position:absolute;top:calc(100% + 10px);right:0;z-index:60;width:min(320px,92vw);max-height:78vh;overflow:auto;flex-direction:column;align-items:stretch;gap:0;padding:8px;background:#070d0cfa;border:1px solid #d8b27440;box-shadow:0 18px 40px #000a}
+ .zn.open .zn-list{display:flex}
+ .zn .zn-btn{cursor:default;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#d8b274;opacity:1;padding:10px 11px 4px;text-align:left;border:0}
+ .zn .zn-btn:after{display:none}
+ .zn .zn-menu{display:block;position:static;min-width:0;padding:0;border:0;box-shadow:none;background:none}
+ .zn .zn-a{border-bottom:0;border-left:2px solid transparent;font-size:12.5px;font-weight:600;color:#ece6d6;opacity:1}
+ .zn .zn-a[aria-current=page]{border-left-color:#f1d59d;color:#f1d59d}
+ .zn .zn-grp.cur .zn-btn{border:0}
+}
+@media (max-width:1500px){
+ .zn-tight .zn-burger{display:block}
+ .zn-tight .zn-list{display:none;position:absolute;top:calc(100% + 10px);right:0;z-index:60;width:min(320px,92vw);max-height:78vh;overflow:auto;flex-direction:column;align-items:stretch;gap:0;padding:8px;background:#070d0cfa;border:1px solid #d8b27440;box-shadow:0 18px 40px #000a}
+ .zn-tight.open .zn-list{display:flex}
+ .zn-tight .zn-btn{cursor:default;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#d8b274;opacity:1;padding:10px 11px 4px;text-align:left;border:0}
+ .zn-tight .zn-btn:after{display:none}
+ .zn-tight .zn-menu{display:block;position:static;min-width:0;padding:0;border:0;box-shadow:none;background:none}
+ .zn-tight .zn-a{border-bottom:0;border-left:2px solid transparent;font-size:12.5px;font-weight:600;color:#ece6d6;opacity:1}
+ .zn-tight .zn-a[aria-current=page]{border-left-color:#f1d59d;color:#f1d59d}
+}
+@media (max-width:700px){
+ .zn{position:static;margin-left:auto}
+ .zn .zn-list,.zn-tight .zn-list{left:8px;right:8px;width:auto;top:100%}
+}

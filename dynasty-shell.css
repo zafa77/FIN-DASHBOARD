@@ -121,3 +121,36 @@ body .wrap>header.zt-top #zt-page-title{font-size:30px!important;line-height:1.1
 .dy-shell-top .dy-nav .dy-menu a[aria-current=page]{border-left-color:var(--gold-l,#f1d59d);border-bottom-color:transparent;background:#d8b2741a}
 .dy-shell-top .dy-nav .dy-menu a.dy-nav-new b{color:var(--gold-l,#f1d59d)}
 @media (max-width:900px){.dy-shell-top .dy-nav{position:relative}.dy-grp{position:static}.dy-menu{left:0;right:0;min-width:0}}
+
+/* ---------- One visual style with the terminal pages (Positioning, Rates, Crypto, Puls, Surse, Earth) ---------- */
+:root{--mono:"JetBrains Mono",Consolas,"SFMono-Regular",monospace;--dim:#6d7d77;--line:#ffffff14}
+/* one intro per page, as on the terminals: mono eyebrow, large serif title, lead. The breadcrumb title repeated it. */
+.wrap>header.zt-top .zt-breadcrumb{display:none}
+.wrap>header.zt-top{justify-content:flex-end;border-bottom:0!important;margin-bottom:0;padding-top:6px}
+.wrap>.dragon-workspace-signature{align-items:flex-end;padding:30px 0 18px!important;margin:0 0 6px!important;border:0!important;background:none!important;min-height:0;overflow:visible}
+.wrap>.dragon-workspace-signature:after{display:none}
+.wrap>.dragon-workspace-signature .zt-eyebrow{font:11px var(--mono)!important;letter-spacing:3px!important;color:var(--gold)!important;margin:0 0 12px;text-transform:uppercase}
+.wrap>.dragon-workspace-signature h2{font:400 clamp(30px,4.2vw,54px)/1.05 var(--serif)!important;margin:0 0 14px!important;letter-spacing:-.5px!important;color:var(--ivory)!important}
+.wrap>.dragon-workspace-signature p{font-size:15px!important;color:#9aaba4!important;max-width:720px;margin:0}
+/* section titles become panel-level headings, not a third page title */
+.wrap .section-head .section-title,.wrap h2.section-title,.wrap .section>h2{font-size:clamp(19px,1.5vw,23px)!important;line-height:1.2;font-weight:500!important}
+.wrap .section-sub{font-size:12.5px;color:var(--dim)}
+/* the tape reads like the terminal tape: mono, quiet, one hairline */
+.wrap>.dragon-ribbon{background:none!important;border:0!important;border-bottom:1px solid var(--line)!important;padding:6px 0!important;gap:26px;font:11.5px var(--mono)!important;color:#9aaba4;mask-image:linear-gradient(90deg,#000 94%,transparent);-webkit-mask-image:linear-gradient(90deg,#000 94%,transparent)}
+.wrap>.dragon-ribbon strong{font:10px var(--mono)!important;letter-spacing:2px;color:var(--gold)!important}
+.wrap>.dragon-ribbon button{font:inherit!important;color:inherit!important;background:none!important;border:0!important;padding:0!important}
+.wrap>.dragon-ribbon button:hover{color:var(--gold-l)!important}
+/* small labels and figures use the terminal mono */
+.wrap .eyebrow,.wrap .np-kicker,.wrap .zt-eyebrow,.wrap .tag,.wrap small.zt-meta{font-family:var(--mono)!important;letter-spacing:1.5px}
+.wrap table th{font-family:var(--mono);font-weight:500;color:var(--dim)}
+/* Market Core graph: black-and-gold nodes instead of slate blue */
+.wrap .np-node-body{fill:#08100f;stroke-opacity:.7}
+.wrap .np-core-body{fill:#0b1614}
+.wrap .np-node:hover .np-node-body,.wrap .np-node:focus .np-node-body,.wrap .np-node.np-selected .np-node-body,.wrap .np-agent-node:hover .np-node-body,.wrap .np-agent-node.np-selected .np-node-body{fill:#132320}
+.wrap .np-core:hover .np-core-body,.wrap .np-core.np-selected .np-core-body{fill:#132320}
+.wrap .np-node-label,.wrap .np-core-price{fill:#f2ecdc}
+.wrap .np-node-sub,.wrap .np-core-title{fill:#9aaba4}
+.wrap .np-node-label,.wrap .np-node-sub,.wrap .np-node-value,.wrap .np-core-title,.wrap .np-core-regime{font-family:var(--mono)}
+@media (max-width:900px){.wrap>.dragon-workspace-signature{padding:20px 0 12px!important;flex-wrap:wrap;gap:10px}}
+/* inner page titles sit under the banner title, so they are panel-sized */
+body .wrap h1{font-size:clamp(22px,2vw,28px)!important;line-height:1.15!important}

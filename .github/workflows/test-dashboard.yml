@@ -42,6 +42,9 @@ on:
       - 'scripts/update_sources_status.py'
       - 'zafa-boot.js'
       - 'tests/zafa-boot.cjs'
+      - 'zafa-nav.js'
+      - 'zafa-nav.css'
+      - 'tests/zafa-nav.cjs'
       - 'home-terminals.js'
       - 'tests/home-terminals.cjs'
       - 'data/crypto.json'
@@ -146,6 +149,8 @@ jobs:
           python -m py_compile scripts/update_sources_status.py
           node --check zafa-boot.js
           node tests/zafa-boot.cjs
+          node --check zafa-nav.js
+          node tests/zafa-nav.cjs
           node --check home-terminals.js
           node tests/home-terminals.cjs
           node --check earth.js

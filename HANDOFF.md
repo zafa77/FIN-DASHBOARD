@@ -2,6 +2,11 @@
 
 Shared log for every AI or human contributor (ChatGPT, Claude, owner). Newest entry first. Check the latest `main` head before writing; never force-push.
 
+## Cycle 22 - one visual style (2026-12-18)
+- `zafa-nav.js` + `zafa-nav.css` (new): the home page menu (Acasă · Piețe ▾ · Lume ▾ · Surse · Setări) is now mounted on all six terminal pages (positioning, rates, crypto, pulse, sources, earth), replacing the single "Acasă ↗" back link. Built with DOM nodes and classes only (strict CSP). Below 1180px (Earth: below 1500px) it collapses to one "Meniu" button. `tests/zafa-nav.cjs` fails if this menu and the `dy-nav` menu in index.html drift apart, so edit both together.
+- `dynasty-shell.css`: old workspace pages (Dragon Command, Shadow Quant, Jade Markets, Imperial Macro, Silk Road, Settings) restyled to the terminal look: breadcrumb title hidden, the workspace banner became the page intro (mono eyebrow, large serif title, lead), section and inner h1 titles reduced to panel size, tape in mono with one hairline, Market Core nodes in black/gold instead of slate blue. CSS only, no markup or JS changed.
+- Not unified: the home landing chapters keep their own cinematic layout; widgets from TradingView keep their own look.
+
 ## Cycle 21 - Ninja Flow merged into Positioning
 
 - Positioning already had the same CFTC data for NQ and ES (Leveraged Funds and Asset Managers, 155 weeks against Ninja Flow's 26). The one thing missing was the per-category table, now in the detail panel for all 44 markets: `groupRows(c,w)` in `positioning.js` (long, short, weekly change of each, net, net change over 1 and 4 weeks), table `#ps-groups-table`.
