@@ -38,6 +38,6 @@ assert.ok(html.indexOf('zafa-boot.js')<html.indexOf('cfd-feed.js'),'boot loads b
  const run=(hash,priv)=>{const out=[];const W3={location:{href:'https://zafa77.github.io/FIN-DASHBOARD/index.html',origin:'https://zafa77.github.io',hash,replace:u=>out.push(u)},fetch:()=>Promise.resolve({ok:true,clone(){return this}}),addEventListener(){}};
   const D3={readyState:'complete',querySelectorAll:()=>[],querySelector:s=>priv&&/zafa-private-mode/.test(s)?{}:null,addEventListener(){}};const c3={window:W3,document:D3,URL,Date,Map,Promise,DOMException};vm.createContext(c3);vm.runInContext(src,c3);return out};
  assert.deepEqual(run('#np-world',false),['./earth.html#burse']);assert.deepEqual(run('#np-earth-map',false),['./earth.html']);
- assert.deepEqual(run('#overview',false),[]);assert.deepEqual(run('#np-world',true),[],'private terminal keeps its own map');
+ assert.deepEqual(run('#cftc',false),['./positioning.html']);assert.deepEqual(run('#cftc',true),[]);assert.deepEqual(run('#overview',false),[]);assert.deepEqual(run('#np-world',true),[],'private terminal keeps its own map');
  console.log('moved pages ok');
 }

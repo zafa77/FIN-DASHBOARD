@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <title>ZAFA · Positioning Terminal</title>
 <link rel="icon" href="./assets/dragon-seal.svg">
-<link rel="stylesheet" href="./positioning.css?v=1">
+<link rel="stylesheet" href="./positioning.css?v=2">
 </head>
 <body>
 <canvas id="ps-sky" aria-hidden="true"></canvas>
@@ -18,7 +18,7 @@
  <span class="ps-page">Positioning</span>
  <span class="ps-live" id="ps-live"><i aria-hidden="true"></i><span>Se încarcă raportul CFTC…</span></span>
  <div class="ps-chips" id="ps-chips"></div>
- <a class="ps-back" href="./index.html#cftc">Ninja Flow ↗</a>
+ <a class="ps-back" href="./index.html#acasa">Acasă ↗</a>
 </header>
 <div class="ps-tape" id="ps-tape" aria-label="Semnale din ultimul raport"><div class="ps-tape-run" id="ps-tape-run"></div></div>
 
@@ -53,6 +53,10 @@
    <header class="ps-detail-head" id="ps-detail-head"></header>
    <div class="ps-canvas-wrap"><canvas id="ps-line" role="img" aria-label="Poziția netă a pieței selectate pe 3 ani"></canvas></div>
    <div class="ps-ls" id="ps-ls"></div>
+   <div class="ps-groups-wrap"><table class="ps-groups-t" aria-label="Poziții pe categorii și schimbări față de săptămânile anterioare">
+    <thead><tr><th>Categoria</th><th>Long</th><th>Short</th><th>Δ Long</th><th>Δ Short</th><th>Net</th><th>Δ Net 1 săpt.</th><th>Δ Net 4 săpt.</th></tr></thead>
+    <tbody id="ps-groups-table"></tbody></table>
+    <p class="ps-groups-note">Contracte raportate la CFTC, nu volum tranzacționat. Δ = față de săptămâna precedentă.</p></div>
   </article>
   <article class="ps-panel ps-scatter">
    <header><h2>Aglomerare vs flux</h2><p>Orizontal: percentila pe 3 ani. Vertical: schimbarea pe 4 săptămâni, în puncte procentuale din OI. Redă timpul și punctele se mișcă.</p></header>
@@ -79,6 +83,6 @@
  </footer>
 </main>
 <div class="ps-tip" id="ps-tip" role="tooltip" hidden></div>
-<script src="./positioning.js?v=1"></script>
+<script src="./positioning.js?v=2"></script>
 </body>
 </html>

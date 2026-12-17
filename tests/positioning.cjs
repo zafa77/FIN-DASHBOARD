@@ -40,6 +40,11 @@ assert.equal(P.model(null),null);
 // state: selection and week cursor clamp to the data
 P.start(raw);
 P.select('DN',999);assert.equal(P.state.sel,'DN');assert.equal(P.state.week,n-1);
+// per-category table (moved from Ninja Flow): long, short, net and changes for both groups
+{const R=P.groupRows(up,n-1);assert.equal(R.length,2);assert.equal(R[0].name,'Leveraged Funds');assert.equal(R[1].name,'Asset Managers');
+ assert.deepEqual([R[0].long,R[0].short,R[0].dLong,R[0].dShort,R[0].net,R[0].dNet1,R[0].dNet4],[695,500,5,0,195,5,20]);
+ assert.deepEqual([R[1].net,R[1].dNet1,R[1].dNet4],[100,0,0]);
+ const R0=P.groupRows(up,0);assert.equal(R0[0].dLong,null,'no change before a previous week exists');assert.equal(R0[0].dNet4,null);assert.equal(P.groupRows(up,2)[0].dNet4,null);}
 P.setWeek(-5);assert.equal(P.state.week,0);
 P.select('NOPE');assert.equal(P.state.sel,'DN','unknown symbol ignored');
 P.setGroup('Indici');assert.equal(P.state.sel,'UP','group filter moves selection into the group');

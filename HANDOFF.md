@@ -2,6 +2,12 @@
 
 Shared log for every AI or human contributor (ChatGPT, Claude, owner). Newest entry first. Check the latest `main` head before writing; never force-push.
 
+## Cycle 21 - Ninja Flow merged into Positioning
+
+- Positioning already had the same CFTC data for NQ and ES (Leveraged Funds and Asset Managers, 155 weeks against Ninja Flow's 26). The one thing missing was the per-category table, now in the detail panel for all 44 markets: `groupRows(c,w)` in `positioning.js` (long, short, weekly change of each, net, net change over 1 and 4 weeks), table `#ps-groups-table`.
+- Public site: Ninja Flow is out of the Piețe menu, home chapter 04 links to Positioning, and `zafa-boot.js` `moved()` sends public `#cftc` to `./positioning.html`. The `#cftc` section stays in index.html (hidden nav anchor) because the private terminal and several CI tests use it; `dragon-pulse.js` drill links still say `#cftc` (pinned by its test) and are redirected.
+- Not done: the public page still downloads `ninja-dojo.js` and the `#cftc` markup it no longer shows.
+
 ## Cycle 20 - Dragon Atlas and the old Earth map merged into Earth 3D
 
 - Owner asked for fewer pages. Public site: the two sections built by `world-observatory.js` (`#np-world`, `#np-earth-map`) are gone; the script returns early unless `meta[name="zafa-private-mode"]` exists (it still adds `wo-enabled` so the legacy stage stays hidden). The private terminal keeps both, because the Esri HD map lives there.

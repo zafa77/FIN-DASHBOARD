@@ -143,7 +143,22 @@ function drawLine(){
  txt(x,M.specName[c.report],pl+6,pt+10,GOLDL,'10.5px Inter,system-ui');txt(x,'- - '+M.otherName[c.report],pl+6,pt+24,'rgba(143,184,255,.85)','10.5px Inter,system-ui');
  GEO.line={pl:pl,iw:iw,n:n};
 }
+/* Both trader groups at week w: long, short, net and their changes (what the old Ninja Flow table showed). */
+function groupRows(c,w){
+ function d(a,k){return w-k>=0&&a[w]!=null&&a[w-k]!=null?a[w]-a[w-k]:null}
+ function net(l,s,i){return i>=0&&l[i]!=null&&s[i]!=null?l[i]-s[i]:null}
+ function dn(l,s,k){var a=net(l,s,w),b=net(l,s,w-k);return a!=null&&b!=null?a-b:null}
+ function row(name,l,s){return {name:name,long:l[w],short:s[w],dLong:d(l,1),dShort:d(s,1),net:net(l,s,w),dNet1:dn(l,s,1),dNet4:dn(l,s,4)}}
+ return [row(M.specName[c.report],c.sl,c.ss),row(M.otherName[c.report],c.ol,c.os)];
+}
+function groupTable(){
+ var host=D.getElementById('ps-groups-table'),c=cur();if(!host||!c)return;var R=groupRows(c,wk());
+ function td(v,sign){var e=D.createElement('td');e.textContent=sign&&v>0?'+'+int(v):int(v);if(sign&&v!=null)e.className=v>0?'up':v<0?'dn':'';return e}
+ host.replaceChildren();R.forEach(function(r){var tr=D.createElement('tr'),n=D.createElement('td');n.textContent=r.name;tr.appendChild(n);
+  [[r.long],[r.short],[r.dLong,1],[r.dShort,1],[r.net,1],[r.dNet1,1],[r.dNet4,1]].forEach(function(q){tr.appendChild(td(q[0],q[1]))});host.appendChild(tr)});
+}
 function detailHead(){
+ groupTable();
  var el=D.getElementById('ps-detail-head'),ls=D.getElementById('ps-ls'),c=cur();if(!el||!c)return;var w=wk();
  var v=c.pct[w],p=c.pr[w];
  el.innerHTML='<small>'+esc(c.group)+' · '+esc(c.sym)+' · '+esc(M.specName[c.report])+'</small><h2>'+esc(c.name)+'</h2><div class="big '+(v>=0?'up':'dn')+'">'+num(v,1,true)+'%</div>'+
@@ -361,7 +376,7 @@ function start(raw){
  S.week=last();S.sel=(M.contracts.filter(function(c){return c.sym==='NQ'})[0]||M.contracts[0]).sym;readHash();
  groupsUi();chips();tape();live();syncDom();draw();
 }
-var api={model:model,stats:stats,chg:chg,heatColor:heatColor,pword:pword,num:num,state:S,select:select,setWeek:setWeek,setGroup:setGroup,play:play,
+var api={groupRows:groupRows,model:model,stats:stats,chg:chg,heatColor:heatColor,pword:pword,num:num,state:S,select:select,setWeek:setWeek,setGroup:setGroup,play:play,
  get data(){return M},list:list,start:start};
 W.ZafaPositioning=api;
 function boot(){sky();wire();if(!W.fetch){fail('Browserul nu poate încărca datele.');return}load().then(start).catch(function(){fail('Datele CFTC nu au putut fi încărcate. Nu afișăm valori inventate.')})}

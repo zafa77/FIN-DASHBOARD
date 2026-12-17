@@ -47,10 +47,10 @@ function widgets(){
 }
 if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',widgets);else widgets();
 W.ZafaBoot={key:key,shared:shared,ttl:TTL};
-/* Dragon Atlas and the old Earth map now live in Earth 3D. Old public links go there; the private terminal keeps them. */
+/* Ninja Flow now lives in Positioning; Dragon Atlas and the old Earth map now live in Earth 3D. Old public links go there; the private terminal keeps them. */
 function moved(){
  if(!D.querySelector||!W.location||!W.location.replace||D.querySelector('meta[name="zafa-private-mode"]'))return;
- var h=W.location.hash;if(h==='#np-world')W.location.replace('./earth.html#burse');else if(h==='#np-earth-map')W.location.replace('./earth.html');
+ var to={'#np-world':'./earth.html#burse','#np-earth-map':'./earth.html','#cftc':'./positioning.html'}[W.location.hash];if(to)W.location.replace(to);
 }
 moved();if(W.addEventListener)W.addEventListener('hashchange',moved);
 W.ZafaBoot.moved=moved;
