@@ -42,7 +42,7 @@
       "method": "Pearson of changes over common observation dates"
     }
   ],
-  "generatedAt": "2026-12-17T06:33:15.393100+00:00",
+  "generatedAt": "2026-12-17T13:07:10.411118+00:00",
   "agents": [
     {
       "id": "macro",
@@ -223,8 +223,8 @@
         {
           "id": "attention",
           "label": "Wikipedia attention ratio",
-          "value": 1.11,
-          "asOf": "2026-12-15",
+          "value": 1.07,
+          "asOf": "2026-12-16",
           "source": "Wikimedia",
           "unit": "x",
           "usable": true
@@ -258,8 +258,8 @@
         {
           "id": "weather",
           "label": "Active severe/extreme US alerts",
-          "value": 67,
-          "asOf": "2026-12-17T05:52:47+00:00",
+          "value": 81,
+          "asOf": "2026-12-17T13:05:55+00:00",
           "source": "NOAA/NWS active severe/extreme alerts, US",
           "unit": "alerts",
           "usable": true
@@ -285,8 +285,8 @@
         {
           "id": "orbit",
           "label": "VIIRS detections 24h",
-          "value": 7922,
-          "asOf": "2026-12-17T03:19:00+00:00",
+          "value": 15044,
+          "asOf": "2026-12-17T12:09:00+00:00",
           "source": "NASA FIRMS VIIRS NOAA-20 NRT, nominal/high confidence, 24h",
           "unit": "detections",
           "usable": true
@@ -313,7 +313,7 @@
           "id": "official",
           "label": "Fed press releases 24h",
           "value": 0,
-          "asOf": "2026-12-17T05:52:47+00:00",
+          "asOf": "2026-12-17T13:05:52+00:00",
           "source": "Federal Reserve official press RSS",
           "unit": "releases",
           "usable": true
@@ -339,8 +339,8 @@
         {
           "id": "energy",
           "label": "US48 hourly reported demand",
-          "value": 510709.0,
-          "asOf": "2026-12-17T05:00:00+00:00",
+          "value": 522289.0,
+          "asOf": "2026-12-17T12:00:00+00:00",
           "source": "EIA-930 US48 hourly reported demand",
           "unit": "MWh",
           "usable": true
@@ -457,8 +457,8 @@
         {
           "id": "contracts",
           "label": "Sample of major federal contract actions",
-          "value": 86,
-          "asOf": "2026-12-14",
+          "value": 85,
+          "asOf": "2026-12-15",
           "source": "USAspending federal contract transactions, top 100 by positive obligation in 45 days, minimum $10m",
           "unit": "actions",
           "usable": true
