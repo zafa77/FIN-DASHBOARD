@@ -2,6 +2,29 @@
 
 Shared log for every AI or human contributor (ChatGPT, Claude, owner). Newest entry first. Check the latest `main` head before writing; never force-push.
 
+## 2026-12-17 · Claude (Opus 5.5) · cycle 7 · Positioning terminal
+
+Owner direction: raise the site toward the level of andramarkets.com (interactive terminals, linked charts, heatmaps, maps). Inspiration only: no code, graphics or text copied.
+
+### Added
+- **Positioning terminal** (`positioning.html/.js/.css`), linked from the top nav and from Ninja Flow. 44 CFTC futures markets in 7 groups (indices, rates, FX, crypto, energy, metals, ags), 155 weekly reports (Jan 2024 onward).
+  - One selection and one time cursor drive every panel: 6 hero cards (most extreme vs own 3-year history), 52-week percentile heatmap, contract detail chart (speculators vs other side, OI area), crowding-vs-flow scatter (dots glide when time moves), weekly flow bars, 44 small multiples with 3-year band, full table.
+  - Hover on heatmap / detail / small multiples previews that week everywhere; click commits. Play button replays two years; arrow keys, `p`, Esc; group filter chips; state in the URL hash (`#GC@2026-12-14`), no storage.
+  - Ticker tape and header chips list markets at p≥90 / p≤10 and moves ≥2 pp of OI in the latest report.
+  - Own strict CSP (self only, no inline script/style, frame-src none). Missing data shows an honest message, never a placeholder number.
+- `scripts/update_positioning.py`: CFTC TFF (Leveraged Funds vs Asset Managers) + Disaggregated (Managed Money vs Producer/Merchant), futures only, three annual archives plus current-week files, keyless. Output `data/positioning.json` (~230 KB). Never replaces a newer file with an older one.
+- `.github/workflows/update-positioning.yml` (Fri/Sat evening + Mon/Sat morning UTC). `tests/positioning.cjs` (no jsdom needed) wired into `test-dashboard.yml`.
+
+### Verified
+Chrome desktop 1568 px and 375 px (same-origin iframe): no console errors on the page, no horizontal overflow after a fix to the time controls; selection, hover cursor and playback checked by hand.
+
+### Notes
+- Percentile = rank of the week's net % OI within up to 156 weeks ending that week; blank before 26 weeks of history (left edge of the heatmap during replay).
+- `data/cot_tff.json` (NQ/ES, Ninja Flow) is unchanged and keeps its own collector.
+
+### Next candidates (owner's Andra-level roadmap)
+Agents that visibly fly to sources and return findings; one Earth map with ships, jets, fires, night lights and real satellite orbits plus a time slider; Attention (Wikipedia pageviews), Predictions (Polymarket/Kalshi), Insiders (SEC Form 4) and Power terminals; a "Connections" drawer per subject with far-from-normal flags.
+
 ## 2026-12-04 · Claude (Opus 5.5) · cycle 6 · pearl, Jade Galaxy, Ninja Dojo
 
 ### Changed

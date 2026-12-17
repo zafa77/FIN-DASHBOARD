@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; font-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>ZAFA · Positioning Terminal</title>
+<link rel="icon" href="./assets/dragon-seal.svg">
+<link rel="stylesheet" href="./positioning.css?v=1">
+</head>
+<body>
+<canvas id="ps-sky" aria-hidden="true"></canvas>
+<a class="ps-skip" href="#ps-main">Sari la terminal</a>
+<header class="ps-top">
+ <a class="ps-brand" href="./index.html#acasa"><img src="./assets/dragon-seal.svg" alt="" width="22" height="22"><span>ZAFA</span></a>
+ <span class="ps-sep" aria-hidden="true">/</span>
+ <span class="ps-page">Positioning</span>
+ <span class="ps-live" id="ps-live"><i aria-hidden="true"></i><span>Se încarcă raportul CFTC…</span></span>
+ <div class="ps-chips" id="ps-chips"></div>
+ <a class="ps-back" href="./index.html#cftc">Ninja Flow ↗</a>
+</header>
+<div class="ps-tape" id="ps-tape" aria-label="Semnale din ultimul raport"><div class="ps-tape-run" id="ps-tape-run"></div></div>
+
+<main id="ps-main" class="ps-main">
+ <section class="ps-intro">
+  <p class="ps-eyebrow">龍 · CFTC COMMITMENTS OF TRADERS · 44 PIEȚE · 3 ANI</p>
+  <h1>Unde stau speculatorii. <span>Și cât de aglomerat e.</span></h1>
+  <p class="ps-lead">Fiecare piață, comparată cu propriul ei istoric pe 3 ani. Alege o piață oriunde pe pagină și toate graficele o urmăresc. Trage de cursorul de timp și vezi cum s-au mișcat pozițiile.</p>
+ </section>
+
+ <section class="ps-heroes" id="ps-heroes" aria-label="Cele mai extreme poziții"></section>
+
+ <section class="ps-controls" aria-label="Control">
+  <div class="ps-groups" id="ps-groups" role="group" aria-label="Filtru pe grupe"></div>
+  <div class="ps-time">
+   <button type="button" id="ps-play" class="ps-btn" aria-pressed="false">▶ Redă</button>
+   <button type="button" id="ps-prev" class="ps-btn" aria-label="Săptămâna anterioară">←</button>
+   <input type="range" id="ps-week" min="0" max="0" value="0" aria-label="Săptămâna raportului">
+   <button type="button" id="ps-next" class="ps-btn" aria-label="Săptămâna următoare">→</button>
+   <button type="button" id="ps-latest" class="ps-btn">Ultimul</button>
+   <output id="ps-week-label" for="ps-week">—</output>
+  </div>
+ </section>
+
+ <section class="ps-grid">
+  <article class="ps-panel ps-heat">
+   <header><h2>Hartă de aglomerare · 52 de săptămâni</h2><p>Culoarea = percentila pe 3 ani a poziției nete. Roșu: speculatorii sunt mai short decât de obicei. Jad: mai long decât de obicei.</p></header>
+   <div class="ps-canvas-wrap"><canvas id="ps-heat" role="img" aria-label="Heatmap percentile pe piețe și săptămâni"></canvas></div>
+   <div class="ps-legend" aria-hidden="true"><span>0</span><i></i><span>50</span><i class="r"></i><span>100</span></div>
+  </article>
+  <article class="ps-panel ps-detail" id="ps-detail" aria-live="polite">
+   <header class="ps-detail-head" id="ps-detail-head"></header>
+   <div class="ps-canvas-wrap"><canvas id="ps-line" role="img" aria-label="Poziția netă a pieței selectate pe 3 ani"></canvas></div>
+   <div class="ps-ls" id="ps-ls"></div>
+  </article>
+  <article class="ps-panel ps-scatter">
+   <header><h2>Aglomerare vs flux</h2><p>Orizontal: percentila pe 3 ani. Vertical: schimbarea pe 4 săptămâni, în puncte procentuale din OI. Redă timpul și punctele se mișcă.</p></header>
+   <div class="ps-canvas-wrap"><canvas id="ps-scatter" role="img" aria-label="Scatter percentilă versus flux pe 4 săptămâni"></canvas></div>
+  </article>
+  <article class="ps-panel ps-flows">
+   <header><h2>Fluxul săptămânii</h2><p>Schimbarea poziției nete față de raportul anterior, în pp din OI.</p></header>
+   <div class="ps-canvas-wrap"><canvas id="ps-flows" role="img" aria-label="Schimbările săptămânale pe piețe"></canvas></div>
+  </article>
+  <article class="ps-panel ps-multi">
+   <header><h2>Toate piețele · 3 ani</h2><p>Linia = poziția netă în % din OI. Banda = intervalul de 3 ani. Linia aurie = săptămâna aleasă.</p></header>
+   <div class="ps-canvas-wrap"><canvas id="ps-multi" role="img" aria-label="Grafice mici pentru toate piețele"></canvas></div>
+  </article>
+ </section>
+
+ <section class="ps-panel ps-table-panel">
+  <header><h2>Tabelul complet</h2><button type="button" class="ps-btn" id="ps-table-toggle" aria-expanded="false">Arată tabelul</button></header>
+  <div id="ps-table" hidden></div>
+ </section>
+
+ <footer class="ps-foot" id="ps-foot">
+  <p>Sursa: CFTC Commitments of Traders, doar futures. Speculatori = Leveraged Funds (raportul TFF) sau Managed Money (raportul Disaggregated). Poziții de marți, publicate de obicei vineri. Percentila se calculează pe cel mult 156 de săptămâni până la săptămâna aleasă.</p>
+  <p>Nu este o recomandare de investiții.</p>
+ </footer>
+</main>
+<div class="ps-tip" id="ps-tip" role="tooltip" hidden></div>
+<script src="./positioning.js?v=1"></script>
+</body>
+</html>

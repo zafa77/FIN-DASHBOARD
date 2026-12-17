@@ -12,6 +12,11 @@ on:
       - 'dragon-pulse.js'
       - 'dragon-pulse.css'
       - 'dynasty.html'
+      - 'positioning.html'
+      - 'positioning.js'
+      - 'positioning.css'
+      - 'tests/positioning.cjs'
+      - 'data/positioning.json'
       - 'dynasty.js'
       - 'dynasty.css'
       - 'dynasty-shell.css'
@@ -83,6 +88,9 @@ jobs:
           node tests/neural-pulse.cjs
           node --check world-observatory.js
           node tests/world-observatory.cjs
+          node --check positioning.js
+          node tests/positioning.cjs
+          python -m py_compile scripts/update_positioning.py
           node --check research-sources.js
           python -m py_compile scripts/update_research_sources.py
           python -m py_compile scripts/update_world.py scripts/update_mobility.py scripts/update_macro.py
