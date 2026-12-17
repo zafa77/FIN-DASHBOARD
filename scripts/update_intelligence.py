@@ -12,6 +12,7 @@ from urllib.error import HTTPError
 from urllib.parse import quote, urlencode
 
 OUT=Path("data/intelligence.json")
+FIRES_OUT=Path("data/fires.json")
 UA="ZAFA-Global-Intelligence/1.0 (https://zafa77.github.io/FIN-DASHBOARD/)"
 def read(url):
     with urlopen(Request(url,headers={"User-Agent":UA,"Accept":"application/json"}),timeout=30) as r:
@@ -96,7 +97,17 @@ def orbit():
         except (KeyError,ValueError,TypeError):continue
     if not points:raise ValueError("No valid recent FIRMS detections")
     top=sorted(points,key=lambda x:-x[2])[:500]
-    return {"source":"NASA FIRMS VIIRS NOAA-20 NRT, nominal/high confidence, 24h","asOf":max(x[3] for x in points).isoformat(),"value":len(points),"frpMW":round(sum(x[2] for x in points),1),"points":[[round(x,3),round(y,3),round(p,1),t.isoformat()] for x,y,p,t in top],"expectedHours":8}
+    return {"source":"NASA FIRMS VIIRS NOAA-20 NRT, nominal/high confidence, 24h","asOf":max(x[3] for x in points).isoformat(),"value":len(points),"frpMW":round(sum(x[2] for x in points),1),"points":[[round(x,3),round(y,3),round(p,1),t.isoformat()] for x,y,p,t in top],"grid":fire_grid(points),"expectedHours":8}
+FIRE_GRID=0.5
+def fire_grid(points):
+    """Every detection, counted in 0.5 degree cells: [lon, lat, count, FRP sum MW, FRP max MW, latest UTC]. Cell centre is the mean detection position."""
+    cells={}
+    for x,y,p,t in points:
+        k=(math.floor(y/FIRE_GRID),math.floor(x/FIRE_GRID));c=cells.get(k)
+        if c is None:cells[k]=c=[0.0,0.0,0,0.0,0.0,t]
+        c[0]+=x;c[1]+=y;c[2]+=1;c[3]+=p;c[4]=max(c[4],p);c[5]=max(c[5],t)
+    out=[[round(c[0]/c[2],2),round(c[1]/c[2],2),c[2],round(c[3],1),round(c[4],1),c[5].strftime("%Y-%m-%dT%H:%MZ")] for c in cells.values()]
+    return sorted(out,key=lambda r:-r[3])
 def energy():
     key=os.environ.get("EIA_API_KEY","")
     if not key:raise ValueError("EIA_API_KEY not configured")
@@ -315,6 +326,10 @@ def main():
             except Exception as e:errors[k]=str(e)[:200] if k not in ("orbit","energy") else (("FIRMS_MAP_KEY not configured" if not os.environ.get("FIRMS_MAP_KEY") else ("FIRMS rate limited" if str(e)=="FIRMS rate limited" else "FIRMS unavailable")) if k=="orbit" else ("EIA_API_KEY not configured" if not os.environ.get("EIA_API_KEY") else "EIA unavailable"));print(k,"unavailable",errors[k])
     payload={"version":1,"checkedAt":iso(),"lastAttemptAt":attempts,"configured":{"orbit":bool(os.environ.get("FIRMS_MAP_KEY")),"energy":bool(os.environ.get("EIA_API_KEY"))},"feeds":feeds,"errors":errors}
     OUT.parent.mkdir(exist_ok=True)
+    fo=feeds.get("orbit") if isinstance(feeds.get("orbit"),dict) else None
+    grid=fo.pop("grid",None) if fo else None
+    if grid is not None:
+        FIRES_OUT.write_text(json.dumps({"version":1,"source":fo["source"],"asOf":fo["asOf"],"detections":fo["value"],"frpMW":fo["frpMW"],"gridDeg":FIRE_GRID,"fields":["lon","lat","count","frpSumMW","frpMaxMW","latestUTC"],"cells":grid},separators=(",",":"))+"\n")
     OUT.write_text(json.dumps(payload,ensure_ascii=False,indent=2)+"\n")
     if errors:print("Partial/unavailable sources; no invented observations",errors)
 if __name__=="__main__":main()

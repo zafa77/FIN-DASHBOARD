@@ -172,13 +172,13 @@ function occluded(v){const d=sub(v,eye),L=Math.hypot(d[0],d[1],d[2]),u=[d[0]/L,d
 const STRIDE=9;
 function pushPt(arr,v,col,a,size,shape){arr.push(v[0],v[1],v[2],col[0],col[1],col[2],a,size,shape)}
 let statCount=0,statKey='';
-function fireVisible(f){return f.t<=S.sim&&f.t>=S.sim-864e5*1.5}
+function fireVisible(f){return f.cell?S.sim>=f.t-864e5&&S.sim<=f.t+864e5*1.5:f.t<=S.sim&&f.t>=S.sim-864e5*1.5}
 function buildStatic(){
  const key=[S.layers.ships,S.layers.planes,S.layers.fires,S.layers.choke,Math.floor(S.sim/6e5),S.sel&&S.sel.type+S.sel.i].join('|');if(key===statKey)return;statKey=key;
  const a=[];
  if(S.layers.ships){const c=hex(LCOL.ships);DATA.ships.forEach(s=>pushPt(a,s.v,c,.85,2.6,0))}
  if(S.layers.planes){const c=hex(LCOL.planes);DATA.planes.forEach(s=>pushPt(a,s.v,c,.9,2.8,0))}
- if(S.layers.fires){const c=hex(LCOL.fires);DATA.fires.forEach(f=>{if(fireVisible(f))pushPt(a,f.v,c,.9,2.2+Math.min(7,Math.sqrt(f.frp)/4),0)})}
+ if(S.layers.fires){const c=hex(LCOL.fires);DATA.fires.forEach(f=>{if(fireVisible(f))pushPt(a,f.v,c,f.cell?Math.min(.95,.45+Math.sqrt(f.n)/12):.9,f.cell?1.8+Math.min(9,Math.sqrt(f.n)*.9):2.2+Math.min(7,Math.sqrt(f.frp)/4),0)})}
  if(S.layers.choke){DATA.choke.forEach(k=>{const c=hex(k.change7d>=5?'#73dbb3':k.change7d<=-5?'#e0645f':'#d8b274');pushPt(a,k.v,c,1,9,1)})}
  statCount=a.length/STRIDE;if(gl){gl.bindBuffer(gl.ARRAY_BUFFER,buf.stat);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(a),gl.DYNAMIC_DRAW)}
 }
@@ -253,7 +253,7 @@ function drawSky(){
  x.fillStyle=g;x.beginPath();x.arc(ctr.x,ctr.y,R*1.32,0,TAU);x.fill();
 }
 function itemV(it){if(!it)return null;if(it.type==='sat')return [satPos[it.i*3],satPos[it.i*3+1],satPos[it.i*3+2]];const L=it.type==='choke'?DATA.choke:it.type==='fire'?DATA.fires:it.type==='ship'?DATA.ships:DATA.planes;return L[it.i]?L[it.i].v:null}
-function itemName(it){if(it.type==='sat')return DATA.sats[it.i].name;if(it.type==='choke')return DATA.choke[it.i].name;if(it.type==='fire')return 'Incendiu · '+num(DATA.fires[it.i].frp,0)+' MW';if(it.type==='ship')return 'Navă AIS';return 'Avion · '+(DATA.planes[it.i].region||'')}
+function itemName(it){if(it.type==='sat')return DATA.sats[it.i].name;if(it.type==='choke')return DATA.choke[it.i].name;if(it.type==='fire'){const f=DATA.fires[it.i];return f.cell?num(f.n,0)+' detecții termice · '+num(f.sum,0)+' MW':'Incendiu · '+num(f.frp,0)+' MW'}if(it.type==='ship')return 'Navă AIS';return 'Avion · '+(DATA.planes[it.i].region||'')}
 function visibleV(v){if(!v)return false;const r=Math.hypot(v[0],v[1],v[2]);if(r<1.02)return dot(v,sub(eye,v))>0;return !occluded(v)}
 function drawOver(){
  const c=cvs.over;if(!c)return;const x=c.getContext('2d');if(!x)return;const w=size.w,h=size.h;x.setTransform(size.dpr,0,0,size.dpr,0,0);x.clearRect(0,0,w,h);
@@ -291,7 +291,7 @@ function uiTick(){
 }
 function layerChips(){
  const el=$('ea-layers');if(!el)return;el.innerHTML='';
- const L=[['sats','Sateliți',DATA.sats.length,'#ffd27a'],['ships','Nave',DATA.ships.length,LCOL.ships],['planes','Avioane',DATA.planes.length,LCOL.planes],['fires','Incendii',DATA.fires.length,LCOL.fires],['choke','Strâmtori',DATA.choke.length,'#d8b274'],['night','Zi / noapte',null,'#7fc8ff']];
+ const L=[['sats','Sateliți',DATA.sats.length,'#ffd27a'],['ships','Nave',DATA.ships.length,LCOL.ships],['planes','Avioane',DATA.planes.length,LCOL.planes],['fires','Incendii',DATA.firesMeta&&DATA.firesMeta.value||DATA.fires.length,LCOL.fires],['choke','Strâmtori',DATA.choke.length,'#d8b274'],['night','Zi / noapte',null,'#7fc8ff']];
  L.forEach(([k,label,n,col])=>{const b=D.createElement('button');b.type='button';b.className='ea-layer';const i=D.createElement('i');i.style.background=col;b.appendChild(i);b.appendChild(D.createTextNode(label+' '));
   if(n!=null){const bb=D.createElement('b');bb.textContent=n?num(n,0):'—';b.appendChild(bb)}
   b.setAttribute('aria-pressed',S.layers[k]?'true':'false');if(n===0){b.disabled=true;b.title='indisponibil acum'}
@@ -328,10 +328,10 @@ function chokeList(){
 function fireList(){
  const el=$('ea-fire-list');if(!el)return;el.innerHTML='';
  if(!DATA.fires.length){el.innerHTML='<li class="ea-more">Datele NASA FIRMS sunt indisponibile acum.</li>';return}
- DATA.fires.map((f,i)=>i).sort((a,b)=>DATA.fires[b].frp-DATA.fires[a].frp).slice(0,40).forEach(i=>{const f=DATA.fires[i],li=D.createElement('li'),b=D.createElement('button');b.type='button';
-  b.innerHTML='<i></i><span>'+num(f.lat,2)+'°, '+num(f.lon,2)+'°<small>'+esc(dhm(f.t))+'</small></span><em>'+num(f.frp,0)+' MW</em>';b.querySelector('i').style.background=LCOL.fires;
+ DATA.fires.map((f,i)=>i).sort((a,b)=>(DATA.fires[b].sum||DATA.fires[b].frp)-(DATA.fires[a].sum||DATA.fires[a].frp)).slice(0,40).forEach(i=>{const f=DATA.fires[i],li=D.createElement('li'),b=D.createElement('button');b.type='button';
+  b.innerHTML='<i></i><span>'+num(f.lat,2)+'°, '+num(f.lon,2)+'°<small>'+esc(dhm(f.t))+'</small></span><em>'+(f.cell?num(f.n,0)+' det. · '+num(f.sum,0)+' MW':num(f.frp,0)+' MW')+'</em>';b.querySelector('i').style.background=LCOL.fires;
   b.addEventListener('click',()=>select({type:'fire',i:i},true));li.appendChild(b);el.appendChild(li)});
- const li=D.createElement('li');li.className='ea-more';li.textContent='Cele mai intense 40 din '+num(DATA.fires.length,0)+' detecții publicate (FRP = putere radiativă).';el.appendChild(li);
+ const li=D.createElement('li');li.className='ea-more';li.textContent=DATA.fires[0]&&DATA.fires[0].cell?'Cele mai intense 40 din '+num(DATA.fires.length,0)+' zone (celule de '+num(DATA.firesMeta.gridDeg||.5,1)+'°), cu toate cele '+num(DATA.firesMeta.value,0)+' detecții din ultimele 24 h. FRP = putere radiativă.':'Cele mai intense 40 din '+num(DATA.fires.length,0)+' detecții publicate (FRP = putere radiativă).';el.appendChild(li);
 }
 function flyTo(lat,lon,dist){cam.tLat=lat;cam.tLon=lon;if(dist)cam.tDist=dist;lastInteract=Date.now()}
 function select(it,fly){
@@ -373,6 +373,7 @@ function detail(full){
   const m=el.querySelectorAll('.ea-mix i');[[k.tankers,'#f0a94b'],[k.containers,'#7fc8ff'],[k.cargo,'#9aaba4']].forEach((p,j)=>{m[j].style.width=(100*(p[0]||0)/tot)+'%';m[j].style.background=p[1]});
   spark(el.querySelector('.ea-spark'),k.history);return;
  }
+ if(it.type==='fire'&&DATA.fires[it.i].cell){const f=DATA.fires[it.i];el.innerHTML='<p class="ea-d-kicker">Zonă termică · NASA FIRMS</p><h2 class="ea-d-title">'+num(f.n,0)+' detecții</h2><dl class="ea-dl"><dt>Putere totală</dt><dd>'+num(f.sum,0)+' MW</dd><dt>Cea mai puternică</dt><dd>'+num(f.frp,1)+' MW</dd><dt>Ultima detecție</dt><dd>'+esc(dhm(f.t))+'</dd><dt>Zonă</dt><dd>celulă de '+num(DATA.firesMeta.gridDeg||.5,1)+'° în jurul '+num(f.lat,2)+'°, '+num(f.lon,2)+'°</dd><dt>Senzor</dt><dd>VIIRS NOAA-20, ultimele 24 h</dd></dl><p class="ea-d-note">Toate detecțiile din celulă sunt numărate; punctul e poziția lor medie. O anomalie termică poate fi incendiu de vegetație, flacără de gaz la sonde sau altă sursă fierbinte.</p>';return}
  if(it.type==='fire'){const f=DATA.fires[it.i];el.innerHTML='<p class="ea-d-kicker">Detecție termică · NASA FIRMS</p><h2 class="ea-d-title">'+num(f.frp,1)+' MW</h2><dl class="ea-dl"><dt>Ora detecției</dt><dd>'+esc(dhm(f.t))+'</dd><dt>Poziție</dt><dd>'+num(f.lat,3)+'°, '+num(f.lon,3)+'°</dd><dt>Senzor</dt><dd>VIIRS NOAA-20</dd></dl><p class="ea-d-note">O anomalie termică poate fi incendiu de vegetație, flacără industrială (gaz ars la sonde) sau altă sursă fierbinte. FRP = putere radiativă.</p>';return}
  if(it.type==='ship'){const s=DATA.ships[it.i];el.innerHTML='<p class="ea-d-kicker">Navă · AIS</p><h2 class="ea-d-title">Poziție AIS</h2><dl class="ea-dl"><dt>Recepție</dt><dd>'+esc(dhm(s.t))+'</dd><dt>Poziție</dt><dd>'+num(s.lat,3)+'°, '+num(s.lon,3)+'°</dd><dt>Viteză</dt><dd>'+(s.sog==null?'—':num(s.sog,1)+' noduri')+'</dd><dt>Curs</dt><dd>'+(s.cog==null?'—':num(s.cog,0)+'°')+'</dd></dl><p class="ea-d-note">'+esc(DATA.shipsMeta&&DATA.shipsMeta.coverage||'')+'. Fără identificatori de navă.</p>';return}
  if(it.type==='plane'){const s=DATA.planes[it.i];el.innerHTML='<p class="ea-d-kicker">Avion · ADS-B · '+esc(s.region||'')+'</p><h2 class="ea-d-title">'+num(s.alt,0)+' ft</h2><dl class="ea-dl"><dt>Recepție</dt><dd>'+esc(dhm(s.t))+'</dd><dt>Poziție</dt><dd>'+num(s.lat,3)+'°, '+num(s.lon,3)+'°</dd><dt>Direcție</dt><dd>'+(s.hdg==null?'—':num(s.hdg,0)+'°')+'</dd></dl><p class="ea-d-note">Eșantion periodic în jurul unor aeroporturi mari, nu trafic global. Fără identificatori.</p>';return}
@@ -428,16 +429,17 @@ function wire(){
 
 /* ---------------- data ---------------- */
 function getJSON(url){const ctl=W.AbortController?new AbortController():null,to=setTimeout(()=>ctl&&ctl.abort(),20000);return W.fetch(url,{cache:'no-store',signal:ctl&&ctl.signal}).then(r=>{clearTimeout(to);if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).catch(()=>null)}
-function ingest(sat,mob,intel){
+function ingest(sat,mob,intel,fg){
  DATA.intel=intel||null;DATA.mob=mob||null;
  if(sat&&Array.isArray(sat.sats)){DATA.satRaw=sat;DATA.sats=sat.sats.map(elements).filter(Boolean);DATA.sats.forEach(s=>s.rgb=hex(CCOL[s.group]||'#8a9a95'))}
  const sh=mob&&mob.feeds&&mob.feeds.ships;if(sh&&Array.isArray(sh.points)){DATA.shipsMeta=sh;DATA.ships=sh.points.filter(p=>isFinite(p[0])&&isFinite(p[1])).map(p=>({lon:+p[0],lat:+p[1],t:p[2]*1000,sog:p[3],cog:p[4],v:toV(+p[1],+p[0],1.003)}))}
  const ac=mob&&mob.feeds&&mob.feeds.aircraft;if(ac&&Array.isArray(ac.points)){DATA.planesMeta=ac;DATA.planes=ac.points.filter(p=>isFinite(p[0])&&isFinite(p[1])).map(p=>({lon:+p[0],lat:+p[1],t:p[2]*1000,alt:p[3],hdg:p[4],region:p[5],v:toV(+p[1],+p[0],1.004)}))}
  const fi=intel&&intel.feeds&&intel.feeds.orbit;if(fi&&Array.isArray(fi.points)){DATA.firesMeta=fi;DATA.fires=fi.points.filter(p=>isFinite(p[0])&&isFinite(p[1])&&isFinite(p[2])).map(p=>({lon:+p[0],lat:+p[1],frp:+p[2],t:Date.parse(p[3]),v:toV(+p[1],+p[0],1.002)})).filter(f=>isFinite(f.t))}
+ if(fg&&Array.isArray(fg.cells)&&fg.cells.length&&(!fi||fg.asOf>=fi.asOf)){DATA.firesMeta=Object.assign({},fi||{},{source:fg.source,asOf:fg.asOf,value:fg.detections,frpMW:fg.frpMW,gridDeg:fg.gridDeg});DATA.fires=fg.cells.filter(c=>isFinite(c[0])&&isFinite(c[1])&&c[2]>0).map(c=>({lon:+c[0],lat:+c[1],n:+c[2],sum:+c[3],frp:+c[4],t:Date.parse(c[5]),cell:true,v:toV(+c[1],+c[0],1.002)})).filter(f=>isFinite(f.t))}
  const ck=intel&&intel.feeds&&intel.feeds.chokepoints;if(ck&&Array.isArray(ck.items)){DATA.chokeMeta=ck;DATA.choke=ck.items.filter(k=>CHOKE[k.name]).map(k=>{const c=CHOKE[k.name];return {name:k.name,short:k.name.replace(/ (Strait|Canal|Channel|Passage)$/,''),value:+k.value,change7d:+k.change7d,asOf:k.asOf,tankers:k.tankers,containers:k.containers,cargo:k.cargo,history:k.history||[],lon:c[0],lat:c[1],v:toV(c[1],c[0],1.004)}})}
 }
-function start(sat,mob,intel){
- ingest(sat,mob,intel);satTime=-1;statKey='';updateSats();
+function start(sat,mob,intel,fg){
+ ingest(sat,mob,intel,fg);satTime=-1;statKey='';updateSats();
  layerChips();catChips();satList();chokeList();fireList();notes();
  let it=readHash();if(!it&&(W.innerWidth||1200)>900){const iss=DATA.sats.findIndex(s=>s.norad===25544);if(iss>=0)it={type:'sat',i:iss}}
  if(it){S.sel=it;const dr=$('ea-drawer');if(dr)dr.hidden=false;detail(true)}
@@ -450,7 +452,7 @@ W.ZafaEarth=api;
 function boot(){
  const ok=initGL();wire();resize();
  if(!W.fetch){notes();return}
- Promise.all([getJSON('./data/satellites.json'),getJSON('./data/mobility.json'),getJSON('./data/intelligence.json')]).then(r=>{start(r[0],r[1],r[2]);W.requestAnimationFrame(frame)});
+ Promise.all([getJSON('./data/satellites.json'),getJSON('./data/mobility.json'),getJSON('./data/intelligence.json'),getJSON('./data/fires.json')]).then(r=>{start(r[0],r[1],r[2],r[3]);W.requestAnimationFrame(frame)});
  W.addEventListener('resize',()=>{dirty=true});
 }
 if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',boot);else boot();

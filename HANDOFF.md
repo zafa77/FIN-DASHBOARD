@@ -2,6 +2,13 @@
 
 Shared log for every AI or human contributor (ChatGPT, Claude, owner). Newest entry first. Check the latest `main` head before writing; never force-push.
 
+## 2026-12-17 · Claude (Opus 5.5) · cycle 12 · whole-world fire grid
+
+- Problem: the page showed only the 500 strongest FIRMS detections, so one region (wherever the hottest fires were) dominated.
+- `scripts/update_intelligence.py` now also writes `data/fires.json`: every valid NOAA-20 VIIRS detection of the last 24 h counted once in 0.5° cells `[lon, lat (mean of detections), count, FRP sum, FRP max, latest UTC]`. `intelligence.json` keeps the top-500 points for older consumers. Intelligence workflow now hourly (one global FIRMS request per run, still far under quota) and commits `data/fires.json`.
+- Earth: when `fires.json` is at least as new as the intelligence snapshot, the fire layer, list, drawer, chip (total detections) and the Termic agent use the cells; dot size grows with the count. Test checks the grid counts every detection exactly once.
+- FIRMS itself publishes NRT detections roughly 3 h after the satellite pass; hourly collection is the practical floor.
+
 ## 2026-12-17 · Claude (Opus 5.5) · cycle 11 · city-level zoom on Earth
 
 - Below camera distance 1.03 the day detail crop comes from EOX Sentinel-2 cloudless 2016 (`LAYERS=s2cloudless`, ~10 m, CC BY 4.0, contains modified Copernicus data); only the 2016 layer is used because later years are CC BY-NC-SA. Credit shown on the globe and in the sources footer. CSP img-src now allows `https://tiles.maps.eox.at` (CORS allows the Pages origin).

@@ -55,17 +55,22 @@ function maritime(intel){
  });
  return out;
 }
-function thermal(intel){
- const fi=intel&&intel.feeds&&intel.feeds.orbit,out=[];if(!fi||!Array.isArray(fi.points))return out;
+function thermal(intel,E){
+ const fi=intel&&intel.feeds&&intel.feeds.orbit,out=[];
+ const FS=E&&E.data&&E.data.fires&&E.data.fires.length?E.data.fires:null,meta=E&&E.data&&E.data.firesMeta||fi;
+ let rows;
+ if(FS)rows=FS.map((f,i)=>({lon:f.lon,lat:f.lat,n:f.n||1,frp:f.sum||f.frp,max:f.frp,t:f.t,i:i}));
+ else if(fi&&Array.isArray(fi.points))rows=fi.points.map((p,i)=>({lon:+p[0],lat:+p[1],n:1,frp:+p[2],max:+p[2],t:Date.parse(p[3]),i:i}));
+ else return out;
  const cells={};
- fi.points.forEach((p,i)=>{const lon=+p[0],lat=+p[1],frp=+p[2],t=Date.parse(p[3]);if(!isFinite(lon)||!isFinite(lat)||!isFinite(frp)||!isFinite(t))return;
-  const k=Math.floor(lat/4)+':'+Math.floor(lon/4),c=cells[k]||(cells[k]={n:0,frp:0,la:0,lo:0,max:0,maxI:i,maxT:t,last:0});
-  c.n++;c.frp+=frp;c.la+=lat*frp;c.lo+=lon*frp;if(frp>c.max){c.max=frp;c.maxI=i;c.maxT=t}c.last=Math.max(c.last,t)});
- const L=Object.values(cells).filter(c=>c.frp>0).sort((a,b)=>b.frp-a.frp),tot=L.reduce((s,c)=>s+c.frp,0)||1;
+ rows.forEach(r=>{if(!isFinite(r.lon)||!isFinite(r.lat)||!isFinite(r.frp)||!isFinite(r.t))return;
+  const k=Math.floor(r.lat/4)+':'+Math.floor(r.lon/4),c=cells[k]||(cells[k]={n:0,frp:0,la:0,lo:0,max:0,maxI:r.i,maxT:r.t,last:0});
+  c.n+=r.n;c.frp+=r.frp;c.la+=r.lat*r.frp;c.lo+=r.lon*r.frp;if(r.max>c.max){c.max=r.max;c.maxI=r.i;c.maxT=r.t}c.last=Math.max(c.last,r.t)});
+ const L=Object.values(cells).filter(c=>c.frp>0).sort((a,b)=>b.frp-a.frp),tot=L.reduce((s,c)=>s+c.frp,0)||1,all=meta&&meta.value;
  L.slice(0,8).forEach((c,r)=>{const lat=c.la/c.frp,lon=c.lo/c.frp,reg=region(lat,lon),gulf=reg==='Golful Persic'||reg==='Orientul Mijlociu';
-  let txt=c.n+' detecții termice în 24 h, cu putere radiativă totală de '+num(c.frp,0)+' MW ('+num(100*c.frp/tot,0)+'% din toate detecțiile publicate). Cea mai puternică: '+num(c.max,0)+' MW la '+hm(c.maxT)+'.';
+  let txt=c.n+' detecții termice în 24 h, cu putere radiativă totală de '+num(c.frp,0)+' MW ('+num(100*c.frp/tot,0)+'% din puterea tuturor '+(all?num(all,0)+' ':'')+'detecțiilor publicate). Cea mai puternică: '+num(c.max,0)+' MW la '+hm(c.maxT)+'.';
   if(gulf)txt+=' Zonă cu multe flăcări de gaz la sonde: o parte pot fi surse industriale, nu incendii.';
-  out.push(F('ter',{title:'Focar termic · '+reg+' ('+num(Math.abs(lat),0)+'°'+(lat>=0?'N':'S')+', '+num(Math.abs(lon),0)+'°'+(lon>=0?'E':'V')+')',text:txt,lat:lat,lon:lon,place:reg,src:'NASA FIRMS VIIRS NOAA-20',asOf:fi.asOf,score:Math.max(10,70-r*8),far:r===0&&c.frp/tot>.25,links:gulf?'thermal:gulf':null,target:{type:'fire',key:c.maxI},tags:[fold(reg)]}))});
+  out.push(F('ter',{title:'Focar termic · '+reg+' ('+num(Math.abs(lat),0)+'°'+(lat>=0?'N':'S')+', '+num(Math.abs(lon),0)+'°'+(lon>=0?'E':'V')+')',text:txt,lat:lat,lon:lon,place:reg,src:'NASA FIRMS VIIRS NOAA-20',asOf:meta&&meta.asOf||fi.asOf,score:Math.max(10,70-r*8),far:r===0&&c.frp/tot>.25,links:gulf?'thermal:gulf':null,target:{type:'fire',key:c.maxI},tags:[fold(reg)]}))});
  return out;
 }
 function orbital(E){
@@ -120,7 +125,7 @@ function macro(intel){
  return out;
 }
 function all(ctx){
- const L=[].concat(maritime(ctx.intel),thermal(ctx.intel),orbital(ctx.E),aerial(ctx.mob),positioning(ctx.pos),macro(ctx.intel));
+ const L=[].concat(maritime(ctx.intel),thermal(ctx.intel,ctx.E),orbital(ctx.E),aerial(ctx.mob),positioning(ctx.pos),macro(ctx.intel));
  L.forEach((f,i)=>{f.id=f.agent+':'+f.title;f.tags=f.tags.concat(AG[f.agent].kw,[fold(f.place||'')])});return L;
 }
 function match(q,L,ctx){

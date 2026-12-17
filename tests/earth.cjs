@@ -82,4 +82,11 @@ const parsed=d.sats.map(E.elements).filter(Boolean);
 assert.ok(parsed.length/d.sats.length>0.98,'published elements parse');
 const bad=parsed.filter(s=>{const a=E.satState(s,s.ep).alt;return !(s.perigee>100&&a>=s.perigee-5&&a<=s.apogee+5&&s.apogee<500000)});
 assert.equal(bad.length,0,'all published satellites at a plausible altitude');
+// Fire grid (written by scripts/update_intelligence.py): every detection counted once, cells well formed.
+if(fs.existsSync(path.join(root,'data/fires.json'))){
+ const fg=JSON.parse(fs.readFileSync(path.join(root,'data/fires.json'),'utf8'));
+ assert.ok(Array.isArray(fg.cells)&&fg.cells.length>0,'fire grid has cells');
+ assert.equal(fg.cells.reduce((s,c)=>s+c[2],0),fg.detections,'fire grid counts every detection exactly once');
+ fg.cells.forEach(c=>{assert.ok(c[0]>=-180&&c[0]<=180&&c[1]>=-90&&c[1]<=90&&c[2]>0&&c[3]>=c[4]&&!isNaN(Date.parse(c[5])),'fire cell well formed')});
+}
 console.log('earth ok: '+d.sats.length+' satellites from '+d.source+', updated '+d.updatedAt);
