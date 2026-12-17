@@ -2,6 +2,19 @@
 
 Shared log for every AI or human contributor (ChatGPT, Claude, owner). Newest entry first. Check the latest `main` head before writing; never force-push.
 
+## Cycle 13 - Rates terminal (official rates and macro, commercial-reuse sources)
+
+- New page `rates.html` (+ `rates.js`, `rates.css` on top of `positioning.css`), linked as `Rates ↗` in the site menu.
+- Collector `scripts/update_rates.py` writes `data/rates.json`; workflow `update-rates.yml` runs weekdays 07:20, 17:20, 22:50 UTC.
+  - US curve 1M-30Y, TIPS real yields, effective fed funds: Fed Board H.15 bulk zip (public domain). Note: Fed says its DDP download is being retired; watch for a new URL.
+  - 39 central-bank policy rates with history and changes: BIS WS_CBPOL (Fed shown as midpoint of target range).
+  - EUR reference rates for 14 currencies: ECB.
+  - Annual inflation 36 months: Eurostat HICP (EU/EFTA), US BLS CPI-U (own YoY, two keyless requests of 3 years), UK ONS D7G7.
+  - WTI, Brent, Henry Hub spot: EIA (needs secret EIA_API_KEY; errors never echo the URL).
+  - A failed source keeps its last good section; the page shows a plain "indisponibil" message, never raw errors.
+- One time cursor (slider, play, arrows, URL hash `#tenor@bank@date`) drives curve, history, bank bars, bank detail, inflation heatmap, FX cards and energy.
+- Tests: `tests/rates.cjs` (CSP, no external URLs, model maths, data shape) wired into test-dashboard.yml.
+
 ## 2026-12-17 · Claude (Opus 5.5) · cycle 12 · whole-world fire grid
 
 - Problem: the page showed only the 500 strongest FIRMS detections, so one region (wherever the hottest fires were) dominated.

@@ -1,0 +1,40 @@
+/* ZAFA Rates Terminal (on top of positioning.css) */
+.rt-legend-top{font:11px var(--mono);color:var(--dim);letter-spacing:.5px}
+.rt-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"curve hist" "banks bank" "banks infl" "fx fx" "energy energy"}
+.rt-curve{grid-area:curve}.rt-hist{grid-area:hist}.rt-banks{grid-area:banks}.rt-bank{grid-area:bank}.rt-infl{grid-area:infl}.rt-fx{grid-area:fx}.rt-energy{grid-area:energy}
+#rt-curve{height:280px}
+#rt-hist{height:310px}
+#rt-bank{height:190px}
+#rt-energy{height:240px}
+.rt-banks-wrap canvas,.rt-infl-wrap canvas{cursor:pointer}
+.rt-tenors{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.rt-tenors .ps-btn{padding:3px 8px;font:11px var(--mono)}
+.rt-tenors .ps-btn[aria-pressed=true]{border-color:var(--gold);color:var(--gold-l);background:#d8b2741a}
+.rt-changes{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:4px 12px}
+.rt-changes li{display:flex;gap:8px;align-items:baseline;font:11.5px var(--mono);color:var(--muted);border-bottom:1px solid var(--line);padding:3px 0}
+.rt-changes li span{min-width:92px}
+.rt-changes li b{font-weight:600}.rt-changes li b.up{color:var(--jade)}.rt-changes li b.dn{color:var(--crimson)}
+.rt-changes li em{font-style:normal;color:var(--dim);margin-left:auto}
+.rt-changes .rt-none{color:var(--dim)}
+.rt-fx-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
+.rt-fx-card{border:1px solid var(--line);padding:8px 9px 6px;background:#ffffff04;transition:border-color .2s,transform .2s}
+.rt-fx-card:hover{border-color:var(--line2);transform:translateY(-1px)}
+.rt-fx-card.ro{border-color:#d8b27466}
+.rt-fx-card .h{display:flex;justify-content:space-between;gap:6px;align-items:baseline}
+.rt-fx-card .h b{font:600 12px var(--mono);color:var(--gold-l)}
+.rt-fx-card .h span{font-size:10.5px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rt-fx-card .v{display:flex;justify-content:space-between;align-items:baseline;margin:2px 0}
+.rt-fx-card .v strong{font:600 16px var(--mono)}
+.rt-fx-card .v em{font:normal 10.5px var(--mono);color:var(--muted)}
+.rt-fx-card .v em.up{color:var(--crimson)}.rt-fx-card .v em.dn{color:var(--jade)}
+.rt-fx-card canvas{display:block;width:100%;height:34px}
+.rt-hero{cursor:default}
+.rt-foot p b{color:var(--muted);font-weight:600}
+@media (max-width:980px){
+ .rt-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"curve" "hist" "bank" "banks" "infl" "fx" "energy"}
+ .rt-heroes{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:560px){
+ #rt-curve{height:230px}#rt-hist{height:260px}
+}
+.rt-fx-grid .ps-empty{grid-column:1/-1}

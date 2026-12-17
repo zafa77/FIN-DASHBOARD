@@ -17,6 +17,11 @@ on:
       - 'positioning.css'
       - 'tests/positioning.cjs'
       - 'data/positioning.json'
+      - 'rates.html'
+      - 'rates.js'
+      - 'rates.css'
+      - 'tests/rates.cjs'
+      - 'data/rates.json'
       - 'earth.html'
       - 'earth.js'
       - 'earth.css'
@@ -100,6 +105,9 @@ jobs:
           node --check positioning.js
           node tests/positioning.cjs
           python -m py_compile scripts/update_positioning.py
+          node --check rates.js
+          node tests/rates.cjs
+          python -m py_compile scripts/update_rates.py
           node --check earth.js
           node tests/earth.cjs
           node --check earth-agents.js

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; font-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>ZAFA · Rates Terminal</title>
+<link rel="icon" href="./assets/dragon-seal.svg">
+<link rel="stylesheet" href="./positioning.css?v=1">
+<link rel="stylesheet" href="./rates.css?v=1">
+</head>
+<body>
+<canvas id="ps-sky" aria-hidden="true"></canvas>
+<a class="ps-skip" href="#ps-main">Sari la terminal</a>
+<header class="ps-top">
+ <a class="ps-brand" href="./index.html#acasa"><img src="./assets/dragon-seal.svg" alt="" width="22" height="22"><span>ZAFA</span></a>
+ <span class="ps-sep" aria-hidden="true">/</span>
+ <span class="ps-page">Rates</span>
+ <span class="ps-live" id="rt-live"><i aria-hidden="true"></i><span>Se încarcă datele oficiale…</span></span>
+ <div class="ps-chips" id="rt-chips"></div>
+ <a class="ps-back" href="./positioning.html">Positioning ↗</a>
+</header>
+<div class="ps-tape" id="rt-tape" aria-label="Mișcări recente"><div class="ps-tape-run" id="rt-tape-run"></div></div>
+
+<main id="ps-main" class="ps-main">
+ <section class="ps-intro">
+  <p class="ps-eyebrow">龍 · FED · BIS · BCE · EUROSTAT · BLS · ONS · EIA · 3 ANI</p>
+  <h1>Prețul banilor. <span>În toată lumea, din surse oficiale.</span></h1>
+  <p class="ps-lead">Curba randamentelor SUA, ratele a 39 de bănci centrale, inflația din Europa, SUA și Marea Britanie, cursurile față de euro și prețul energiei. Un singur cursor de timp mișcă toate graficele: trage-l și vezi cum arăta lumea în acea zi.</p>
+ </section>
+
+ <section class="ps-heroes rt-heroes" id="rt-heroes" aria-label="Repere"></section>
+
+ <section class="ps-controls" aria-label="Control">
+  <div class="rt-legend-top">Cursorul de timp mișcă: curba, băncile centrale, inflația, valutele și energia.</div>
+  <div class="ps-time">
+   <button type="button" id="rt-play" class="ps-btn" aria-pressed="false">▶ Redă</button>
+   <button type="button" id="rt-prev" class="ps-btn" aria-label="Ziua anterioară">←</button>
+   <input type="range" id="rt-day" min="0" max="0" value="0" aria-label="Data">
+   <button type="button" id="rt-next" class="ps-btn" aria-label="Ziua următoare">→</button>
+   <button type="button" id="rt-latest" class="ps-btn">Azi</button>
+   <output id="rt-day-label" for="rt-day">—</output>
+  </div>
+ </section>
+
+ <section class="ps-grid rt-grid">
+  <article class="ps-panel rt-curve">
+   <header><h2>Curba randamentelor SUA</h2><p>Randamentul titlurilor de stat pe maturități, la data cursorului (auriu), cu o lună (alb) și un an (gri) înainte. Clic pe o maturitate ca s-o urmărești în istoric.</p></header>
+   <div class="ps-canvas-wrap"><canvas id="rt-curve" role="img" aria-label="Curba randamentelor Treasury"></canvas></div>
+   <div class="rt-tenors" id="rt-tenors" role="group" aria-label="Maturitate"></div>
+  </article>
+
+  <article class="ps-panel rt-hist">
+   <header><h2 id="rt-hist-title">Istoric · 10 ani</h2><p>Randamentul nominal, randamentul real (TIPS) și rata efectivă a Fed. Dedesubt: diferența 10 ani − 2 ani; sub zero, curba e inversată. Treci cu mouse-ul ca să previzualizezi o zi, clic ca s-o fixezi.</p></header>
+   <div class="ps-canvas-wrap"><canvas id="rt-hist" role="img" aria-label="Istoric randamente și spread"></canvas></div>
+  </article>
+
+  <article class="ps-panel rt-banks">
+   <header><h2>Băncile centrale · rata de politică monetară</h2><p>Rata la data cursorului. Verde: a tăiat dobânda în ultimele 3 luni. Roșu: a crescut-o. Clic pe o bancă pentru istoric.</p></header>
+   <div class="ps-canvas-wrap rt-banks-wrap"><canvas id="rt-banks" role="img" aria-label="Ratele băncilor centrale"></canvas></div>
+  </article>
+
+  <article class="ps-panel rt-bank">
+   <header><h2 id="rt-bank-title">Banca selectată</h2><p id="rt-bank-sub">Istoricul ratei pe 3 ani și ultimele decizii.</p></header>
+   <div class="ps-canvas-wrap"><canvas id="rt-bank" role="img" aria-label="Istoricul ratei băncii centrale selectate"></canvas></div>
+   <ol class="rt-changes" id="rt-changes"></ol>
+  </article>
+
+  <article class="ps-panel rt-infl">
+   <header><h2>Inflația anuală · 36 de luni</h2><p>Jad: aproape de ținta de 2%. Auriu, apoi roșu: tot mai departe peste țintă. Albastru: sub țintă. Coloana conturată e luna cursorului.</p></header>
+   <div class="ps-canvas-wrap rt-infl-wrap"><canvas id="rt-infl" role="img" aria-label="Heatmap inflație pe țări și luni"></canvas></div>
+  </article>
+
+  <article class="ps-panel rt-fx">
+   <header><h2>Cursuri față de euro · 2 ani</h2><p>Câte unități dintr-o monedă primești pentru 1 euro (cursul de referință BCE). Linia verticală e data cursorului; procentul e schimbarea pe 1 an până la acea zi.</p></header>
+   <div class="rt-fx-grid" id="rt-fx"></div>
+  </article>
+
+  <article class="ps-panel rt-energy">
+   <header><h2>Energie · prețuri spot</h2><p>Petrol WTI și Brent ($/baril, scara din stânga) și gaz Henry Hub ($/MMBtu, scara din dreapta), prețuri zilnice publicate de EIA.</p></header>
+   <div class="ps-canvas-wrap"><canvas id="rt-energy" role="img" aria-label="Prețuri spot energie"></canvas></div>
+  </article>
+ </section>
+
+ <footer class="ps-foot rt-foot" id="rt-foot"></footer>
+</main>
+<div class="ps-tip" id="rt-tip" role="status" hidden></div>
+<script src="./rates.js?v=1"></script>
+</body>
+</html>
