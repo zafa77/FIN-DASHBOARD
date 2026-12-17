@@ -2,6 +2,18 @@
 
 Shared log for every AI or human contributor (ChatGPT, Claude, owner). Newest entry first. Check the latest `main` head before writing; never force-push.
 
+## 2026-12-17 · Claude (Opus 5.5) · cycle 10 · Legături (connections) panel
+
+Added
+- `earth-links.js`: 8 topics (Petrol și energie, Gaz natural, Acțiuni SUA, Dobânzi și dolar, Aur și metale, Agricole și Marea Neagră, Comerț maritim global, Crypto), 52 measurements across CFTC positioning, PortWatch chokepoints and port calls, Cboe volatility, EIA US48 and regional demand, NOAA winter alerts, TSA, NASA FIRMS Gulf anomalies.
+- Each measurement is compared with its own history: z-score (≥10 points) or 3-year percentile; "departe de normal" = |z| ≥ 2, percentile ≤5/≥95, or the stated threshold. Low-traffic and possibly incomplete PortWatch days are never flagged; items without history say so; missing items are listed, never estimated.
+- Panel: topic chips, radial SVG graph (flagged nodes pulse gold), rows with value, percentile/z meter and sparkline; click focuses the globe or opens Positioning. Globe overlay draws great-circle arcs from the topic hub to every located measurement.
+- Entry points: top-bar "Legături", "Legături →" in chokepoint drawer and in agent reports (findings carry a `links` key). Agents expose `ZafaAgents.ctx()` and fire `zafa:ctx`.
+- `tests/earth-links.cjs`: z/percentile maths, flags, honest nulls, topic routing, and every topic key resolves in the published data. Wired into CI.
+
+Verified
+- Chrome desktop: no console errors; oil topic 10 rows; Bosporus report → "Agricole și Marea Neagră" with arcs to Kerch, CME and ICE. Phone 390 px: panel 374 px, no overflow.
+
 ## 2026-12-17 · Claude (Opus 5.5) · cycle 9 · Earth agents + sharp zoom
 
 Added

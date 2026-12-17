@@ -51,7 +51,7 @@ function maritime(intel){
   const thin=!st||st.mean<8,vol=thin?.25:Math.min(1,st.mean/30);if(thin)txt+=' Trafic foarte mic: procentele sar mult de la o zi la alta.';
   const far=!thin&&!partial&&((z!=null&&Math.abs(z)>=2)||Math.abs(k.change7d)>=25);
   out.push(F('mar',{title:short+': '+sgn(k.change7d,1)+'% în 7 zile',text:txt,lat:pos.lat,lon:pos.lon,place:k.name,src:'IMF PortWatch',asOf:k.asOf,
-   score:Math.min(100,(Math.abs(k.change7d||0)*1.3+(z!=null?Math.min(4,Math.abs(z))*12:0)+(isMin||isMax?15:0))*vol+Math.min(15,k.value/10)),far:far,target:{type:'choke',key:k.name},tags:[fold(k.name),fold(short)]}));
+   score:Math.min(100,(Math.abs(k.change7d||0)*1.3+(z!=null?Math.min(4,Math.abs(z))*12:0)+(isMin||isMax?15:0))*vol+Math.min(15,k.value/10)),far:far,target:{type:'choke',key:k.name},links:'choke:'+k.name,tags:[fold(k.name),fold(short)]}));
  });
  return out;
 }
@@ -65,7 +65,7 @@ function thermal(intel){
  L.slice(0,8).forEach((c,r)=>{const lat=c.la/c.frp,lon=c.lo/c.frp,reg=region(lat,lon),gulf=reg==='Golful Persic'||reg==='Orientul Mijlociu';
   let txt=c.n+' detecții termice în 24 h, cu putere radiativă totală de '+num(c.frp,0)+' MW ('+num(100*c.frp/tot,0)+'% din toate detecțiile publicate). Cea mai puternică: '+num(c.max,0)+' MW la '+hm(c.maxT)+'.';
   if(gulf)txt+=' Zonă cu multe flăcări de gaz la sonde: o parte pot fi surse industriale, nu incendii.';
-  out.push(F('ter',{title:'Focar termic · '+reg+' ('+num(Math.abs(lat),0)+'°'+(lat>=0?'N':'S')+', '+num(Math.abs(lon),0)+'°'+(lon>=0?'E':'V')+')',text:txt,lat:lat,lon:lon,place:reg,src:'NASA FIRMS VIIRS NOAA-20',asOf:fi.asOf,score:Math.max(10,70-r*8),far:r===0&&c.frp/tot>.25,target:{type:'fire',key:c.maxI},tags:[fold(reg)]}))});
+  out.push(F('ter',{title:'Focar termic · '+reg+' ('+num(Math.abs(lat),0)+'°'+(lat>=0?'N':'S')+', '+num(Math.abs(lon),0)+'°'+(lon>=0?'E':'V')+')',text:txt,lat:lat,lon:lon,place:reg,src:'NASA FIRMS VIIRS NOAA-20',asOf:fi.asOf,score:Math.max(10,70-r*8),far:r===0&&c.frp/tot>.25,links:gulf?'thermal:gulf':null,target:{type:'fire',key:c.maxI},tags:[fold(reg)]}))});
  return out;
 }
 function orbital(E){
@@ -103,20 +103,20 @@ function positioning(P){
   const g=P.groups&&P.groups[c.report],spec=g&&g.spec||'speculatori',ex=ICE_SYMS.indexOf(c.sym)>=0?ICE:CME;
   const word=p>=90?'aproape de cel mai long nivel din ultimii 3 ani':p<=10?'aproape de cel mai short nivel din ultimii 3 ani':p>=70?'mai long decât de obicei în ultimii 3 ani':p<=30?'mai short decât de obicei în ultimii 3 ani':'în zona obișnuită a ultimilor 3 ani';
   out.push(F('pos',{title:c.name+' ('+c.sym+'): percentila '+p,text:spec+' au poziție netă de '+sgn(last,1)+'% din open interest, '+word+'. Schimbare față de săptămâna anterioară: '+sgn(chg,1)+' pp. Raport CFTC din '+day(P.asOf)+'.',lat:ex.lat,lon:ex.lon,place:ex.name,src:'CFTC Commitments of Traders',asOf:P.asOf,
-   score:Math.max(Math.abs(p-50)*1.4,chg!=null?Math.abs(chg)*6:0),far:p>=95||p<=5,tags:[fold(c.sym),fold(c.name)],link:'./positioning.html#'+c.sym}));
+   score:Math.max(Math.abs(p-50)*1.4,chg!=null?Math.abs(chg)*6:0),far:p>=95||p<=5,tags:[fold(c.sym),fold(c.name)],link:'./positioning.html#'+c.sym,links:'pos:'+c.sym}));
  });
  return out;
 }
 function macro(intel){
  const f=intel&&intel.feeds,out=[];if(!f)return out;
  const re=f.regional_energy;if(re&&Array.isArray(re.items))re.items.forEach(r=>{const c=EIA[r.id];if(!c||!isFinite(r.value))return;
-  out.push(F('mac',{title:'Consum electric '+r.name+': '+sgn(r.change24h,1)+'% în 24 h',text:'Cerere raportată '+num(r.value,0)+' MW la '+hm(Date.parse(r.asOf))+', '+sgn(r.change24h,1)+'% față de aceeași oră de ieri (EIA-930).',lat:c[0],lon:c[1],place:r.name,src:'EIA-930',asOf:r.asOf,score:Math.min(60,Math.abs(r.change24h||0)*4),far:Math.abs(r.change24h||0)>=15,tags:[fold(r.name),fold(r.id)]}))});
+  out.push(F('mac',{title:'Consum electric '+r.name+': '+sgn(r.change24h,1)+'% în 24 h',text:'Cerere raportată '+num(r.value,0)+' MW la '+hm(Date.parse(r.asOf))+', '+sgn(r.change24h,1)+'% față de aceeași oră de ieri (EIA-930).',lat:c[0],lon:c[1],place:r.name,src:'EIA-930',asOf:r.asOf,score:Math.min(60,Math.abs(r.change24h||0)*4),far:Math.abs(r.change24h||0)>=15,links:'region:'+r.id,tags:[fold(r.name),fold(r.id)]}))});
  const w=f.weather;if(w&&Array.isArray(w.items)&&w.items.length){const tot=w.items.reduce((s,i)=>s+(+i.count||0),0);
   out.push(F('mac',{title:tot+' alerte meteo severe active în SUA',text:'NOAA/NWS: '+w.items.slice(0,3).map(i=>i.name+' '+i.count).join(', ')+'.',lat:39,lon:-98,place:'SUA',src:'NOAA / NWS',asOf:w.asOf,score:Math.min(40,tot/3),tags:['alerte','vreme','noaa']}))}
  const t=f.passengers;if(t&&Array.isArray(t.history)&&t.history.length>14){const h=t.history,last=h[h.length-1],st=stats(h.slice(-29,-1).map(r=>+r[1]));
   if(st)out.push(F('mac',{title:'TSA: '+num(last[1]/1e6,2)+' mil. pasageri pe '+day(last[0]),text:'Controale de securitate în aeroporturile SUA: '+num(last[1],0)+', '+sgn(100*(last[1]-st.mean)/st.mean,1)+'% față de media ultimelor 4 săptămâni.',lat:38.9,lon:-77.04,place:'Washington',src:'TSA',asOf:last[0],score:15,tags:['tsa','pasageri','aeroporturi']}))}
  const v=f.volcurve;if(v&&Array.isArray(v.items)){const g=n=>(v.items.find(i=>i.name===n)||{}).value,vix=g('VIX'),v3=g('VIX3M');
-  if(isFinite(vix))out.push(F('mac',{title:'VIX '+num(vix,2)+(isFinite(v3)?(vix>v3?' · curbă inversată':' · curbă normală'):''),text:'Închideri Cboe din '+day(v.asOf)+': '+v.items.map(i=>i.name+' '+num(i.value,2)).join(', ')+'.'+(isFinite(v3)&&vix>v3?' VIX peste VIX3M: piața plătește mai mult protecția pe termen scurt (stres).':''),lat:41.88,lon:-87.63,place:'Cboe Chicago',src:'Cboe',asOf:v.asOf,score:isFinite(v3)&&vix>v3?55:25,far:isFinite(v3)&&vix>v3,tags:['vix','volatilitate','cboe']}))}
+  if(isFinite(vix))out.push(F('mac',{title:'VIX '+num(vix,2)+(isFinite(v3)?(vix>v3?' · curbă inversată':' · curbă normală'):''),text:'Închideri Cboe din '+day(v.asOf)+': '+v.items.map(i=>i.name+' '+num(i.value,2)).join(', ')+'.'+(isFinite(v3)&&vix>v3?' VIX peste VIX3M: piața plătește mai mult protecția pe termen scurt (stres).':''),lat:41.88,lon:-87.63,place:'Cboe Chicago',src:'Cboe',asOf:v.asOf,score:isFinite(v3)&&vix>v3?55:25,far:isFinite(v3)&&vix>v3,links:'vol:VIX',tags:['vix','volatilitate','cboe']}))}
  return out;
 }
 function all(ctx){
@@ -133,7 +133,7 @@ function match(q,L,ctx){
 }
 function top(L){const best={};L.forEach(f=>{if(!best[f.agent]||f.score>best[f.agent].score)best[f.agent]=f});return AGENTS.map(a=>best[a.id]).filter(Boolean)}
 
-const api={AGENTS:AGENTS,HQ:HQ,rules:{maritime:maritime,thermal:thermal,orbital:orbital,orbitalFor:orbitalFor,aerial:aerial,positioning:positioning,macro:macro},all:all,match:match,top:top,region:region,fold:fold};
+const api={ctx:()=>CTX,AGENTS:AGENTS,HQ:HQ,rules:{maritime:maritime,thermal:thermal,orbital:orbital,orbitalFor:orbitalFor,aerial:aerial,positioning:positioning,macro:macro},all:all,match:match,top:top,region:region,fold:fold};
 W.ZafaAgents=api;
 
 /* ---------- flight and UI ---------- */
@@ -187,6 +187,7 @@ function renderFeed(){
  feed.forEach(({f,at})=>{const a=AG[f.agent],li=D.createElement('li'),b=D.createElement('button');b.type='button';b.className='ea-card';
   b.innerHTML='<span class="ea-card-h"><i></i>'+esc(a.name)+' · '+esc(hm(at))+(f.far?'<b>departe de normal</b>':'')+'</span><strong>'+esc(f.title)+'</strong><span class="ea-card-t">'+esc(f.text)+'</span><small>Sursa: '+esc(f.src)+(f.asOf?' · '+esc(day(f.asOf)):'')+'</small>';
   b.querySelector('i').style.background=a.color;b.addEventListener('click',()=>focus(f));li.appendChild(b);
+  if(f.links){const l=D.createElement('button');l.type='button';l.className='ea-card-link';l.setAttribute('data-links',f.links);l.textContent='Legături →';li.appendChild(l)}
   if(f.link){const l=D.createElement('a');l.href=f.link;l.className='ea-card-link';l.textContent='Deschide în Positioning ↗';li.appendChild(l)}
   el.appendChild(li)});
 }
@@ -218,6 +219,7 @@ function boot(){
  ui();
  getJSON('./data/positioning.json').then(pos=>{W.ZafaEarth.onReady(e=>{if(E)return;E=e;
   CTX={E:E,intel:E.data.intel,mob:E.data.mob,pos:pos};FINDINGS=all(CTX);
+  try{D.dispatchEvent(new CustomEvent('zafa:ctx'))}catch(e){}
   E.onOverlay(draw);
   const T=top(FINDINGS);T.forEach((f,i)=>setTimeout(()=>dispatch(f),reduce?0:900+i*650));
   patrolTimer=setInterval(patrol,reduce?60000:16000);

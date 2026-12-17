@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <title>ZAFA · Earth Terminal</title>
 <link rel="icon" href="./assets/dragon-seal.svg">
-<link rel="stylesheet" href="./earth.css?v=2">
+<link rel="stylesheet" href="./earth.css?v=5">
 </head>
 <body>
 <a class="ea-skip" href="#ea-side">Sari la liste</a>
@@ -17,6 +17,7 @@
  <span class="ea-page">Earth</span>
  <span class="ea-clock" id="ea-clock" aria-live="off"><i aria-hidden="true"></i><span>—</span></span>
  <div class="ea-layers" id="ea-layers" role="group" aria-label="Straturi"></div>
+ <button type="button" class="ea-btn ea-links-btn" id="ea-links-open" aria-expanded="false" aria-controls="ea-links" disabled>Legături</button>
  <a class="ea-back" href="./positioning.html">Positioning ↗</a>
 </header>
 
@@ -71,6 +72,18 @@
  <div id="ea-detail"></div>
 </aside>
 
+<aside class="ea-links" id="ea-links" aria-labelledby="ea-links-title" hidden>
+ <button type="button" class="ea-close" id="ea-links-close" aria-label="Închide legăturile">×</button>
+ <p class="ea-d-kicker">Legături · tot ce se leagă de un subiect</p>
+ <h2 class="ea-d-title" id="ea-links-title">Legături</h2>
+ <div class="ea-links-topics" id="ea-links-topics" role="group" aria-label="Subiecte"></div>
+ <p class="ea-links-sum" id="ea-links-sum" aria-live="polite"></p>
+ <div class="ea-links-graph" id="ea-links-graph"></div>
+ <p class="ea-d-note" id="ea-links-why"></p>
+ <ul class="ea-links-rows" id="ea-links-rows"></ul>
+ <p class="ea-d-note">„Departe de normal”: la cel puțin 2 abateri standard de propriul istoric, în primele sau ultimele 5% din ultimii 3 ani, ori o mișcare peste pragul afișat. Datele cu trafic mic sau zile incomplete nu sunt marcate.</p>
+</aside>
+
 <footer class="ea-time" aria-label="Timp">
  <button type="button" class="ea-btn" id="ea-play" aria-pressed="true">❚❚</button>
  <div class="ea-speeds" role="group" aria-label="Viteză">
@@ -85,7 +98,8 @@
 </footer>
 <p class="ea-sources" id="ea-sources"></p>
 <div class="ea-tip" id="ea-tip" role="tooltip" hidden></div>
-<script src="./earth.js?v=5"></script>
-<script src="./earth-agents.js?v=3"></script>
+<script src="./earth.js?v=6"></script>
+<script src="./earth-agents.js?v=4"></script>
+<script src="./earth-links.js?v=2"></script>
 </body>
 </html>

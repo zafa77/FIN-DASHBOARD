@@ -362,7 +362,7 @@ function detail(full){
   const k=DATA.choke[it.i],tot=(k.tankers||0)+(k.containers||0)+(k.cargo||0)||1;
   el.innerHTML='<p class="ea-d-kicker">Strâmtoare · IMF PortWatch</p><h2 class="ea-d-title">'+esc(k.name)+'</h2><div class="ea-big '+(k.change7d>=0?'up':'dn')+'">'+sgn(k.change7d,1)+'%</div><p class="ea-d-note">media pe 7 zile față de cea anterioară</p>'+
    '<dl class="ea-dl"><dt>Tranzite în ultima zi</dt><dd>'+num(k.value,0)+'</dd><dt>Ziua raportată</dt><dd>'+esc(k.asOf)+'</dd><dt>Petroliere</dt><dd>'+num(k.tankers,0)+'</dd><dt>Containere</dt><dd>'+num(k.containers,0)+'</dd><dt>Alte mărfuri</dt><dd>'+num(k.cargo,0)+'</dd></dl>'+
-   '<div class="ea-mix"><i class="t"></i><i class="c"></i><i class="g"></i></div><canvas class="ea-spark" aria-label="Tranzite zilnice"></canvas><p class="ea-d-note">Estimări PortWatch din date AIS satelitare, publicate cu câteva zile întârziere. Linia punctată = media perioadei.</p>';
+   '<div class="ea-d-actions"><button type="button" class="ea-btn" data-links="choke:'+esc(k.name)+'">Legături →</button></div><div class="ea-mix"><i class="t"></i><i class="c"></i><i class="g"></i></div><canvas class="ea-spark" aria-label="Tranzite zilnice"></canvas><p class="ea-d-note">Estimări PortWatch din date AIS satelitare, publicate cu câteva zile întârziere. Linia punctată = media perioadei.</p>';
   const m=el.querySelectorAll('.ea-mix i');[[k.tankers,'#f0a94b'],[k.containers,'#7fc8ff'],[k.cargo,'#9aaba4']].forEach((p,j)=>{m[j].style.width=(100*(p[0]||0)/tot)+'%';m[j].style.background=p[1]});
   spark(el.querySelector('.ea-spark'),k.history);return;
  }
