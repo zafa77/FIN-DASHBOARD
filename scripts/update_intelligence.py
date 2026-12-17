@@ -13,6 +13,8 @@ from urllib.parse import quote, urlencode
 
 OUT=Path("data/intelligence.json")
 FIRES_OUT=Path("data/fires.json")
+QUAKES_OUT=Path("data/quakes.json")
+QUAKES_URL="https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_week.geojson"
 UA="ZAFA-Global-Intelligence/1.0 (https://zafa77.github.io/FIN-DASHBOARD/)"
 def read(url):
     with urlopen(Request(url,headers={"User-Agent":UA,"Accept":"application/json"}),timeout=30) as r:
@@ -300,6 +302,23 @@ def chokepoints():
     else:raise ValueError("PortWatch pagination incomplete")
     return parse_chokepoints(features,start,end)
 
+def quakes():
+    """USGS M2.5+ events, last 7 days. US Government work, public domain."""
+    j=read(QUAKES_URL);rows=[]
+    for f in j.get("features",[]):
+        p=f.get("properties") or {};c=(f.get("geometry") or {}).get("coordinates") or []
+        if len(c)<3 or p.get("mag") is None or p.get("time") is None:continue
+        lon,lat,dep=float(c[0]),float(c[1]),float(c[2] or 0)
+        if not(-180<=lon<=180 and -90<=lat<=90):continue
+        t=datetime.fromtimestamp(p["time"]/1000,timezone.utc).isoformat(timespec="seconds")
+        rows.append([round(lon,3),round(lat,3),round(dep,1),round(float(p["mag"]),1),t,str(p.get("place") or "")[:90],1 if p.get("tsunami") else 0,p.get("alert") or "",int(p.get("sig") or 0),str(f.get("id") or "")[:40],str(p.get("magType") or "")[:6],str(p.get("type") or "")[:20]])
+    if len(rows)<20:raise ValueError("USGS feed too small")
+    rows.sort(key=lambda r:r[4],reverse=True)
+    gen=(j.get("metadata") or {}).get("generated")
+    as_of=datetime.fromtimestamp(gen/1000,timezone.utc).isoformat(timespec="seconds") if gen else iso()
+    return {"version":1,"source":"USGS Earthquake Hazards Program, M2.5+ last 7 days","licence":"US Government work, public domain","url":"https://earthquake.usgs.gov/earthquakes/feed/","asOf":as_of,"count":len(rows),
+            "fields":["lon","lat","depthKm","mag","timeUTC","place","tsunami","pagerAlert","sig","id","magType","type"],"events":rows}
+
 def main():
     old=json.loads(OUT.read_text()) if OUT.exists() else {}
     feeds=dict(old.get("feeds",{}));errors={}
@@ -330,6 +349,9 @@ def main():
     grid=fo.pop("grid",None) if fo else None
     if grid is not None:
         FIRES_OUT.write_text(json.dumps({"version":1,"source":fo["source"],"asOf":fo["asOf"],"detections":fo["value"],"frpMW":fo["frpMW"],"gridDeg":FIRE_GRID,"fields":["lon","lat","count","frpSumMW","frpMaxMW","latestUTC"],"cells":grid},separators=(",",":"))+"\n")
+    try:
+        q=quakes();QUAKES_OUT.write_text(json.dumps(q,ensure_ascii=False,separators=(",",":"))+"\n",encoding="utf-8");print("quakes",q["asOf"],q["count"])
+    except Exception as e:errors["quakes"]=str(e)[:200];print("quakes unavailable",errors["quakes"])
     OUT.write_text(json.dumps(payload,ensure_ascii=False,indent=2)+"\n")
     if errors:print("Partial/unavailable sources; no invented observations",errors)
 if __name__=="__main__":main()

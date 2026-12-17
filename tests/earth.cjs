@@ -66,7 +66,8 @@ assert.match(html,/Content-Security-Policy[^>]*default-src 'self'; script-src 's
 assert.ok(!/<script>(?!\s*<\/script>)|<script(?![^>]*src=)[^>]*>[^<]/.test(html),'no inline scripts');
 assert.ok(!/\sstyle="/.test(html)&&!/\son[a-z]+="/.test(html),'no inline styles or handlers');
 assert.ok(!/localStorage|sessionStorage|document\.cookie|indexedDB/.test(src),'no storage');
-const urls=(src.replace(/\/\*[\s\S]*?\*\//g,'').match(/https?:\/\/[^'"\s/]+/g)||[]);
+const urls=(src.replace(/\/\*[\s\S]*?\*\//g,'').replace(/<a href="https:\/\/earthquake\.usgs\.gov\/earthquakes\/eventpage\//g,'').match(/https?:\/\/[^'"\s/]+/g)||[]);
+assert.ok(/<a href="https:\/\/earthquake\.usgs\.gov\/earthquakes\/eventpage\/'\+encodeURIComponent/.test(src),'USGS appears only as a link the user can open');
 assert.deepEqual([...new Set(urls)].sort(),['https://gibs.earthdata.nasa.gov','https://tiles.maps.eox.at'],'only NASA GIBS and EOX Sentinel-2 imagery are requested from outside');
 assert.match(src,/LAYERS=s2cloudless'/,'city zoom uses the CC BY 4.0 2016 layer');
 assert.match(src,/EOX[^']*CC BY 4\.0/,'Sentinel-2 credit shown');
@@ -89,4 +90,12 @@ if(fs.existsSync(path.join(root,'data/fires.json'))){
  assert.equal(fg.cells.reduce((s,c)=>s+c[2],0),fg.detections,'fire grid counts every detection exactly once');
  fg.cells.forEach(c=>{assert.ok(c[0]>=-180&&c[0]<=180&&c[1]>=-90&&c[1]<=90&&c[2]>0&&c[3]>=c[4]&&!isNaN(Date.parse(c[5])),'fire cell well formed')});
 }
+if(fs.existsSync(path.join(root,'data/quakes.json'))){
+ const q=JSON.parse(fs.readFileSync(path.join(root,'data/quakes.json'),'utf8'));
+ assert.ok(q.source&&q.licence&&q.asOf,'quake file names source, licence and date');
+ assert.equal(q.events.length,q.count,'quake count matches events');
+ q.events.forEach(e=>{assert.ok(e[0]>=-180&&e[0]<=180&&e[1]>=-90&&e[1]<=90&&e[3]>=2&&e[3]<10&&!isNaN(Date.parse(e[4])),'quake event well formed')});
+}
+const ejs=fs.readFileSync(path.join(root,'earth.js'),'utf8');
+assert.ok(/getJSON\('\.\/data\/quakes\.json'\)/.test(ejs),'earth loads the local quake file, never USGS directly');
 console.log('earth ok: '+d.sats.length+' satellites from '+d.source+', updated '+d.updatedAt);

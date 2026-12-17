@@ -2,6 +2,13 @@
 
 Shared log for every AI or human contributor (ChatGPT, Claude, owner). Newest entry first. Check the latest `main` head before writing; never force-push.
 
+## Cycle 14 - Earthquakes on Earth (USGS)
+
+- `scripts/update_intelligence.py` adds `quakes()`: USGS M2.5+ last 7 days (public domain) to `data/quakes.json` each hourly run; a failure keeps the old file.
+- Earth (`earth.js` v12): layer chip "Cutremure", dots sized by magnitude and coloured by depth, pulsing rings for M5+ in the last 48 h, list tab, detail drawer (time, depth, tsunami flag, PAGER alert, link to the USGS event page).
+- Agents (`earth-agents.js` v8): Termic also reports the six strongest quakes; quake reports carry their own tags only (`ownTags`), so "cutremur" and "incendii" route correctly.
+- SEC Form 4 insiders (package 2, part 2) are blocked: SEC returns 403 without a declared contact. Needs GitHub secret SEC_USER_AGENT ("Name email") set by the owner.
+
 ## Cycle 13 - Rates terminal (official rates and macro, commercial-reuse sources)
 
 - New page `rates.html` (+ `rates.js`, `rates.css` on top of `positioning.css`), linked as `Rates ↗` in the site menu.

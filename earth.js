@@ -7,7 +7,7 @@ const RE=6378.137,MU=398600.4418,J2=1.08262668e-3,DEG=Math.PI/180,TAU=Math.PI*2;
 const reduce=!!(W.matchMedia&&W.matchMedia('(prefers-reduced-motion: reduce)').matches);
 const CATS=['Stații','Navigație','Meteo','Observare','Știință','Starlink','OneWeb','Geostaționari','Altele'];
 const CCOL={'Stații':'#ffd27a','Navigație':'#7fc8ff','Meteo':'#9ff0c8','Observare':'#c9a2ff','Știință':'#ff9fd0','Starlink':'#b9c6d6','OneWeb':'#8fa3ff','Geostaționari':'#f0a94b','Altele':'#8a9a95'};
-const LCOL={ships:'#70d6f0',planes:'#ffcf6b',fires:'#ff6a3d'};
+const LCOL={ships:'#70d6f0',planes:'#ffcf6b',fires:'#ff6a3d',quakes:'#c792ff'};
 const CHOKE={'Suez Canal':[32.35,30.6],'Panama Canal':[-79.68,9.12],'Bosporus Strait':[29.05,41.12],'Bab el-Mandeb Strait':[43.33,12.6],'Malacca Strait':[100.6,3.0],'Strait of Hormuz':[56.4,26.55],'Cape of Good Hope':[18.47,-34.36],'Gibraltar Strait':[-5.6,35.95],'Dover Strait':[1.45,51.0],'Oresund Strait':[12.7,55.9],'Taiwan Strait':[119.5,24.0],'Korea Strait':[129.3,34.4],'Tsugaru Strait':[140.6,41.5],'Luzon Strait':[121.0,20.5],'Lombok Strait':[115.7,-8.6],'Ombai Strait':[125.0,-8.4],'Bohai Strait':[121.0,38.3],'Torres Strait':[142.5,-10.4],'Sunda Strait':[105.8,-6.0],'Makassar Strait':[118.0,-2.0],'Magellan Strait':[-70.9,-53.5],'Yucatan Channel':[-85.9,21.6],'Windward Passage':[-73.9,20.0],'Mona Passage':[-67.9,18.2],'Balabac Strait':[117.0,7.6],'Bering Strait':[-168.9,65.8],'Mindoro Strait':[120.5,12.4],'Kerch Strait':[36.5,45.3]};
 const OBS={name:'București',lat:44.43,lon:26.10};
 const MONTHS=['ian','feb','mar','apr','mai','iun','iul','aug','sep','oct','nov','dec'];
@@ -65,10 +65,10 @@ function hex(c){const n=parseInt(c.slice(1),16);return [(n>>16&255)/255,(n>>8&25
 function ago(ms,now){const h=(now-ms)/36e5;if(h<1)return Math.max(0,Math.round(h*60))+' min';if(h<48)return num(h,0)+' h';return num(h/24,0)+' zile'}
 
 /* ---------------- state ---------------- */
-const S={sim:Date.now(),playing:true,speed:1,layers:{sats:true,ships:true,planes:true,fires:true,choke:true,night:true},cats:new Set(CATS),
+const S={sim:Date.now(),playing:true,speed:1,layers:{sats:true,ships:true,planes:true,fires:true,quakes:true,choke:true,night:true},cats:new Set(CATS),
  sel:null,hover:null,follow:false,tab:'agents',query:''};
 const HOOKS={over:[],ready:[]};
-const DATA={intel:null,mob:null,sats:[],satRaw:null,ships:[],shipsMeta:null,planes:[],planesMeta:null,fires:[],firesMeta:null,choke:[],chokeMeta:null};
+const DATA={intel:null,mob:null,sats:[],satRaw:null,ships:[],shipsMeta:null,planes:[],planesMeta:null,fires:[],firesMeta:null,quakes:[],quakesMeta:null,choke:[],chokeMeta:null};
 const cam={lat:28,lon:18,dist:3.25,tLat:null,tLon:null,tDist:null};
 let satPos=new Float32Array(0),lastInteract=Date.now(),dirty=true;
 
@@ -173,12 +173,15 @@ const STRIDE=9;
 function pushPt(arr,v,col,a,size,shape){arr.push(v[0],v[1],v[2],col[0],col[1],col[2],a,size,shape)}
 let statCount=0,statKey='';
 function fireVisible(f){return f.cell?S.sim>=f.t-864e5&&S.sim<=f.t+864e5*1.5:f.t<=S.sim&&f.t>=S.sim-864e5*1.5}
+function quakeVisible(q){return q.t<=S.sim+6e4&&q.t>=S.sim-7*864e5}
+function quakeCol(q){return q.dep<70?'#c792ff':q.dep<300?'#8fa8ff':'#5fd0e0'}
 function buildStatic(){
- const key=[S.layers.ships,S.layers.planes,S.layers.fires,S.layers.choke,Math.floor(S.sim/6e5),S.sel&&S.sel.type+S.sel.i].join('|');if(key===statKey)return;statKey=key;
+ const key=[S.layers.ships,S.layers.planes,S.layers.fires,S.layers.quakes,S.layers.choke,Math.floor(S.sim/6e5),S.sel&&S.sel.type+S.sel.i].join('|');if(key===statKey)return;statKey=key;
  const a=[];
  if(S.layers.ships){const c=hex(LCOL.ships);DATA.ships.forEach(s=>pushPt(a,s.v,c,.85,2.6,0))}
  if(S.layers.planes){const c=hex(LCOL.planes);DATA.planes.forEach(s=>pushPt(a,s.v,c,.9,2.8,0))}
  if(S.layers.fires){const c=hex(LCOL.fires);DATA.fires.forEach(f=>{if(fireVisible(f))pushPt(a,f.v,c,f.cell?Math.min(.95,.45+Math.sqrt(f.n)/12):.9,f.cell?1.8+Math.min(9,Math.sqrt(f.n)*.9):2.2+Math.min(7,Math.sqrt(f.frp)/4),0)})}
+ if(S.layers.quakes)DATA.quakes.forEach(q=>{if(!quakeVisible(q))return;const age=(S.sim-q.t)/864e5;pushPt(a,q.v,hex(quakeCol(q)),Math.max(.45,1-age*.08),2+Math.pow(Math.max(0,q.mag-2),1.6)*1.6,0)});
  if(S.layers.choke){DATA.choke.forEach(k=>{const c=hex(k.change7d>=5?'#73dbb3':k.change7d<=-5?'#e0645f':'#d8b274');pushPt(a,k.v,c,1,9,1)})}
  statCount=a.length/STRIDE;if(gl){gl.bindBuffer(gl.ARRAY_BUFFER,buf.stat);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(a),gl.DYNAMIC_DRAW)}
 }
@@ -252,13 +255,14 @@ function drawSky(){
  const g=x.createRadialGradient(ctr.x,ctr.y,R*.92,ctr.x,ctr.y,R*1.32);g.addColorStop(0,'rgba(70,140,255,.42)');g.addColorStop(.35,'rgba(60,120,240,.16)');g.addColorStop(1,'rgba(40,80,200,0)');
  x.fillStyle=g;x.beginPath();x.arc(ctr.x,ctr.y,R*1.32,0,TAU);x.fill();
 }
-function itemV(it){if(!it)return null;if(it.type==='sat')return [satPos[it.i*3],satPos[it.i*3+1],satPos[it.i*3+2]];const L=it.type==='choke'?DATA.choke:it.type==='fire'?DATA.fires:it.type==='ship'?DATA.ships:DATA.planes;return L[it.i]?L[it.i].v:null}
-function itemName(it){if(it.type==='sat')return DATA.sats[it.i].name;if(it.type==='choke')return DATA.choke[it.i].name;if(it.type==='fire'){const f=DATA.fires[it.i];return f.cell?num(f.n,0)+' detecții termice · '+num(f.sum,0)+' MW':'Incendiu · '+num(f.frp,0)+' MW'}if(it.type==='ship')return 'Navă AIS';return 'Avion · '+(DATA.planes[it.i].region||'')}
+function itemV(it){if(!it)return null;if(it.type==='sat')return [satPos[it.i*3],satPos[it.i*3+1],satPos[it.i*3+2]];const L=it.type==='choke'?DATA.choke:it.type==='fire'?DATA.fires:it.type==='quake'?DATA.quakes:it.type==='ship'?DATA.ships:DATA.planes;return L[it.i]?L[it.i].v:null}
+function itemName(it){if(it.type==='sat')return DATA.sats[it.i].name;if(it.type==='choke')return DATA.choke[it.i].name;if(it.type==='fire'){const f=DATA.fires[it.i];return f.cell?num(f.n,0)+' detecții termice · '+num(f.sum,0)+' MW':'Incendiu · '+num(f.frp,0)+' MW'}if(it.type==='quake'){const q=DATA.quakes[it.i];return 'M'+num(q.mag,1)+' · '+q.place}if(it.type==='ship')return 'Navă AIS';return 'Avion · '+(DATA.planes[it.i].region||'')}
 function visibleV(v){if(!v)return false;const r=Math.hypot(v[0],v[1],v[2]);if(r<1.02)return dot(v,sub(eye,v))>0;return !occluded(v)}
 function drawOver(){
  const c=cvs.over;if(!c)return;const x=c.getContext('2d');if(!x)return;const w=size.w,h=size.h;x.setTransform(size.dpr,0,0,size.dpr,0,0);x.clearRect(0,0,w,h);
  x.font='11px Inter,system-ui,sans-serif';x.textBaseline='middle';
  if(S.layers.choke&&cam.dist<5.5)DATA.choke.forEach((k,i)=>{if(Math.abs(k.change7d)<10&&k.value<150&&cam.dist>2.2)return;if(!visibleV(k.v))return;const p=project(k.v,w,h);if(!p)return;x.fillStyle='rgba(242,236,220,.78)';x.fillText(k.short+'  '+sgn(k.change7d,0)+'%',p.x+8,p.y)});
+ if(S.layers.quakes){const ph=(performance.now()%2400)/2400;DATA.quakes.forEach(q=>{if(q.mag<5||!quakeVisible(q)||S.sim-q.t>2*864e5||!visibleV(q.v))return;const p=project(q.v,w,h);if(!p)return;const r=6+q.mag*2.2;x.strokeStyle='rgba(199,146,255,'+(.8*(1-ph)).toFixed(2)+')';x.lineWidth=1.3;x.beginPath();x.arc(p.x,p.y,r*(.6+ph*1.6),0,TAU);x.stroke();if(cam.dist<4.2){x.fillStyle='rgba(232,214,255,.85)';x.fillText('M'+num(q.mag,1),p.x+r*.7+4,p.y)}})}
  const o=toV(OBS.lat,OBS.lon,1.001);if(visibleV(o)){const p=project(o,w,h);if(p){x.strokeStyle='rgba(241,213,157,.9)';x.lineWidth=1;x.beginPath();x.arc(p.x,p.y,4,0,TAU);x.stroke();x.fillStyle='rgba(241,213,157,.9)';x.fillText(OBS.name,p.x+7,p.y)}}
  [['hover',S.hover],['sel',S.sel]].forEach(([k,it])=>{if(!it)return;const v=itemV(it);if(!visibleV(v))return;const p=project(v,w,h);if(!p)return;
   x.strokeStyle=k==='sel'?'#f1d59d':'rgba(255,255,255,.8)';x.lineWidth=k==='sel'?1.6:1;x.beginPath();x.arc(p.x,p.y,k==='sel'?11:8,0,TAU);x.stroke();
@@ -291,7 +295,7 @@ function uiTick(){
 }
 function layerChips(){
  const el=$('ea-layers');if(!el)return;el.innerHTML='';
- const L=[['sats','Sateliți',DATA.sats.length,'#ffd27a'],['ships','Nave',DATA.ships.length,LCOL.ships],['planes','Avioane',DATA.planes.length,LCOL.planes],['fires','Incendii',DATA.firesMeta&&DATA.firesMeta.value||DATA.fires.length,LCOL.fires],['choke','Strâmtori',DATA.choke.length,'#d8b274'],['night','Zi / noapte',null,'#7fc8ff']];
+ const L=[['sats','Sateliți',DATA.sats.length,'#ffd27a'],['ships','Nave',DATA.ships.length,LCOL.ships],['planes','Avioane',DATA.planes.length,LCOL.planes],['fires','Incendii',DATA.firesMeta&&DATA.firesMeta.value||DATA.fires.length,LCOL.fires],['quakes','Cutremure',DATA.quakes.length,LCOL.quakes],['choke','Strâmtori',DATA.choke.length,'#d8b274'],['night','Zi / noapte',null,'#7fc8ff']];
  L.forEach(([k,label,n,col])=>{const b=D.createElement('button');b.type='button';b.className='ea-layer';const i=D.createElement('i');i.style.background=col;b.appendChild(i);b.appendChild(D.createTextNode(label+' '));
   if(n!=null){const bb=D.createElement('b');bb.textContent=n?num(n,0):'—';b.appendChild(bb)}
   b.setAttribute('aria-pressed',S.layers[k]?'true':'false');if(n===0){b.disabled=true;b.title='indisponibil acum'}
@@ -332,6 +336,14 @@ function fireList(){
   b.innerHTML='<i></i><span>'+num(f.lat,2)+'°, '+num(f.lon,2)+'°<small>'+esc(dhm(f.t))+'</small></span><em>'+(f.cell?num(f.n,0)+' det. · '+num(f.sum,0)+' MW':num(f.frp,0)+' MW')+'</em>';b.querySelector('i').style.background=LCOL.fires;
   b.addEventListener('click',()=>select({type:'fire',i:i},true));li.appendChild(b);el.appendChild(li)});
  const li=D.createElement('li');li.className='ea-more';li.textContent=DATA.fires[0]&&DATA.fires[0].cell?'Cele mai intense 40 din '+num(DATA.fires.length,0)+' zone (celule de '+num(DATA.firesMeta.gridDeg||.5,1)+'°), cu toate cele '+num(DATA.firesMeta.value,0)+' detecții din ultimele 24 h. FRP = putere radiativă.':'Cele mai intense 40 din '+num(DATA.fires.length,0)+' detecții publicate (FRP = putere radiativă).';el.appendChild(li);
+}
+function quakeList(){
+ const el=$('ea-quake-list');if(!el)return;el.innerHTML='';
+ if(!DATA.quakes.length){el.innerHTML='<li class="ea-more">Datele USGS sunt indisponibile acum.</li>';return}
+ DATA.quakes.map((q,i)=>i).sort((a,b)=>DATA.quakes[b].mag-DATA.quakes[a].mag||DATA.quakes[b].t-DATA.quakes[a].t).slice(0,40).forEach(i=>{const q=DATA.quakes[i],li=D.createElement('li'),b=D.createElement('button');b.type='button';
+  b.innerHTML='<i></i><span>'+esc(q.place||(num(q.lat,2)+'°, '+num(q.lon,2)+'°'))+'<small>'+esc(dhm(q.t))+' · '+num(q.dep,0)+' km adâncime'+(q.tsunami?' · tsunami':'')+'</small></span><em>M'+num(q.mag,1)+'</em>';b.querySelector('i').style.background=quakeCol(q);
+  b.addEventListener('click',()=>select({type:'quake',i:i},true));li.appendChild(b);el.appendChild(li)});
+ const n=DATA.quakes.length,big=DATA.quakes.filter(q=>q.mag>=5).length,li=D.createElement('li');li.className='ea-more';li.textContent='Cele mai puternice 40 din '+num(n,0)+' cutremure de magnitudine 2,5+ din ultimele 7 zile ('+num(big,0)+' de 5+). Culoarea arată adâncimea: violet sub 70 km, albastru 70–300 km, turcoaz mai adânc. Sursa: USGS, '+dhm(Date.parse(DATA.quakesMeta.asOf))+'.';el.appendChild(li);
 }
 function flyTo(lat,lon,dist){cam.tLat=lat;cam.tLon=lon;if(dist)cam.tDist=dist;lastInteract=Date.now()}
 function select(it,fly){
@@ -375,6 +387,7 @@ function detail(full){
  }
  if(it.type==='fire'&&DATA.fires[it.i].cell){const f=DATA.fires[it.i];el.innerHTML='<p class="ea-d-kicker">Zonă termică · NASA FIRMS</p><h2 class="ea-d-title">'+num(f.n,0)+' detecții</h2><dl class="ea-dl"><dt>Putere totală</dt><dd>'+num(f.sum,0)+' MW</dd><dt>Cea mai puternică</dt><dd>'+num(f.frp,1)+' MW</dd><dt>Ultima detecție</dt><dd>'+esc(dhm(f.t))+'</dd><dt>Zonă</dt><dd>celulă de '+num(DATA.firesMeta.gridDeg||.5,1)+'° în jurul '+num(f.lat,2)+'°, '+num(f.lon,2)+'°</dd><dt>Senzor</dt><dd>VIIRS NOAA-20, ultimele 24 h</dd></dl><p class="ea-d-note">Toate detecțiile din celulă sunt numărate; punctul e poziția lor medie. O anomalie termică poate fi incendiu de vegetație, flacără de gaz la sonde sau altă sursă fierbinte.</p>';return}
  if(it.type==='fire'){const f=DATA.fires[it.i];el.innerHTML='<p class="ea-d-kicker">Detecție termică · NASA FIRMS</p><h2 class="ea-d-title">'+num(f.frp,1)+' MW</h2><dl class="ea-dl"><dt>Ora detecției</dt><dd>'+esc(dhm(f.t))+'</dd><dt>Poziție</dt><dd>'+num(f.lat,3)+'°, '+num(f.lon,3)+'°</dd><dt>Senzor</dt><dd>VIIRS NOAA-20</dd></dl><p class="ea-d-note">O anomalie termică poate fi incendiu de vegetație, flacără industrială (gaz ars la sonde) sau altă sursă fierbinte. FRP = putere radiativă.</p>';return}
+ if(it.type==='quake'){const q=DATA.quakes[it.i],al={green:'verde',yellow:'galben',orange:'portocaliu',red:'roșu'}[q.alert];el.innerHTML='<p class="ea-d-kicker">Cutremur · USGS</p><h2 class="ea-d-title">'+esc(q.place||'Cutremur')+'</h2><div class="ea-big">M'+num(q.mag,1)+'</div><p class="ea-d-note">'+esc(q.magType?'magnitudine '+q.magType:'magnitudine')+(q.type&&q.type!=='earthquake'?' · '+esc(q.type):'')+'</p><dl class="ea-dl"><dt>Ora (UTC)</dt><dd>'+esc(dhm(q.t))+'</dd><dt>Adâncime</dt><dd>'+num(q.dep,1)+' km</dd><dt>Poziție</dt><dd>'+num(q.lat,3)+'°, '+num(q.lon,3)+'°</dd><dt>Tsunami</dt><dd>'+(q.tsunami?'mesaj emis de USGS':'nu')+'</dd>'+(al?'<dt>Alertă PAGER</dt><dd>'+al+'</dd>':'')+'<dt>Importanță USGS</dt><dd>'+num(q.sig,0)+'</dd></dl>'+(q.id?'<p class="ea-d-note"><a href="https://earthquake.usgs.gov/earthquakes/eventpage/'+encodeURIComponent(q.id)+'" target="_blank" rel="noopener">Pagina evenimentului la USGS ↗</a></p>':'');return}
  if(it.type==='ship'){const s=DATA.ships[it.i];el.innerHTML='<p class="ea-d-kicker">Navă · AIS</p><h2 class="ea-d-title">Poziție AIS</h2><dl class="ea-dl"><dt>Recepție</dt><dd>'+esc(dhm(s.t))+'</dd><dt>Poziție</dt><dd>'+num(s.lat,3)+'°, '+num(s.lon,3)+'°</dd><dt>Viteză</dt><dd>'+(s.sog==null?'—':num(s.sog,1)+' noduri')+'</dd><dt>Curs</dt><dd>'+(s.cog==null?'—':num(s.cog,0)+'°')+'</dd></dl><p class="ea-d-note">'+esc(DATA.shipsMeta&&DATA.shipsMeta.coverage||'')+'. Fără identificatori de navă.</p>';return}
  if(it.type==='plane'){const s=DATA.planes[it.i];el.innerHTML='<p class="ea-d-kicker">Avion · ADS-B · '+esc(s.region||'')+'</p><h2 class="ea-d-title">'+num(s.alt,0)+' ft</h2><dl class="ea-dl"><dt>Recepție</dt><dd>'+esc(dhm(s.t))+'</dd><dt>Poziție</dt><dd>'+num(s.lat,3)+'°, '+num(s.lon,3)+'°</dd><dt>Direcție</dt><dd>'+(s.hdg==null?'—':num(s.hdg,0)+'°')+'</dd></dl><p class="ea-d-note">Eșantion periodic în jurul unor aeroporturi mari, nu trafic global. Fără identificatori.</p>';return}
 }
@@ -394,6 +407,7 @@ function pick(px,py){
  if(S.layers.choke)DATA.choke.forEach((k,i)=>test(k.v,{type:'choke',i:i}));
  if(S.layers.sats)for(let i=0;i<DATA.sats.length;i++){if(!S.cats.has(DATA.sats[i].group))continue;test([satPos[i*3],satPos[i*3+1],satPos[i*3+2]],{type:'sat',i:i})}
  if(S.layers.fires)DATA.fires.forEach((f,i)=>{if(fireVisible(f))test(f.v,{type:'fire',i:i})});
+ if(S.layers.quakes)DATA.quakes.forEach((q,i)=>{if(quakeVisible(q))test(q.v,{type:'quake',i:i})});
  if(S.layers.ships)DATA.ships.forEach((s,i)=>test(s.v,{type:'ship',i:i}));
  if(S.layers.planes)DATA.planes.forEach((s,i)=>test(s.v,{type:'plane',i:i}));
  return best;
@@ -429,30 +443,31 @@ function wire(){
 
 /* ---------------- data ---------------- */
 function getJSON(url){const ctl=W.AbortController?new AbortController():null,to=setTimeout(()=>ctl&&ctl.abort(),20000);return W.fetch(url,{cache:'no-store',signal:ctl&&ctl.signal}).then(r=>{clearTimeout(to);if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).catch(()=>null)}
-function ingest(sat,mob,intel,fg){
+function ingest(sat,mob,intel,fg,qk){
  DATA.intel=intel||null;DATA.mob=mob||null;
  if(sat&&Array.isArray(sat.sats)){DATA.satRaw=sat;DATA.sats=sat.sats.map(elements).filter(Boolean);DATA.sats.forEach(s=>s.rgb=hex(CCOL[s.group]||'#8a9a95'))}
  const sh=mob&&mob.feeds&&mob.feeds.ships;if(sh&&Array.isArray(sh.points)){DATA.shipsMeta=sh;DATA.ships=sh.points.filter(p=>isFinite(p[0])&&isFinite(p[1])).map(p=>({lon:+p[0],lat:+p[1],t:p[2]*1000,sog:p[3],cog:p[4],v:toV(+p[1],+p[0],1.003)}))}
  const ac=mob&&mob.feeds&&mob.feeds.aircraft;if(ac&&Array.isArray(ac.points)){DATA.planesMeta=ac;DATA.planes=ac.points.filter(p=>isFinite(p[0])&&isFinite(p[1])).map(p=>({lon:+p[0],lat:+p[1],t:p[2]*1000,alt:p[3],hdg:p[4],region:p[5],v:toV(+p[1],+p[0],1.004)}))}
  const fi=intel&&intel.feeds&&intel.feeds.orbit;if(fi&&Array.isArray(fi.points)){DATA.firesMeta=fi;DATA.fires=fi.points.filter(p=>isFinite(p[0])&&isFinite(p[1])&&isFinite(p[2])).map(p=>({lon:+p[0],lat:+p[1],frp:+p[2],t:Date.parse(p[3]),v:toV(+p[1],+p[0],1.002)})).filter(f=>isFinite(f.t))}
  if(fg&&Array.isArray(fg.cells)&&fg.cells.length&&(!fi||fg.asOf>=fi.asOf)){DATA.firesMeta=Object.assign({},fi||{},{source:fg.source,asOf:fg.asOf,value:fg.detections,frpMW:fg.frpMW,gridDeg:fg.gridDeg});DATA.fires=fg.cells.filter(c=>isFinite(c[0])&&isFinite(c[1])&&c[2]>0).map(c=>({lon:+c[0],lat:+c[1],n:+c[2],sum:+c[3],frp:+c[4],t:Date.parse(c[5]),cell:true,v:toV(+c[1],+c[0],1.002)})).filter(f=>isFinite(f.t))}
+ if(qk&&Array.isArray(qk.events)){DATA.quakesMeta=qk;DATA.quakes=qk.events.filter(e=>isFinite(e[0])&&isFinite(e[1])&&isFinite(e[3])).map(e=>({lon:+e[0],lat:+e[1],dep:+e[2],mag:+e[3],t:Date.parse(e[4]),place:String(e[5]||''),tsunami:!!e[6],alert:e[7]||'',sig:+e[8]||0,id:String(e[9]||''),magType:String(e[10]||''),type:String(e[11]||''),v:toV(+e[1],+e[0],1.0025)})).filter(q=>isFinite(q.t))}
  const ck=intel&&intel.feeds&&intel.feeds.chokepoints;if(ck&&Array.isArray(ck.items)){DATA.chokeMeta=ck;DATA.choke=ck.items.filter(k=>CHOKE[k.name]).map(k=>{const c=CHOKE[k.name];return {name:k.name,short:k.name.replace(/ (Strait|Canal|Channel|Passage)$/,''),value:+k.value,change7d:+k.change7d,asOf:k.asOf,tankers:k.tankers,containers:k.containers,cargo:k.cargo,history:k.history||[],lon:c[0],lat:c[1],v:toV(c[1],c[0],1.004)}})}
 }
-function start(sat,mob,intel,fg){
- ingest(sat,mob,intel,fg);satTime=-1;statKey='';updateSats();
- layerChips();catChips();satList();chokeList();fireList();notes();
+function start(sat,mob,intel,fg,qk){
+ ingest(sat,mob,intel,fg,qk);satTime=-1;statKey='';updateSats();
+ layerChips();catChips();satList();chokeList();fireList();quakeList();notes();
  let it=readHash();if(!it&&(W.innerWidth||1200)>900){const iss=DATA.sats.findIndex(s=>s.norad===25544);if(iss>=0)it={type:'sat',i:iss}}
  if(it){S.sel=it;const dr=$('ea-drawer');if(dr)dr.hidden=false;detail(true)}
  HOOKS.ready.forEach(f=>{try{f(api)}catch(e){}});
 }
 function screen(v){return visibleV(v)?project(v,size.w,size.h):null}
-function focusKey(type,key){let i=-1;if(type==='sat')i=DATA.sats.findIndex(s=>s.norad===+key);else if(type==='choke')i=DATA.choke.findIndex(k=>k.name===key);else if(type==='fire')i=+key;if(i>=0&&(type!=='fire'||DATA.fires[i])){select({type:type,i:i},true);return true}return false}
+function focusKey(type,key){let i=-1;if(type==='sat')i=DATA.sats.findIndex(s=>s.norad===+key);else if(type==='choke')i=DATA.choke.findIndex(k=>k.name===key);else if(type==='fire')i=+key;else if(type==='quake')i=DATA.quakes.findIndex(q=>q.id===key);if(i>=0&&(type!=='fire'||DATA.fires[i])){select({type:type,i:i},true);return true}return false}
 const api={elements:elements,screen:screen,focusKey:focusKey,flyTo:flyTo,hideHero:hideHero,onOverlay:f=>HOOKS.over.push(f),onReady:f=>{HOOKS.ready.push(f);if(DATA.intel||DATA.sats.length)f(api)},eci:eci,ecef:ecef,geodetic:geodetic,gmst:gmst,subsolar:subsolar,satState:satState,nextPass:nextPass,elevation:elevation,toV:toV,state:S,data:DATA,cam:cam,ingest:ingest,select:select,OBS:OBS};
 W.ZafaEarth=api;
 function boot(){
  const ok=initGL();wire();resize();
  if(!W.fetch){notes();return}
- Promise.all([getJSON('./data/satellites.json'),getJSON('./data/mobility.json'),getJSON('./data/intelligence.json'),getJSON('./data/fires.json')]).then(r=>{start(r[0],r[1],r[2],r[3]);W.requestAnimationFrame(frame)});
+ Promise.all([getJSON('./data/satellites.json'),getJSON('./data/mobility.json'),getJSON('./data/intelligence.json'),getJSON('./data/fires.json'),getJSON('./data/quakes.json')]).then(r=>{start(r[0],r[1],r[2],r[3],r[4]);W.requestAnimationFrame(frame)});
  W.addEventListener('resize',()=>{dirty=true});
 }
 if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',boot);else boot();

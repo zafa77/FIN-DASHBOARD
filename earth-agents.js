@@ -7,7 +7,7 @@ const HQ={lat:44.43,lon:26.10,name:'București'};
 const AGENTS=[
  {id:'mar',name:'Maritim',color:'#70d6f0',what:'strâmtori și tranzite',kw:['maritim','nava','nave','ship','strait','stramtoare','stramtori','canal','tranzit','petrolier','container','port']},
  {id:'orb',name:'Orbital',color:'#ffd27a',what:'sateliți și treceri',kw:['satelit','sateliti','orbita','orbital','iss','starlink','oneweb','gps','galileo','spatiu','space','statie']},
- {id:'ter',name:'Termic',color:'#ff6a3d',what:'incendii NASA FIRMS',kw:['incendiu','incendii','foc','fire','fires','termic','firms','ardere','flacara']},
+ {id:'ter',name:'Termic',color:'#ff6a3d',what:'incendii NASA și cutremure USGS',kw:['incendiu','incendii','foc','fire','fires','termic','firms','ardere','flacara']},
  {id:'aer',name:'Aerian',color:'#f5a3d0',what:'avioane ADS-B',kw:['avion','avioane','zbor','zboruri','aeroport','aerian','aircraft','plane','flight']},
  {id:'pos',name:'Poziționare',color:'#73dbb3',what:'speculatori CFTC',kw:['cftc','cot','pozitionare','positioning','speculatori','futures','fonduri','hedge']},
  {id:'mac',name:'Macro SUA',color:'#7fc8ff',what:'energie, alerte, TSA, VIX',kw:['energie','energy','curent','consum','eia','vreme','alerta','alerte','noaa','tsa','pasageri','vix','volatilitate','sua','usa']}
@@ -53,6 +53,16 @@ function maritime(intel){
   out.push(F('mar',{title:short+': '+sgn(k.change7d,1)+'% în 7 zile',text:txt,lat:pos.lat,lon:pos.lon,place:k.name,src:'IMF PortWatch',asOf:k.asOf,
    score:Math.min(100,(Math.abs(k.change7d||0)*1.3+(z!=null?Math.min(4,Math.abs(z))*12:0)+(isMin||isMax?15:0))*vol+Math.min(15,k.value/10)),far:far,target:{type:'choke',key:k.name},links:'choke:'+k.name,tags:[fold(k.name),fold(short)]}));
  });
+ return out;
+}
+function seismic(E){
+ const Q=E&&E.data&&E.data.quakes||[],meta=E&&E.data&&E.data.quakesMeta,out=[];if(!Q.length)return out;
+ const n5=Q.filter(q=>q.mag>=5).length;
+ Q.slice().sort((a,b)=>b.mag-a.mag||b.t-a.t).slice(0,6).forEach((q,r)=>{
+  let txt='Cutremur de magnitudine '+num(q.mag,1)+' la '+num(q.dep,0)+' km adâncime, '+day(new Date(q.t).toISOString())+' la '+hm(q.t)+'. În ultimele 7 zile USGS a înregistrat '+num(Q.length,0)+' cutremure de 2,5+, din care '+num(n5,0)+' de 5+.';
+  if(q.tsunami)txt+=' USGS a marcat evenimentul pentru informare tsunami; verifică avertizările oficiale.';
+  if(q.alert&&q.alert!=='green')txt+=' Alertă PAGER '+({yellow:'galbenă',orange:'portocalie',red:'roșie'}[q.alert]||q.alert)+' pentru impact estimat.';
+  out.push(F('ter',{title:'Seism M'+num(q.mag,1)+' · '+(q.place||region(q.lat,q.lon)),text:txt,lat:q.lat,lon:q.lon,place:q.place||region(q.lat,q.lon),src:'USGS Earthquake Hazards Program',asOf:meta&&meta.asOf,score:Math.max(8,Math.round(q.mag*11)-r*4),far:q.mag>=6.5||(q.alert&&q.alert!=='green'),target:{type:'quake',key:q.id},ownTags:true,tags:[fold(q.place),'cutremur','cutremure','seism','seismic','earthquake','quake','usgs','tsunami']}))});
  return out;
 }
 function thermal(intel,E){
@@ -125,8 +135,8 @@ function macro(intel){
  return out;
 }
 function all(ctx){
- const L=[].concat(maritime(ctx.intel),thermal(ctx.intel,ctx.E),orbital(ctx.E),aerial(ctx.mob),positioning(ctx.pos),macro(ctx.intel));
- L.forEach((f,i)=>{f.id=f.agent+':'+f.title;f.tags=f.tags.concat(AG[f.agent].kw,[fold(f.place||'')])});return L;
+ const L=[].concat(maritime(ctx.intel),thermal(ctx.intel,ctx.E),seismic(ctx.E),orbital(ctx.E),aerial(ctx.mob),positioning(ctx.pos),macro(ctx.intel));
+ L.forEach((f,i)=>{f.id=f.agent+':'+f.title;f.tags=f.tags.concat(f.ownTags?[]:AG[f.agent].kw,[fold(f.place||'')])});return L;
 }
 function match(q,L,ctx){
  const Q=fold(q).trim();if(!Q)return [];
