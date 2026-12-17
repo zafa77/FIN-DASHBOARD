@@ -1,7 +1,7 @@
 {
   "report": "CFTC Traders in Financial Futures (TFF) — Futures Only",
-  "asOf": "2026-12-08",
-  "updatedAt": "2026-12-16T19:54:17+00:00",
+  "asOf": "2026-12-14",
+  "updatedAt": "2026-12-17T01:55:37+00:00",
   "sourceUrls": [
     "https://www.cftc.gov/files/dea/history/fut_fin_txt_2026.zip",
     "https://www.cftc.gov/dea/newcot/FinFutWk.txt"
@@ -12,24 +12,6 @@
       "code": "20974+",
       "name": "NASDAQ-100 Consolidated",
       "observations": [
-        {
-          "date": "2026-06-16",
-          "openInterest": 375254,
-          "assetManagers": {
-            "long": 108630,
-            "short": 37497,
-            "spreading": 4495,
-            "net": 71133,
-            "netPctOI": 18.956
-          },
-          "leveragedFunds": {
-            "long": 46150,
-            "short": 97618,
-            "spreading": 52744,
-            "net": -51468,
-            "netPctOI": -13.716
-          }
-        },
         {
           "date": "2026-06-23",
           "openInterest": 276807,
@@ -479,6 +461,24 @@
             "net": -2147,
             "netPctOI": -0.692
           }
+        },
+        {
+          "date": "2026-12-14",
+          "openInterest": 324233,
+          "assetManagers": {
+            "long": 113975,
+            "short": 33554,
+            "spreading": 6766,
+            "net": 80421,
+            "netPctOI": 24.803
+          },
+          "leveragedFunds": {
+            "long": 48341,
+            "short": 51309,
+            "spreading": 22955,
+            "net": -2968,
+            "netPctOI": -0.915
+          }
         }
       ]
     },
@@ -486,24 +486,6 @@
       "code": "13874+",
       "name": "S&P 500 Consolidated",
       "observations": [
-        {
-          "date": "2026-06-16",
-          "openInterest": 2624882,
-          "assetManagers": {
-            "long": 1202819,
-            "short": 216242,
-            "spreading": 159078,
-            "net": 986577,
-            "netPctOI": 37.586
-          },
-          "leveragedFunds": {
-            "long": 156858,
-            "short": 680740,
-            "spreading": 178664,
-            "net": -523882,
-            "netPctOI": -19.958
-          }
-        },
         {
           "date": "2026-06-23",
           "openInterest": 1997951,
@@ -952,6 +934,24 @@
             "spreading": 102063,
             "net": -212747,
             "netPctOI": -9.691
+          }
+        },
+        {
+          "date": "2026-12-14",
+          "openInterest": 2563693,
+          "assetManagers": {
+            "long": 1123010,
+            "short": 220931,
+            "spreading": 184427,
+            "net": 902079,
+            "netPctOI": 35.187
+          },
+          "leveragedFunds": {
+            "long": 282064,
+            "short": 424307,
+            "spreading": 149570,
+            "net": -142243,
+            "netPctOI": -5.548
           }
         }
       ]
