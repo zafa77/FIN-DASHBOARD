@@ -42,7 +42,7 @@
       "method": "Pearson of changes over common observation dates"
     }
   ],
-  "generatedAt": "2026-12-17T13:44:23.577821+00:00",
+  "generatedAt": "2026-12-17T16:39:40.416349+00:00",
   "agents": [
     {
       "id": "macro",
@@ -258,8 +258,8 @@
         {
           "id": "weather",
           "label": "Active severe/extreme US alerts",
-          "value": 81,
-          "asOf": "2026-12-17T13:05:55+00:00",
+          "value": 77,
+          "asOf": "2026-12-17T16:39:00+00:00",
           "source": "NOAA/NWS active severe/extreme alerts, US",
           "unit": "alerts",
           "usable": true
@@ -285,8 +285,8 @@
         {
           "id": "orbit",
           "label": "VIIRS detections 24h",
-          "value": 15044,
-          "asOf": "2026-12-17T12:09:00+00:00",
+          "value": 39690,
+          "asOf": "2026-12-17T14:09:00+00:00",
           "source": "NASA FIRMS VIIRS NOAA-20 NRT, nominal/high confidence, 24h",
           "unit": "detections",
           "usable": true
@@ -312,8 +312,8 @@
         {
           "id": "official",
           "label": "Fed press releases 24h",
-          "value": 0,
-          "asOf": "2026-12-17T13:05:52+00:00",
+          "value": 2,
+          "asOf": "2026-12-17T16:38:59+00:00",
           "source": "Federal Reserve official press RSS",
           "unit": "releases",
           "usable": true
@@ -339,8 +339,8 @@
         {
           "id": "energy",
           "label": "US48 hourly reported demand",
-          "value": 522289.0,
-          "asOf": "2026-12-17T12:00:00+00:00",
+          "value": 527239.0,
+          "asOf": "2026-12-17T16:00:00+00:00",
           "source": "EIA-930 US48 hourly reported demand",
           "unit": "MWh",
           "usable": true
@@ -429,8 +429,8 @@
         {
           "id": "passengers",
           "label": "US airport checkpoint screenings",
-          "value": 2019973,
-          "asOf": "2026-12-15",
+          "value": 2200528,
+          "asOf": "2026-12-16",
           "source": "TSA daily US checkpoint screenings",
           "unit": "people",
           "usable": true
