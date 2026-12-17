@@ -1,5 +1,5 @@
 """Regional mobility snapshots, public open data; no extrapolated tracks.
-Fintraffic AIS CC BY 4.0, filtered to fresh regional position observations.
+Fintraffic AIS CC BY 4.0 and Kystverket AIS NLOD 2.0, filtered to fresh regional position observations.
 adsb.lol ODbL 1.0, bounded airport-region snapshots, restricted to large civil-type
 aircraft with public airline-like callsign. No identity, ownership, or track publication.
 """
@@ -32,11 +32,90 @@ def ais(now):
             if not valid_coords(lon,lat) or not 0<=now-t<=1800 or not 8<=lon<=33 or not 53<=lat<=67:continue
             # Public regional position only, no vessel ID or ownership.
             sog=p.get("sog");cog=p.get("cog")
-            points.append([round(lon,4),round(lat,4),int(t),round(sog,1) if isinstance(sog,(int,float)) and 0<=sog<=102 else None,round(cog,1) if isinstance(cog,(int,float)) and 0<=cog<360 else None])
+            points.append([round(lon,4),round(lat,4),int(t),round(sog,1) if isinstance(sog,(int,float)) and 0<=sog<=102 else None,round(cog,1) if isinstance(cog,(int,float)) and 0<=cog<360 else None,"B"])
         except (KeyError,ValueError,TypeError,IndexError):continue
     if not points:raise ValueError("No valid recent Baltic positions")
     points.sort(key=lambda x:x[2],reverse=True)
     return {"source":"Fintraffic / digitraffic.fi","license":"CC BY 4.0","coverage":"Finnish receivers / Baltic region only","asOf":datetime.fromtimestamp(points[0][2],timezone.utc).isoformat(),"observed":len(points),"points":points[:1800]}
+KYST=("153.44.253.27",5631)
+def _bits(payload):
+    out=[]
+    for ch in payload:
+        v=ord(ch)-48
+        if v>40:v-=8
+        if not 0<=v<64:raise ValueError("bad armour")
+        out.append(format(v,"06b"))
+    return "".join(out)
+def _u(b,i,n):return int(b[i:i+n],2)
+def _s(b,i,n):
+    v=int(b[i:i+n],2)
+    return v-(1<<n) if b[i]=="1" else v
+def nmea_ok(line):
+    """NMEA checksum: XOR of everything between ! and *."""
+    try:
+        body,cs=line[1:].rsplit("*",1)
+        x=0
+        for ch in body:x^=ord(ch)
+        return x==int(cs[:2],16)
+    except (ValueError,IndexError):return False
+def decode_position(line):
+    """One single-fragment AIVDM position report (types 1-3 class A, 18-19 class B).
+    Returns (mmsi,lon,lat,sog,cog,tagtime) or None. The MMSI is only used to keep one
+    latest position per vessel and is never published."""
+    tag=None
+    if line.startswith("\\"):
+        end=line.find("\\",1)
+        if end<0:return None
+        for f in line[1:end].split("*")[0].split(","):
+            if f.startswith("c:"):
+                try:tag=int(f[2:]);tag=tag/1000 if tag>1e12 else tag
+                except ValueError:pass
+        line=line[end+1:]
+    i=line.find("!")
+    if i<0:return None
+    line=line[i:].strip()
+    if not nmea_ok(line):return None
+    f=line.split("*")[0].split(",")
+    if len(f)<7 or not f[0][3:].startswith("VDM") or f[1]!="1":return None
+    b=_bits(f[5])
+    if len(b)<38:return None
+    t=_u(b,0,6);mmsi=_u(b,8,30)
+    if t in (1,2,3) and len(b)>=168:
+        sog=_u(b,50,10);lon=_s(b,61,28)/600000;lat=_s(b,89,27)/600000;cog=_u(b,116,12)
+    elif t in (18,19) and len(b)>=168:
+        sog=_u(b,46,10);lon=_s(b,57,28)/600000;lat=_s(b,85,27)/600000;cog=_u(b,112,12)
+    else:return None
+    if not valid_coords(lon,lat) or (abs(lon-181)<1e-6 or abs(lat-91)<1e-6):return None
+    return (mmsi,round(lon,4),round(lat,4),round(sog/10,1) if sog<1023 else None,round(cog/10,1) if cog<3600 else None,tag)
+def ais_norway(now,seconds=60):
+    """Kystverket open AIS stream (NLOD 2.0), Norwegian coastal receivers; one latest position per vessel."""
+    sock=socket.create_connection(KYST,timeout=20);sock.settimeout(3)
+    buf=b"";latest={};t0=time.time();last_ping=t0;lines=0
+    try:
+        while time.time()-t0<seconds:
+            if time.time()-last_ping>2:
+                try:sock.sendall(b"\r\n")
+                except OSError:pass
+                last_ping=time.time()
+            try:d=sock.recv(65536)
+            except socket.timeout:continue
+            if not d:break
+            buf+=d
+            *rows,buf=buf.split(b"\n")
+            for r in rows:
+                lines+=1
+                try:x=decode_position(r.decode("ascii","replace").strip())
+                except (ValueError,IndexError):continue
+                if not x:continue
+                mmsi,lon,lat,sog,cog,tag=x
+                ts=int(tag) if tag and 0<=now-tag<=900 else int(time.time())
+                if not -10<=lon<=45 or not 55<=lat<=82:continue
+                latest[mmsi]=[lon,lat,ts,sog,cog,"N"]
+    finally:sock.close()
+    points=list(latest.values())
+    if len(points)<20:raise ValueError("Kystverket returned too few positions (%d lines)"%lines)
+    points.sort(key=lambda x:x[2],reverse=True)
+    return points
 def _ws_frames(sock):
     """Minimal RFC 6455 reader (server frames are unmasked). Yields complete text/binary payloads."""
     buf=b""
@@ -113,7 +192,16 @@ def ships(now):
             return g
         except Exception as e:
             print("global AIS unavailable:",type(e).__name__)
-    if baltic:return baltic
+    norway=None
+    try:norway=ais_norway(now)
+    except Exception as e:print("Kystverket unavailable:",type(e).__name__,str(e)[:80]);err=err or e
+    if baltic or norway:
+        bp=baltic["points"] if baltic else [];np_=norway or []
+        pts=sorted(bp+np_,key=lambda x:x[2],reverse=True)[:6000]
+        src=[];lic=[];cov=[]
+        if baltic:src.append("Fintraffic / digitraffic.fi");lic.append("CC BY 4.0");cov.append("Baltica (receptoare Fintraffic)")
+        if norway:src.append("Kystverket (Norwegian Coastal Administration)");lic.append("NLOD 2.0");cov.append("coasta Norvegiei (receptoare Kystverket)")
+        return {"source":" + ".join(src),"license":" + ".join(lic),"coverage":" și ".join(cov)+"; restul lumii nu e acoperit","asOf":datetime.fromtimestamp(pts[0][2],timezone.utc).isoformat(),"observed":len(pts),"regions":{"Baltica":len(bp),"Norvegia":len(np_)},"points":pts}
     raise err or ValueError("No AIS source")
 def aircraft(now):
     points=[];regions={};errors={}

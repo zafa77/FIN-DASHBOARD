@@ -2,6 +2,15 @@
 
 Shared log for every AI or human contributor (ChatGPT, Claude, owner). Newest entry first. Check the latest `main` head before writing; never force-push.
 
+## Cycle 16 - Norwegian ships (Kystverket AIS)
+
+- `scripts/update_mobility.py`: new `ais_norway()` reads the Kystverket open AIS stream (TCP 153.44.253.27:5631, NLOD 2.0, no registration) for 60 s, sends a newline every 2 s to keep it open.
+  - Own small decoder (`decode_position`): NMEA checksum, optional tag block `c:` time, single-fragment types 1-3 and 18-19 only; one latest position per MMSI, MMSI never published; bounds lon -10..45, lat 55..82.
+  - Ships feed now merges Baltic (Fintraffic) and Norway: points get a 6th field `B`/`N`, `regions` counts, source/licence list both, cap 6000 points. Either source alone still publishes.
+- Earth drawer shows the ship's source; home observatory label "Baltica + Norvegia".
+- Test `tests/mobility_ais.py` (reference AIVDM messages) runs in test-dashboard CI.
+- The stream port is blocked from the owner's PC network; it is only exercised in GitHub Actions.
+
 ## Cycle 15 - Crypto terminal (CoinLore, alternative.me)
 
 - New page `crypto.html` (+ `crypto.js`, `crypto.css` on top of `positioning.css`), linked as `Crypto ↗` in the site menu.
