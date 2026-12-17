@@ -66,7 +66,7 @@ function ago(ms,now){const h=(now-ms)/36e5;if(h<1)return Math.max(0,Math.round(h
 
 /* ---------------- state ---------------- */
 const S={sim:Date.now(),playing:true,speed:1,layers:{sats:true,ships:true,planes:true,fires:true,choke:true,night:true},cats:new Set(CATS),
- sel:null,hover:null,follow:false,tab:'sats',query:''};
+ sel:null,hover:null,follow:false,tab:'agents',query:''};
 const HOOKS={over:[],ready:[]};
 const DATA={intel:null,mob:null,sats:[],satRaw:null,ships:[],shipsMeta:null,planes:[],planesMeta:null,fires:[],firesMeta:null,choke:[],chokeMeta:null};
 const cam={lat:28,lon:18,dist:3.25,tLat:null,tLon:null,tDist:null};

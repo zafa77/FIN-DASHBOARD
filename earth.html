@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <title>ZAFA · Earth Terminal</title>
 <link rel="icon" href="./assets/dragon-seal.svg">
-<link rel="stylesheet" href="./earth.css?v=1">
+<link rel="stylesheet" href="./earth.css?v=2">
 </head>
 <body>
 <a class="ea-skip" href="#ea-side">Sari la liste</a>
@@ -39,11 +39,25 @@
 
 <aside class="ea-side" id="ea-side" aria-label="Liste">
  <div class="ea-tabs" role="tablist">
-  <button type="button" role="tab" class="ea-tab" data-tab="sats" aria-selected="true">Sateliți</button>
+  <button type="button" role="tab" class="ea-tab" data-tab="agents" aria-selected="true">Agenți</button>
+  <button type="button" role="tab" class="ea-tab" data-tab="sats" aria-selected="false">Sateliți</button>
   <button type="button" role="tab" class="ea-tab" data-tab="choke" aria-selected="false">Strâmtori</button>
   <button type="button" role="tab" class="ea-tab" data-tab="fires" aria-selected="false">Incendii</button>
  </div>
- <div class="ea-pane" id="ea-pane-sats" role="tabpanel">
+ <div class="ea-pane" id="ea-pane-agents" role="tabpanel">
+  <form class="ea-ask" id="ea-ask" role="search">
+   <input type="search" id="ea-ask-q" placeholder="Trimite agenții: Hormuz, NQ, ISS, incendii, Texas…" aria-label="Întreabă agenții" autocomplete="off">
+   <button type="submit" class="ea-btn">Trimite</button>
+  </form>
+  <div class="ea-quick" role="group" aria-label="Întrebări rapide">
+   <button type="button" class="ea-cat" data-ask="Hormuz">Hormuz</button><button type="button" class="ea-cat" data-ask="Suez">Suez</button><button type="button" class="ea-cat" data-ask="ISS">ISS</button><button type="button" class="ea-cat" data-ask="incendii">Incendii</button><button type="button" class="ea-cat" data-ask="aur GC">Aur</button><button type="button" class="ea-cat" data-ask="petrol CL">Petrol</button><button type="button" class="ea-cat" data-ask="VIX">VIX</button>
+  </div>
+  <p class="ea-ask-out" id="ea-ask-out" aria-live="polite"></p>
+  <ul class="ea-roster" id="ea-agents" aria-label="Agenți"></ul>
+  <ul class="ea-list ea-feed" id="ea-feed" aria-live="polite" aria-label="Rapoartele agenților"></ul>
+  <button type="button" class="ea-btn ea-agents-toggle" id="ea-agents-toggle" aria-pressed="true">Agenți vizibili</button>
+ </div>
+ <div class="ea-pane" id="ea-pane-sats" role="tabpanel" hidden>
   <input type="search" id="ea-search" placeholder="Caută satelit: ISS, NOAA 20, GPS…" aria-label="Caută satelit">
   <div class="ea-cats" id="ea-cats" role="group" aria-label="Categorii de sateliți"></div>
   <ul class="ea-list" id="ea-sat-list"></ul>
@@ -71,6 +85,7 @@
 </footer>
 <p class="ea-sources" id="ea-sources"></p>
 <div class="ea-tip" id="ea-tip" role="tooltip" hidden></div>
-<script src="./earth.js?v=4"></script>
+<script src="./earth.js?v=5"></script>
+<script src="./earth-agents.js?v=3"></script>
 </body>
 </html>

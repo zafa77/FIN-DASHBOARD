@@ -21,6 +21,8 @@ on:
       - 'earth.js'
       - 'earth.css'
       - 'tests/earth.cjs'
+      - 'earth-agents.js'
+      - 'tests/earth-agents.cjs'
       - 'data/satellites.json'
       - 'dynasty.js'
       - 'dynasty.css'
@@ -98,6 +100,8 @@ jobs:
           python -m py_compile scripts/update_positioning.py
           node --check earth.js
           node tests/earth.cjs
+          node --check earth-agents.js
+          node tests/earth-agents.cjs
           python -m py_compile scripts/update_satellites.py
           node --check research-sources.js
           python -m py_compile scripts/update_research_sources.py

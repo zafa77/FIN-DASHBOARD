@@ -2,6 +2,18 @@
 
 Shared log for every AI or human contributor (ChatGPT, Claude, owner). Newest entry first. Check the latest `main` head before writing; never force-push.
 
+## 2026-12-17 · Claude (Opus 5.5) · cycle 9 · Earth agents + sharp zoom
+
+Added
+- Sharp zoom: when the camera is close (dist < 2.4) and still for 350 ms, earth.js loads a 2048×1024 NASA GIBS WMS crop (BlueMarble_NextGeneration + VIIRS_Black_Marble) of the visible area and blends it on the globe in the shader. CSP img-src now allows only https://gibs.earthdata.nasa.gov (CORS *, no key). Zoom compounds (zoomBy), min distance 1.06 (~500 m/px source limit); auto-rotate off when zoomed in.
+- `earth-agents.js`: six rule-based agents (Maritim, Orbital, Termic, Aerian, Poziționare, Macro SUA) over data already on the page + data/positioning.json. They fly from București along great-circle arcs, scan with rings, and post findings (title, text, source, date, "departe de normal" badge) to a new default "Agenți" tab. Ask box routes a query (Hormuz, NQ, ISS, incendii, Texas, VIX, satellite names) to the right agents; unknown queries say nothing was found. Patrol every 16 s while idle.
+- Honest caveats: low-traffic chokepoints are down-weighted and never flagged; a last PortWatch day far below the mean is flagged as possibly incomplete; Gulf thermal clusters mention gas flares; positioning wording is relative to the 3-year history.
+- earth.js API: screen(v), focusKey(type,key), flyTo, onOverlay, onReady, cam; DATA.intel / DATA.mob kept for agents.
+- `tests/earth-agents.cjs` (vm): maritime/thermal/positioning/macro/aerial/orbital rules on synthetic data, query routing, nothing-found, no storage/external URLs. Wired into CI.
+
+Verified
+- Chrome desktop: agents fly, scan and report with no console errors; "Hormuz" dispatches Maritim; zoom over Istanbul is sharp. Phone 390 px: no overflow, drawer closed, feed fills.
+
 ## 2026-12-17 · Claude (Opus 5.5) · cycle 8 · Earth 3D terminal
 
 Added
