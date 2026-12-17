@@ -2,6 +2,13 @@
 
 Shared log for every AI or human contributor (ChatGPT, Claude, owner). Newest entry first. Check the latest `main` head before writing; never force-push.
 
+## 2026-12-17 · Claude (Opus 5.5) · cycle 11 · city-level zoom on Earth
+
+- Below camera distance 1.03 the day detail crop comes from EOX Sentinel-2 cloudless 2016 (`LAYERS=s2cloudless`, ~10 m, CC BY 4.0, contains modified Copernicus data); only the 2016 layer is used because later years are CC BY-NC-SA. Credit shown on the globe and in the sources footer. CSP img-src now allows `https://tiles.maps.eox.at` (CORS allows the Pages origin).
+- Night lights at city zoom: Black Marble (~500 m) is blurred and masked by built-up brightness of the Sentinel-2 image, then tone-mapped, so streets stay readable instead of a white blob.
+- Deeper zoom: min distance 1.0025 (~16 km altitude); near clip plane and camera easing thresholds scale with altitude.
+- Verified in Chrome: Bucharest at 1.0026 shows Herăstrău/Floreasca lakes, Dâmbovița and boulevards; zoom back to globe normal; no console errors.
+
 ## 2026-12-17 · Claude (Opus 5.5) · cycle 10 · Legături (connections) panel
 
 Added

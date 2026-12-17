@@ -75,11 +75,14 @@ let satPos=new Float32Array(0),lastInteract=Date.now(),dirty=true;
 /* ---------------- WebGL ---------------- */
 let gl=null,prog={},buf={},tex={},mesh=null,mvp=new Float32Array(16),eye=[0,0,3],cvs={};
 const VS_G='attribute vec3 p;attribute vec2 uv;uniform mat4 m;varying vec2 v;varying vec3 n;void main(){v=uv;n=p;gl_Position=m*vec4(p,1.0);}';
-const FS_G='#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\nuniform sampler2D day;uniform sampler2D night;uniform sampler2D dday;uniform sampler2D dnight;uniform vec4 box;uniform float dOn;uniform vec3 sun;uniform vec3 eye;uniform float mode;varying vec2 v;varying vec3 n;'+
+const FS_G='#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\nuniform sampler2D day;uniform sampler2D night;uniform sampler2D dday;uniform sampler2D dnight;uniform vec4 box;uniform float dOn;uniform float city;uniform vec3 sun;uniform vec3 eye;uniform float mode;varying vec2 v;varying vec3 n;'+
  'void main(){vec3 N=normalize(n);float d=dot(N,sun);float k=mode>0.5?smoothstep(-0.12,0.14,d):1.0;vec3 dc=texture2D(day,v).rgb;vec3 nc=texture2D(night,v).rgb;'+
- 'if(dOn>0.0){float lon=degrees(atan(-N.z,N.x));float lat=degrees(asin(clamp(N.y,-1.0,1.0)));vec2 q=vec2((lon-box.x)/(box.z-box.x),(box.w-lat)/(box.w-box.y));'+
- 'if(q.x>0.0&&q.x<1.0&&q.y>0.0&&q.y<1.0){float e=smoothstep(0.0,0.04,min(min(q.x,1.0-q.x),min(q.y,1.0-q.y)))*dOn;dc=mix(dc,texture2D(dday,q).rgb,e);nc=mix(nc,texture2D(dnight,q).rgb,e);}}'+
- 'vec3 lit=dc*(0.16+0.96*max(d,0.0)+ (mode>0.5?0.0:0.5));vec3 dark=nc*vec3(1.35,1.15,0.85)*1.7+dc*0.035;vec3 col=mix(dark,lit,k);'+
+ 'float ce=0.0;if(dOn>0.0){float lon=degrees(atan(-N.z,N.x));float lat=degrees(asin(clamp(N.y,-1.0,1.0)));vec2 q=vec2((lon-box.x)/(box.z-box.x),(box.w-lat)/(box.w-box.y));'+
+ 'if(q.x>0.0&&q.x<1.0&&q.y>0.0&&q.y<1.0){float e=smoothstep(0.0,0.04,min(min(q.x,1.0-q.x),min(q.y,1.0-q.y)))*dOn;dc=mix(dc,texture2D(dday,q).rgb*(1.0+0.25*city),e);vec3 dn=texture2D(dnight,q).rgb;'+
+ 'if(city>0.5){float bu=0.0045/(box.z-box.x);vec3 bl=dn;for(int i=0;i<12;i++){float a=float(i)*0.5236;vec2 o=vec2(cos(a),sin(a)*2.0);bl+=texture2D(dnight,q+o*bu*0.7).rgb+texture2D(dnight,q+o*bu*1.5).rgb;}bl/=25.0;'+
+ 'vec3 sd=texture2D(dday,q).rgb;float lu=dot(sd,vec3(0.3,0.59,0.11));dn=bl*(0.06+0.95*smoothstep(0.12,0.5,lu));}'+
+ 'nc=mix(nc,dn,e);ce=e*city;}}'+
+ 'vec3 lit=dc*(0.16+0.96*max(d,0.0)+ (mode>0.5?0.0:0.5));vec3 dark=nc*vec3(1.35,1.15,0.85)*(1.7-0.8*ce)+dc*(0.035+0.42*ce);dark=mix(dark,vec3(1.0)-exp(-dark*1.4),ce);vec3 col=mix(dark,lit,k);'+
  'vec3 V=normalize(eye-N);float rim=pow(1.0-max(dot(N,V),0.0),2.6);col+=vec3(0.22,0.48,0.95)*rim*(0.25+0.75*k);'+
  'float tw=mode>0.5?(1.0-abs(d)*7.0):0.0;col+=vec3(0.45,0.22,0.08)*max(tw,0.0)*0.35;gl_FragColor=vec4(col,1.0);}';
 const VS_P='attribute vec3 p;attribute vec4 c;attribute vec2 s;uniform mat4 m;uniform float dpr;varying vec4 vc;varying float sh;void main(){vc=c;sh=s.y;gl_Position=m*vec4(p,1.0);gl_PointSize=s.x*dpr;}';
@@ -88,7 +91,7 @@ const VS_L='attribute vec3 p;uniform mat4 m;void main(){gl_Position=m*vec4(p,1.0
 const FS_L='precision mediump float;uniform vec4 c;void main(){gl_FragColor=vec4(c.rgb*c.a,c.a);}';
 function shader(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(s));return s}
 function program(vs,fs,attrs){const p=gl.createProgram();gl.attachShader(p,shader(gl.VERTEX_SHADER,vs));gl.attachShader(p,shader(gl.FRAGMENT_SHADER,fs));gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(p));
- const o={p:p,a:{},u:{}};attrs.forEach(a=>o.a[a]=gl.getAttribLocation(p,a));['m','day','night','dday','dnight','box','dOn','sun','eye','mode','dpr','c'].forEach(u=>{const l=gl.getUniformLocation(p,u);if(l)o.u[u]=l});return o}
+ const o={p:p,a:{},u:{}};attrs.forEach(a=>o.a[a]=gl.getAttribLocation(p,a));['m','day','night','dday','dnight','box','dOn','city','sun','eye','mode','dpr','c'].forEach(u=>{const l=gl.getUniformLocation(p,u);if(l)o.u[u]=l});return o}
 function sphere(){
  const LA=96,LO=192,pos=[],uv=[],idx=[];
  for(let i=0;i<=LA;i++){const lat=90-180*i/LA;for(let j=0;j<=LO;j++){const lon=-180+360*j/LO,v=toV(lat,lon);pos.push(v[0],v[1],v[2]);uv.push(j/LO,i/LA)}}
@@ -129,14 +132,17 @@ function initGL(){
 
 /* ---------------- zoom detail: NASA GIBS crop of the visible area ---------------- */
 const GIBS='https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&SRS=EPSG:4326&FORMAT=image/jpeg';
-function zoomBy(f){const d=cam.tDist!=null?cam.tDist:cam.dist;cam.tDist=Math.max(1.06,Math.min(16,1+(d-1)*f));lastInteract=Date.now();hideHero()}
-const DET={day:null,night:null,box:[0,0,1,1],alpha:0,key:'',want:'',pending:0,lastMove:0,failed:0};
+/* Sentinel-2 cloudless 2016 by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016), CC BY 4.0: ~10 m imagery for city-level zoom */
+const S2='https://tiles.maps.eox.at/wms?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&SRS=EPSG:4326&FORMAT=image/jpeg&LAYERS=s2cloudless';
+const CITY_DIST=1.03;
+function zoomBy(f){const d=cam.tDist!=null?cam.tDist:cam.dist;cam.tDist=Math.max(1.0025,Math.min(16,1+(d-1)*f));lastInteract=Date.now();hideHero()}
+const DET={day:null,night:null,box:[0,0,1,1],alpha:0,key:'',want:'',pending:0,lastMove:0,failed:0,city:false};
 function detailBox(){
- const th=Math.atan((cam.dist-1)*Math.tan(FOV/2))/DEG*1.15+0.4,asp=Math.max(1,size.w/Math.max(1,size.h));
+ const th=Math.atan((cam.dist-1)*Math.tan(FOV/2))/DEG*1.15+0.4*Math.min(1,(cam.dist-1)*8),asp=Math.max(1,size.w/Math.max(1,size.h));
  let hl=Math.min(90,th*asp*1.2/Math.max(.2,Math.cos(Math.min(80,Math.abs(cam.lat))*DEG))),hh=Math.min(45,th*1.2);
- const q=hl>8?2:hl>2?.5:.1,r=v=>Math.round(v/q)*q;let c=r(cam.lon),la=r(cam.lat);hl=Math.ceil(hl/q)*q;hh=Math.ceil(hh/q)*q;
+ const q=hl>8?2:hl>2?.5:hl>.5?.1:.01,r=v=>Math.round(v/q)*q;let c=r(cam.lon),la=r(cam.lat);hl=Math.ceil(hl/q)*q;hh=Math.ceil(hh/q)*q;
  let x0=c-hl,x1=c+hl,y0=Math.max(-90,la-hh),y1=Math.min(90,la+hh);if(x0<-180){x1+=-180-x0;x0=-180}if(x1>180){x0-=x1-180;x1=180}x0=Math.max(-180,x0);
- return [x0,y0,x1,y1].map(v=>+v.toFixed(2));
+ return [x0,y0,x1,y1].map(v=>+v.toFixed(3));
 }
 function detailTex(img){const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,img);
  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);return t}
@@ -144,11 +150,11 @@ function detailFade(){const target=DET.key&&cam.dist<2.6?1:0;DET.alpha+=(target-
 function detailCheck(moving){
  if(!gl||DET.failed>3)return;const now=Date.now();if(moving){DET.lastMove=now;return}
  if(cam.dist>=2.4||now-DET.lastMove<350||DET.pending)return;
- const b=detailBox(),key=b.join(',');if(key===DET.key||key===DET.want)return;
+ const city=cam.dist<CITY_DIST,b=detailBox(),key=(city?'c:':'')+b.join(',');if(key===DET.key||key===DET.want)return;
  const w=Math.min(gl.getParameter(gl.MAX_TEXTURE_SIZE),2048),h=w/2;DET.want=key;DET.pending=2;const got={};
- const done=()=>{if(--DET.pending>0)return;if(DET.want!==key)return;if(got.day&&got.night){const od=DET.day,on=DET.night;DET.day=detailTex(got.day);DET.night=detailTex(got.night);if(od)gl.deleteTexture(od);if(on)gl.deleteTexture(on);DET.box=b;DET.key=key;DET.alpha=Math.min(DET.alpha,.4)}else{DET.failed++;DET.want=''}dirty=true};
+ const done=()=>{if(--DET.pending>0)return;if(DET.want!==key)return;if(got.day&&got.night){const od=DET.day,on=DET.night;DET.day=detailTex(got.day);DET.night=detailTex(got.night);if(od)gl.deleteTexture(od);if(on)gl.deleteTexture(on);DET.box=b;DET.key=key;DET.city=city;DET.alpha=Math.min(DET.alpha,.4)}else{DET.failed++;DET.want=''}dirty=true};
  [['day','BlueMarble_NextGeneration'],['night','VIIRS_Black_Marble']].forEach(([k,layer])=>{const img=new Image();img.crossOrigin='anonymous';img.decoding='async';
-  img.onload=()=>{got[k]=img;done()};img.onerror=()=>done();img.src=GIBS+'&LAYERS='+layer+'&BBOX='+b.join(',')+'&WIDTH='+w+'&HEIGHT='+h});
+  img.onload=()=>{got[k]=img;done()};img.onerror=()=>done();img.src=(city&&k==='day'?S2:GIBS+'&LAYERS='+layer)+'&BBOX='+b.join(',')+'&WIDTH='+w+'&HEIGHT='+h});
 }
 
 /* ---------------- matrices ---------------- */
@@ -204,14 +210,14 @@ function resize(){
  [cvs.globe,cvs.sky,cvs.over].forEach(c=>{if(!c)return;c.width=Math.round(r.width*dpr);c.height=Math.round(r.height*dpr)});dirty=true;
 }
 function camUpdate(){
- if(cam.tLat!=null){cam.lat+=(cam.tLat-cam.lat)*.08;let d=((cam.tLon-cam.lon+540)%360)-180;cam.lon+=d*.08;if(Math.abs(cam.tLat-cam.lat)<.05&&Math.abs(d)<.05){cam.tLat=null;cam.tLon=null}}
- if(cam.tDist!=null){cam.dist+=(cam.tDist-cam.dist)*.1;if(Math.abs(cam.tDist-cam.dist)<.005)cam.tDist=null}
+ if(cam.tLat!=null){cam.lat+=(cam.tLat-cam.lat)*.08;let d=((cam.tLon-cam.lon+540)%360)-180;cam.lon+=d*.08;const ep=Math.min(.05,(cam.dist-1)*.5);if(Math.abs(cam.tLat-cam.lat)<ep&&Math.abs(d)<ep){cam.tLat=null;cam.tLon=null}}
+ if(cam.tDist!=null){cam.dist+=(cam.tDist-cam.dist)*.1;if(Math.abs(cam.tDist-cam.dist)<Math.min(.005,(cam.tDist-1)*.02))cam.tDist=null}
  if(S.follow&&S.sel&&S.sel.type==='sat'){const i=S.sel.i,v=[satPos[i*3],satPos[i*3+1],satPos[i*3+2]],r=Math.hypot(v[0],v[1],v[2]);if(r>0){const lat=Math.asin(v[1]/r)/DEG,lon=Math.atan2(-v[2],v[0])/DEG;cam.lat+=(lat-cam.lat)*.06;cam.lon+=(((lon-cam.lon+540)%360)-180)*.06}}
  else if(!reduce&&!drag&&!S.sel&&cam.dist>2.4&&Date.now()-lastInteract>7000)cam.lon-=.025;
- cam.lat=Math.max(-82,Math.min(82,cam.lat));cam.lon=((cam.lon+540)%360)-180;cam.dist=Math.max(1.06,Math.min(16,cam.dist));
+ cam.lat=Math.max(-82,Math.min(82,cam.lat));cam.lon=((cam.lon+540)%360)-180;cam.dist=Math.max(1.0025,Math.min(16,cam.dist));
  eye=toV(cam.lat,cam.lon,cam.dist);
  const mk=cam.lat.toFixed(3)+','+cam.lon.toFixed(3)+','+cam.dist.toFixed(3);detailCheck(mk!==camKey);camKey=mk;
- const proj=persp(FOV,size.w/Math.max(1,size.h),Math.max(.01,cam.dist-1.05)*.5,cam.dist+12),view=look(eye,[0,0,0],[0,1,0]);mvp=mul(proj,view);
+ const proj=persp(FOV,size.w/Math.max(1,size.h),Math.max(.0002,(cam.dist-1)*.4),cam.dist+12),view=look(eye,[0,0,0],[0,1,0]);mvp=mul(proj,view);
 }
 function drawGlobe(){
  if(!gl)return;gl.viewport(0,0,cvs.globe.width,cvs.globe.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
@@ -220,7 +226,7 @@ function drawGlobe(){
  const ss=subsolar(S.sim),sun=toV(ss.lat,ss.lon,1);gl.uniform3fv(g.u.sun,sun);gl.uniform3fv(g.u.eye,eye);gl.uniform1f(g.u.mode,S.layers.night?1:0);
  gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tex.day);gl.uniform1i(g.u.day,0);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,tex.night);gl.uniform1i(g.u.night,1);
  detailFade();gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,DET.day||tex.day);gl.uniform1i(g.u.dday,2);gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,DET.night||tex.night);gl.uniform1i(g.u.dnight,3);
- gl.uniform4f(g.u.box,DET.box[0],DET.box[1],DET.box[2],DET.box[3]);gl.uniform1f(g.u.dOn,DET.day&&DET.night?DET.alpha:0);gl.activeTexture(gl.TEXTURE0);
+ gl.uniform4f(g.u.box,DET.box[0],DET.box[1],DET.box[2],DET.box[3]);gl.uniform1f(g.u.dOn,DET.day&&DET.night?DET.alpha:0);gl.uniform1f(g.u.city,DET.city?1:0);gl.activeTexture(gl.TEXTURE0);
  gl.bindBuffer(gl.ARRAY_BUFFER,buf.pos);gl.enableVertexAttribArray(g.a.p);gl.vertexAttribPointer(g.a.p,3,gl.FLOAT,false,0,0);
  gl.bindBuffer(gl.ARRAY_BUFFER,buf.uv);gl.enableVertexAttribArray(g.a.uv);gl.vertexAttribPointer(g.a.uv,2,gl.FLOAT,false,0,0);
  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,buf.idx);gl.drawElements(gl.TRIANGLES,mesh.idx.length,gl.UNSIGNED_SHORT,0);
@@ -258,6 +264,7 @@ function drawOver(){
   x.strokeStyle=k==='sel'?'#f1d59d':'rgba(255,255,255,.8)';x.lineWidth=k==='sel'?1.6:1;x.beginPath();x.arc(p.x,p.y,k==='sel'?11:8,0,TAU);x.stroke();
   if(k==='sel'){x.beginPath();x.moveTo(p.x+11,p.y-11);x.lineTo(p.x+26,p.y-26);x.lineTo(p.x+30+x.measureText(itemName(it)).width,p.y-26);x.stroke();x.fillStyle='#f1d59d';x.font='600 12px Inter,system-ui,sans-serif';x.fillText(itemName(it),p.x+30,p.y-34)}});
  HOOKS.over.forEach(f=>{try{f(x,w,h)}catch(e){}});
+ if(DET.city&&DET.alpha>.3){x.font='10.5px Inter,system-ui,sans-serif';x.fillStyle='rgba(242,236,220,.75)';x.textAlign='right';x.fillText('Imagine de zi Sentinel-2 cloudless 2016 (~10 m) · EOX, CC BY 4.0 · noaptea: luminile NASA Black Marble',w-70,h-118);x.textAlign='left'}
 }
 
 /* ---------------- loop ---------------- */
@@ -375,7 +382,7 @@ function readHash(){const h=(W.location.hash||'').slice(1),m=h.split('=');if(m[0
 function hideHero(){const h=$('ea-hero');if(h)h.classList.add('hide')}
 function notes(){
  const n=$('ea-note');if(n){const p=[];if(DATA.shipsMeta)p.push('Nave: instantaneu '+hm(Date.parse(DATA.shipsMeta.asOf))+' ('+(DATA.shipsMeta.coverage||'')+')');if(DATA.planesMeta)p.push('Avioane: instantaneu '+hm(Date.parse(DATA.planesMeta.asOf)));if(DATA.firesMeta)p.push('Incendii: ultimele 24 h, afișate până la ora aleasă');p.push('Sateliții și Soarele se mișcă odată cu timpul; restul rămân la ora publicării.');n.textContent=p.join(' · ')}
- const s=$('ea-sources');if(s){const r=DATA.satRaw;s.textContent='Surse: sateliți '+(r?r.source+', actualizat '+dhm(Date.parse(r.updatedAt)):'indisponibili')+' · imagini NASA Blue Marble și Black Marble 2016 (GIBS) · nave Fintraffic AIS · avioane adsb.lol · incendii NASA FIRMS · strâmtori IMF PortWatch · Nu este o recomandare de investiții.'}
+ const s=$('ea-sources');if(s){const r=DATA.satRaw;s.textContent='Surse: sateliți '+(r?r.source+', actualizat '+dhm(Date.parse(r.updatedAt)):'indisponibili')+' · imagini NASA Blue Marble și Black Marble 2016 (GIBS), zoom de oraș Sentinel-2 cloudless 2016 © EOX (CC BY 4.0, date Copernicus) · nave Fintraffic AIS · avioane adsb.lol · incendii NASA FIRMS · strâmtori IMF PortWatch · Nu este o recomandare de investiții.'}
 }
 
 /* ---------------- input ---------------- */

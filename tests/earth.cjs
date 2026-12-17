@@ -67,8 +67,10 @@ assert.ok(!/<script>(?!\s*<\/script>)|<script(?![^>]*src=)[^>]*>[^<]/.test(html)
 assert.ok(!/\sstyle="/.test(html)&&!/\son[a-z]+="/.test(html),'no inline styles or handlers');
 assert.ok(!/localStorage|sessionStorage|document\.cookie|indexedDB/.test(src),'no storage');
 const urls=(src.replace(/\/\*[\s\S]*?\*\//g,'').match(/https?:\/\/[^'"\s/]+/g)||[]);
-assert.deepEqual([...new Set(urls)],['https://gibs.earthdata.nasa.gov'],'only NASA GIBS imagery is requested from outside');
-assert.match(html,/img-src 'self' data: https:\/\/gibs\.earthdata\.nasa\.gov;/,'CSP allows only GIBS images');
+assert.deepEqual([...new Set(urls)].sort(),['https://gibs.earthdata.nasa.gov','https://tiles.maps.eox.at'],'only NASA GIBS and EOX Sentinel-2 imagery are requested from outside');
+assert.match(src,/LAYERS=s2cloudless'/,'city zoom uses the CC BY 4.0 2016 layer');
+assert.match(src,/EOX[^']*CC BY 4\.0/,'Sentinel-2 credit shown');
+assert.match(html,/img-src 'self' data: https:\/\/gibs\.earthdata\.nasa\.gov https:\/\/tiles\.maps\.eox\.at;/,'CSP allows only GIBS and EOX images');
 assert.ok(!/connect-src[^;]*https?:/.test(html),'no external data connections');
 for(const f of ['assets/earth/day.jpg','assets/earth/night.jpg'])assert.ok(fs.statSync(path.join(root,f)).size>100000,f+' present');
 
