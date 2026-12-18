@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-18T01:34:26.605699+00:00",
+  "checkedAt": "2026-12-18T08:29:48.611300+00:00",
   "feeds": {
     "stablecoins": {
       "source": "DefiLlama",
@@ -7,13 +7,13 @@
       "items": [
         {
           "label": "USD stablecoin supply",
-          "value": 280.00305640105,
+          "value": 279.99443031129,
           "unit": "mld. USD",
           "detail": "Capitalizare agregată, nu lichiditate disponibilă pe Nasdaq"
         },
         {
           "label": "Schimbare 7 zile",
-          "value": -0.19594228935899682,
+          "value": -0.19901696565464144,
           "unit": "%",
           "detail": "Față de observația anterioară cu cel puțin 7 zile"
         }
@@ -257,29 +257,29 @@
         ],
         [
           "2026-12-18T00:00:00+00:00",
-          280.00305640105
+          279.99443031129
         ]
       ]
     },
     "crypto": {
       "source": "CoinGecko",
-      "asOf": "2026-12-18T01:29:36+00:00",
+      "asOf": "2026-12-18T08:21:08+00:00",
       "items": [
         {
           "label": "Crypto market cap",
-          "value": 1.7104848604910674,
+          "value": 1.6927219600763341,
           "unit": "tril. USD",
           "detail": ""
         },
         {
           "label": "Bitcoin dominance",
-          "value": 53.22088879377249,
+          "value": 53.08677952350253,
           "unit": "%",
           "detail": ""
         },
         {
           "label": "Capitalizare 24h",
-          "value": -0.6776915530548352,
+          "value": -3.283752877765632,
           "unit": "%",
           "detail": ""
         }
@@ -288,7 +288,7 @@
     },
     "polymarket": {
       "source": "Polymarket Gamma",
-      "asOf": "2026-12-18T01:34:23.832815+00:00",
+      "asOf": "2026-12-18T08:29:46.785936+00:00",
       "items": [
         {
           "label": "Will no Fed rate cuts happen in 2026?",
@@ -343,7 +343,7 @@
     },
     "kalshi": {
       "source": "Kalshi public market data",
-      "asOf": "2026-12-18T01:34:23.506681+00:00",
+      "asOf": "2026-12-18T08:29:46.594635+00:00",
       "items": [
         {
           "label": "Will the upper bound of the federal funds rate be above 6.00% following the Fed's Apr 28, 2027 meeting?",
