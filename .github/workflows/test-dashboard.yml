@@ -62,6 +62,11 @@ on:
       - 'tests/home-terminals.cjs'
       - 'data/crypto.json'
       - 'data/fiscal.json'
+      - 'zafa-calendar.js'
+      - 'tests/zafa-calendar.cjs'
+      - 'tests/calendar_parse.py'
+      - 'scripts/update_calendar.py'
+      - 'data/calendar.json'
       - 'earth.html'
       - 'earth.js'
       - 'earth.css'
@@ -157,6 +162,10 @@ jobs:
           node tests/zafa-links.cjs
           python -m py_compile scripts/update_fiscal.py
           python tests/fiscal_parse.py
+          node --check zafa-calendar.js
+          node tests/zafa-calendar.cjs
+          python -m py_compile scripts/update_calendar.py
+          python tests/calendar_parse.py
           python -I tests/mobility_ais.py
           node --check earth-markets.js
           node tests/earth-markets.cjs

@@ -2,6 +2,11 @@
 
 Shared log for every AI or human contributor (ChatGPT, Claude, owner). Newest entry first. Check the latest `main` head before writing; never force-push.
 
+## Cycle 30 - Critic loop, round 7 (2026-12-18)
+- Own calendar: `scripts/update_calendar.py` -> `data/calendar.json` (Federal Reserve `json/calendar.json`, BEA schedule page, Census indicator calendar; Eastern time converted to UTC by `eastern_to_utc`; window today-2 .. today+60; `key` marks market-moving titles). Workflow `update-calendar.yml` every 6 h. Tests `tests/calendar_parse.py`, `tests/zafa-calendar.cjs`.
+- `zafa-calendar.js` renders into `#zafa-calendar` (first child of `#economic-calendar`, above the Investing.com `<details>`); pure `plan(events, now, all, limitDays)`; times shown in the visitor's zone; styles `.zc*` in `dynasty-shell.css`.
+- Limits: schedules only (no forecast/actual); BLS returns 403 to scripts, so CPI and jobs dates are absent and the page says so. On localhost the Investing.com widget shows "Please restore the link" (their check).
+
 ## Cycle 29 - Critic loop, round 6 (2026-12-18)
 - Rates: world map `#rt-map` (`drawMap`, `mapAt`, `bindMap`, `mapBank` in `rates.js`). Countries come from `assets/geo/ne_110m_admin_0_countries.geojson` (`ISO_A2_EH`), equirectangular, coloured by `bankRate(b,cur())` on a 0-15% scale; euro members (`EURO`) map to BIS code `XM`. Hover shows the bank and rate, click calls `setBank`. Follows the time slider.
 - Not done: own economic calendar (backlog 14) - needs a schedule source; still the Investing.com iframe.

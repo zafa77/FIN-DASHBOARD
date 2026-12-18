@@ -379,7 +379,7 @@ body .private-feed,body #contributie,body .nav a[href="#contributie"]{display:no
 <link rel="stylesheet" href="./dynasty.css?v=70">
 <link rel="stylesheet" href="./dragon-agents.css?v=2">
 <link rel="stylesheet" href="./jade-dojo.css?v=1">
-<link rel="stylesheet" href="./dynasty-shell.css?v=14">
+<link rel="stylesheet" href="./dynasty-shell.css?v=15">
 <link rel="stylesheet" href="./zafa-search.css?v=1">
 </head>
 <body class="no-key">
@@ -539,10 +539,11 @@ body .private-feed,body #contributie,body .nav a[href="#contributie"]{display:no
  <p class="bias-center-note">Bias-ul este un filtru de context, nu semnal de intrare. Confirmările sunt reguli experimentale, nu probabilități verificate statistic. CFTC = poziții din raportul săptămânal; Market Breadth = închiderea precedentă; Momentum = CFD NAS100, bare M5 închise. Fără date suficiente nu forțăm o direcție.</p>
 </section>
 
-<section class="economic-calendar-section" id="economic-calendar" aria-label="Calendar economic Investing.com">
+<section class="economic-calendar-section" id="economic-calendar" aria-label="Calendar economic">
+ <div class="card zc" id="zafa-calendar" hidden></div>
  <details class="card economic-calendar-details">
   <summary class="economic-calendar-summary">
-   <span class="economic-calendar-heading"><span class="economic-calendar-title">Calendar economic · Investing.com</span><span class="economic-calendar-subtitle">Actual · Forecast · Previous · impact economic</span></span>
+   <span class="economic-calendar-heading"><span class="economic-calendar-title">Calendar economic · Investing.com</span><span class="economic-calendar-subtitle">Widget extern, cu prognoze și rezultate</span></span>
    <span class="economic-calendar-expander"><span>Deschide calendarul</span><span class="economic-calendar-chevron" aria-hidden="true">⌄</span></span>
   </summary>
   <div class="economic-calendar-content">
@@ -2056,6 +2057,7 @@ setInterval(()=>{if(lastFetched&&Date.now()-lastFetched.getTime()>60*60*1000){do
 <script src="./jade-galaxy.js?v=2"></script>
 <script src="./ninja-dojo.js?v=2"></script>
 <script src="./home-terminals.js?v=4"></script>
+<script src="./zafa-calendar.js?v=1" defer></script>
 <script src="./dynasty.js?v=7"></script>
 </body>
 </html>
