@@ -42,11 +42,11 @@ Older open items 7, 10 and 17 are folded into A1, A11 and A15.
 ## Audit 3 (2026-12-18, third critic pass on the live site)
 Clean: no console errors, no overflow at 390px, no dead internal links, 404 works.
 - [x] B1. (limits follow the real cadence; the home count is still written at build time) Freshness limits shorter than the update schedule (CFD check 2 h vs weekday 12-22 UTC runs; agents/intelligence 4 h vs 6 h cadence; sources maxAgeHours 4-6); home "28 din 35" frozen at build vs sources page - S
-- [ ] B2. "Last close" means two different days on one screen (tape 17 Dec vs breadth/VIX/sectors 16 Dec); world markets "23 cu date" with 16 stale - M
+- [ ] B2. (Dragon Pulse header now names the session used for breadth, VIX and sectors; still open: per-market stale marks in world markets, collector date logic) "Last close" means two different days on one screen (tape 17 Dec vs breadth/VIX/sectors 16 Dec); world markets "23 cu date" with 16 stale - M
 - [x] B3. "CFD quotes are not published" sits above a live TradingView CFD chart; widgets use locale=en - S
 - [x] B4. Home advertises a Puls topic under the 300-view floor; pulse.html opens with it selected - S
-- [ ] B5. (label now says "last 26 reports, see Positioning for 3 years"; still open: use the 3-year history itself) NQ percentile: Dragon Pulse p88 of 26 reports vs Positioning p94 of 3 years - S
-- [ ] B6. Four verdicts for one market with no hierarchy; pillar scores "1 / 2" read as "1 of 2" - M
+- [x] B5. NQ percentile: Dragon Pulse now uses the 3-year history from positioning.json (p94 of 155), same as Positioning - S
+- [ ] B6. (pillar scores read "N fav · M adv"; still open: one headline verdict, others labelled by horizon) Four verdicts for one market with no hierarchy; pillar scores "1 / 2" read as "1 of 2" - M
 - [ ] B7. (done: #vix-metrics, home "24 h", crypto singular; still open: heat cells, correlation matrix, ISO dates, earth separator) Mixed number/date formats: #vix-metrics toFixed, home "24 h: -1.2%", heat cells "34.9% SPX", correlation matrix, ISO dates, crypto "1 surse", earth "3598 detectii" - S
 - [ ] B8. Search misses the site's own metrics (tga, brent, xlk, dxy, cpi, breakeven, lichiditate, cutremur, vix panel, calendar) - S/M
 - [ ] B9. Phone defects: dragon over hero text, mouse hint on touch, Market Core unreadable, rotation labels, rates legend overlap, fiscal "$" wraps, dangling "ZAFA / ." header - M

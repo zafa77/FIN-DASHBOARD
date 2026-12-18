@@ -79,3 +79,6 @@ assert.equal(d.querySelector('.dp-cross img'),null);
 assert.equal(w.localStorage.length,0);assert.equal(w.sessionStorage.length,0);
 w.close();
 console.log('Dragon Pulse: rules, risk-on/off, stale/missing gating, CFTC calendar, DOM filters, drill-down and XSS passed');
+// three-year history, when present, replaces the 26-report one for the percentile
+{const f=fixture();f.pos3={leveragedFunds:Array.from({length:155},(_,i)=>i/10-8),assetManagers:Array.from({length:155},(_,i)=>i/10)};const r3=dp.evaluate(f,NOW),it=r3.items.find(i=>i.id==='cot-lev');assert.equal(it.extra.n,155,'uses 155 weekly reports');assert.ok(/3 ani/.test(it.source))}
+console.log('dragon pulse 3y percentile ok');

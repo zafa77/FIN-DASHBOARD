@@ -56,8 +56,8 @@ function evaluate(snapshot,nowMs){
  const nq=(s.cot?.markets?.NQ?.observations||[]).filter(o=>typeof o?.date==='string'),cur=nq.at(-1),pr=nq.at(-2);
  for(const [id,key,label] of [['cot-lev','leveragedFunds','Leveraged Funds'],['cot-am','assetManagers','Asset Managers']]){
   const c=cur?.[key]?.netPctOI,p=pr?.[key]?.netPctOI,d=isNum(c)&&isNum(p)?c-p:NaN;
-  const hist=nq.map(o=>o?.[key]?.netPctOI).filter(isNum),rank=isNum(c)&&hist.length>=8?100*hist.filter(x=>x<=c).length/hist.length:NaN;
-  add({id,pillar:'positioning',title:'NQ '+label+' · net %OI săpt.',value:d,display:signed(d,1,' pp'),asOf:cur?.date,maxAgeH:24*12,source:'CFTC TFF · net '+fmt(c,1,'% OI')+(isNum(rank)?' · percentilă '+fmt(rank,0)+' din ultimele '+hist.length+' rapoarte (pe 3 ani: vezi Positioning)':''),
+  const long3=(s.pos3?.[key]||[]).filter(isNum),hist=long3.length>=52?long3:nq.map(o=>o?.[key]?.netPctOI).filter(isNum),rank=isNum(c)&&hist.length>=8?100*hist.filter(x=>x<=c).length/hist.length:NaN;
+  add({id,pillar:'positioning',title:'NQ '+label+' · net %OI săpt.',value:d,display:signed(d,1,' pp'),asOf:cur?.date,maxAgeH:24*12,source:'CFTC TFF · net '+fmt(c,1,'% OI')+(isNum(rank)?' · percentilă '+fmt(rank,0)+' din '+hist.length+' rapoarte'+(long3.length>=52?' (3 ani, ca în Positioning)':' (istoric scurt)'):''),
    rule:'creștere > 2 pp favorabil · scădere > 2 pp advers (poziționare săptămânală, nu flux)',thresholds:[-2,2],direction:classify(d,-2,2,false),extra:{net:c,rank,n:hist.length}});
  }
  // --- Macro: inflation and policy ---
@@ -151,7 +151,7 @@ function render(){
  for(const b of filters.children)b.setAttribute('aria-pressed',String(b.dataset.filter===state.filter&&!state.pillar));
  drawRing(res);
  legend.replaceChildren(...res.pillars.map(p=>{const b=el('button','dp-legend-item');b.type='button';b.dataset.pillar=p.id;b.setAttribute('aria-pressed',String(state.pillar===p.id));
-  const sum=el('span','dp-legend-sum');const up=el('b','dp-up',String(p.supportive)),dn=el('b','dp-dn',String(p.adverse));sum.append(up,document.createTextNode(' / '),dn);
+  const sum=el('span','dp-legend-sum');const up=el('b','dp-up',String(p.supportive)),dn=el('b','dp-dn',String(p.adverse));sum.append(up,document.createTextNode(' fav · '),dn,document.createTextNode(' adv'));
   b.append(el('span','dp-legend-glyph',p.glyph),el('span','dp-legend-name',p.name),sum);b.title=p.supportive+' favorabile / '+p.adverse+' adverse din '+p.items.length;
   b.addEventListener('click',()=>{state.pillar=state.pillar===p.id?null:p.id;state.filter='all';render()});return b}));
  panel.toggleAttribute('data-has-pillar',!!state.pillar);verdict.textContent=res.label;verdict.dataset.regime=res.regime;panel.dataset.regime=res.regime;
@@ -162,7 +162,12 @@ function render(){
  watchBox.replaceChildren(el('h3','','De monitorizat'),...res.watch.slice(0,4).map(w=>el('p','',w.text)));
  const gaps=res.items.filter(i=>!i.fresh);gapBox.replaceChildren(el('h3','','Ce lipsește'),...(gaps.length?gaps.map(g=>el('p','',g.title+' · '+(g.direction==='stale'?'observație veche ('+(g.asOf||'—')+')':'fără date valide'))):[el('p','','Toate cele '+res.items.length+' observații sunt în fereastra de prospețime.')]));
  cross.textContent=res.crossCheck?'Verificare încrucișată agenți (necontorizată, aceleași date): '+res.crossCheck.summary+' · '+res.crossCheck.positive+' factori favorabili / '+res.crossCheck.negative+' adverși.':'Raportul agenților este vechi sau indisponibil · nu este folosit.';
- headMeta.textContent='Evaluat '+res.generatedAt.replace('T',' ').slice(0,16)+' UTC din fișierele publicate';
+ const sess=[['lățime',state.detail?.breadth?.asOf],['VIX',state.detail?.vix?.asOf],['sectoare',state.detail?.sectors?.asOf]].filter(x=>typeof x[1]==='string').map(x=>x[0]+' '+x[1].slice(0,10).split('-').reverse().join('.'));
+ headMeta.textContent='Evaluat '+res.generatedAt.replace('T',' ').slice(0,16)+' UTC din fișierele publicate'+(sess.length?' · ședința folosită: '+sess.join(', '):'');
 }
-window.addEventListener('zafa-terminal-data',e=>{state.result=evaluate(e.detail||{});render()});
+/* Three years of weekly CFTC history (the Positioning file), loaded once, so the percentile here matches the Positioning page. */
+ let pos3=null;const net=(a,b,oi)=>a.map((v,i)=>isNum(v)&&isNum(b[i])&&oi[i]>0?100*(v-b[i])/oi[i]:NaN);
+ const run=()=>{if(!state.detail)return;state.result=evaluate({...state.detail,pos3});render()};
+ fetch('./data/positioning.json').then(r=>r.ok?r.json():null).then(p=>{const c=(p?.contracts||[]).find(x=>x.sym==='NQ');if(c){pos3={leveragedFunds:net(c.specLong,c.specShort,c.oi),assetManagers:net(c.otherLong,c.otherShort,c.oi)};run()}}).catch(()=>{});
+ window.addEventListener('zafa-terminal-data',e=>{state.detail=e.detail||{};run()});
 })();
