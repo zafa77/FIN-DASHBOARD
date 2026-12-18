@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-18T16:22:16+00:00",
+  "checkedAt": "2026-12-18T16:29:04+00:00",
   "lastAttemptAt": {
     "orbit": "2026-12-18T16:17:44+00:00"
   },
@@ -48,7 +48,7 @@
     },
     "weather": {
       "source": "NOAA/NWS active severe/extreme alerts, US",
-      "asOf": "2026-12-18T16:22:05+00:00",
+      "asOf": "2026-12-18T16:28:53+00:00",
       "value": 76,
       "items": [
         {
@@ -88,7 +88,7 @@
     },
     "official": {
       "source": "Federal Reserve official press RSS",
-      "asOf": "2026-12-18T16:22:04+00:00",
+      "asOf": "2026-12-18T16:28:52+00:00",
       "latestPublication": "2026-12-17T20:30:00+00:00",
       "value": 1,
       "items": [
@@ -14014,8 +14014,8 @@
           "id": "MIDW",
           "name": "Midwest",
           "asOf": "2026-12-18T15:00:00+00:00",
-          "value": 92931.0,
-          "change24h": -0.59,
+          "value": 97965.0,
+          "change24h": 4.8,
           "history": [
             [
               "2026-12-04T16:00:00+00:00",
@@ -15359,7 +15359,7 @@
             ],
             [
               "2026-12-18T15:00:00+00:00",
-              92931.0
+              97965.0
             ]
           ]
         },
