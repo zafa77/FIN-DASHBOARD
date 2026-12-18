@@ -2,16 +2,16 @@
 'use strict';
 const root=document.getElementById('zafa-intelligence');if(!root)return;
 const defs=[
- {id:'news',label:'NEWS RADAR',source:'GDELT / Fed RSS',color:'#67d5f7',x:170,y:90},
- {id:'attention',label:'ATTENTION',source:'Wikimedia',color:'#d7a2fa',x:830,y:90},
+ {id:'news',label:'ȘTIRI',source:'GDELT / Fed RSS',color:'#67d5f7',x:170,y:90},
+ {id:'attention',label:'ATENȚIE',source:'Wikimedia',color:'#d7a2fa',x:830,y:90},
  {id:'macro',label:'MACRO',source:'BLS / Fed / Treasury',color:'#e4c57c',x:120,y:310},
- {id:'position',label:'POSITIONING',source:'CFTC',color:'#8dacee',x:880,y:310},
- {id:'risk',label:'VOLATILITY',source:'Cboe',color:'#f18d99',x:285,y:475},
- {id:'sectors',label:'SECTOR FLOW',source:'State Street NAV',color:'#72d9ba',x:715,y:475},
- {id:'weather',label:'WEATHER',source:'NOAA / NWS',color:'#91d9ff',x:500,y:65},
- {id:'energy',label:'ENERGY',source:'EIA',color:'#e4d590',x:340,y:75},
- {id:'maritime',label:'MARITIME',source:'IMF PortWatch',color:'#77d5cc',x:660,y:75},
- {id:'orbit',label:'ORBIT',source:'NASA FIRMS',color:'#ffad72',x:500,y:505}
+ {id:'position',label:'POZIȚIONARE',source:'CFTC',color:'#8dacee',x:880,y:310},
+ {id:'risk',label:'VOLATILITATE',source:'Cboe',color:'#f18d99',x:285,y:475},
+ {id:'sectors',label:'SECTOARE',source:'State Street NAV',color:'#72d9ba',x:715,y:475},
+ {id:'weather',label:'METEO',source:'NOAA / NWS',color:'#91d9ff',x:500,y:65},
+ {id:'energy',label:'ENERGIE',source:'EIA',color:'#e4d590',x:340,y:75},
+ {id:'maritime',label:'MARITIM',source:'IMF PortWatch',color:'#77d5cc',x:660,y:75},
+ {id:'orbit',label:'ORBITĂ',source:'NASA FIRMS',color:'#ffad72',x:500,y:505}
 ];
 const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 1000 570');svg.setAttribute('aria-label','Rețea interactivă de colectoare; selectează un nod pentru informații');
 const node=(tag,attrs,parent=svg)=>{const e=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);parent.append(e);return e};

@@ -42,7 +42,7 @@
    <button type="button" id="rt-prev" class="ps-btn" aria-label="Ziua anterioară">←</button>
    <input type="range" id="rt-day" min="0" max="0" value="0" aria-label="Data">
    <button type="button" id="rt-next" class="ps-btn" aria-label="Ziua următoare">→</button>
-   <button type="button" id="rt-latest" class="ps-btn">Azi</button>
+   <button type="button" id="rt-latest" class="ps-btn" title="Sari la ultima zi cu date publicate">Ultima zi</button>
    <output id="rt-day-label" for="rt-day">—</output>
   </div>
  </section>
@@ -82,7 +82,7 @@
   </article>
 
   <article class="ps-panel rt-infl">
-   <header><h2>Inflația anuală · 36 de luni</h2><p>Jad: aproape de ținta de 2%. Auriu, apoi roșu: tot mai departe peste țintă. Albastru: sub țintă. Coloana conturată e luna cursorului.</p></header>
+   <header><h2>Inflația anuală · 36 de luni</h2><p>Jad: aproape de ținta de 2%. Auriu, apoi roșu: tot mai departe peste țintă. Albastru: sub țintă. Coloana conturată e luna cursorului. O celulă goală înseamnă că sursa nu a publicat încă luna aceea.</p></header>
    <div class="ps-canvas-wrap rt-infl-wrap"><canvas id="rt-infl" role="img" aria-label="Heatmap inflație pe țări și luni"></canvas></div>
   </article>
 
@@ -103,6 +103,6 @@
 <script src="./zafa-nav.js?v=3"></script>
 <script src="./zafa-links.js?v=1"></script>
 <script src="./zafa-search.js?v=5"></script>
-<script src="./rates.js?v=9"></script>
+<script src="./rates.js?v=10"></script>
 </body>
 </html>

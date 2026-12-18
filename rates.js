@@ -211,7 +211,7 @@ function heroes(){
 }
 function chips(){
  var t=now(),out=[];function chip(k,v){out.push('<span class="ps-chip">'+esc(k)+' <b>'+esc(v)+'</b></span>')}
- chip('UST 10A',num(valAt(R.ten['10Y'],t),2)+'%');chip('UST 2A',num(valAt(R.ten['2Y'],t),2)+'%');chip('Fed ef.',num(valAt(R.effr,t),2)+'%');
+ chip('UST 10A',num(valAt(R.ten['10Y'],t),2)+'%');chip('UST 2A',num(valAt(R.ten['2Y'],t),2)+'%');chip('Fed efectiv',num(valAt(R.effr,t),2)+'%');
  var ron=R.fx.filter(function(c){return c.code==='RON'})[0],usd=R.fx.filter(function(c){return c.code==='USD'})[0];if(ron)chip('EUR/RON',num(valAt(ron.h,t),4));if(usd)chip('EUR/USD',num(valAt(usd.h,t),4));
  R.energy.forEach(function(e){if(e.code!=='HH')chip(e.code,'$'+num(valAt(e.h,t),2))});
  D.getElementById('rt-chips').innerHTML=out.join('');

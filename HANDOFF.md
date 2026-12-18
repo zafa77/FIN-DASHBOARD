@@ -2,6 +2,10 @@
 
 Shared log for every AI or human contributor (ChatGPT, Claude, owner). Newest entry first. Check the latest `main` head before writing; never force-push.
 
+## Cycle 45 - Critic audit 3, round 7 (2026-12-18)
+- B10: Market Core shows the Fed target range ("Fed 4-4,25%") instead of the upper bound alone; the Rates tape chip reads "Fed efectiv"; the "Azi" button is now "Ultima zi"; the inflation panel explains empty cells.
+- B14 (part): Silk Road Intelligence node labels are Romanian (`global-intelligence.js`); `tests/global-intelligence.cjs` expects the new label.
+
 ## Cycle 44 - Critic audit 3, round 6 (2026-12-18)
 - B13: `pword(p,v)` in `positioning.js` takes the net % of OI; a net-short market at p>=90 reads "cel mai putin short din 3 ani" (and the mirror case for net-long at p<=10).
 - B12: Crypto breadth shows "N neschimbate"; Aave receipt tokens (AETHUSDT...) are flagged as copies in `scripts/update_crypto.py` (takes effect at the next collector run); the Fear & Greed minimum says when it was last reached.
