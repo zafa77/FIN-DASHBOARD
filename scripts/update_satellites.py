@@ -126,6 +126,16 @@ def from_satnogs():
     return sats
 
 
+CORE = Path("data/satellites_core.json")
+LARGE = ("Starlink", "OneWeb")
+
+
+def write_core(out):
+    """Same file without the large constellations: the page draws these first, then loads the full set."""
+    core = dict(out, sats=[s for s in out["sats"] if s[2] not in LARGE], partial=True, total=len(out["sats"]))
+    CORE.write_text(json.dumps(core, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+
 def main():
     now = datetime.now(timezone.utc).replace(microsecond=0)
     sats, errors = from_celestrak()
@@ -158,6 +168,7 @@ def main():
         "warnings": errors,
     }
     OUTPUT.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    write_core(out)
     print(source, len(sats), json.dumps(counts))
     for e in errors:
         print("warning:", e, file=sys.stderr)

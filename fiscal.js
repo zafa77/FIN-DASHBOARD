@@ -192,6 +192,8 @@ function bind(){
    if(id==='fi-auc'||id==='fi-buy'){var a=nearest(R.lines[S.line]);if(a)showTip(ev,[S.line+' · '+dlabel(a.t),'cerere '+num(a.btc,2)+'×'+(a.rate==null?'':' · rata '+num(a.rate,3)+'%'),'indirecți '+num(a.ind,1)+'% · direcți '+num(a.dir,1)+'% · dealeri '+num(a.dea,1)+'%','sumă '+num(a.off,1)+' mld. $']);else hideTip()}
    else hideTip()});
   onLeave(cv,function(){S.hover=null;hideTip();draw()});
+  /* keyboard: focus a chart, arrows move the shared day (Shift = a week), Escape releases it */
+  cv.tabIndex=0;cv.addEventListener('keydown',function(ev){var k=ev.key,st=(ev.shiftKey?7:1)*DAY;if(k==='Escape'){S.hover=null;draw();return}if(k!=='ArrowLeft'&&k!=='ArrowRight'&&k!=='Home'&&k!=='End')return;ev.preventDefault();var t=S.hover!=null?S.hover:R.hi;t=k==='Home'?R.lo:k==='End'?R.hi:t+(k==='ArrowLeft'?-st:st);S.hover=Math.max(R.lo,Math.min(R.hi,t));draw()});
   if(id==='fi-auc'||id==='fi-buy')cv.addEventListener('click',function(ev){var t=timeAt(cv,ev);if(t==null)return;S.hover=t;var a=nearest(R.lines[S.line]);if(a){S.pick=a;detail();table();drawAuctions()}});
  });
  var mc=$('fi-months');onPoint(mc,function(ev){var g=mc._m;if(!g)return;var r=mc.getBoundingClientRect(),i=Math.floor((ev.clientX-r.left-g.l)/g.bw),row=g.m[i];if(!row){S.month=null;hideTip();drawMonths();return}S.month=row[0];drawMonths();showTip(ev,[mlabel(row[0]),num(row[1],1)+' mld. $ obligații contractuale'].concat(i>=g.m.length-3?['lună încă incompletă']:[]))});

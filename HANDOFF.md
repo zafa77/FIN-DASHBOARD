@@ -2,6 +2,11 @@
 
 Shared log for every AI or human contributor (ChatGPT, Claude, owner). Newest entry first. Check the latest `main` head before writing; never force-push.
 
+## Cycle 31 - Critic loop, round 8 (2026-12-18)
+- Earth: `data/satellites_core.json` (written by `write_core()` in `update_satellites.py`: everything except Starlink and OneWeb, `partial:true`, `total`). `earth.js` boots on the core file (~106 KB instead of ~1.5 MB), then `upgradeSats(full)` swaps in the full set and keeps the selected and hovered satellite by NORAD id. If the core file is missing, the full file is used directly.
+- Fiscal: canvases are focusable; arrows move the shared day (Shift = a week), Home/End jump, Escape releases. Focus ring `.ps-canvas-wrap canvas:focus-visible` in `positioning.css`.
+- Backlog left: 7 (auctions source stalled upstream), 10 (keyboard/pointer in the other terminals), 17 (small leftovers). Next: fresh critic audit.
+
 ## Cycle 30 - Critic loop, round 7 (2026-12-18)
 - Own calendar: `scripts/update_calendar.py` -> `data/calendar.json` (Federal Reserve `json/calendar.json`, BEA schedule page, Census indicator calendar; Eastern time converted to UTC by `eastern_to_utc`; window today-2 .. today+60; `key` marks market-moving titles). Workflow `update-calendar.yml` every 6 h. Tests `tests/calendar_parse.py`, `tests/zafa-calendar.cjs`.
 - `zafa-calendar.js` renders into `#zafa-calendar` (first child of `#economic-calendar`, above the Investing.com `<details>`); pure `plan(events, now, all, limitDays)`; times shown in the visitor's zone; styles `.zc*` in `dynasty-shell.css`.

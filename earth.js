@@ -460,6 +460,14 @@ function start(sat,mob,intel,fg,qk){
  if(it){S.sel=it;const dr=$('ea-drawer');if(dr)dr.hidden=false;detail(true)}
  HOOKS.ready.forEach(f=>{try{f(api)}catch(e){}});
 }
+function upgradeSats(full){
+ if(!full||!Array.isArray(full.sats)||full.sats.length<=DATA.sats.length)return;
+ const norad=it=>it&&it.type==='sat'&&DATA.sats[it.i]?DATA.sats[it.i].norad:null,ks=norad(S.sel),kh=norad(S.hover);
+ DATA.satRaw=full;DATA.sats=full.sats.map(elements).filter(Boolean);DATA.sats.forEach(s=>s.rgb=hex(CCOL[s.group]||'#8a9a95'));
+ const back=(it,k)=>{if(!it||it.type!=='sat')return it;const i=DATA.sats.findIndex(s=>s.norad===k);return i>=0?{type:'sat',i:i}:null};
+ S.sel=back(S.sel,ks);S.hover=back(S.hover,kh);
+ satTime=-1;statKey='';updateSats();layerChips();catChips();satList();notes();dirty=true;
+}
 function screen(v){return visibleV(v)?project(v,size.w,size.h):null}
 function focusKey(type,key){let i=-1;if(type==='sat')i=DATA.sats.findIndex(s=>s.norad===+key);else if(type==='choke')i=DATA.choke.findIndex(k=>k.name===key);else if(type==='fire')i=+key;else if(type==='quake')i=DATA.quakes.findIndex(q=>q.id===key);if(i>=0&&(type!=='fire'||DATA.fires[i])){select({type:type,i:i},true);return true}return false}
 const api={elements:elements,screen:screen,focusKey:focusKey,flyTo:flyTo,hideHero:hideHero,onOverlay:f=>HOOKS.over.push(f),onReady:f=>{HOOKS.ready.push(f);if(DATA.intel||DATA.sats.length)f(api)},eci:eci,ecef:ecef,geodetic:geodetic,gmst:gmst,subsolar:subsolar,satState:satState,nextPass:nextPass,elevation:elevation,toV:toV,state:S,data:DATA,cam:cam,ingest:ingest,select:select,OBS:OBS};
@@ -467,7 +475,8 @@ W.ZafaEarth=api;
 function boot(){
  const ok=initGL();wire();resize();
  if(!W.fetch){notes();return}
- Promise.all([getJSON('./data/satellites.json'),getJSON('./data/mobility.json'),getJSON('./data/intelligence.json'),getJSON('./data/fires.json'),getJSON('./data/quakes.json')]).then(r=>{start(r[0],r[1],r[2],r[3],r[4]);W.requestAnimationFrame(frame)});
+ /* The ~950 core satellites (stations, navigation, weather, science, geostationary) arrive first; the large constellations follow. */
+ Promise.all([getJSON('./data/satellites_core.json').then(j=>j&&Array.isArray(j.sats)&&j.sats.length?j:getJSON('./data/satellites.json')),getJSON('./data/mobility.json'),getJSON('./data/intelligence.json'),getJSON('./data/fires.json'),getJSON('./data/quakes.json')]).then(r=>{start(r[0],r[1],r[2],r[3],r[4]);W.requestAnimationFrame(frame);if(r[0]&&r[0].partial)getJSON('./data/satellites.json').then(upgradeSats)});
  W.addEventListener('resize',()=>{dirty=true});
 }
 if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',boot);else boot();

@@ -98,4 +98,5 @@ if(fs.existsSync(path.join(root,'data/quakes.json'))){
 }
 const ejs=fs.readFileSync(path.join(root,'earth.js'),'utf8');
 assert.ok(/getJSON\('\.\/data\/quakes\.json'\)/.test(ejs),'earth loads the local quake file, never USGS directly');
+{const c=JSON.parse(fs.readFileSync(path.join(root,'data/satellites_core.json'),'utf8'));assert.ok(c.partial===true&&c.total===d.sats.length,'core file points at the full set');assert.ok(c.sats.length>=200&&c.sats.length<d.sats.length&&c.sats.every(s=>s[2]!=='Starlink'&&s[2]!=='OneWeb'),'core file leaves out the large constellations');assert.ok(c.sats.some(s=>s[1]===25544),'ISS is in the core file');const js=fs.readFileSync(path.join(root,'earth.js'),'utf8');assert.ok(/satellites_core\.json/.test(js)&&/function upgradeSats/.test(js),'page loads the core file first');}
 console.log('earth ok: '+d.sats.length+' satellites from '+d.source+', updated '+d.updatedAt);

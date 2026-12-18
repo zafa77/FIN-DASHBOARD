@@ -148,3 +148,5 @@ a{color:inherit}
 ::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-thumb{background:#3a4a45;border-radius:4px}::-webkit-scrollbar-track{background:transparent}
 .ps-canvas-wrap canvas{touch-action:pan-y}
 @media (max-width:700px){.ps-btn,.ps-seg button{min-height:36px;min-width:36px}.ps-time input{min-height:36px}}
+
+.ps-canvas-wrap canvas:focus-visible{outline:1px solid #d8b274;outline-offset:2px}
