@@ -116,7 +116,7 @@ def highlights(cache):
             v = [x for x in t.get("views", []) if isinstance(x, (int, float))]
             if len(v) < 29: continue
             base = sorted(v[-29:-1])[14]
-            if base > 0 and (best is None or v[-1] / base > best[1]): best = (t["label"], v[-1] / base)
+            if base >= 300 and (best is None or v[-1] / base > best[1]): best = (t["label"], v[-1] / base)   # same volume floor as the Puls page
         if best: H["pulse"] = {"topic": best[0], "ratio": round(best[1], 2), "topics": len(a["topics"]), "asOf": a["asOf"]}
     except (KeyError, TypeError, ValueError, IndexError): pass
     try:
@@ -148,7 +148,7 @@ def board(load):
     except (KeyError, TypeError, ValueError, IndexError): pass
     try:
         c = load("crypto.json")["sections"]; btc = next(x for x in c["coins"]["rows"] if x[1] == "BTC")
-        add("btc", "Bitcoin", btc[3], "usd0", c["coins"]["asOf"], "./crypto.html#BTC", [], "24 h: %+.1f%%" % btc[5] if isinstance(btc[5], (int, float)) else "")
+        add("btc", "Bitcoin", btc[3], "usd0", c["coins"]["asOf"], "./crypto.html#BTC", [], ("24 h: %+.1f%%" % btc[5]).replace(".", ",") if isinstance(btc[5], (int, float)) else "")
         f = c.get("fng") or {}
         if f.get("values"): add("fng", "Fear & Greed", f["values"][-1], "int", f["dates"][-1], "./crypto.html", tail(f["values"]))
     except (KeyError, TypeError, ValueError, IndexError, StopIteration): pass

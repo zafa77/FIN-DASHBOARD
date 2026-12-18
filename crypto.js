@@ -204,7 +204,7 @@ function foot(){
  rows.push('<p>Prețurile nu sunt în timp real: se actualizează automat la câteva ore. Stablecoins, tokenurile legate de aur și copiile altor monede (wrapped, staked: WBTC, stETH…) sunt marcate separat și nu intră în lățimea pieței. Nu este o recomandare de investiții.</p>');
  D.getElementById('cr-foot').innerHTML=rows.join('');
 }
-function liveLabel(){var l=D.getElementById('cr-live'),bad=Object.keys(R.errors).length;l.classList.toggle('stale',bad>0);l.querySelector('span').textContent='Prețuri din '+hm(R.s.coins.asOf)+(bad?' · '+bad+' surse indisponibile':'')}
+function liveLabel(){var l=D.getElementById('cr-live'),bad=Object.keys(R.errors).length;l.classList.toggle('stale',bad>0);l.querySelector('span').textContent='Prețuri din '+hm(R.s.coins.asOf)+(bad?(bad===1?' · o sursă indisponibilă':' · '+bad+' surse indisponibile'):'')}
 function select(sym){if(!R.by[sym])return;S.sel=sym;writeHash();drawMap();drawCoin();drawScatter();table()}
 function drawAll(){drawMap();drawCoin();drawScatter();drawBreadth();drawGauge();drawFng();drawCal();heroes();chips();table()}
 function writeHash(){try{var h='#'+S.sel+'@'+S.per;if(W.location.hash!==h)W.history.replaceState(null,'',h)}catch(e){}}

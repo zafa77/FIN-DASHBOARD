@@ -57,7 +57,7 @@ function evaluate(snapshot,nowMs){
  for(const [id,key,label] of [['cot-lev','leveragedFunds','Leveraged Funds'],['cot-am','assetManagers','Asset Managers']]){
   const c=cur?.[key]?.netPctOI,p=pr?.[key]?.netPctOI,d=isNum(c)&&isNum(p)?c-p:NaN;
   const hist=nq.map(o=>o?.[key]?.netPctOI).filter(isNum),rank=isNum(c)&&hist.length>=8?100*hist.filter(x=>x<=c).length/hist.length:NaN;
-  add({id,pillar:'positioning',title:'NQ '+label+' · net %OI săpt.',value:d,display:signed(d,1,' pp'),asOf:cur?.date,maxAgeH:24*12,source:'CFTC TFF · net '+fmt(c,1,'% OI')+(isNum(rank)?' · percentilă '+fmt(rank,0)+' din '+hist.length+' rapoarte':''),
+  add({id,pillar:'positioning',title:'NQ '+label+' · net %OI săpt.',value:d,display:signed(d,1,' pp'),asOf:cur?.date,maxAgeH:24*12,source:'CFTC TFF · net '+fmt(c,1,'% OI')+(isNum(rank)?' · percentilă '+fmt(rank,0)+' din ultimele '+hist.length+' rapoarte (pe 3 ani: vezi Positioning)':''),
    rule:'creștere > 2 pp favorabil · scădere > 2 pp advers (poziționare săptămânală, nu flux)',thresholds:[-2,2],direction:classify(d,-2,2,false),extra:{net:c,rank,n:hist.length}});
  }
  // --- Macro: inflation and policy ---

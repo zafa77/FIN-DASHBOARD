@@ -2,6 +2,12 @@
 
 Shared log for every AI or human contributor (ChatGPT, Claude, owner). Newest entry first. Check the latest `main` head before writing; never force-push.
 
+## Cycle 39 - Critic audit 3, round 1 (2026-12-18)
+- Audit 3 saved in `docs/BACKLOG.md` as B1-B15.
+- B4: the home Puls card (`scripts/update_sources_status.py`) and the default topic in `pulse.js` skip topics under the 300-view floor.
+- B5 (part): Dragon Pulse says "percentila N din ultimele 26 rapoarte (pe 3 ani: vezi Positioning)".
+- B7 (part): `#vix-metrics` and the home Bitcoin "24 h" line use Romanian decimals; Crypto header says "o sursa indisponibila" for one.
+
 ## Cycle 38 - Critic audit 2, round 7 (2026-12-18)
 - Home globe (`dynasty.js`, atlas emblem): market labels are drawn biggest mover first and a label that would cover another is skipped.
 - Agent constellation (`dragon-agents.js`): an agent without a validated report reads "Fara raport valid", or "Sursa indisponibila" when its source returned no facts (news/GDELT, short volume/FINRA), instead of "LIPSA".
