@@ -5,6 +5,7 @@ its last good section with its own date. A daily snapshot of market-wide numbers
 own history over time (only real observations, one per UTC day).
 """
 import json
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.request import Request, urlopen
@@ -91,6 +92,36 @@ def fear_greed():
             "url": "https://alternative.me/crypto/fear-and-greed-index/", "asOf": dates[-1], "dates": dates, "values": [pts[d] for d in dates]}
 
 
+HIST = (("BTC", "bitcoin"), ("ETH", "ethereum"))
+
+
+def history_rows(j):
+    """Daily points from a CoinGecko market_chart answer: one value per UTC day, the last one seen."""
+    pts = {}
+    for row in j.get("prices") or []:
+        try:
+            ts, v = row[0], fnum(row[1])
+        except (TypeError, IndexError):
+            continue
+        if v and v > 0:
+            pts[datetime.fromtimestamp(ts / 1000, timezone.utc).date().isoformat()] = round(v, 2)
+    dates = sorted(pts)
+    return dates, [pts[d] for d in dates]
+
+
+def history():
+    items = []
+    for i, (sym, cid) in enumerate(HIST):
+        if i:
+            time.sleep(3)   # keyless public endpoint: stay far below its limit
+        dates, values = history_rows(get(f"https://api.coingecko.com/api/v3/coins/{cid}/market_chart?vs_currency=usd&days=365&interval=daily"))
+        if len(dates) < 200:
+            raise ValueError(sym + " history too short")
+        items.append({"sym": sym, "dates": dates, "values": values})
+    return {"source": "CoinGecko, prețuri zilnice pe un an (BTC, ETH)", "licence": "API public gratuit, cu atribuire; uz personal",
+            "url": "https://www.coingecko.com/", "asOf": max(x["dates"][-1] for x in items), "items": items}
+
+
 def snapshot(old, sec):
     """One real observation per UTC day of market-wide numbers; never back-filled."""
     snaps = [s for s in (old.get("snapshots") or []) if isinstance(s, dict) and s.get("date")]
@@ -114,7 +145,7 @@ def main():
     old = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
     sec = dict(old.get("sections") or {})
     errors = {}
-    for k, fn in (("coins", coins), ("market", market), ("fng", fear_greed)):
+    for k, fn in (("coins", coins), ("market", market), ("fng", fear_greed), ("history", history)):
         try:
             v = fn()
             if v["asOf"] < (sec.get(k) or {}).get("asOf", ""):

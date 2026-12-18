@@ -283,7 +283,7 @@ def eia():
     key = os.environ.get("EIA_API_KEY", "")
     if not key:
         raise ValueError("EIA_API_KEY not configured")
-    start = (date.today() - timedelta(days=365 * 2 + 10)).isoformat()
+    start = (date.today() - timedelta(days=365 * YEARS + 10)).isoformat()   # same window as the other charts
     out = []
     for code, name, route, series, unit in ENERGY:
         q = [("api_key", key), ("frequency", "daily"), ("data[0]", "value"), ("facets[series][]", series),

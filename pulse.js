@@ -28,10 +28,13 @@ function ratios(views){
  }
  return {r:out,r7:out7};
 }
+/* Below this many views a day (median of the last 28 days) a ratio is mostly noise: the topic stays on the map but out of the rankings. */
+var FLOOR=300;
+function baseline(views){var v=views.filter(function(q){return q!=null}).slice(-28);return v.length?median(v):null}
 function model(j){
  var a=j&&j.sections&&j.sections.attention;if(!a||!Array.isArray(a.topics)||!Array.isArray(a.days)||!a.topics.length)return null;
  var topics=a.topics.filter(function(t){return t&&Array.isArray(t.views)&&t.views.length===a.days.length&&typeof t.label==='string'}).map(function(t){
-  var q=ratios(t.views);return {id:t.id,group:t.group,label:t.label,article:t.article,views:t.views,r:q.r,r7:q.r7};
+  var q=ratios(t.views),b=baseline(t.views);return {id:t.id,group:t.group,label:t.label,article:t.article,views:t.views,r:q.r,r7:q.r7,base:b,low:b==null||b<FLOOR};
  });
  if(!topics.length)return null;
  var last=0;topics.forEach(function(t){for(var i=t.views.length-1;i>=0;i--)if(t.views[i]!=null){if(i>last)last=i;break}});
@@ -120,17 +123,17 @@ function scatter(){
 }
 function bars(){
  var host=$('pu-bars');host.replaceChildren();$('pu-rank-title').textContent='Clasamentul zilei · '+day(S.days[S.day]);
- var list=shown().filter(function(t){return t.r[S.day]!=null}).sort(function(a,b){return b.r[S.day]-a.r[S.day]});
+ var list=shown().filter(function(t){return t.r[S.day]!=null}).sort(function(a,b){return (a.low-b.low)||b.r[S.day]-a.r[S.day]});
  if(!list.length){host.append(el('p','ps-empty','Fără date pentru această zi.'));return}
  var lim=Math.log(3);
- list.forEach(function(t){var r=t.r[S.day],k=Math.max(-1,Math.min(1,Math.log(r)/lim)),b=el('button','pu-bar');b.type='button';b.setAttribute('aria-pressed',String(t.id===S.sel));
+ list.forEach(function(t){var r=t.r[S.day],k=Math.max(-1,Math.min(1,Math.log(r)/lim)),b=el('button','pu-bar'+(t.low?' low':''));b.type='button';if(t.low)b.title='Volum mic: sub '+FLOOR+' de vizualizări pe zi, raportul e nesigur';b.setAttribute('aria-pressed',String(t.id===S.sel));
   var i=el('i'),bb=el('b');bb.style.background=colour(r);bb.style.left=(k>=0?50:50+k*50)+'%';bb.style.width=Math.max(.6,Math.abs(k)*50)+'%';i.append(bb);
-  b.append(el('span','',t.label),i,el('em',tone(r),mult(r)));b.addEventListener('click',function(){select(t.id)});
+  b.append(el('span','',t.label),i,el('em',t.low?'':tone(r),t.low?'volum mic':mult(r)));b.addEventListener('click',function(){select(t.id)});
   b.addEventListener('mouseenter',function(){S.hover=t.id;heat();scatter()});onLeave(b,function(){S.hover=null;heat();scatter()});host.append(b)});
 }
 function heroes(){
  var host=$('pu-heroes');host.replaceChildren();
- S.topics.filter(function(t){return t.r[S.day]!=null}).sort(function(a,b){return b.r[S.day]-a.r[S.day]}).slice(0,6).forEach(function(t){
+ S.topics.filter(function(t){return !t.low&&t.r[S.day]!=null}).sort(function(a,b){return b.r[S.day]-a.r[S.day]}).slice(0,6).forEach(function(t){
   var b=el('button','ps-hero');b.type='button';b.setAttribute('aria-pressed',String(t.id===S.sel));
   var cv=el('canvas');b.append(el('small','',t.group),el('strong','',t.label),el('div','v '+tone(t.r[S.day]),mult(t.r[S.day])),cv,el('div','p',num(t.views[S.day])+' vizualizări · 7 zile '+mult(t.r7[S.day])));
   b.addEventListener('click',function(){select(t.id)});host.append(b);
@@ -140,7 +143,7 @@ function heroes(){
 }
 function tape(){
  var run=$('pu-tape-run');run.replaceChildren();var L=S.last;
- var list=S.topics.filter(function(t){return t.r[L]!=null&&(t.r[L]>=1.3||t.r[L]<=.75)}).sort(function(a,b){return Math.abs(Math.log(b.r[L]))-Math.abs(Math.log(a.r[L]))});
+ var list=S.topics.filter(function(t){return !t.low&&t.r[L]!=null&&(t.r[L]>=1.3||t.r[L]<=.75)}).sort(function(a,b){return Math.abs(Math.log(b.r[L]))-Math.abs(Math.log(a.r[L]))});
  if(!list.length){run.append(el('span','','Niciun subiect departe de normal în ultima zi.'));return}
  for(var k=0;k<2;k++)list.forEach(function(t){var b=el('button');b.type='button';b.append(D.createTextNode(t.label+' '),el('span',t.r[L]>=1?'up':'dn',mult(t.r[L])));b.addEventListener('click',function(){select(t.id)});run.append(b)});
 }
@@ -210,13 +213,13 @@ function boot(){
   $('pu-live').querySelector('span').textContent='Wikipedia până la '+day(m.asOf)+(j.errors&&j.errors.attention?' · ultima actualizare a eșuat':'');
   var chips=$('pu-chips');chips.replaceChildren();[['subiecte',m.topics.length],['zile',m.days.length],['anunțuri',S.official&&S.official.items?S.official.items.length:0]].forEach(function(c){var s=el('span','ps-chip',c[0]+' ');s.append(el('b','',String(c[1])));chips.append(s)});
   var foot=$('pu-foot');foot.replaceChildren();
-  [['Atenția: vizualizări zilnice ale articolelor din Wikipedia în engleză (Wikimedia pageviews API, date CC0), ultimele '+m.days.length+' de zile. Fiecare subiect e comparat cu mediana celor 28 de zile dinainte. Vizualizările arată interesul cititorilor, nu sentimentul și nu fluxuri de bani.'],
+  [['Atenția: vizualizări zilnice ale articolelor din Wikipedia în engleză (Wikimedia pageviews API, date CC0), ultimele '+m.days.length+' de zile. Fiecare subiect e comparat cu mediana celor 28 de zile dinainte. Subiectele cu sub '+FLOOR+' de vizualizări pe zi rămân pe hartă, dar nu intră în clasament, carduri și bandă: la volum mic raportul e zgomot. Vizualizările arată interesul cititorilor, nu sentimentul și nu fluxuri de bani.'],
    ['Anunțuri: fluxurile publice de presă ale Federal Reserve, BCE, SEC și EIA. Afișăm doar titlul, data și linkul către pagina instituției.'],
    ['Datele se actualizează automat de câteva ori pe zi; Wikipedia publică o zi completă cu aproximativ o zi întârziere. Doar informativ, nu este consultanță de investiții.']].forEach(function(p){foot.append(el('p','',p[0]))});
   var p=el('p',''),a=el('a','','Toate sursele, cu licențe și date ↗');a.href='./sources.html';p.append(a);foot.append(p);
   groups();tape();wire();draw();
  }).catch(function(){fail('Datele nu au putut fi încărcate')});
 }
-W.ZafaPulse={ratios:ratios,median:median,model:model,colour:colour,day:day,tone:tone};
+W.ZafaPulse={FLOOR:FLOOR,baseline:baseline,ratios:ratios,median:median,model:model,colour:colour,day:day,tone:tone};
 if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',boot);else boot();
 })(window,document);

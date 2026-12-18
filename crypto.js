@@ -53,8 +53,9 @@ function model(raw){
  var s=raw&&raw.sections;if(!s||!s.coins||!Array.isArray(s.coins.rows)||!s.coins.rows.length)return null;
  var coins=s.coins.rows.map(function(r){return {rank:r[0],sym:r[1],name:r[2],price:r[3],c1:r[4],c24:r[5],c7:r[6],mcap:r[7],vol:r[8],circ:r[9],max:r[10],stable:!!r[11],copy:r[11]===2,slug:r[12],turn:r[7]?r[8]/r[7]:null}});
  var by={};coins.forEach(function(c){by[c.sym]=c});
+ var hist={};if(s.history&&Array.isArray(s.history.items))s.history.items.forEach(function(h){if(h&&Array.isArray(h.dates)&&Array.isArray(h.values)&&h.dates.length===h.values.length&&h.dates.length>30)hist[h.sym]={t:h.dates.map(T),v:h.values}});
  var f=s.fng&&Array.isArray(s.fng.dates)?{t:s.fng.dates.map(T),v:s.fng.values,dates:s.fng.dates}:null;
- return {raw:raw,s:s,coins:coins,by:by,market:s.market||null,fng:f,snaps:raw.snapshots||[],errors:raw.errors||{}};
+ return {raw:raw,s:s,hist:hist,coins:coins,by:by,market:s.market||null,fng:f,snaps:raw.snapshots||[],errors:raw.errors||{}};
 }
 function live(){return R.coins.filter(function(c){return S.stable||!c.stable})}
 function sel(){return R.by[S.sel]||R.coins[0]}
@@ -77,6 +78,17 @@ function drawMap(){
  x.textBaseline='alphabetic';
  D.getElementById('cr-map-sub').textContent='Fiecare dreptunghi e o monedă; mărimea arată '+(S.size==='vol'?'volumul tranzacționat în 24 de ore':'capitalizarea')+', culoarea schimbarea de preț în '+PERL[S.per]+' (verde crește, roșu scade; intensitate maximă la ±'+SCALE[S.per]+'%). Clic pe o monedă ca s-o urmărești peste tot.';
 }
+/* one year of daily prices for the coins that have a published history */
+function drawHist(h){
+ var f=fit(D.getElementById('cr-hist'));if(!f)return;var x=f.x,L=6,Rr=58,Tp=8,B=18,Wd=f.w-L-Rr,Hd=f.h-Tp-B,n=h.v.length,lo=Math.min.apply(null,h.v),hi=Math.max.apply(null,h.v),p=(hi-lo)*.06||1;lo-=p;hi+=p;
+ function X(i){return L+i/(n-1)*Wd}function Y(v){return Tp+Hd-(v-lo)/(hi-lo)*Hd}
+ x.clearRect(0,0,f.w,f.h);x.font='10px ui-monospace,Menlo,monospace';x.textBaseline='middle';
+ (function(){var raw=(hi-lo)/4,pw=Math.pow(10,Math.floor(Math.log(raw)/Math.LN10)),m=raw/pw,st=(m<=1?1:m<=2?2:m<=2.5?2.5:m<=5?5:10)*pw,o=[];for(var v=Math.ceil(lo/st)*st;v<=hi;v+=st)o.push(v);return o})().forEach(function(v){if(v<lo||v>hi)return;x.strokeStyle=LINE;x.beginPath();x.moveTo(L,Y(v));x.lineTo(L+Wd,Y(v));x.stroke();x.fillStyle=DIM;x.textAlign='left';x.fillText(num(v,v>=1000?0:2)+' $',L+Wd+5,Y(v))});
+ var up=h.v[n-1]>=h.v[0],col=up?JADE:CRIM;x.beginPath();for(var i=0;i<n;i++){if(i)x.lineTo(X(i),Y(h.v[i]));else x.moveTo(X(i),Y(h.v[i]))}x.strokeStyle=col;x.lineWidth=1.5;x.stroke();
+ x.lineTo(X(n-1),Tp+Hd);x.lineTo(X(0),Tp+Hd);x.closePath();x.fillStyle=up?'rgba(115,219,179,.07)':'rgba(224,100,95,.07)';x.fill();
+ x.fillStyle=DIM;x.textBaseline='alphabetic';x.textAlign='left';x.fillText(dlabel(h.t[0]),L,f.h-4);x.textAlign='right';x.fillText(dlabel(h.t[n-1]),L+Wd,f.h-4);
+ var ch=100*(h.v[n-1]/h.v[0]-1),a=D.getElementById('cr-hist-cap');a.textContent='';a.append(D.createTextNode('Preț zilnic, un an · '));var b=D.createElement('b');b.className=up?'up':'dn';b.textContent=pct(ch,1);a.append(b,D.createTextNode(' · minim '+num(Math.min.apply(null,h.v),0)+' $, maxim '+num(Math.max.apply(null,h.v),0)+' $ · CoinGecko'));
+}
 function drawCoin(){
  var c=sel();if(!c)return;var m=R.market;
  D.getElementById('cr-coin-title').textContent=c.name+' · '+c.sym;if(W.ZafaLinks)W.ZafaLinks.fill(D.getElementById('cr-links'),'coin',c.sym);
@@ -86,7 +98,8 @@ function drawCoin(){
  var html='<div class="cr-price">'+esc(price(c.price))+'</div>'+bars+
   '<dl class="cr-dl"><dt>Capitalizare</dt><dd>'+esc(money(c.mcap))+'</dd><dt>Din toată piața</dt><dd>'+(share==null?'—':num(share,share<1?2:1)+'%')+'</dd><dt>Volum 24h</dt><dd>'+esc(money(c.vol))+'</dd><dt>Volum / capitalizare</dt><dd>'+(c.turn==null?'—':num(100*c.turn,1)+'%')+'</dd><dt>În circulație</dt><dd>'+(c.circ?num(c.circ,0)+' '+esc(c.sym):'—')+'</dd><dt>Ofertă maximă</dt><dd>'+(c.max?num(c.max,0):'fără limită publicată')+'</dd></dl>'+
   (mined!=null?'<div class="cr-supply"><span>Emis din oferta maximă: '+num(mined,1)+'%</span><div><i style-w="'+Math.min(100,mined).toFixed(1)+'"></i></div></div>':'');
- var body=D.getElementById('cr-coin-body');body.innerHTML=html;
+ var hs=R.hist[c.sym];if(hs)html+='<div class="cr-hist"><p id="cr-hist-cap"></p><div class="ps-canvas-wrap"><canvas id="cr-hist" role="img" aria-label="Prețul zilnic pe un an"></canvas></div></div>';
+ var body=D.getElementById('cr-coin-body');body.innerHTML=html;if(hs)drawHist(hs);
  [].forEach.call(body.querySelectorAll('[style-w]'),function(el){el.style.width=el.getAttribute('style-w')+'%'});
 }
 function drawScatter(){
@@ -186,7 +199,7 @@ function table(){
 }
 function foot(){
  var s=R.s,rows=[];function src(k,label){var v=s[k];if(v)rows.push('<p><b>'+esc(label)+':</b> '+esc(v.source)+'. Actualizat: '+esc(String(v.asOf).replace('T',' ').slice(0,16))+(String(v.asOf).length>10?' UTC':'')+'. Licență: '+esc(v.licence)+'. <a href="'+esc(v.url)+'" rel="noopener" target="_blank">Sursa ↗</a></p>');else rows.push('<p><b>'+esc(label)+':</b> indisponibil acum; sursa nu a răspuns la ultima actualizare.</p>')}
- src('coins','Monede');src('market','Piața');src('fng','Fear & Greed');
+ src('coins','Monede');src('market','Piața');src('fng','Fear & Greed');if(s.history)src('history','Istoric de preț');
  if(R.snaps.length)rows.push('<p>Istoricul propriu al pieței (capitalizare, dominanță, lățime) se adună zi de zi din '+esc(dlabel(T(R.snaps[0].date)))+', doar din observații reale.</p>');
  rows.push('<p>Prețurile nu sunt în timp real: se actualizează automat la câteva ore. Stablecoins, tokenurile legate de aur și copiile altor monede (wrapped, staked: WBTC, stETH…) sunt marcate separat și nu intră în lățimea pieței. Nu este o recomandare de investiții.</p>');
  D.getElementById('cr-foot').innerHTML=rows.join('');

@@ -17,12 +17,13 @@ const gaps=flat.slice();gaps[39]=null;q=P.ratios(gaps);assert.equal(q.r[39],null
 assert.equal(P.tone(1.5),'hot');assert.equal(P.tone(.5),'cold');assert.equal(P.tone(1),'');assert.equal(P.tone(null),'');
 assert.match(P.colour(3),/^rgba\(241,193,90,1\.000\)$/);assert.match(P.colour(1/3),/^rgba\(95,155,225,1\.000\)$/);assert.match(P.colour(null),/255,255,255/);
 assert.equal(P.day('2026-12-16'),'16 dec 2026');assert.equal(P.day(''),'—');
-assert.equal(P.model({}),null);assert.equal(P.model({sections:{attention:{topics:[],days:[]}}}),null);
+assert.equal(P.baseline([null,10,20,30]),20);assert.equal(P.baseline([]),null);assert.equal(P.model({}),null);assert.equal(P.model({sections:{attention:{topics:[],days:[]}}}),null);
 const m=P.model({sections:{attention:{asOf:'2026-01-02',days:['2026-01-01','2026-01-02'],topics:[{id:'a',group:'G',label:'A',article:'A',views:[1,2]},{id:'bad',group:'G',label:'B',article:'B',views:[1]}]}}});
 assert.equal(m.topics.length,1,'a topic with the wrong length is dropped');assert.equal(m.last,1);
 const f=path.join(root,'data/pulse.json');
 if(fs.existsSync(f)){
  const d=JSON.parse(fs.readFileSync(f,'utf8')),a=d.sections.attention,M=P.model(d);
+ {const low=M.topics.filter(x=>x.low),big=M.topics.filter(x=>!x.low);assert(big.length>=10,'most topics pass the volume floor');for(const x of low)assert(x.base==null||x.base<P.FLOOR,'low topic is under the floor');for(const x of big)assert(x.base>=P.FLOOR,'ranked topic is over the floor');console.log('pulse floor: '+low.length+' thin topics out of '+M.topics.length)}
  assert.ok(M&&M.topics.length>=20,'published topics');assert.equal(a.days.length,180);
  for(const t of a.topics){assert.equal(t.views.length,a.days.length);assert.ok(t.views.every(v=>v===null||(Number.isInteger(v)&&v>=0)),'views are counts');assert.match(t.article,/^[^\s<>"]+$/)}
  const o=d.sections.official;

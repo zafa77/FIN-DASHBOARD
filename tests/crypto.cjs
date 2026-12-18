@@ -20,6 +20,8 @@ assert.equal(Z.model({sections:{}}),null,'no coins means no model');
 const f=path.join(root,'data/crypto.json');
 if(fs.existsSync(f)){
  const d=JSON.parse(fs.readFileSync(f,'utf8')),S=d.sections;
+ if(S.history){const m2=Z.model(d);for(const h of S.history.items){assert(['BTC','ETH'].includes(h.sym),'history only for BTC/ETH');assert(h.dates.length===h.values.length&&h.dates.length>=200,'a year of daily points');assert(h.values.every(v=>v>0),'positive prices');assert(m2.hist[h.sym],'model exposes '+h.sym+' history');for(let i=1;i<h.dates.length;i++)assert(h.dates[i]>h.dates[i-1],'history dates ascending')}}
+ assert.deepStrictEqual(Object.keys(Z.model({sections:{coins:S.coins,history:{items:[{sym:'X',dates:['2026-01-01'],values:[1,2]}]}}}).hist),[],'broken history is dropped');
  if(S.coins){assert.ok(S.coins.rows.length>=50,'top list has coins');S.coins.rows.forEach(r=>{assert.equal(r.length,S.coins.fields.length);assert.ok(r[3]>0&&r[7]>0,'price and market cap positive')});
   assert.ok(new Set(S.coins.rows.map(r=>r[1])).size>=S.coins.rows.length-2,'symbols nearly unique')}
  if(S.fng){assert.equal(S.fng.dates.length,S.fng.values.length);assert.ok(S.fng.values.every(v=>v>=0&&v<=100));assert.ok(S.fng.dates.every((x,i,a)=>i===0||a[i-1]<x),'dates increasing')}

@@ -2,6 +2,11 @@
 
 Shared log for every AI or human contributor (ChatGPT, Claude, owner). Newest entry first. Check the latest `main` head before writing; never force-push.
 
+## Cycle 34 - Critic audit 2, round 3 (2026-12-18)
+- A7 Crypto: `history()` in `update_crypto.py` stores one year of daily BTC and ETH prices (CoinGecko public endpoint, keyless, attribution, personal use) in `sections.history`; `drawHist()` draws it in the selected-coin panel with the yearly change, min and max. Other coins keep the three bars. A failed fetch keeps the previous section.
+- A8 Puls: `FLOOR`=300 views a day (median of the last 28 days). Topics under it (`low`) stay on the heatmap but are out of hero cards and the tape, and sit dimmed at the end of the ranking with "volum mic". 15 of 48 topics are under the floor today.
+- A9 Rates: Henry Hub axis is capped at 1.25 x the 99th percentile when one spike dominates, with the peak written on the chart; "o sursa indisponibila" singular; the Fed card shows the target range (midpoint +/- 0.125). The EIA collector now asks for the same 3-year window as the other charts; EIA is failing right now ("EIA request failed"), so the left third stays empty until it succeeds.
+
 ## Cycle 33 - Critic audit 2, round 2 (2026-12-18)
 - A6 Crypto: collector flag 11 is now 1 = stablecoin / gold token, 2 = wrapped or staked copy; `crypto.js` shows "stable" or "copie" and a matching sentence. Both stay out of breadth.
 - A5 Calendar: `parse_fomc()` reads scheduled meetings from the Fed's FOMC calendar page (the JSON feed stops at the current month); decision at 2:00 p.m. Eastern on the last day; `window()` shows a meeting once when both Fed sources list it. The Investing.com iframe has `data-src` and gets its `src` only when its panel opens (`lazyFrame()` in `zafa-calendar.js`); its white box is 652px, centred.

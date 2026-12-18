@@ -66,3 +66,5 @@
 .cr-movers em{font-style:normal;font-weight:600}.cr-movers em.up{color:var(--jade)}.cr-movers em.dn{color:var(--crimson)}
 @media (max-width:560px){.cr-movers{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:560px){.cr-heroes .ps-hero .v{font-size:19px;white-space:nowrap}}
+
+.cr-hist{margin-top:12px}.cr-hist p{margin:0 0 4px;font:10.5px var(--mono);color:var(--muted)}.cr-hist p b.up{color:var(--jade)}.cr-hist p b.dn{color:#e0645f}#cr-hist{height:150px}

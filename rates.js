@@ -191,7 +191,7 @@ function drawEnergy(){
  var f=fit(cv);if(!f)return;var x=f.x,L=40,Rr=40,Tp=10,Wd=f.w-L-Rr,Hd=f.h-Tp-20;
  var oil=R.energy.filter(function(e){return e.code!=='HH'}),gas=R.energy.filter(function(e){return e.code==='HH'})[0];
  var r1=range(oil.map(function(e){return e.h}))||[0,1];yAxis(x,L,Tp,Wd,Hd,r1[0],r1[1],function(v){return '$'+num(v,0)});
- if(gas){var r2=range([gas.h]);x.font='10px ui-monospace,Menlo,monospace';x.fillStyle=BLUE;x.textAlign='left';for(var k=0;k<=4;k++){var v=r2[0]+(r2[1]-r2[0])*k/4;x.fillText('$'+num(v,1),L+Wd+4,Tp+Hd-k/4*Hd+3)}line(x,gas.h,L,Tp,Wd,Hd,r2[0],r2[1],'rgba(143,184,255,.8)',1.2)}
+ if(gas){var r2=range([gas.h]),gs=gas.h.v.slice().sort(function(a,b){return a-b}),p99=gs[Math.floor((gs.length-1)*.99)],top=gs[gs.length-1],clip=top>p99*1.6;if(clip)r2=[r2[0],p99*1.25];x.font='10px ui-monospace,Menlo,monospace';x.fillStyle=BLUE;x.textAlign='left';for(var k=0;k<=4;k++){var v=r2[0]+(r2[1]-r2[0])*k/4;x.fillText('$'+num(v,1),L+Wd+4,Tp+Hd-k/4*Hd+3)}x.save();x.beginPath();x.rect(L,Tp,Wd,Hd);x.clip();line(x,gas.h,L,Tp,Wd,Hd,r2[0],r2[1],'rgba(143,184,255,.8)',1.2);x.restore();if(clip){x.fillStyle=BLUE;x.textAlign='right';x.fillText('HH: vârf $'+num(top,1)+' în afara scalei',L+Wd-4,Tp+12)}}
  var cols={WTI:GOLD,BRENT:'#f0a94b'};oil.forEach(function(e){line(x,e.h,L,Tp,Wd,Hd,r1[0],r1[1],cols[e.code]||IVORY,1.6)});
  timeAxis(x,L,Tp,Wd,Hd);cursorLine(x,L,Tp,Wd,Hd);
  var t=cur(),px0=L+6;x.font='11px ui-monospace,Menlo,monospace';x.textAlign='left';
@@ -203,7 +203,7 @@ function heroes(){
  function hero(kick,title,val,cls,sub){cards.push('<div class="ps-hero rt-hero"><small>'+esc(kick)+'</small><strong>'+esc(title)+'</strong><div class="v '+(cls||'')+'">'+esc(val)+'</div><div class="p">'+esc(sub)+'</div></div>')}
  var y10=valAt(R.ten['10Y'],t),y10p=valAt(R.ten['10Y'],t-30*DAY);hero('SUA · Treasury','Randament 10 ani',num(y10,2)+'%','',num(y10!=null&&y10p!=null?(y10-y10p)*100:null,0,true)+' pb într-o lună');
  var sp=valAt(R.spread,t);hero('Curba SUA','10 ani − 2 ani',num(sp,2,true)+' pp',sp<0?'dn':'up',sp<0?'inversată':'pozitivă');
- [['RO','BNR · România'],['XM','BCE · Zona euro'],['US','Fed · SUA']].forEach(function(p){var b=R.banks.filter(function(o){return o.code===p[0]})[0];if(!b)return;var d=bankTrend(b,t);hero(p[1],'Rata de politică',num(bankRate(b,t),2)+'%',d<0?'up':d>0?'dn':'',d?num(d*100,0,true)+' pb în 3 luni':'neschimbată în 3 luni')});
+ [['RO','BNR · România'],['XM','BCE · Zona euro'],['US','Fed · SUA']].forEach(function(p){var b=R.banks.filter(function(o){return o.code===p[0]})[0];if(!b)return;var d=bankTrend(b,t);var rr=bankRate(b,t);hero(p[1],p[0]==='US'?'Intervalul țintă':'Rata de politică',p[0]==='US'&&rr>=.125?num(rr-.125,2)+'–'+num(rr+.125,2)+'%':num(rr,2)+'%',d<0?'up':d>0?'dn':'',d?num(d*100,0,true)+' pb în 3 luni':'neschimbată în 3 luni')});
  if(R.infl){var ro=R.infl.rows.filter(function(r){return r.code==='RO'})[0],eu=R.infl.rows.filter(function(r){return r.code==='EA'})[0];if(ro){var lv=null,lm='';for(var j=ro.values.length-1;j>=0;j--){if(ro.values[j]!=null){lv=ro.values[j];lm=R.infl.months[j];break}}hero('Inflație · România','HICP anual',num(lv,1)+'%',lv>4?'dn':'',mlabel(lm)+(eu?' · zona euro '+num(eu.values[eu.values.length-1],1)+'%':''))}}
  box.innerHTML=cards.slice(0,6).join('');
 }
@@ -229,7 +229,7 @@ function foot(){
 }
 function live(){
  var l=D.getElementById('rt-live');var bad=Object.keys(R.errors).length;l.classList.toggle('stale',bad>0);
- l.querySelector('span').textContent='Date oficiale · curba din '+dlabel(R.t1)+(bad?' · '+bad+' surse indisponibile':'');
+ l.querySelector('span').textContent='Date oficiale · curba din '+dlabel(R.t1)+(bad?' · '+(bad===1?'o sursă indisponibilă':bad+' surse indisponibile'):'');
 }
 function syncTenors(){var box=D.getElementById('rt-tenors');[].forEach.call(box.querySelectorAll('button'),function(b){b.setAttribute('aria-pressed',b.dataset.t===S.tenor?'true':'false')})}
 /* ---------- 3D surface: date x maturity x yield, drawn back to front on a plain canvas ---------- */

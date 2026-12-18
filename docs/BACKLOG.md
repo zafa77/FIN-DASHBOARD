@@ -29,9 +29,9 @@ Older open items 7, 10 and 17 are folded into A1, A11 and A15.
 - [x] A4. Home constellation is stale (Ninja Flow, Dragon Atlas, Earth Observatory, private terminal) and links to a 404 (liquidity.html); source tags use old page names - S
 - [x] A5. Calendar: no FOMC meeting in the own list; Investing iframe loads on every visit and shows as a white slab - S/M
 - [x] A6. Crypto: wrapped/staked copies badged "stable" - S
-- [ ] A7. Crypto: no price history chart (daily closes for BTC/ETH from the public endpoint already in the register) - M
-- [ ] A8. Puls: low-traffic topics rank with noisy ratios; add a volume floor - S
-- [ ] A9. Rates: energy chart empty left third, Henry Hub spike flattens the line, "1 surse", Fed target shown as one number - S
+- [x] A7. Crypto: no price history chart (daily closes for BTC/ETH from the public endpoint already in the register) - M
+- [x] A8. Puls: low-traffic topics rank with noisy ratios; add a volume floor - S
+- [x] A9. (Henry Hub axis clipped, wording, Fed range done; the empty left third fills once the EIA collector succeeds again with the 3-year window) Rates: energy chart empty left third, Henry Hub spike flattens the line, "1 surse", Fed target shown as one number - S
 - [ ] A10. Earth: Macro SUA agent compares a partly reported EIA hour; hero title collides with agent labels - S
 - [ ] A11. Keyboard and 36px targets on charts in Positioning, Rates, Crypto, Puls - M
 - [ ] A12. Overlapping labels: Jade sector rotation, Positioning scatter, home globe - S/M
