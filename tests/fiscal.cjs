@@ -1,0 +1,32 @@
+'use strict';
+// Fiscal terminal: model, comparisons, published data shape and sanity, CSP-clean page.
+const fs=require('fs'),path=require('path'),vm=require('vm'),assert=require('assert');
+const root=path.join(__dirname,'..'),read=f=>fs.readFileSync(path.join(root,f),'utf8');
+const W={location:{hash:''}},D={readyState:'loading',addEventListener(){},getElementById(){return null}};
+vm.runInNewContext(read('fiscal.js'),{window:W,document:D,Date,Math});
+const F=W.ZafaFiscal;assert(F&&F.model,'ZafaFiscal exported');
+assert.strictEqual(F.lineOf('TIPS','10Y'),'TIPS 10Y');assert.strictEqual(F.lineOf('Note','10Y'),'10Y');assert.strictEqual(F.lineOf('FRN','2Y'),'FRN');
+assert.strictEqual(F.num(2.5,2,true),'+2,50');assert.strictEqual(F.num(null,1),'—');assert.strictEqual(F.num(-1.25,1),'−1,3');
+const L=[2.4,2.6,2.5,3.0].map((b,i)=>({btc:b,ind:60+i}));const v=F.versus(L,3,6);
+assert(Math.abs(v.btc-2.5)<1e-9&&Math.abs(v.dBtc-.5)<1e-9&&v.n===3&&Math.abs(v.dInd-2)<1e-9,'latest vs average of previous');
+assert.strictEqual(F.versus(L,0,6),null,'no comparison for the first auction');
+const s={t:[0,10,20,30].map(d=>d*864e5),v:[1,2,3,5]};assert.strictEqual(F.change(s,20),3);assert.strictEqual(F.change(s,99),null);
+assert.strictEqual(F.model(null),null);assert.strictEqual(F.model({sections:{}}),null);
+// published data
+const raw=JSON.parse(read('data/fiscal.json')),m=F.model(raw);assert(m,'published data builds a model');
+assert(m.auc.length>=200,'auctions present');
+for(const a of m.auc){assert(a.btc>=1&&a.btc<=20,'bid-to-cover sane '+a.btc);assert(a.acc>0&&a.ten>=a.acc*.99,'tendered covers accepted');if(a.rate!=null)assert(a.rate>-2&&a.rate<25,'rate sane');
+ if(a.ind!=null&&a.dea!=null){const t=a.ind+(a.dir||0)+a.dea;assert(t>80&&t<=100.5,'buyer shares add up: '+t)}}
+for(let i=1;i<m.auc.length;i++)assert(m.auc[i].t>=m.auc[i-1].t,'auctions sorted');
+for(const l of ['13W','2Y','10Y','30Y'])assert(m.lines[l]&&m.lines[l].length>=10,'line '+l);
+assert(m.debt.v.length>=200&&m.debt.v.every(x=>x>20&&x<80),'debt in trillions');
+assert(m.cash.v.every(x=>x>1&&x<3000),'TGA in billions');
+for(let i=1;i<m.debt.t.length;i++)assert(m.debt.t[i]>m.debt.t[i-1],'debt dates ascending');
+const c=raw.sections.contracts;assert(c.agencies.length>=5&&c.recipients.length>=10&&c.months.length>=12);
+for(const r of c.recipients){assert(typeof r[0]==='string'&&r[1]>0)}for(let i=1;i<c.recipients.length;i++)assert(c.recipients[i][1]<=c.recipients[i-1][1],'ranked');
+for(const r of c.months)assert(/^\d{4}-\d{2}$/.test(r[0])&&isFinite(r[1]));
+for(const k of ['auctions','debt','cash','contracts']){const x=raw.sections[k];assert(x.source&&x.licence&&/^\d{4}-\d{2}-\d{2}$/.test(x.asOf),k+' has source, licence, date')}
+const html=read('fiscal.html');assert(/Content-Security-Policy/.test(html)&&!/style=|<style|onclick=/.test(html.replace(/<link[^>]*>|<meta[^>]*>/g,'')),'CSP-clean page');
+assert(!/innerHTML/.test(read('fiscal.js')),'no innerHTML');
+for(const id of ['fi-auc','fi-buy','fi-debt','fi-cash','fi-months','fi-bars','fi-rows','fi-facts','fi-lines','fi-heroes','fi-foot','fi-tip','fi-find','fi-by'])assert(html.includes('id="'+id+'"'),'element '+id);
+console.log('fiscal ok: '+m.auc.length+' auctions to '+raw.sections.auctions.asOf+', debt to '+raw.sections.debt.asOf+', '+c.recipients.length+' recipients');

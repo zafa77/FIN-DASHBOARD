@@ -1,0 +1,40 @@
+name: ATLAS - fiscal
+on:
+  push:
+    paths:
+      - 'scripts/update_fiscal.py'
+      - '.github/workflows/update-fiscal.yml'
+  schedule:
+    - cron: '23 1,13,19 * * *'
+  workflow_dispatch:
+concurrency:
+  group: zafa-fiscal-refresh
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  refresh-fiscal:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Treasury auctions, debt, cash balance and federal contracts
+        run: python scripts/update_fiscal.py
+      - name: Publish only validated changes
+        run: |
+          git add data/fiscal.json
+          if git diff --cached --quiet; then
+            echo 'No newer fiscal data'
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'data: Treasury auctions, debt, cash and federal contracts'
+          for attempt in 1 2 3 4; do
+            git pull --rebase origin main || exit 1
+            if git push origin HEAD:main; then exit 0; fi
+            sleep $((attempt * 3))
+          done
+          exit 1

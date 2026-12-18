@@ -3,7 +3,7 @@
 (function(W,D){'use strict';
 var ITEMS=[
  {t:'Acasă',h:'./index.html#acasa'},
- {t:'Piețe',g:[['Dragon Command','./index.html#overview','Imaginea de ansamblu a pieței'],['Shadow Quant','./index.html#quant-monitor','Nasdaq: sesiuni, lățime, impuls'],['Jade Markets','./index.html#heatmap','Sectoarele S&P 500'],['Imperial Macro','./index.html#macro','Volatilitate, dobânzi, inflație'],['Positioning','./positioning.html','Fondurile pe 44 de piețe (CFTC)'],['Rates','./rates.html','Curbe, bănci centrale, cursuri'],['Crypto','./crypto.html','Top 100 și Fear & Greed']]},
+ {t:'Piețe',g:[['Dragon Command','./index.html#overview','Imaginea de ansamblu a pieței'],['Shadow Quant','./index.html#quant-monitor','Nasdaq: sesiuni, lățime, impuls'],['Jade Markets','./index.html#heatmap','Sectoarele S&P 500'],['Imperial Macro','./index.html#macro','Volatilitate, dobânzi, inflație'],['Positioning','./positioning.html','Fondurile pe 44 de piețe (CFTC)'],['Rates','./rates.html','Curbe, bănci centrale, cursuri'],['Fiscal','./fiscal.html','Licitații, datorie și contracte SUA'],['Crypto','./crypto.html','Top 100 și Fear & Greed']]},
  {t:'Lume',g:[['Earth 3D','./earth.html','Glob: sateliți, nave, incendii, burse'],['Puls','./pulse.html','Ce citește lumea, ce anunță instituțiile'],['Silk Road Intel','./index.html#zafa-intelligence','Semnale alternative și agenți']]},
  {t:'Surse',h:'./sources.html'},
  {t:'Setări',h:'./index.html#instalare'}

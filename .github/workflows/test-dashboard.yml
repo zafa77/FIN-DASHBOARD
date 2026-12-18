@@ -26,6 +26,12 @@ on:
       - 'crypto.js'
       - 'crypto.css'
       - 'tests/crypto.cjs'
+      - 'fiscal.html'
+      - 'fiscal.js'
+      - 'fiscal.css'
+      - 'tests/fiscal.cjs'
+      - 'tests/fiscal_parse.py'
+      - 'scripts/update_fiscal.py'
       - 'earth-markets.js'
       - 'tests/earth-markets.cjs'
       - 'pulse.html'
@@ -53,6 +59,7 @@ on:
       - 'home-terminals.js'
       - 'tests/home-terminals.cjs'
       - 'data/crypto.json'
+      - 'data/fiscal.json'
       - 'earth.html'
       - 'earth.js'
       - 'earth.css'
@@ -142,6 +149,10 @@ jobs:
           node --check crypto.js
           node tests/crypto.cjs
           python -m py_compile scripts/update_crypto.py
+          node --check fiscal.js
+          node tests/fiscal.cjs
+          python -m py_compile scripts/update_fiscal.py
+          python tests/fiscal_parse.py
           python -I tests/mobility_ais.py
           node --check earth-markets.js
           node tests/earth-markets.cjs

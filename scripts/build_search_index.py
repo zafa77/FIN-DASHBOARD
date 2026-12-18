@@ -49,6 +49,15 @@ def build():
     for k in i.get("items", []):
         if k.get("name"):
             items.append(["choke", k["name"], "Strâmtoare · tranzit zilnic", f"./earth.html#cp={quote(k['name'])}"])
+    fi = (load("fiscal.json") or {}).get("sections", {})
+    seen = set()
+    for r in (fi.get("auctions") or {}).get("rows", []):
+        if len(r) > 3 and r[1] in ("Bill", "Note", "Bond") and r[2] not in seen:
+            seen.add(r[2])
+            items.append(["auction", f"Licitații Treasury {r[2]}", "Cerere, rată, cumpărători", f"./fiscal.html#{quote(str(r[2]))}"])
+    for r in (fi.get("contracts") or {}).get("recipients", [])[:25]:
+        if r and r[0]:
+            items.append(["contract", str(r[0]).title(), "Contracte federale SUA, 90 de zile", "./fiscal.html"])
     s = load("sources.json")
     for x in (s or {}).get("sources", []):
         if x.get("name"):

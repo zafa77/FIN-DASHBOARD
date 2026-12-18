@@ -15,7 +15,7 @@ const groups=[...nav.matchAll(/class="dy-grp-btn"[^>]*>([^<]+)</g)].map(m=>m[1].
 assert.deepStrictEqual(Array.from(N.items).filter(i=>i.g).map(i=>i.t),groups,'same group names');
 for(const i of N.items)for(const r of (i.g||[[i.t,i.h]])){const f=N.file(r[1]);assert(f&&fs.existsSync(path.join(root,f)),'target exists: '+r[1])}
 assert.strictEqual(N.file('./index.html#macro'),'index.html');
-const pages=['positioning.html','rates.html','crypto.html','pulse.html','sources.html','earth.html'];
+const pages=['positioning.html','rates.html','crypto.html','pulse.html','sources.html','earth.html','fiscal.html'];
 for(const p of pages){const s=read(p);assert(/zafa-nav\.css\?v=\d+/.test(s)&&/zafa-nav\.js\?v=\d+/.test(s),p+' loads the shared menu');assert(/class="(ps|ea)-top"/.test(s),p+' has a top bar to mount in');assert(!/style=|<style|onclick=/.test(s.replace(/<link[^>]*>/g,'')),p+' stays CSP clean')}
 assert(!/innerHTML|style\.|setAttribute\('style'/.test(read('zafa-nav.js')),'menu builds with DOM nodes and classes only');
 console.log('zafa nav ok: '+mine.length+' links on '+pages.length+' pages');

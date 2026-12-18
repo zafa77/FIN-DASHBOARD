@@ -35,7 +35,7 @@ for(const it of idx.items){const h=decodeURIComponent((it[3].split('#')[1]||''))
  if(it[0]==='choke')assert(ch.has(h.split('=')[1]),'strait '+h);
  if(it[0]==='coin'){coinN++;if(coins.has(h))coinOk++}}
 assert(coinN>=50&&coinOk/coinN>=.8,'most coins resolve (the top 100 changes between index builds): '+coinOk+'/'+coinN);
-const pages=['index.html','positioning.html','rates.html','crypto.html','pulse.html','sources.html','earth.html'];
+const pages=['index.html','positioning.html','rates.html','crypto.html','pulse.html','sources.html','earth.html','fiscal.html'];
 for(const p of pages){const s=read(p);assert(/zafa-search\.js\?v=\d+/.test(s)&&/zafa-search\.css\?v=\d+/.test(s),p+' loads the search');assert(s.indexOf('zafa-nav.js')<s.indexOf('zafa-search.js'),p+' loads the menu first')}
 assert(!/innerHTML|\.style\.|setAttribute\('style'/.test(read('zafa-search.js')),'search builds with DOM nodes and classes only');
 assert(/window\.ZafaSearch/.test(read('dragon-terminal.js')),'old palette hands over to the global search');

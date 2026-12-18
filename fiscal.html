@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; font-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>ZAFA · Fiscal Terminal</title>
+<link rel="icon" href="./assets/dragon-seal.svg">
+<link rel="stylesheet" href="./positioning.css?v=2">
+<link rel="stylesheet" href="./fiscal.css?v=1">
+<link rel="stylesheet" href="./zafa-nav.css?v=2">
+<link rel="stylesheet" href="./zafa-search.css?v=1">
+</head>
+<body>
+<canvas id="ps-sky" aria-hidden="true"></canvas>
+<a class="ps-skip" href="#ps-main">Sari la terminal</a>
+<header class="ps-top">
+ <a class="ps-brand" href="./index.html#acasa"><img src="./assets/dragon-seal.svg" alt="" width="22" height="22"><span>ZAFA</span></a>
+ <span class="ps-sep" aria-hidden="true">/</span>
+ <span class="ps-page">Fiscal</span>
+ <span class="ps-live" id="fi-live"><i aria-hidden="true"></i><span>Se încarcă datele Trezoreriei…</span></span>
+ <div class="ps-chips" id="fi-chips"></div>
+ <a class="ps-back" href="./index.html#acasa">Acasă ↗</a>
+</header>
+<div class="ps-tape" id="fi-tape" aria-label="Ultimele licitații"><div class="ps-tape-run" id="fi-tape-run"></div></div>
+
+<main id="ps-main" class="ps-main">
+ <section class="ps-intro">
+  <p class="ps-eyebrow">龍 · U.S. TREASURY · USASPENDING · DATE PUBLICE</p>
+  <h1>Banii statului american. <span>Cine îl împrumută și pe ce cheltuie.</span></h1>
+  <p class="ps-lead">Fiecare licitație de titluri de stat din ultimii 2 ani, datoria publică la zi, banii din contul Trezoreriei și contractele federale pe agenții, companii și industrii. Graficele în timp au un cursor comun: treci cu mouse-ul pe unul și toate arată aceeași zi.</p>
+ </section>
+
+ <section class="ps-heroes fi-heroes" id="fi-heroes" aria-label="Repere"></section>
+
+ <section class="ps-grid fi-grid">
+  <article class="ps-panel fi-auc">
+   <header><h2 id="fi-auc-title">Licitații</h2><p>Sus: cererea (bid-to-cover, de câte ori a fost acoperită suma oferită) și rata la care s-a vândut. Jos: cine a cumpărat. Clic pe o licitație pentru detalii.</p></header>
+   <div class="fi-lines" id="fi-lines" role="group" aria-label="Maturitate"></div>
+   <div class="ps-canvas-wrap"><canvas id="fi-auc" role="img" aria-label="Bid-to-cover și rata pe licitații"></canvas></div>
+   <div class="ps-canvas-wrap"><canvas id="fi-buy" role="img" aria-label="Structura cumpărătorilor pe licitații"></canvas></div>
+   <p class="fi-legend"><span class="k ind">Indirecți (mai ales străini și fonduri)</span><span class="k dir">Direcți</span><span class="k dea">Dealeri primari</span></p>
+  </article>
+
+  <article class="ps-panel fi-one">
+   <header><h2 id="fi-one-title">Licitația selectată</h2><p id="fi-one-sub">Comparată cu media ultimelor 6 licitații de același fel.</p></header>
+   <dl class="fi-facts" id="fi-facts"></dl>
+   <h3 class="fi-h3">Ultimele rezultate</h3>
+   <div class="fi-table-wrap"><table class="fi-table"><thead><tr><th>Data</th><th>Titlu</th><th>Suma</th><th>Cerere</th><th>Rata</th><th>Indirecți</th></tr></thead><tbody id="fi-rows"></tbody></table></div>
+  </article>
+
+  <article class="ps-panel fi-debt">
+   <header><h2>Datoria publică a SUA</h2><p>Datoria totală, în trilioane de dolari, publicată zilnic (Debt to the Penny). Linia subțire: partea deținută de public.</p></header>
+   <div class="ps-canvas-wrap"><canvas id="fi-debt" role="img" aria-label="Datoria publică totală"></canvas></div>
+  </article>
+
+  <article class="ps-panel fi-cash">
+   <header><h2>Contul Trezoreriei (TGA)</h2><p>Banii pe care statul îi are în contul de la Fed, în miliarde de dolari. Când contul crește, banii ies din sistemul bancar; când scade, intră înapoi.</p></header>
+   <div class="ps-canvas-wrap"><canvas id="fi-cash" role="img" aria-label="Soldul contului Trezoreriei"></canvas></div>
+  </article>
+
+  <article class="ps-panel fi-months">
+   <header><h2>Contracte federale pe luni</h2><p>Obligații contractuale noi, în miliarde de dolari. Ultimele 3 luni (hașurate) sunt incomplete: agențiile raportează cu întârziere.</p></header>
+   <div class="ps-canvas-wrap"><canvas id="fi-months" role="img" aria-label="Contracte federale pe luni"></canvas></div>
+  </article>
+
+  <article class="ps-panel fi-rank">
+   <header><h2 id="fi-rank-title">Cine primește contractele</h2><p id="fi-rank-sub">Ultimele 90 de zile.</p></header>
+   <div class="fi-rank-top">
+    <div class="ps-seg" id="fi-by" role="group" aria-label="Grupare"><button type="button" class="ps-btn" data-by="recipients" aria-pressed="true">Companii</button><button type="button" class="ps-btn" data-by="agencies" aria-pressed="false">Agenții</button><button type="button" class="ps-btn" data-by="industries" aria-pressed="false">Industrii</button></div>
+    <input type="search" id="fi-find" class="fi-find" placeholder="Caută o companie…" aria-label="Caută în listă">
+   </div>
+   <ol class="fi-bars" id="fi-bars"></ol>
+  </article>
+ </section>
+
+ <footer class="ps-foot" id="fi-foot"></footer>
+</main>
+<div class="ps-tip" id="fi-tip" role="status" hidden></div>
+<script src="./zafa-nav.js?v=2"></script>
+<script src="./zafa-search.js?v=2"></script>
+<script src="./fiscal.js?v=1"></script>
+</body>
+</html>

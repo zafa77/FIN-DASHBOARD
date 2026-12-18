@@ -2,6 +2,14 @@
 
 Shared log for every AI or human contributor (ChatGPT, Claude, owner). Newest entry first. Check the latest `main` head before writing; never force-push.
 
+## Cycle 24 - Fiscal terminal (2026-12-18)
+- New page `fiscal.html` + `fiscal.js` + `fiscal.css` (strict CSP, `ps-*` template, exports `W.ZafaFiscal`). Deep link `fiscal.html#<line>` (e.g. `#10Y`).
+- Collector `scripts/update_fiscal.py` -> `data/fiscal.json` (sections auctions, debt, cash, contracts). Workflow `update-fiscal.yml` (3 runs a day). A failed section keeps its previous values and is listed in `errors`.
+- Sources: U.S. Treasury Fiscal Data (auctions, Debt to the Penny, Daily Treasury Statement), USAspending (contract obligations by agency, recipient, NAICS, month). All public domain.
+- Known limit: the auctions dataset had no results after 2026-10-15 on first run; the page says "sursa e în urmă" when the last result is older than 21 days. Contracts are obligations, the last 3 months are drawn hatched as incomplete.
+- Wiring: "Fiscal" added to the Piețe group in `index.html` and `zafa-nav.js` (v=2), search kinds `auction` and `contract` (`zafa-search.js` v=2, `build_search_index.py`), 3 rows in `update_sources_status.py`.
+- Tests: `tests/fiscal.cjs`, `tests/fiscal_parse.py` (both in CI).
+
 ## Cycle 23 - global search, Ctrl+K (2026-12-18)
 - `zafa-search.js` + `zafa-search.css` (new), loaded on index.html and the six terminal pages (after `zafa-nav.js`, which index.html now loads too for the page list). Ctrl+K or the "⌕ Caută" button opens one palette: pages, 44 CFTC markets, 100 coins, 39 central banks, Treasury tenors, 14 FX pairs, 48 Puls topics, 23 exchanges, 28 straits, 34 sources. Diacritics ignored, every word must match, pages rank first.
 - Index: `data/search.json` (~20 KB) built by `scripts/build_search_index.py` from the published data files; `.github/workflows/update-search.yml` rebuilds it every 6 h and commits only when it changed. Satellites are not indexed (12,775); Earth keeps its own satellite search.
