@@ -140,7 +140,7 @@ function loop(t){if(visible&&!document.hidden&&!panel.closest('[hidden]'))draw(t
 async function load(){
  [report,alt,mob]=await Promise.all([get('./data/agent_report.json?v='+Date.now()),get('./data/intelligence.json?v='+Date.now()),get('./data/mobility.json?v='+Date.now())]);
  build();
- const geo=await get('https://cdn.jsdelivr.net/gh/nvkelso/natural-earth-vector@master/geojson/ne_110m_admin_0_countries.geojson');if(geo){dots=landDots(geo)}
+ const geo=await get('./assets/geo/ne_110m_admin_0_countries.geojson');if(geo){dots=landDots(geo)}
  if(reduce){draw(0);W.addEventListener('resize',()=>draw(0))}
 }
 load();if(!reduce)requestAnimationFrame(loop);

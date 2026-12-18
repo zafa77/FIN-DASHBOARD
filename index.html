@@ -4,6 +4,8 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0a0e19">
 <title>ZAFA MARKET REBORN</title>
+<meta name="description" content="ZAFA: terminal financiar personal cu date publice. Poziționare CFTC, rate și bănci centrale, crypto, bani publici SUA, Pământul în 3D cu sateliți.">
+<link rel="icon" href="./assets/dragon-seal.svg">
 <style>
 :root{--bg:#080d17;--card:#111827;--card2:#151f30;--line:#28354a;--ink:#eaf1fc;--muted:#93a6bc;--accent:#7eafff;--green:#46d5ac;--red:#fb7b84;--amber:#f7c46c}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 16% -7%,#16314a 0%,transparent 33%),var(--bg);color:var(--ink);font:15px/1.52 Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
@@ -361,20 +363,20 @@ body .private-feed,body #contributie,body .nav a[href="#contributie"]{display:no
 @media(max-width:850px){#quant-monitor .zq-charts,#quant-monitor .zq-prob-bars{grid-template-columns:1fr}#quant-monitor .zq-chart{height:205px}}
 @media(max-width:480px){#quant-monitor .zq-panel{padding:10px}#quant-monitor .zq-chart{height:190px}}
 </style>
-<script src="./zafa-boot.js?v=4"></script>
+<script src="./zafa-boot.js?v=5"></script>
 <script src="./zafa-nav.js?v=2"></script>
 <script src="./zafa-search.js?v=2"></script>
 <link rel="stylesheet" href="./global-intelligence.css?v=2">
 <link rel="stylesheet" href="./terminal.css?v=4">
 <link rel="stylesheet" href="./neural-pulse.css?v=2">
-<link rel="stylesheet" href="./vendor/leaflet-1.9.4/leaflet.css">
+<!--private:<link rel="stylesheet" href="./vendor/leaflet-1.9.4/leaflet.css">-->
 <link rel="stylesheet" href="./world-observatory.css?v=9">
 <link rel="stylesheet" href="./dragon-terminal.css?v=1.1">
 <link rel="stylesheet" href="./dragon-pulse.css?v=1.1">
 <link rel="stylesheet" href="./dynasty.css?v=69">
 <link rel="stylesheet" href="./dragon-agents.css?v=2">
 <link rel="stylesheet" href="./jade-dojo.css?v=1">
-<link rel="stylesheet" href="./dynasty-shell.css?v=13">
+<link rel="stylesheet" href="./dynasty-shell.css?v=14">
 <link rel="stylesheet" href="./zafa-search.css?v=1">
 </head>
 <body class="no-key">
@@ -568,7 +570,7 @@ body .private-feed,body #contributie,body .nav a[href="#contributie"]{display:no
  <details class="zq-setup"><summary>Surse și limitări Quant Monitor</summary><p>CAPITALCOM:NAS100 cash CFD, nu futures. Grafic TradingView pentru afișare. În modul privat online, calculele folosesc API-ul oficial DEMO prin Cloudflare; bare M5 închise, verificare la 60 secunde. GitHub publică numai starea conectivității. Istoricul US100.cash este o referință orientativă din alt broker. First-Passage afișează frecvențele istorice US100.cash, nu probabilități predictive validate pe noul broker.</p></details>
 </section>
 
-<section class="section" id="zafa-intelligence" aria-label="ZAFA Global Intelligence">
+<section class="section wo-enabled" id="zafa-intelligence" aria-label="ZAFA Global Intelligence">
  <div class="zgi-shell">
   <div class="zgi-head"><div><div class="zgi-kicker">ZAFA · Alternative Data / 01</div><h2>Global Intelligence</h2><p>Monitorizare multidisciplinară · știri, atenție, macro, fonduri și risc.</p></div><button class="zgi-refresh" type="button">Verifică sursele</button></div>
   <div class="zt-map-tools" aria-label="Straturi geografice"><button type="button" data-zt-layer="all" aria-pressed="true">Toate</button><button type="button" data-zt-layer="thermal" aria-pressed="false">NASA · termic</button><button type="button" data-zt-layer="seismic" aria-pressed="false">USGS · seismic</button><small>Detecții reale · conexiunile sunt ilustrații</small></div>
@@ -2043,21 +2045,21 @@ setInterval(()=>{if(lastFetched&&Date.now()-lastFetched.getTime()>60*60*1000){do
 <script src="./cfd-feed.js?v=8"></script>
 <script src="./quant-baseline.js?v=1"></script>
 <script src="./quant-curves.js?v=2"></script>
-<script src="./quant-panel.js?v=9"></script>
-<script src="./global-intelligence.js?v=6"></script>
+<script src="./quant-panel.js?v=10"></script>
+<script src="./global-intelligence.js?v=7"></script>
 <script src="./market-agents.js?v=2"></script>
 <script src="./terminal.js?v=9"></script>
-<script src="./private-cfd-chart.js?v=2"></script>
+<!--private:<script src="./private-cfd-chart.js?v=2"></script>-->
 <script src="./neural-pulse.js?v=6"></script>
-<script src="./vendor/leaflet-1.9.4/leaflet.js"></script>
-<script src="./world-observatory.js?v=11"></script>
+<!--private:<script src="./vendor/leaflet-1.9.4/leaflet.js"></script>-->
+<!--private:<script src="./world-observatory.js?v=11"></script>-->
 <script src="./research-sources.js?v=1"></script>
-<script src="./dragon-terminal.js?v=1.2"></script>
+<script src="./dragon-terminal.js?v=1.21"></script>
 <script src="./dragon-pulse.js?v=1.2"></script>
-<script src="./dragon-agents.js?v=3"></script>
+<script src="./dragon-agents.js?v=4"></script>
 <script src="./jade-galaxy.js?v=2"></script>
-<script src="./ninja-dojo.js?v=2"></script>
+<!--private:<script src="./ninja-dojo.js?v=2"></script>-->
 <script src="./home-terminals.js?v=3"></script>
-<script src="./dynasty.js?v=6"></script>
+<script src="./dynasty.js?v=7"></script>
 </body>
 </html>

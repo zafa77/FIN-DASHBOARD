@@ -24,7 +24,7 @@ async function boot(opts={}){
  w.fetch=url=>{const u=String(url);if(opts.fail)return Promise.reject(new Error('offline'));
   for(const f of files)if(u.includes('/data/'+f+'.json'))return real[f]?resp(real[f]):resp(null,false);
   if(u.includes('fapi.binance.com'))return opts.noBinance?Promise.reject(new Error('blocked')):resp(Array.from({length:48},(_,i)=>[Date.UTC(2026,11,3,i%24),100+i,102+i,99+i,101+i,10,0]));
-  if(u.includes('natural-earth'))return resp({features:[]});
+  if(u.includes('assets/geo'))return resp({features:[]});
   return resp(null,false)};
  w.eval(fs.readFileSync(path.join(root,'dragon-pulse.js'),'utf8'));
  w.eval(fs.readFileSync(path.join(root,'dynasty.js'),'utf8'));

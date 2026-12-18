@@ -154,3 +154,6 @@ body .wrap>header.zt-top #zt-page-title{font-size:30px!important;line-height:1.1
 @media (max-width:900px){.wrap>.dragon-workspace-signature{padding:20px 0 12px!important;flex-wrap:wrap;gap:10px}}
 /* inner page titles sit under the banner title, so they are panel-sized */
 body .wrap h1{font-size:clamp(22px,2vw,28px)!important;line-height:1.15!important}
+
+/* Shadow Quant on the public page: only what has data. The current session, the first-passage panel and the connect button exist in the private terminal. */
+#quant-monitor.zq-public .zq-prob,#quant-monitor.zq-public #zq-connect,#quant-monitor.zq-public .zq-legend span:nth-child(3),#quant-monitor.zq-public #zq-ret-value,#quant-monitor.zq-public #zq-range-value{display:none}

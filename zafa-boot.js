@@ -7,7 +7,7 @@ var TTL=240000,C=new Map();
 function key(u){
  try{var x=new URL(u,W.location.href);
   if(!/\.(geo)?json$/.test(x.pathname))return null;
-  if(x.origin===W.location.origin)return x.pathname.indexOf('/data/')>=0?x.origin+x.pathname:null;
+  if(x.origin===W.location.origin)return (x.pathname.indexOf('/data/')>=0||x.pathname.indexOf('/assets/geo/')>=0)?x.origin+x.pathname:null;
   return (x.host==='cdn.jsdelivr.net'||x.host==='earthquake.usgs.gov')?x.href:null;
  }catch(e){return null}
 }

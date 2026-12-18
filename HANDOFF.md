@@ -2,6 +2,11 @@
 
 Shared log for every AI or human contributor (ChatGPT, Claude, owner). Newest entry first. Check the latest `main` head before writing; never force-push.
 
+## Cycle 25 - Critic loop, rounds 1-2 (2026-12-18)
+- The owner asked for an autonomous loop: a read-only critic subagent audits the site, the ranked list lives in `docs/BACKLOG.md`, items are built in order without asking. Skip anything needing money, accounts, keys or installs.
+- Round 1: `update_sources_status.py` (auctions late after 14 days; error key `"*"` = any failed part), WRAPPED set in `update_crypto.py` (flag index 11, same as stables), shared `ticks()` nice-axis helper in `fiscal.js` and `rates.js`, Fiscal and Puls cards on home (`highlights.fiscal`, `highlights.pulse`).
+- Round 2: private-only tags in `index.html` are wrapped as `<!--private:...-->`; `build_private_dashboard.cjs` unwraps them (leaflet, world-observatory.js, ninja-dojo.js, private-cfd-chart.js). `#zafa-intelligence` carries `wo-enabled` statically. Natural Earth 110m outlines are self-hosted in `assets/geo/` (v5.1.2, public domain, trimmed properties, 0.01 degree coordinates). Shadow Quant public: class `zq-public` set by `quant-panel.js` hides the empty first-passage panel, connect button and current-session legend.
+
 ## Cycle 24 - Fiscal terminal (2026-12-18)
 - New page `fiscal.html` + `fiscal.js` + `fiscal.css` (strict CSP, `ps-*` template, exports `W.ZafaFiscal`). Deep link `fiscal.html#<line>` (e.g. `#10Y`).
 - Collector `scripts/update_fiscal.py` -> `data/fiscal.json` (sections auctions, debt, cash, contracts). Workflow `update-fiscal.yml` (3 runs a day). A failed section keeps its previous values and is listed in `errors`.

@@ -27,7 +27,7 @@ async function loadData(){
  const [vix,breadth,sectors,weights,cot,macro,alt,report,world]=got;Object.assign(data,{vix,breadth,sectors,weights,cot,macro,alt,report,world});
  data.pulse=W.ZafaDragonPulse?.evaluate?W.ZafaDragonPulse.evaluate({vix,breadth,sectors,weights,cot,macro,alt,report}):null;
  renderFacts();
- getJSON('https://cdn.jsdelivr.net/gh/nvkelso/natural-earth-vector@master/geojson/ne_110m_admin_0_countries.geojson',20000).then(g=>{data.geo=g;globes.forEach(x=>x.setGeo(g))});
+ getJSON('./assets/geo/ne_110m_admin_0_countries.geojson',20000).then(g=>{data.geo=g;globes.forEach(x=>x.setGeo(g))});
  getJSON('https://fapi.binance.com/fapi/v1/klines?symbol=BTCUSDT&interval=1h&limit=48',12000).then(k=>{data.klines=Array.isArray(k)?k.map(r=>[Number(r[0]),+r[1],+r[2],+r[3],+r[4],+r[5],Number(r[6])]).filter(r=>r.slice(1,6).every(isNum)):null;renderFacts()});
 }
 

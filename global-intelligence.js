@@ -24,7 +24,7 @@ for(let i=-2;i<=2;i++){node('ellipse',{cx:500,cy:280,rx:310-65*Math.abs(i),ry:16
 const map=node('g',{fill:'#304959','fill-opacity':'.55',stroke:'#527182','stroke-width':'.65'},globe);
 function project(p){return [500+p[0]*310/180,280-p[1]*168/90]}
 function drawGeom(g){if(!g)return;const polys=g.type==='Polygon'?[g.coordinates]:g.type==='MultiPolygon'?g.coordinates:[];for(const poly of polys){let d='';for(const ring of poly){d+=ring.map((p,i)=>{const [x,y]=project(p);return (i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)}).join(' ')+'Z '}if(d)node('path',{d},map)}}
-fetch('https://cdn.jsdelivr.net/gh/nvkelso/natural-earth-vector@master/geojson/ne_110m_land.geojson',{cache:'force-cache'}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(j=>{for(const f of j.features||[])drawGeom(f.geometry)}).catch(()=>{});
+fetch('./assets/geo/ne_110m_land.geojson',{cache:'force-cache'}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(j=>{for(const f of j.features||[])drawGeom(f.geometry)}).catch(()=>{});
 const events=node('g',{'data-map-layer':'seismic'},globe);
 const eventsUrl='https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_day.geojson';
 async function refreshEvents(){

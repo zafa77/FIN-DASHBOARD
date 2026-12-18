@@ -2,6 +2,7 @@
 const fs=require('node:fs'),crypto=require('node:crypto'),path=require('node:path');
 const root=path.resolve(__dirname,'..');
 const transform=function(html,hash){
+ html=html.replace(/<!--private:([\s\S]*?)-->/g,"$1");   // files only the private terminal uses stay out of the public page
  html=html.replace(/\r\n?/g,"\n").replace(/<script\b[^>]*\bsrc=["']https?:\/\/[^>]*>[\s\S]*?<\/script>/gi,'<p class="small-note" style="padding:12px">Widget extern disponibil pe <a href="./index.html" target="_blank" rel="noopener noreferrer">terminalul public</a>.</p>').replace(/<iframe\b[^>]*>[\s\S]*?<\/iframe>/gi,'<p>Calendarul extern este disponibil pe terminalul public.</p>');
  const start=html.indexOf('<details class="zq-setup" id="cfd-private-setup">'),end=html.indexOf('</details>',start)+10;
  if(start<0||end<10)throw Error("Missing private setup");

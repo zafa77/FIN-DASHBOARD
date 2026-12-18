@@ -5,9 +5,9 @@ Ranked by value/effort. Built in order without asking; tick when shipped. Out of
 - [x] 1. Freshness badges say "la zi" for stale data (auctions max age, files with `errors`) - S
 - [x] 2. Home strip: add Fiscal and Puls cards, fix count, rename chapters 04/05 - S
 - [x] 3. Crypto: flag wrapped/staked copies (STETH, WBTC...) like stables, out of breadth - S
-- [ ] 4. Home downloads private-only code (leaflet, world-observatory, ninja-dojo, cfd); self-host Natural Earth - S/M
+- [x] 4. Home downloads private-only code (leaflet, world-observatory, ninja-dojo, cfd); self-host Natural Earth - S/M
 - [ ] 5. Terminals react to `hashchange`; "Vezi și" chips linking terminals - M
-- [ ] 6. Shadow Quant public page half empty: hide private-only panels/buttons - M
+- [x] 6. Shadow Quant public page half empty: hide private-only panels/buttons - M
 - [ ] 7. (hero cards marked, `upcoming` dropped) Fiscal auctions stale: try TreasuryDirect fallback from CI; draw or drop `upcoming` - M
 - [ ] 8. 3D yield-curve surface in Rates - M
 - [ ] 9. Home: board of live figures above the fold - M
@@ -18,4 +18,4 @@ Ranked by value/effort. Built in order without asking; tick when shipped. Out of
 - [ ] 14. Own economic calendar instead of the Investing.com iframe - M
 - [ ] 15. World map of policy rates and inflation in Rates - M/L
 - [ ] 16. Earth: load core satellites first, Starlink/OneWeb later - M
-- [ ] 17. Leftovers: meta description, icon, title, retired agents, key panel, search synonyms - S
+- [ ] 17. (description + icon done) Leftovers: meta description, icon, title, retired agents, key panel, search synonyms - S

@@ -49,7 +49,7 @@ function renderAtlas(){
 }
 let loading=false;async function refreshMarkets(){if(loading)return;loading=true;try{const r=await fetch('./data/world_markets.json',{cache:'no-store'});if(!r.ok)throw Error('missing');const j=await r.json();markets=(j.markets||[]).filter(m=>typeof m.iso==='string'&&typeof m.country==='string'&&typeof m.name==='string'&&Number.isFinite(m.lon)&&Number.isFinite(m.lat)&&Number.isFinite(m.close)&&m.close>0);stamp=j.checkedAt;renderAtlas();if(dialog.open)renderSearch()}catch{if(!markets.length)renderAtlas()}finally{loading=false}}
 renderAtlas();refreshMarkets();$('zt-refresh')?.addEventListener('click',refreshMarkets);
-fetch('https://cdn.jsdelivr.net/gh/nvkelso/natural-earth-vector@master/geojson/ne_110m_admin_0_countries.geojson').then(r=>r.ok?r.json():null).then(j=>{if(Array.isArray(j?.features)){features=j.features;renderAtlas()}}).catch(()=>{});
+fetch('./assets/geo/ne_110m_admin_0_countries.geojson').then(r=>r.ok?r.json():null).then(j=>{if(Array.isArray(j?.features)){features=j.features;renderAtlas()}}).catch(()=>{});
 const signatures={
  'quant-monitor':['影 · QUANT RESEARCH','Shadow Quant','Distribuții istorice · sesiuni · regim și volatilitate'],
  heatmap:['龍 · MARKET STRUCTURE','Jade Markets','Rotație sectorială · leadership · contribuție'],
