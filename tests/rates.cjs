@@ -44,4 +44,5 @@ if(fs.existsSync(f)){
  Object.values(S).forEach(v=>{assert.ok(v.source&&v.licence&&v.asOf,'every section names its source, licence and date')});
  assert.ok(!/api_key=/.test(fs.readFileSync(f,'utf8')),'no API key in published data');
 }
+{const Z=(typeof R!=='undefined'&&R.mapXY?R:null)||Object.values(globalThis).find(o=>o&&o.mapXY)||null;const src=require('fs').readFileSync(require('path').join(__dirname,'..','rates.js'),'utf8');assert(/id="rt-map"/.test(require('fs').readFileSync(require('path').join(__dirname,'..','rates.html'),'utf8')),'map canvas');assert(/assets\/geo\/ne_110m_admin_0_countries\.geojson/.test(src)&&!/https?:\/\/[^'"]*geojson/.test(src),'map uses the local country file');}
 console.log('rates ok');

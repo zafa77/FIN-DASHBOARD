@@ -285,7 +285,49 @@ function bindSurface(){
  cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',function(){SF.drag=null});
  cv.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'){SF.yaw-=.12;drawSurface();e.preventDefault()}else if(e.key==='ArrowRight'){SF.yaw+=.12;drawSurface();e.preventDefault()}else if(e.key==='ArrowUp'){SF.pitch=Math.min(1.15,SF.pitch+.08);drawSurface();e.preventDefault()}else if(e.key==='ArrowDown'){SF.pitch=Math.max(.18,SF.pitch-.08);drawSurface();e.preventDefault()}});
 }
-function draw(){drawCurve();drawSurface();drawHist();drawBanks();drawBank();drawInfl();drawFx();drawEnergy();heroes();chips()}
+/* World map of policy rates: countries from the site's own Natural Earth file, coloured by the rate at the cursor day */
+var EURO={AT:1,BE:1,BG:1,HR:1,CY:1,EE:1,FI:1,FR:1,DE:1,GR:1,IE:1,IT:1,LV:1,LT:1,LU:1,MT:1,NL:1,PT:1,SK:1,SI:1,ES:1};
+var MAP={feat:null,asked:false,hover:null};
+function mapBank(iso){var code=EURO[iso]?'XM':iso;for(var i=0;i<R.banks.length;i++)if(R.banks[i].code===code)return R.banks[i];return null}
+function mapCol(q){var c=surfColor(q);return 'rgb('+c[0]+','+c[1]+','+c[2]+')'}
+function mapXY(lon,lat,w,h){return [(lon+180)/360*w,(84-lat)/142*h]}
+function mapLoad(){
+ if(MAP.asked||!W.fetch)return;MAP.asked=true;
+ W.fetch('./assets/geo/ne_110m_admin_0_countries.geojson').then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(function(g){
+  MAP.feat=(g.features||[]).map(function(f){var p=f.properties||{},gm=f.geometry||{},polys=gm.type==='Polygon'?[gm.coordinates]:gm.type==='MultiPolygon'?gm.coordinates:[];
+   return {iso:String(p.ISO_A2_EH||p.ISO_A2||''),name:String(p.NAME||''),rings:polys.map(function(pl){return pl[0]}).filter(function(r){return Array.isArray(r)&&r.length>2})}}).filter(function(f){return f.rings.length&&f.name!=='Antarctica'});
+  drawMap()}).catch(function(){MAP.feat=[];drawMap()});
+}
+function drawMap(){
+ var cv=D.getElementById('rt-map');if(!cv)return;var wrap=cv.parentNode,ww=wrap&&wrap.clientWidth||0;if(ww)cv.style.height=Math.round(Math.min(470,Math.max(170,ww/2.53)))+'px';
+ var f=fit(cv);if(!f)return;var x=f.x;
+ if(!MAP.feat){mapLoad();x.fillStyle=DIM;x.font='12px system-ui,sans-serif';x.textAlign='center';x.fillText('Se încarcă harta…',f.w/2,f.h/2);return}
+ if(!MAP.feat.length){x.fillStyle=DIM;x.font='12px system-ui,sans-serif';x.textAlign='center';x.fillText('Harta nu a putut fi încărcată',f.w/2,f.h/2);return}
+ var t=cur();MAP.w=f.w;MAP.h=f.h;
+ MAP.feat.forEach(function(c){var b=mapBank(c.iso),r=b?bankRate(b,t):null,sel=b&&b.code===S.bank,hov=MAP.hover===c;
+  x.beginPath();c.rings.forEach(function(rg){for(var i=0;i<rg.length;i++){var p=mapXY(rg[i][0],rg[i][1],f.w,f.h);if(i)x.lineTo(p[0],p[1]);else x.moveTo(p[0],p[1])}x.closePath()});
+  x.fillStyle=r==null?'rgba(255,255,255,.05)':mapCol(r/15);x.fill();
+  x.strokeStyle=sel?GOLDL:hov?'rgba(242,236,220,.8)':'rgba(7,13,12,.9)';x.lineWidth=sel?1.4:hov?1.1:.5;x.stroke()});
+ var lw=Math.min(220,f.w*.3),lx=12,ly=f.h-26;for(var i=0;i<lw;i++){x.fillStyle=mapCol(i/lw);x.fillRect(lx+i,ly,1.5,7)}
+ x.fillStyle=MUTED;x.font='10px "JetBrains Mono",Consolas,monospace';x.textBaseline='top';x.textAlign='left';x.fillText('0%',lx,ly+10);x.textAlign='right';x.fillText('15%+',lx+lw,ly+10);
+}
+function mapAt(ev,cv){
+ if(!MAP.feat||!MAP.w)return null;var p=rel(ev,cv),lon=p.x/MAP.w*360-180,lat=84-p.y/MAP.h*142;
+ for(var k=MAP.feat.length-1;k>=0;k--){var c=MAP.feat[k];for(var j=0;j<c.rings.length;j++){var rg=c.rings[j],inside=false;
+  for(var a=0,b=rg.length-1;a<rg.length;b=a++){var ya=rg[a][1],yb=rg[b][1];if((ya>lat)!==(yb>lat)&&lon<(rg[b][0]-rg[a][0])*(lat-ya)/(yb-ya)+rg[a][0])inside=!inside}
+  if(inside)return c}}
+ return null;
+}
+function esc(s){return String(s).replace(/[&<>"']/g,function(ch){return '&#'+ch.charCodeAt(0)+';'})}
+function bindMap(){
+ var cv=D.getElementById('rt-map');if(!cv||!cv.addEventListener)return;
+ function move(ev){var c=mapAt(ev,cv);if(c!==MAP.hover){MAP.hover=c;drawMap()}if(!c){hideTip();return}var b=mapBank(c.iso),r=b?bankRate(b,cur()):null;
+  showTip(ev,'<b>'+esc(c.name)+'</b><br>'+(b&&r!=null?esc(b.bank)+' · '+num(r,2)+'%':'fără rată în datele BIS'))}
+ cv.addEventListener('pointermove',move);cv.addEventListener('pointerdown',move);
+ cv.addEventListener('pointerleave',function(ev){if(ev.pointerType==='touch')return;MAP.hover=null;hideTip();drawMap()});
+ cv.addEventListener('click',function(ev){var c=mapAt(ev,cv),b=c&&mapBank(c.iso);if(b)setBank(b.code)});
+}
+function draw(){drawCurve();drawSurface();drawHist();drawMap();drawBanks();drawBank();drawInfl();drawFx();drawEnergy();heroes();chips()}
 
 /* ---------- interaction ---------- */
 function showTip(ev,html){if(!tip)return;tip.innerHTML=html;tip.hidden=false;var r=tip.getBoundingClientRect(),x=ev.clientX+14,y=ev.clientY+14;if(x+r.width>W.innerWidth-8)x=ev.clientX-r.width-14;if(y+r.height>W.innerHeight-8)y=ev.clientY-r.height-14;tip.style.left=x+'px';tip.style.top=y+'px'}
@@ -337,10 +379,10 @@ function boot(){
  var ctl=W.AbortController?new AbortController():null,to=setTimeout(function(){if(ctl)ctl.abort()},20000);
  W.fetch('./data/rates.json',{cache:'no-store',signal:ctl&&ctl.signal}).then(function(r){clearTimeout(to);if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(function(raw){
   R=model(raw);if(!R){fail('Datele oficiale sunt indisponibile acum.');return}
-  S.i=R.t.length-1;readHash();bindSurface();if(W.addEventListener)W.addEventListener('hashchange',function(){readHash();syncTenors();var rd=D.getElementById('rt-day');if(rd)rd.value=S.i;draw()});bind();buildFx();tape();foot();live();
+  S.i=R.t.length-1;readHash();bindSurface();bindMap();if(W.addEventListener)W.addEventListener('hashchange',function(){readHash();syncTenors();var rd=D.getElementById('rt-day');if(rd)rd.value=S.i;draw()});bind();buildFx();tape();foot();live();
   var r=D.getElementById('rt-day');r.value=S.i;D.getElementById('rt-day-label').textContent=dlabel(now());draw();
  }).catch(function(){fail('Datele oficiale nu s-au putut încărca. Reîncarcă pagina.')});
 }
-W.ZafaRates={surfColor:surfColor,model:model,at:at,valAt:valAt,series:series,inflColor:inflColor};
+W.ZafaRates={mapXY:mapXY,EURO:EURO,surfColor:surfColor,model:model,at:at,valAt:valAt,series:series,inflColor:inflColor};
 if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',boot);else boot();
 })();

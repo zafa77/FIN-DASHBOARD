@@ -16,6 +16,6 @@ Ranked by value/effort. Built in order without asking; tick when shipped. Out of
 - [x] 12. Round axis ticks (shared nice-ticks helper) - S
 - [x] 13. Dollar liquidity panel (NY Fed SOMA, RRP, SOFR) in Fiscal - M
 - [ ] 14. Own economic calendar instead of the Investing.com iframe - M
-- [ ] 15. World map of policy rates and inflation in Rates - M/L
+- [x] 15. (policy rates map done; inflation stays as the heatmap) World map of policy rates and inflation in Rates - M/L
 - [ ] 16. Earth: load core satellites first, Starlink/OneWeb later - M
 - [ ] 17. (description + icon done) Leftovers: meta description, icon, title, retired agents, key panel, search synonyms - S

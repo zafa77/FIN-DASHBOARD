@@ -2,6 +2,10 @@
 
 Shared log for every AI or human contributor (ChatGPT, Claude, owner). Newest entry first. Check the latest `main` head before writing; never force-push.
 
+## Cycle 29 - Critic loop, round 6 (2026-12-18)
+- Rates: world map `#rt-map` (`drawMap`, `mapAt`, `bindMap`, `mapBank` in `rates.js`). Countries come from `assets/geo/ne_110m_admin_0_countries.geojson` (`ISO_A2_EH`), equirectangular, coloured by `bankRate(b,cur())` on a 0-15% scale; euro members (`EURO`) map to BIS code `XM`. Hover shows the bank and rate, click calls `setBank`. Follows the time slider.
+- Not done: own economic calendar (backlog 14) - needs a schedule source; still the Investing.com iframe.
+
 ## Cycle 28 - Critic loop, round 5 (2026-12-18)
 - Fiscal: new section `liquidity` in `data/fiscal.json` (`liquidity()` in `update_fiscal.py`, parsers `parse_soma`, `parse_rrp`, `parse_sofr`; New York Fed Markets Data API, no key): SOMA holdings weekly (tril. USD), reverse repo accepted per day (mld. USD), SOFR daily (%). Panel `.fi-liq` with canvases `fi-soma`, `fi-rrp`, `fi-sofr`, drawn by `drawSeries` and tied to the shared hover time.
 - `drawSeries` adds 22% headroom so the value label never covers the line.

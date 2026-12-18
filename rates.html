@@ -9,7 +9,7 @@
 <meta name="description" content="Curba randamentelor SUA, ratele a 39 de bănci centrale, inflația și cursurile, din surse oficiale, pe un singur cursor de timp.">
 <link rel="icon" href="./assets/dragon-seal.svg">
 <link rel="stylesheet" href="./positioning.css?v=2">
-<link rel="stylesheet" href="./rates.css?v=2">
+<link rel="stylesheet" href="./rates.css?v=3">
 <link rel="stylesheet" href="./zafa-nav.css?v=3">
 <link rel="stylesheet" href="./zafa-search.css?v=1">
 </head>
@@ -65,6 +65,11 @@
    <div class="ps-canvas-wrap"><canvas id="rt-hist" role="img" aria-label="Istoric randamente și spread"></canvas></div>
   </article>
 
+  <article class="ps-panel rt-map">
+   <header><h2>Harta dobânzilor · 39 de bănci centrale</h2><p>Fiecare țară e colorată după rata de politică monetară la data cursorului (BIS). Zona euro are aceeași rată BCE. Gri: țară fără rată în datele BIS. Clic pe o țară pentru istoricul băncii ei.</p></header>
+   <div class="ps-canvas-wrap"><canvas id="rt-map" role="img" aria-label="Harta lumii colorată după rata băncii centrale"></canvas></div>
+  </article>
+
   <article class="ps-panel rt-banks">
    <header><h2>Băncile centrale · rata de politică monetară</h2><p>Rata la data cursorului. Verde: a tăiat dobânda în ultimele 3 luni. Roșu: a crescut-o. Clic pe o bancă pentru istoric.</p></header>
    <div class="ps-canvas-wrap rt-banks-wrap"><canvas id="rt-banks" role="img" aria-label="Ratele băncilor centrale"></canvas></div>
@@ -98,6 +103,6 @@
 <script src="./zafa-nav.js?v=2"></script>
 <script src="./zafa-links.js?v=1"></script>
 <script src="./zafa-search.js?v=3"></script>
-<script src="./rates.js?v=4"></script>
+<script src="./rates.js?v=6"></script>
 </body>
 </html>
