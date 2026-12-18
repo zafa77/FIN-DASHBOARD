@@ -316,11 +316,28 @@ var raf=0,animating=false;
 function draw(anim){
  if(!M)return;if(raf)return;
  raf=(W.requestAnimationFrame||function(f){return setTimeout(f,16)})(function(){
-  raf=0;drawHeat();drawLine();detailHead();drawFlows();drawMulti();table();
+  raf=0;drawHeat();drawLine();detailHead();drawFlows();drawSurf();drawMulti();table();
   var mv=drawScatter(true);if(mv&&!reduce){draw()}
  });
 }
 
+/* ---------- 3D relief: market x week x percentile (shared ZafaSurface) ---------- */
+var SURF=null;
+function surfRows(){var L=last(),out=[];for(var i=L%2;i<=L;i+=2)out.push(i);return out}
+function drawSurf(){
+ var cv=D.getElementById('ps-surf');if(!cv||!W.ZafaSurface||!M)return;
+ if(!SURF)SURF=W.ZafaSurface.create(cv,{yaw:-.5,pitch:.6,z:.55,base:.56,color:W.ZafaSurface.div,
+  rows:function(){return surfRows().length},cols:function(){return list().length},
+  val:function(k,j){var c=list()[j];return c?c.pr[surfRows()[k]]:null},
+  range:function(){return [0,100]},sig:function(){return S.group},
+  cursor:function(){var R=surfRows(),L=list(),j=-1;L.forEach(function(c,i){if(c.sym===S.sel)j=i});return {k:(wk()-R[0])/2,j:j}},
+  mark:function(k,j,v){var c=list()[j];return c?c.sym+' · p'+(v==null?'—':Math.round(v))+' · '+dlabel(M.weeks[surfRows()[k]]):''},
+  colTicks:function(){var L=list(),by={},out=[];L.forEach(function(c,i){(by[c.group]=by[c.group]||[]).push(i)});Object.keys(by).forEach(function(g){var a=by[g];out.push({j:a[a.length>>1],text:g,color:GCOL[g]})});return L.length>12?out:L.map(function(c,i){return {j:i,text:c.sym}})},
+  rowTicks:function(){var R=surfRows();return [0,R.length>>1,R.length-1].map(function(k){return {k:k,text:String(M.weeks[R[k]]).slice(0,7)}})},
+  note:function(){return 'percentila 0 – 100 · sus = cel mai long din 3 ani'},
+  pick:function(k,j){var c=list()[j];if(c)select(c.sym,surfRows()[k])}});
+ SURF.draw();
+}
 /* ---------- interaction ---------- */
 var tip=null;
 function showTip(ev,html){if(!tip)return;tip.innerHTML=html;tip.hidden=false;var r=tip.getBoundingClientRect(),x=ev.clientX+14,y=ev.clientY+14;if(x+r.width>W.innerWidth-8)x=ev.clientX-r.width-14;if(y+r.height>W.innerHeight-8)y=ev.clientY-r.height-14;tip.style.left=x+'px';tip.style.top=y+'px'}

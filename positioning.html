@@ -8,7 +8,7 @@
 <title>ZAFA · Positioning Terminal</title>
 <meta name="description" content="Poziționarea speculatorilor pe 44 de piețe futures, din rapoartele CFTC, comparată cu istoricul de 3 ani.">
 <link rel="icon" href="./assets/dragon-seal.svg">
-<link rel="stylesheet" href="./positioning.css?v=5">
+<link rel="stylesheet" href="./positioning.css?v=6">
 <link rel="stylesheet" href="./zafa-nav.css?v=3">
 <link rel="stylesheet" href="./zafa-search.css?v=1">
 </head>
@@ -46,7 +46,7 @@
   </div>
  </section>
 
- <section class="ps-grid">
+ <section class="ps-grid ps-pos">
   <article class="ps-panel ps-heat">
    <header><h2>Hartă de aglomerare · 52 de săptămâni</h2><p>Culoarea = percentila pe 3 ani a poziției nete. Roșu: speculatorii sunt mai short decât de obicei. Jad: mai long decât de obicei.</p></header>
    <div class="ps-canvas-wrap"><canvas id="ps-heat" role="img" aria-label="Heatmap percentile pe piețe și săptămâni"></canvas></div>
@@ -70,6 +70,10 @@
    <header><h2>Fluxul săptămânii</h2><p>Schimbarea poziției nete față de raportul anterior, în pp din OI.</p></header>
    <div class="ps-canvas-wrap"><canvas id="ps-flows" role="img" aria-label="Schimbările săptămânale pe piețe"></canvas></div>
   </article>
+  <article class="ps-panel ps-relief">
+   <header><h2>Relieful poziționării · 3 ani în 3D</h2><p>Stânga–dreapta piețele, în adâncime timpul, în sus percentila poziției nete față de propriul istoric de 3 ani. Crestele verzi sunt aglomerări long, văile roșii aglomerări short. Dunga aurie e săptămâna aleasă. Trage ca să rotești, clic ca să alegi.</p></header>
+   <div class="ps-canvas-wrap"><canvas id="ps-surf" class="zs-canvas" tabindex="0" role="img" aria-label="Suprafața 3D a poziționării: piață, săptămână, percentilă. Săgețile rotesc."></canvas></div>
+  </article>
   <article class="ps-panel ps-multi">
    <header><h2>Toate piețele · 3 ani</h2><p>Linia = poziția netă în % din OI. Banda = intervalul de 3 ani. Linia aurie = săptămâna aleasă.</p></header>
    <div class="ps-canvas-wrap"><canvas id="ps-multi" role="img" aria-label="Grafice mici pentru toate piețele"></canvas></div>
@@ -90,6 +94,7 @@
 <script src="./zafa-nav.js?v=3"></script>
 <script src="./zafa-links.js?v=1"></script>
 <script src="./zafa-search.js?v=5"></script>
-<script src="./positioning.js?v=5"></script>
+<script src="./zafa-surface.js?v=1"></script>
+<script src="./positioning.js?v=6"></script>
 </body>
 </html>

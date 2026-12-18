@@ -162,9 +162,26 @@ function groups(){
  var host=$('pu-groups');host.replaceChildren();var g=['Toate'];S.topics.forEach(function(t){if(g.indexOf(t.group)<0)g.push(t.group)});
  g.forEach(function(name){var b=el('button','ps-btn',name);b.type='button';b.setAttribute('aria-pressed',String(S.group===name));b.addEventListener('click',function(){S.group=name;groups();draw()});host.append(b)});
 }
+/* 3D relief: topic x day x ratio to its own normal (log scale, clamped at 3x both ways) */
+var SURF=null;
+function reliefStart(){return Math.max(0,S.last-SPAN+1)}
+function relief(){
+ var cv=$('pu-surf');if(!cv||!W.ZafaSurface)return;
+ if(!SURF)SURF=W.ZafaSurface.create(cv,{yaw:-.5,pitch:.6,z:.7,base:.58,color:W.ZafaSurface.heat,
+  rows:function(){return S.last-reliefStart()+1},cols:function(){return order(shown()).length},
+  val:function(k,j){var t=order(shown())[j],r=t?t.r[reliefStart()+k]:null;return r==null?null:r<=0?-1:Math.max(-1,Math.min(1,Math.log(r)/Math.log(3)))},
+  range:function(){return [-1,1]},sig:function(){return S.group+'|'+S.day},
+  cursor:function(){var L=order(shown()),j=-1;L.forEach(function(t,i){if(t.id===S.sel)j=i});return {k:S.day-reliefStart(),j:j}},
+  mark:function(k,j){var t=order(shown())[j],d=reliefStart()+k;return t?t.label+' · '+mult(t.r[d])+' · '+day(S.days[d]):''},
+  colTicks:function(){var L=order(shown()),by={},out=[];L.forEach(function(t,i){(by[t.group]=by[t.group]||[]).push(i)});Object.keys(by).forEach(function(g){var a=by[g];out.push({j:a[a.length>>1],text:g})});return L.length>10?out:L.map(function(t,i){return {j:i,text:t.label.slice(0,12)}})},
+  rowTicks:function(){var n=S.last-reliefStart();return [0,n>>1,n].map(function(k){var v=S.days[reliefStart()+k];return {k:k,text:typeof v==='string'?(+v.slice(8,10))+' '+MON[+v.slice(5,7)-1]:''}})},
+  note:function(){return '÷3 – ×3 față de normal · sus = mai citit'},
+  pick:function(k,j){var t=order(shown())[j];if(t){stop();S.day=reliefStart()+k;select(t.id)}}});
+ SURF.draw();
+}
 function draw(){
  $('pu-range').value=String(S.day);$('pu-day').textContent=day(S.days[S.day]);
- heroes();heat();detail();scatter();bars();
+ heroes();heat();detail();scatter();bars();relief();
 }
 /* pointer events: mouse and touch alike; on touch the tooltip stays after the finger lifts */
 function onPoint(n,fn){n.addEventListener('pointermove',fn);n.addEventListener('pointerdown',fn)}

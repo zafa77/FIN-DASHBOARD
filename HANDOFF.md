@@ -2,6 +2,13 @@
 
 Shared log for every AI or human contributor (ChatGPT, Claude, owner). Newest entry first. Check the latest `main` head before writing; never force-push.
 
+## Cycle 46 - More 3D surfaces (user request, 2026-12-18)
+- New shared module `zafa-surface.js` (`ZafaSurface.create(canvas, opts)`): rows x cols x value relief on a 2D canvas, drag/arrow keys rotate, click picks, redraws only when its signature changes. Test: `tests/zafa-surface.cjs` (in CI).
+- Positioning: "Relieful pozitionarii" (market x week x 3-year percentile, pick selects market and week).
+- Puls: "Relieful atentiei" (topic x day x ratio to own normal, log scale clamped at 3x).
+- Rates: "Relieful inflatiei" (country x month x annual inflation, clamped to -1..10%).
+- The original yield-curve surface in `rates.js` keeps its own code; it could move to the shared module later.
+
 ## Cycle 45 - Critic audit 3, round 7 (2026-12-18)
 - B10: Market Core shows the Fed target range ("Fed 4-4,25%") instead of the upper bound alone; the Rates tape chip reads "Fed efectiv"; the "Azi" button is now "Ultima zi"; the inflation panel explains empty cells.
 - B14 (part): Silk Road Intelligence node labels are Romanian (`global-intelligence.js`); `tests/global-intelligence.cjs` expects the new label.

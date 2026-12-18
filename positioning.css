@@ -152,3 +152,10 @@ a{color:inherit}
 .ps-canvas-wrap canvas:focus-visible{outline:1px solid #d8b274;outline-offset:2px}
 
 @media (max-width:700px){.ps-sep{display:none}}
+
+/* 3D relief panels (zafa-surface.js) */
+.zs-canvas{display:block;width:100%;height:440px;cursor:grab;touch-action:pan-y}.zs-canvas:active{cursor:grabbing}.zs-canvas:focus-visible{outline:1px solid var(--gold);outline-offset:2px}
+.ps-relief{grid-area:relief}
+.ps-grid.ps-pos{grid-template-areas:"heat detail" "heat scatter" "flows flows" "relief relief" "multi multi"}
+@media (max-width:980px){.ps-grid.ps-pos{grid-template-areas:"detail" "heat" "scatter" "flows" "relief" "multi"}}
+@media (max-width:700px){.zs-canvas{height:320px}}

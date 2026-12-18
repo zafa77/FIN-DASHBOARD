@@ -1,6 +1,6 @@
 /* ZAFA Rates Terminal (on top of positioning.css) */
 .rt-legend-top{font:11px var(--mono);color:var(--dim);letter-spacing:.5px}
-.rt-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"curve hist" "surf surf" "map map" "banks bank" "banks infl" "fx fx" "energy energy"}
+.rt-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"curve hist" "surf surf" "map map" "banks bank" "banks infl" "infl3 infl3" "fx fx" "energy energy"}
 .rt-curve{grid-area:curve}.rt-hist{grid-area:hist}.rt-banks{grid-area:banks}.rt-bank{grid-area:bank}.rt-infl{grid-area:infl}.rt-fx{grid-area:fx}.rt-energy{grid-area:energy}
 .rt-surf{grid-area:surf}#rt-surf{height:440px;cursor:grab;touch-action:none}#rt-surf:active{cursor:grabbing}#rt-surf:focus-visible{outline:1px solid var(--gold);outline-offset:2px}
 @media (max-width:700px){#rt-surf{height:320px}}
@@ -33,7 +33,7 @@
 .rt-hero{cursor:default}
 .rt-foot p b{color:var(--muted);font-weight:600}
 @media (max-width:980px){
- .rt-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"curve" "hist" "surf" "map" "bank" "banks" "infl" "fx" "energy"}
+ .rt-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"curve" "hist" "surf" "map" "bank" "banks" "infl" "infl3" "fx" "energy"}
  .rt-heroes{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:560px){
@@ -44,3 +44,5 @@
 .rt-map{grid-area:map}#rt-map{cursor:pointer;touch-action:pan-y}
 
 @media (max-width:700px){.rt-tenors button,.rt-fx-card,.rt-bank-row,.rt-banks button{min-height:36px}}
+
+.rt-infl3{grid-area:infl3}

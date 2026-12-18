@@ -172,6 +172,24 @@ function drawInfl(){
  I.months.forEach(function(mo,j){if(mo.slice(5)==='01'||j===m-1)x.fillText(j===m-1?mlabel(mo):mo.slice(0,4),L+j*cw+cw/2,Tp+n*rowH+14)});
  R._inflGeo={L:L,Tp:Tp,rowH:rowH,cw:cw,m:m};
 }
+/* 3D relief of inflation: country x month x annual rate (shared ZafaSurface); heights clamped to -1..10% */
+var INF3=null,INF3C=null;
+function infl3Month(){var I=R.infl,m=I.months.length,cm=new Date(cur()),ck=cm.getUTCFullYear()+'-'+String(cm.getUTCMonth()+1).padStart(2,'0'),ci=I.months.indexOf(ck);return ci<0?(ck>I.months[m-1]?m-1:0):ci}
+function drawInfl3(){
+ var cv=D.getElementById('rt-infl3'),I=R.infl;if(!cv||!W.ZafaSurface||!I||!I.rows||!I.rows.length)return;
+ if(INF3C==null)INF3C=I.rows.some(function(r){return r.code==='RO'})?'RO':I.rows[0].code;
+ if(!INF3)INF3=W.ZafaSurface.create(cv,{yaw:-.55,pitch:.56,
+  rows:function(){return I.months.length},cols:function(){return I.rows.length},
+  val:function(k,j){var v=I.rows[j].values[k];return v==null?null:Math.max(-1,Math.min(10,v))},
+  range:function(){return [-1,10]},sig:function(){return INF3C},
+  cursor:function(){var j=-1;I.rows.forEach(function(r,i){if(r.code===INF3C)j=i});return {k:infl3Month(),j:j}},
+  mark:function(k,j){var r=I.rows[j];return r?r.name+' · '+num(r.values[k],1)+'% · '+mlabel(I.months[k]):''},
+  colTicks:function(){var n=I.rows.length,st=Math.max(1,Math.ceil(n/9));return I.rows.map(function(r,i){return {j:i,text:r.code}}).filter(function(t,i){return i%st===0||I.rows[i].code===INF3C})},
+  rowTicks:function(){var m=I.months.length;return [0,m>>1,m-1].map(function(k){return {k:k,text:I.months[k]}})},
+  note:function(){return 'inflație anuală −1% – 10% (plafonat) · sus = mai mare'},
+  pick:function(k,j){INF3C=I.rows[j].code;var i=at(R.t,T(I.months[k]+'-28'));if(i>=0){play(false);setDay(i)}else draw()}});
+ INF3.draw();
+}
 function spark(cv,s,col){
  var f=fit(cv);if(!f||!s.t.length)return;var x=f.x,rg=range([s]);var L=2,Tp=3,Wd=f.w-4,Hd=f.h-6;
  line(x,s,L,Tp,Wd,Hd,rg[0],rg[1],col,1.3);var px=xOf(now(),L,Wd);x.strokeStyle='rgba(216,178,116,.8)';x.beginPath();x.moveTo(px,0);x.lineTo(px,f.h);x.stroke();
@@ -329,7 +347,7 @@ function bindMap(){
  cv.addEventListener('pointerleave',function(ev){if(ev.pointerType==='touch')return;MAP.hover=null;hideTip();drawMap()});
  cv.addEventListener('click',function(ev){var c=mapAt(ev,cv),b=c&&mapBank(c.iso);if(b)setBank(b.code)});
 }
-function draw(){drawCurve();drawSurface();drawHist();drawMap();drawBanks();drawBank();drawInfl();drawFx();drawEnergy();heroes();chips()}
+function draw(){drawCurve();drawSurface();drawHist();drawMap();drawBanks();drawBank();drawInfl();drawInfl3();drawFx();drawEnergy();heroes();chips()}
 
 /* ---------- interaction ---------- */
 function showTip(ev,html){if(!tip)return;tip.innerHTML=html;tip.hidden=false;var r=tip.getBoundingClientRect(),x=ev.clientX+14,y=ev.clientY+14;if(x+r.width>W.innerWidth-8)x=ev.clientX-r.width-14;if(y+r.height>W.innerHeight-8)y=ev.clientY-r.height-14;tip.style.left=x+'px';tip.style.top=y+'px'}

@@ -56,6 +56,8 @@ on:
       - 'zafa-search.js'
       - 'zafa-search.css'
       - 'tests/zafa-search.cjs'
+      - 'zafa-surface.js'
+      - 'tests/zafa-surface.cjs'
       - 'scripts/build_search_index.py'
       - 'data/search.json'
       - 'home-terminals.js'
@@ -182,6 +184,8 @@ jobs:
           node tests/zafa-nav.cjs
           node --check zafa-search.js
           node tests/zafa-search.cjs
+          node --check zafa-surface.js
+          node tests/zafa-surface.cjs
           python -m py_compile scripts/build_search_index.py
           node --check home-terminals.js
           node tests/home-terminals.cjs
