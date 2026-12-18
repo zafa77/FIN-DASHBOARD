@@ -168,6 +168,6 @@ function render(){
 /* Three years of weekly CFTC history (the Positioning file), loaded once, so the percentile here matches the Positioning page. */
  let pos3=null;const net=(a,b,oi)=>a.map((v,i)=>isNum(v)&&isNum(b[i])&&oi[i]>0?100*(v-b[i])/oi[i]:NaN);
  const run=()=>{if(!state.detail)return;state.result=evaluate({...state.detail,pos3});render()};
- fetch('./data/positioning.json').then(r=>r.ok?r.json():null).then(p=>{const c=(p?.contracts||[]).find(x=>x.sym==='NQ');if(c){pos3={leveragedFunds:net(c.specLong,c.specShort,c.oi),assetManagers:net(c.otherLong,c.otherShort,c.oi)};run()}}).catch(()=>{});
+ if(typeof fetch==='function')fetch('./data/positioning.json').then(r=>r.ok?r.json():null).then(p=>{const c=(p?.contracts||[]).find(x=>x.sym==='NQ');if(c){pos3={leveragedFunds:net(c.specLong,c.specShort,c.oi),assetManagers:net(c.otherLong,c.otherShort,c.oi)};run()}}).catch(()=>{});
  window.addEventListener('zafa-terminal-data',e=>{state.detail=e.detail||{};run()});
 })();
