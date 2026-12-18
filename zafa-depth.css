@@ -35,3 +35,6 @@
  .np-stage>svg,.np-chart-stage>svg,.np-wire-flow,.np-orbit,.np-core-dashed,.np-core-body,.np-node,.np-macro-node,.np-bubble,.np-panel::after,.zd-relief::after{animation:none!important}
  .zd-rise{opacity:1;transform:none}
 }
+
+/* phones: the Market Core graph keeps a readable size and scrolls sideways instead of shrinking to a thumbnail */
+@media (max-width:640px){.np-stage{overflow-x:auto;perspective:none;-webkit-overflow-scrolling:touch}.np-stage>svg{width:640px;min-width:640px;transform:none!important}}

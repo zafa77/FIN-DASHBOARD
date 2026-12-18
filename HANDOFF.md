@@ -2,6 +2,13 @@
 
 Shared log for every AI or human contributor (ChatGPT, Claude, owner). Newest entry first. Check the latest `main` head before writing; never force-push.
 
+## Cycle 51 - Audit 3 round 11: phones and Silk Road labels (2026-12-18)
+- zafa-depth.css: at <=640px `.np-stage` scrolls sideways with a 640px SVG (no tilt) instead of a thumbnail.
+- rates.js: history legend entries get a dark backing rectangle.
+- neural-pulse.js: `stamp()` prints "18 dec 2026, 08:25"; radar labels in Romanian.
+- CI: the smoke step now publishes the failing output as an annotation (readable via the check-runs API without signing in).
+- Open in audit 3: B2 (per-market stale marks), B6 (one headline verdict). Next: finish those or run audit 4.
+
 ## Cycle 50 - Audit 3 round 10: formats and blank areas (2026-12-18)
 - B7 closed: terminal.js correlation cells "+0,93" / "-" as a real minus; Romanian dates for "Data ponderilor" (index.html inline), jade-galaxy footer, Dragon Pulse "Evaluat"; Earth agent/links fire counts via num().
 - B11 closed: fiscal.css makes #fi-months fill its panel on desktop (ResizeObserver redraw in fiscal.js); odd last `.public-weight-item` spans the row; AI & Growth quotes widget no longer capped at 900px.
