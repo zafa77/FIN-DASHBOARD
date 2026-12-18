@@ -50,7 +50,7 @@ async function boot(opts={}){
  // constellation: every leaf is a real link, external ones use noopener
  const links=[...doc.querySelectorAll('.dy-star a')];
  assert.ok(links.length>=18,'constellation has hubs and leaves');
- for(const a of links){assert.match(a.getAttribute('href'),/^(#[a-z-]+|\.\/private\.html(#[a-z-]+)?|https:\/\/zafa77\.github\.io\/ZAFA-ORDERFLOW-TERMINAL\/[a-z.]*)$/,'route '+a.getAttribute('href'))}
+ for(const a of links){assert.match(a.getAttribute('href'),/^(#[a-z-]+|\.\/[a-z]+\.html|https:\/\/zafa77\.github\.io\/ZAFA-ORDERFLOW-TERMINAL\/[a-z.]*)$/,'route '+a.getAttribute('href'));const h=a.getAttribute('href');if(h.startsWith('./')){assert.ok(h!=='./private.html','private terminal is not on the public map');assert.ok(fs.existsSync(path.join(root,h.slice(2))),'page exists: '+h)}}
  const ids=new Set([...fs.readFileSync(path.join(root,'index.html'),'utf8').matchAll(/id="([^"]+)"/g)].map(m=>m[1]));
  for(const a of links){const h=a.getAttribute('href');if(h.startsWith('#')){const id=h.slice(1);assert.ok(ids.has(id)||id==='acasa'||/^(overview|heatmap|macro|cftc|quant-monitor|economic-calendar|zafa-intelligence|zafa-agents|np-world|np-earth-map|instalare)$/.test(id),'anchor exists: '+id)}}
  assert.deepEqual(writes,[],'no storage writes');
