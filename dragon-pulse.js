@@ -163,7 +163,7 @@ function render(){
  const gaps=res.items.filter(i=>!i.fresh);gapBox.replaceChildren(el('h3','','Ce lipsește'),...(gaps.length?gaps.map(g=>el('p','',g.title+' · '+(g.direction==='stale'?'observație veche ('+(g.asOf||'—')+')':'fără date valide'))):[el('p','','Toate cele '+res.items.length+' observații sunt în fereastra de prospețime.')]));
  cross.textContent=res.crossCheck?'Verificare încrucișată agenți (necontorizată, aceleași date): '+res.crossCheck.summary+' · '+res.crossCheck.positive+' factori favorabili / '+res.crossCheck.negative+' adverși.':'Raportul agenților este vechi sau indisponibil · nu este folosit.';
  const sess=[['lățime',state.detail?.breadth?.asOf],['VIX',state.detail?.vix?.asOf],['sectoare',state.detail?.sectors?.asOf]].filter(x=>typeof x[1]==='string').map(x=>x[0]+' '+x[1].slice(0,10).split('-').reverse().join('.'));
- headMeta.textContent='Evaluat '+res.generatedAt.replace('T',' ').slice(0,16)+' UTC din fișierele publicate'+(sess.length?' · ședința folosită: '+sess.join(', '):'');
+ headMeta.textContent='Evaluat '+(function(s){var p=String(s||'').slice(0,10).split('-'),M=['ian','feb','mar','apr','mai','iun','iul','aug','sep','oct','nov','dec'];return p.length===3&&M[+p[1]-1]?(+p[2])+' '+M[+p[1]-1]+' '+p[0]:String(s||'—')})(res.generatedAt)+', '+res.generatedAt.slice(11,16)+' UTC, din fișierele publicate'+(sess.length?' · ședința folosită: '+sess.join(', '):'');
 }
 /* Three years of weekly CFTC history (the Positioning file), loaded once, so the percentile here matches the Positioning page. */
  let pos3=null;const net=(a,b,oi)=>a.map((v,i)=>isNum(v)&&isNum(b[i])&&oi[i]>0?100*(v-b[i])/oi[i]:NaN);

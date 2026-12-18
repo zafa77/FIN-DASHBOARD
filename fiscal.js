@@ -226,6 +226,7 @@ function bind(){
  onLeave(mc,function(){S.month=null;hideTip();drawMonths()});
  [].forEach.call($('fi-by').querySelectorAll('button'),function(b){b.addEventListener('click',function(){S.by=b.getAttribute('data-by');S.q='';$('fi-find').value='';[].forEach.call($('fi-by').querySelectorAll('button'),function(o){o.setAttribute('aria-pressed',String(o===b))});bars()})});
  $('fi-find').addEventListener('input',function(e){S.q=e.target.value;bars()});
+  if(typeof W.ResizeObserver==='function'){var mh=0;new W.ResizeObserver(function(){var c=$('fi-months');if(!c)return;var h=Math.round(c.getBoundingClientRect().height);if(h&&h!==mh){mh=h;drawMonths()}}).observe($('fi-months'))}
  var rt=null;W.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){sky();draw()},120)});
 }
 function sky(){

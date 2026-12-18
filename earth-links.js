@@ -74,7 +74,7 @@ function measure(key,ctx){
  }
  if(kind==='thermal'){
   const o=f.orbit;if(!o||!Array.isArray(o.points))return null;let n=0,frp=0;o.points.forEach(p=>{const lat=+p[1],lon=+p[0];if(lat>=GULF[0]&&lat<=GULF[1]&&lon>=GULF[2]&&lon<=GULF[3]&&isFinite(+p[2])){n++;frp+=+p[2]}});
-  return M(Object.assign(base,{label:'Anomalii termice în Golful Persic',value:n+' detecții',sub:num(frp,0)+' MW în 24 h · mai ales flăcări de gaz la sonde',src:'NASA FIRMS',asOf:o.asOf,lat:27,lon:51}));
+  return M(Object.assign(base,{label:'Anomalii termice în Golful Persic',value:num(n,0)+' detecții',sub:num(frp,0)+' MW în 24 h · mai ales flăcări de gaz la sonde',src:'NASA FIRMS',asOf:o.asOf,lat:27,lon:51}));
  }
  if(kind==='alerts'){
   const w=f.weather;if(!w||!Array.isArray(w.items))return null;const L=w.items.filter(i=>/winter|freez|ice|cold|blizzard/i.test(i.name)),n=L.reduce((s,i)=>s+(+i.count||0),0);

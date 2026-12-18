@@ -80,7 +80,7 @@ function thermal(intel,E){
   c.n+=r.n;c.frp+=r.frp;c.la+=r.lat*r.frp;c.lo+=r.lon*r.frp;if(r.max>c.max){c.max=r.max;c.maxI=r.i;c.maxT=r.t}c.last=Math.max(c.last,r.t)});
  const L=Object.values(cells).filter(c=>c.frp>0).sort((a,b)=>b.frp-a.frp),tot=L.reduce((s,c)=>s+c.frp,0)||1,all=meta&&meta.value;
  L.slice(0,8).forEach((c,r)=>{const lat=c.la/c.frp,lon=c.lo/c.frp,reg=region(lat,lon),gulf=reg==='Golful Persic'||reg==='Orientul Mijlociu';
-  let txt=c.n+' detecții termice în 24 h, cu putere radiativă totală de '+num(c.frp,0)+' MW ('+num(100*c.frp/tot,0)+'% din puterea tuturor '+(all?num(all,0)+' ':'')+'detecțiilor publicate). Cea mai puternică: '+num(c.max,0)+' MW la '+hm(c.maxT)+'.';
+  let txt=num(c.n,0)+' detecții termice în 24 h, cu putere radiativă totală de '+num(c.frp,0)+' MW ('+num(100*c.frp/tot,0)+'% din puterea tuturor '+(all?num(all,0)+' ':'')+'detecțiilor publicate). Cea mai puternică: '+num(c.max,0)+' MW la '+hm(c.maxT)+'.';
   if(gulf)txt+=' Zonă cu multe flăcări de gaz la sonde: o parte pot fi surse industriale, nu incendii.';
   out.push(F('ter',{title:'Focar termic · '+reg+' ('+num(Math.abs(lat),0)+'°'+(lat>=0?'N':'S')+', '+num(Math.abs(lon),0)+'°'+(lon>=0?'E':'V')+')',text:txt,lat:lat,lon:lon,place:reg,src:'NASA FIRMS VIIRS NOAA-20',asOf:meta&&meta.asOf||fi.asOf,score:Math.max(10,70-r*8),far:r===0&&c.frp/tot>.25,links:gulf?'thermal:gulf':null,target:{type:'fire',key:c.maxI},tags:[fold(reg)]}))});
  return out;
