@@ -45,4 +45,18 @@ if(fs.existsSync(f)){
  assert.ok(!/api_key=/.test(fs.readFileSync(f,'utf8')),'no API key in published data');
 }
 {const Z=(typeof R!=='undefined'&&R.mapXY?R:null)||Object.values(globalThis).find(o=>o&&o.mapXY)||null;const src=require('fs').readFileSync(require('path').join(__dirname,'..','rates.js'),'utf8');assert(/id="rt-map"/.test(require('fs').readFileSync(require('path').join(__dirname,'..','rates.html'),'utf8')),'map canvas');assert(/assets\/geo\/ne_110m_admin_0_countries\.geojson/.test(src)&&!/https?:\/\/[^'"]*geojson/.test(src),'map uses the local country file');}
+{const mk=(c,v)=>({code:c,country:c,bank:c,h:{t:[Date.UTC(2026,0,1)],v:[v]}});
+ const m={banks:[mk('US',4),mk('XM',2),mk('GB',5),mk('RO',6.5)],infl:{months:['2026-09','2026-10','2026-11'],rows:[
+  {code:'EU',name:'UE',values:[3,3,3]},{code:'US',name:'SUA',values:[3,3.5,null]},{code:'UK',name:'UK',values:[4,4,6]},{code:'DE',name:'Germania',values:[1,1,1.5]},
+  {code:'RO',name:'Romania',values:[7,7,6.7]},{code:'ZZ',name:'Fara banca',values:[1,1,1]},{code:'FR',name:'Franta',values:[null,null,null]}]}};
+ const rr=Z.realRates(m,Date.UTC(2026,11,10));const by=Object.fromEntries(rr.map(r=>[r.code,r]));
+ assert.ok(!by.EU&&!by.ZZ&&!by.FR,'no bank or no inflation: left out, never estimated');
+ assert.ok(Math.abs(by.US.real-0.5)<1e-9&&by.US.month==='2026-10','a missing month falls back to the previous one and says which');
+ assert.ok(Math.abs(by.DE.real-0.5)<1e-9&&by.DE.bank==='XM','euro countries use the ECB rate with their own inflation');
+ assert.ok(Math.abs(by.UK.real+1)<1e-9&&by.UK.bank==='GB');assert.ok(Math.abs(by.RO.real+0.2)<1e-9);
+ assert.strictEqual(rr.map(r=>r.code).join(),[...rr].sort((a,b)=>b.real-a.real).map(r=>r.code).join(),'sorted by real rate');
+ assert.strictEqual(Z.realRates(m,Date.UTC(2025,0,1)).length,0,'before the first month: nothing');
+ const live=Z.realRates(Z.model(JSON.parse(fs.readFileSync(path.join(__dirname,'..','data','rates.json'),'utf8'))),Date.now());
+ assert.ok(live.length>=20&&live.every(r=>Number.isFinite(r.real)),'published data gives real rates');
+ assert.ok(/id="rt-real"/.test(fs.readFileSync(path.join(__dirname,'..','rates.html'),'utf8')));}
 console.log('rates ok');

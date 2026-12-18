@@ -9,7 +9,7 @@
 <meta name="description" content="Curba randamentelor SUA, ratele a 39 de bănci centrale, inflația și cursurile, din surse oficiale, pe un singur cursor de timp.">
 <link rel="icon" href="./assets/dragon-seal.svg">
 <link rel="stylesheet" href="./positioning.css?v=5">
-<link rel="stylesheet" href="./rates.css?v=5">
+<link rel="stylesheet" href="./rates.css?v=6">
 <link rel="stylesheet" href="./zafa-nav.css?v=3">
 <link rel="stylesheet" href="./zafa-search.css?v=1">
 </head>
@@ -81,6 +81,12 @@
    <ol class="rt-changes" id="rt-changes"></ol>
   </article>
 
+  <article class="ps-panel rt-real" id="rt-real-panel">
+   <header><h2>Rate reale · dobânda minus inflația</h2><p>Rata băncii centrale minus inflația anuală a țării, la data cursorului. Calcul simplu, pe inflația deja măsurată, nu pe așteptări. Clic pe o țară pentru banca ei.</p></header>
+   <div class="ps-canvas-wrap rt-banks-wrap"><canvas id="rt-real" role="img" aria-label="Rate reale de politică monetară pe țări"></canvas></div>
+   <p class="rt-real-note" id="rt-real-note"></p>
+  </article>
+
   <article class="ps-panel rt-infl">
    <header><h2>Inflația anuală · 36 de luni</h2><p>Jad: aproape de ținta de 2%. Auriu, apoi roșu: tot mai departe peste țintă. Albastru: sub țintă. Coloana conturată e luna cursorului. O celulă goală înseamnă că sursa nu a publicat încă luna aceea.</p></header>
    <div class="ps-canvas-wrap rt-infl-wrap"><canvas id="rt-infl" role="img" aria-label="Heatmap inflație pe țări și luni"></canvas></div>
@@ -109,6 +115,6 @@
 <script src="./zafa-links.js?v=1"></script>
 <script src="./zafa-search.js?v=5"></script>
 <script src="./zafa-surface.js?v=1"></script>
-<script src="./rates.js?v=11"></script>
+<script src="./rates.js?v=12"></script>
 </body>
 </html>

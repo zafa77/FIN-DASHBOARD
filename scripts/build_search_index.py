@@ -69,6 +69,7 @@ def build():
         ("Contracte federale pe luni", "Fiscal · USAspending", "./fiscal.html#fi-months"),
         ("Petrol WTI și Brent, gaz Henry Hub", "Rates · energie, prețuri spot EIA", "./rates.html#rt-energy"),
         ("Inflație pe țări (CPI, HICP)", "Rates · UE, zona euro, SUA, Marea Britanie, România", "./rates.html#rt-infl"),
+        ("Rate reale (dobândă minus inflație)", "Rates · rata băncii centrale minus inflația anuală, pe țări", "./rates.html#rt-real-panel"),
         ("Inflație așteptată 10 ani (breakeven)", "Rates · randament nominal minus real, 10 ani", "./rates.html#rt-hist"),
         ("Curba randamentelor 10 ani − 2 ani", "Rates · spread, inversare", "./rates.html#rt-hist"),
         ("Cursuri valutare BCE", "Rates · EUR/RON, EUR/USD și altele", "./rates.html#rt-fx"),

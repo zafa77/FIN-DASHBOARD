@@ -134,6 +134,10 @@ main{position:relative;z-index:1}
 .dy-hero{padding-bottom:11vh}
 .dy-board{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:26px;width:min(1180px,calc(100vw - 2*clamp(20px,5vw,80px)));pointer-events:auto}
 .dy-board[hidden]{display:none}
+.dy-extremes{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:10px;width:min(1180px,calc(100vw - 2*clamp(20px,5vw,80px)));pointer-events:auto;font:10px var(--mono,ui-monospace,monospace)}.dy-extremes[hidden]{display:none}
+.dy-extremes b{color:#d8b274;letter-spacing:1.6px;text-transform:uppercase;font-weight:400;margin-right:4px}
+.dy-extremes a{display:inline-flex;gap:6px;align-items:baseline;padding:5px 9px;border:1px solid #d8b27440;background:#070d0cc7;color:#9aaba4;text-decoration:none;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;transition:border-color .2s}.dy-extremes a strong{color:#f2ecdc;font-weight:600}.dy-extremes a:hover,.dy-extremes a:focus-visible{border-color:#d8b274;outline:0}
+@media (max-width:560px){.dy-extremes a:nth-of-type(n+4){display:none}}
 .dy-fig{display:flex;flex-direction:column;gap:3px;padding:10px 12px 9px;text-decoration:none;color:inherit;border:1px solid #ffffff1c;background:#070d0cc7;backdrop-filter:blur(6px);min-width:0;transition:border-color .2s,transform .3s}
 .dy-fig:hover,.dy-fig:focus-visible{border-color:#d8b27488;transform:translateY(-2px);outline:0}
 .dy-fig small{font:10px var(--mono,ui-monospace,monospace);letter-spacing:1.6px;text-transform:uppercase;color:#d8b274;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

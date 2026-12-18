@@ -190,6 +190,40 @@ function drawInfl3(){
   pick:function(k,j){INF3C=I.rows[j].code;var i=at(R.t,T(I.months[k]+'-28'));if(i>=0){play(false);setDay(i)}else draw()}});
  INF3.draw();
 }
+/* real policy rate = policy rate at the end of the month minus that month's annual inflation (ex-post, not expectations).
+   Euro-area countries share the ECB rate but keep their own inflation; the EU aggregate has no single bank and is left out. */
+var REALMAP={US:'US',UK:'GB',EA:'XM'};
+function realRates(m,t){
+ var I=m.infl;if(!I||!Array.isArray(I.months)||!I.rows)return [];
+ var d=new Date(t),ck=d.getUTCFullYear()+'-'+String(d.getUTCMonth()+1).padStart(2,'0'),mi=-1;
+ for(var k=I.months.length-1;k>=0;k--)if(I.months[k]<=ck){mi=k;break}
+ if(mi<0)return [];var out=[];
+ I.rows.forEach(function(r){
+  if(r.code==='EU')return;var bc=REALMAP[r.code]||(EURO[r.code]?'XM':r.code),b=null;
+  for(var i=0;i<m.banks.length;i++)if(m.banks[i].code===bc){b=m.banks[i];break}
+  if(!b)return;var j=mi;while(j>=0&&j>mi-3&&(r.values[j]==null||!isFinite(r.values[j])))j--;
+  if(j<0||j<=mi-3||r.values[j]==null)return;
+  var p=I.months[j].split('-'),end=Date.UTC(+p[0],+p[1],0),rate=valAt(b.h,Math.min(end,t));if(rate==null)return;
+  out.push({code:r.code,name:r.name,bank:bc,rate:rate,infl:r.values[j],month:I.months[j],real:rate-r.values[j]});
+ });
+ return out.sort(function(a,b){return b.real-a.real});
+}
+function drawReal(){
+ var cv=D.getElementById('rt-real');if(!cv)return;var rows=realRates(R,cur()),note=D.getElementById('rt-real-note');
+ if(!rows.length){cv.style.height='60px';var f0=fit(cv);if(f0){f0.x.fillStyle=MUTED;f0.x.font='12px system-ui,sans-serif';f0.x.fillText('Indisponibil pentru data aleasă.',8,30)}if(note)note.textContent='';R._realRows=null;return}
+ var rowH=17,Tp=8;cv.style.height=(rows.length*rowH+16)+'px';var f=fit(cv);if(!f)return;var x=f.x,L=128,Rr=f.w<520?70:210,Wd=f.w-L-Rr;
+ var lo=Math.min(0,Math.floor(rows[rows.length-1].real)),hi=Math.max(1,Math.ceil(rows[0].real)),z=L+(0-lo)/(hi-lo)*Wd;
+ x.strokeStyle='rgba(242,236,220,.25)';x.beginPath();x.moveTo(z+.5,Tp-2);x.lineTo(z+.5,Tp+rows.length*rowH);x.stroke();
+ rows.forEach(function(o,k){var y=Tp+k*rowH,sel=o.bank===S.bank;
+  if(sel){x.fillStyle='rgba(216,178,116,.10)';x.fillRect(0,y-1,f.w,rowH)}
+  x.font='11px system-ui,sans-serif';x.textAlign='right';x.fillStyle=o.code==='RO'?GOLDL:IVORY;x.fillText(o.name,L-8,y+12);
+  var px=L+(o.real-lo)/(hi-lo)*Wd;x.fillStyle=o.real<0?'rgba(224,100,95,.8)':'rgba(216,178,116,.8)';x.fillRect(Math.min(z,px),y+3,Math.max(1.5,Math.abs(px-z)),rowH-7);
+  x.textAlign='left';x.font='11px ui-monospace,Menlo,monospace';x.fillStyle=o.code==='RO'?GOLDL:IVORY;
+  x.fillText(num(o.real,1,true)+' pp'+(f.w<520?'':'  ·  '+num(o.rate,2)+'% − '+num(o.infl,1)+'%'),L+Wd+6,y+12)});
+ R._realRows={rows:rows,Tp:Tp,rowH:rowH};
+ var ms={};rows.forEach(function(o){ms[o.month]=1});var mk=Object.keys(ms).sort();
+ if(note)note.textContent='Inflația folosită: '+mk.map(mlabel).join(', ')+'. Negativ = dobânda nu acoperă creșterea prețurilor din ultimul an. Zona euro: aceeași rată BCE, inflația fiecărei țări.';
+}
 function spark(cv,s,col){
  var f=fit(cv);if(!f||!s.t.length)return;var x=f.x,rg=range([s]);var L=2,Tp=3,Wd=f.w-4,Hd=f.h-6;
  line(x,s,L,Tp,Wd,Hd,rg[0],rg[1],col,1.3);var px=xOf(now(),L,Wd);x.strokeStyle='rgba(216,178,116,.8)';x.beginPath();x.moveTo(px,0);x.lineTo(px,f.h);x.stroke();
@@ -347,7 +381,7 @@ function bindMap(){
  cv.addEventListener('pointerleave',function(ev){if(ev.pointerType==='touch')return;MAP.hover=null;hideTip();drawMap()});
  cv.addEventListener('click',function(ev){var c=mapAt(ev,cv),b=c&&mapBank(c.iso);if(b)setBank(b.code)});
 }
-function draw(){drawCurve();drawSurface();drawHist();drawMap();drawBanks();drawBank();drawInfl();drawInfl3();drawFx();drawEnergy();heroes();chips()}
+function draw(){drawCurve();drawSurface();drawHist();drawMap();drawBanks();drawBank();drawInfl();drawReal();drawInfl3();drawFx();drawEnergy();heroes();chips()}
 
 /* ---------- interaction ---------- */
 function showTip(ev,html){if(!tip)return;tip.innerHTML=html;tip.hidden=false;var r=tip.getBoundingClientRect(),x=ev.clientX+14,y=ev.clientY+14;if(x+r.width>W.innerWidth-8)x=ev.clientX-r.width-14;if(y+r.height>W.innerHeight-8)y=ev.clientY-r.height-14;tip.style.left=x+'px';tip.style.top=y+'px'}
@@ -380,6 +414,10 @@ function bind(){
  function bankAt(ev){var g=R._bankRows;if(!g)return null;var p=rel(ev,bc),k=Math.floor((p.y-g.Tp)/g.rowH);return g.rows[k]||null}
  bc.addEventListener('pointermove',function(ev){var o=bankAt(ev);if(!o){hideTip();return}var c=o.b.changes[o.b.changes.length-1];showTip(ev,'<b>'+esc(o.b.country)+' · '+esc(o.b.bank)+'</b><br>'+num(o.r,2)+'% la '+esc(dlabel(cur()))+'<br>3 luni: '+num(o.d*100,0,true)+' pb'+(c?'<br>Ultima schimbare: '+esc(dlabel(T(c.date))):''))});
  bc.addEventListener('pointerleave',hideTip);bc.addEventListener('click',function(ev){var o=bankAt(ev);if(o)setBank(o.b.code)});
+ var rc=D.getElementById('rt-real');
+ if(rc){var realAt=function(ev){var g=R._realRows;if(!g)return null;var p=rel(ev,rc),k=Math.floor((p.y-g.Tp)/g.rowH);return g.rows[k]||null};
+  rc.addEventListener('pointermove',function(ev){var o=realAt(ev);if(!o){hideTip();return}showTip(ev,'<b>'+esc(o.name)+'</b><br>Rata: '+num(o.rate,2)+'%<br>Inflație '+esc(mlabel(o.month))+': '+num(o.infl,1)+'%<br>Rată reală: '+num(o.real,1,true)+' pp')});
+  rc.addEventListener('pointerleave',hideTip);rc.addEventListener('click',function(ev){var o=realAt(ev);if(o)setBank(o.bank)})}
  var ic=D.getElementById('rt-infl');
  if(ic){ic.addEventListener('pointermove',function(ev){var g=R._inflGeo;if(!g)return;var p=rel(ev,ic),k=Math.floor((p.y-g.Tp)/g.rowH),j=Math.floor((p.x-g.L)/g.cw),r=R.infl.rows[k];if(!r||j<0||j>=g.m){hideTip();return}
   showTip(ev,'<b>'+esc(r.name)+'</b> · '+esc(mlabel(R.infl.months[j]))+'<br>Inflație anuală: '+num(r.values[j],1)+'%<br><span>'+esc(r.source)+'</span>')});
@@ -403,6 +441,6 @@ function boot(){
   var r=D.getElementById('rt-day');r.value=S.i;D.getElementById('rt-day-label').textContent=dlabel(now());draw();
  }).catch(function(){fail('Datele oficiale nu s-au putut încărca. Reîncarcă pagina.')});
 }
-W.ZafaRates={mapXY:mapXY,EURO:EURO,surfColor:surfColor,model:model,at:at,valAt:valAt,series:series,inflColor:inflColor};
+W.ZafaRates={realRates:realRates,mapXY:mapXY,EURO:EURO,surfColor:surfColor,model:model,at:at,valAt:valAt,series:series,inflColor:inflColor};
 if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',boot);else boot();
 })();

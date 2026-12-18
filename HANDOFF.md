@@ -2,6 +2,11 @@
 
 Shared log for every AI or human contributor (ChatGPT, Claude, owner). Newest entry first. Check the latest `main` head before writing; never force-push.
 
+## Cycle 49 - Audit 3 round 9: real policy rates, "Extreme azi" (2026-12-18)
+- Rates: new panel `#rt-real` (rates.js `realRates(model,t)`): policy rate at month end minus that month's annual inflation, per country, follows the time cursor. Euro countries use the ECB rate with their own inflation; the EU aggregate is left out; a missing month falls back at most 2 months and the note names the month used. Click selects the bank. Searchable ("rate reale").
+- Home: `highlights.extremes` in data/sources.json (scripts/update_sources_status.py `extremes()`): CFTC positioning in the top/bottom 5% of 3 years (max 4), Puls topics at 1.5x or more (max 2, same 300-view floor), Fear & Greed <=20 or >=80. Rendered by home-terminals.js into `#dy-extremes`; 3 chips on phones. Empty list hides the row.
+- B15 closed. Still open in audit 3: B2, B6, B7, B9, B11, B14.
+
 ## Cycle 48 - Depth and motion for the old market tabs (user request, 2026-12-18)
 - User: Dragon Command, Shadow Quant and Imperial Macro look flat and static.
 - `zafa-depth.css` + `zafa-depth.js` (index.html only): graph stages (`.np-stage`, `.np-chart-stage`) sit in perspective, sway slowly and tilt with the pointer; links flow constantly, orbit and core ring turn, core glows, nodes float; cards rise in on first view and lift on hover. All off under prefers-reduced-motion; sway off on phones.

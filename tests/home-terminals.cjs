@@ -23,3 +23,9 @@ assert.ok(html.includes('./home-terminals.js'),'script wired');assert.ok(html.in
 const f=path.join(root,'data/sources.json');
 if(fs.existsSync(f)){const d=JSON.parse(fs.readFileSync(f,'utf8'));assert.ok(d.highlights&&typeof d.highlights==='object','register carries highlights');const R=H.lines(d.highlights);assert.ok(R.sources,'sources card has a figure')}
 console.log('home terminals ok');
+{const d=JSON.parse(fs.readFileSync(path.join(__dirname,'..','data','sources.json'),'utf8')),E=d.highlights.extremes;
+ assert.ok(Array.isArray(E),'register carries the extremes list (it may be empty)');
+ E.forEach(e=>{assert.ok(e.label&&e.text&&/^\d{4}-\d{2}-\d{2}$/.test(e.asOf),'every extreme has a label, text and date');assert.ok(/^\.\/[a-z]+\.html(#[\w@-]+)?$/.test(e.href),'safe link: '+e.href)});
+ const P=JSON.parse(fs.readFileSync(path.join(__dirname,'..','data','positioning.json'),'utf8')),syms=new Set(P.contracts.map(c=>c.sym));
+ E.filter(e=>e.kind==='cftc').forEach(e=>{assert.ok(syms.has(e.href.split('#')[1]),'extreme points at a real market');assert.ok(/p(\d+)$/.test(e.text)&&(+RegExp.$1>=95||+RegExp.$1<=5),'only the top or bottom 5%')});
+ const js=fs.readFileSync(path.join(__dirname,'..','home-terminals.js'),'utf8');assert.ok(/dy-extremes/.test(js)&&/id="dy-extremes"/.test(fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8')));}

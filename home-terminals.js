@@ -42,9 +42,16 @@ function board(B){
  });
  box.hidden=!box.children.length;
 }
+function extremes(E){
+ var box=D.getElementById('dy-extremes');if(!box||!Array.isArray(E))return;box.textContent='';
+ var ok=E.filter(function(e){return e&&typeof e.label==='string'&&typeof e.text==='string'&&/^\.\/[a-z]+\.html(#[\w@-]+)?$/.test(e.href||'')}).slice(0,6);
+ if(ok.length){var h=D.createElement('b');h.textContent='Extreme azi';box.appendChild(h)}
+ ok.forEach(function(e){var a=D.createElement('a');a.href=e.href;a.title=join([e.label,e.text,day(e.asOf)]);var s=D.createElement('strong');s.textContent=e.label;var t=D.createElement('span');t.textContent=e.text;a.appendChild(s);a.appendChild(t);box.appendChild(a)});
+ box.hidden=!ok.length;
+}
 function boot(){
  if(!D.querySelector('.dy-term'))return;
- W.fetch('./data/sources.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.highlights){fill(lines(j.highlights));board(j.highlights.board)}}).catch(function(){});
+ W.fetch('./data/sources.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.highlights){fill(lines(j.highlights));board(j.highlights.board);extremes(j.highlights.extremes)}}).catch(function(){});
 }
 W.ZafaHomeTerminals={lines:lines,day:day,fmt:fmt};
 if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',boot);else boot();

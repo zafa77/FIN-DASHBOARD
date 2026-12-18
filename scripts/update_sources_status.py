@@ -127,7 +127,43 @@ def highlights(cache):
         H["crypto"] = h
     except (KeyError, TypeError, ValueError, IndexError, StopIteration): pass
     H["board"] = board(load)
+    H["extremes"] = extremes(load)
     return H
+
+def extremes(load):
+    """What is far from its own normal right now, read only from published files: speculator positioning in the top or
+    bottom 5% of its 3-year range, attention at 1.5x its 28-day median or more, Fear & Greed at 20 or below / 80 or above.
+    An empty list is a valid answer; nothing is estimated."""
+    E = []
+    try:
+        p = load("positioning.json"); found = []
+        for c in p["contracts"]:
+            net = [((a - b) / o * 100 if o else None) for a, b, o in zip(c["specLong"], c["specShort"], c["oi"])]
+            v = net[-1] if net else None; hist = [x for x in net if x is not None]
+            if v is None or len(hist) < 52: continue
+            pr = round(100 * (sum(1 for x in hist if x <= v) - 1) / (len(hist) - 1))
+            if pr >= 95 or pr <= 5: found.append((abs(pr - 50), c, pr))
+        for _, c, pr in sorted(found, key=lambda t: -t[0])[:4]:
+            E.append({"kind": "cftc", "label": c["name"], "text": "speculatori " + ("în vârful" if pr >= 95 else "la baza") + " intervalului pe 3 ani · p%d" % pr, "href": "./positioning.html#" + c["sym"], "asOf": str(p["asOf"])[:10]})
+    except (KeyError, TypeError, ValueError, IndexError, ZeroDivisionError): pass
+    try:
+        a = load("pulse.json")["sections"]["attention"]; hot = []
+        for t in a["topics"]:
+            v = [x for x in t.get("views", []) if isinstance(x, (int, float))]
+            if len(v) < 29: continue
+            base = sorted(v[-29:-1])[14]
+            if base >= 300 and v[-1] / base >= 1.5: hot.append((v[-1] / base, t))
+        for r, t in sorted(hot, key=lambda x: -x[0])[:2]:
+            E.append({"kind": "puls", "label": t["label"], "text": ("atenție ×%.2f față de normal" % r).replace(".", ","), "href": "./pulse.html#" + t["id"], "asOf": str(a["asOf"])[:10]})
+    except (KeyError, TypeError, ValueError, IndexError): pass
+    try:
+        f = load("crypto.json")["sections"].get("fng") or {}
+        if f.get("values"):
+            v = f["values"][-1]
+            if isinstance(v, (int, float)) and (v <= 20 or v >= 80):
+                E.append({"kind": "crypto", "label": "Fear & Greed", "text": "%d · %s" % (v, "frică extremă" if v <= 20 else "lăcomie extremă"), "href": "./crypto.html", "asOf": str(f["dates"][-1])[:10]})
+    except (KeyError, TypeError, ValueError, IndexError): pass
+    return E
 
 def board(load):
     """Six headline figures with a short real history each, for the first screen of the home page.
