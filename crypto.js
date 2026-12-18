@@ -238,6 +238,8 @@ function bind(){
  D.getElementById('cr-q').addEventListener('input',function(e){S.q=e.target.value;table()});
  D.getElementById('cr-tape-run').addEventListener('click',function(ev){var b=ev.target.closest('button[data-sym]');if(b){select(b.dataset.sym);D.querySelector('.cr-map').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'})}});
  var rz=null;W.addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(drawAll,120)});
+ /* the map canvas fills its panel, whose height settles only after the other panels are drawn */
+ if(W.ResizeObserver){var mapC=D.getElementById('cr-map'),lastH=0;if(mapC)new W.ResizeObserver(function(){var h=Math.round(mapC.getBoundingClientRect().height);if(Math.abs(h-lastH)>2){lastH=h;drawMap()}}).observe(mapC)}
 }
 function sky(){
  var cv=D.getElementById('ps-sky');if(!cv||!cv.getContext)return;var f=fit(cv);if(!f)return;

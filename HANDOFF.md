@@ -2,6 +2,10 @@
 
 Shared log for every AI or human contributor (ChatGPT, Claude, owner). Newest entry first. Check the latest `main` head before writing; never force-push.
 
+## Cycle 43 - Critic audit 3, round 5 (2026-12-18)
+- B11 (part): on desktop the Crypto market map fills its panel (`crypto.css` min-width 981px: absolute canvas in a flex wrap); `crypto.js` redraws the map with a ResizeObserver when the panel height settles.
+- B9 (part): phones get a faint dragon behind the home hero text (`filter:opacity`, because dynasty.js owns the inline opacity), Fiscal hero values do not wrap, the "/" separator is hidden in terminal headers.
+
 ## Cycle 42 - Critic audit 3, round 4 (2026-12-18)
 - B8: `scripts/build_search_index.py` adds 35 "panel" entries (Fiscal liquidity series, Rates energy/inflation/breakeven/FX, VIX/DXY/CPI/Fed in Imperial Macro, calendar, breadth, 11 sectors, Earth layers, Fear & Greed). `zafa-search.js` has the kind "Panou" (v=5). Fiscal and Rates entries link to element ids (`#fi-cash`, `#rt-energy`); the test checks those ids exist.
 - B7 (part): sector cells use Romanian decimals ("34,9% SPX").

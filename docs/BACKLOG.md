@@ -49,9 +49,9 @@ Clean: no console errors, no overflow at 390px, no dead internal links, 404 work
 - [ ] B6. (pillar scores read "N fav · M adv"; still open: one headline verdict, others labelled by horizon) Four verdicts for one market with no hierarchy; pillar scores "1 / 2" read as "1 of 2" - M
 - [ ] B7. (done: #vix-metrics, home "24 h", crypto singular; heat cells done in round 4; still open: correlation matrix, ISO dates on old pages, earth separator) Mixed number/date formats: #vix-metrics toFixed, home "24 h: -1.2%", heat cells "34.9% SPX", correlation matrix, ISO dates, crypto "1 surse", earth "3598 detectii" - S
 - [x] B8. Search misses the site's own metrics (tga, brent, xlk, dxy, cpi, breakeven, lichiditate, cutremur, vix panel, calendar) - S/M
-- [ ] B9. Phone defects: dragon over hero text, mouse hint on touch, Market Core unreadable, rotation labels, rates legend overlap, fiscal "$" wraps, dangling "ZAFA / ." header - M
+- [ ] B9. (done: faint dragon behind hero text, "$" no longer wraps in Fiscal, no dangling "/" in terminal headers; the mouse hint was already hidden on touch; still open: Market Core and rotation chart on phones, Rates legend overlap, page length) Phone defects: dragon over hero text, mouse hint on touch, Market Core unreadable, rotation labels, rates legend overlap, fiscal "$" wraps, dangling "ZAFA / ." header - M
 - [ ] B10. Rates: Fed rate shown three ways; "Azi" pinned to curve date; unround energy axis with negative floor; rotation axis ticks; no legend for missing inflation cells - S/M
-- [ ] B11. Blank areas in panels: crypto map canvas 600 of 976px, fiscal contracts months, 11 sector cards in 2 columns, AI & Growth widget 60% wide - S
+- [ ] B11. (crypto map fills its panel; still open: fiscal contracts months, 11 sector cards, AI & Growth widget) Blank areas in panels: crypto map canvas 600 of 976px, fiscal contracts months, 11 sector cards in 2 columns, AI & Growth widget 60% wide - S
 - [ ] B12. Crypto trust details: three denominators, AETHUSDT without badge, dead MKR row, "minimul istoric" reports first occurrence only - S
 - [ ] B13. Positioning: "extrem long" on a net-short position (wording) - S
 - [ ] B14. Silk Road Intelligence repeats figures in three formats, English labels, wrong caption on 7-day change - S/M

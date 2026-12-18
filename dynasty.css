@@ -142,3 +142,6 @@ main{position:relative;z-index:1}
 .dy-fig span{font:10px var(--mono,ui-monospace,monospace);color:#6d7d77;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:1100px){.dy-board{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:560px){.dy-board{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:18px}.dy-fig svg{height:20px}}
+
+/* phones: the dragon draws behind the hero text, so keep it faint there */
+@media (max-width:700px){.dy-hero .dy-dragon{filter:opacity(.38)}}   /* a filter, because dynasty.js drives the inline opacity while scrolling */
