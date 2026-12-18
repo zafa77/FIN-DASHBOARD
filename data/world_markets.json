@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-17T21:24:00.678609+00:00",
+  "checkedAt": "2026-12-18T01:36:33.414390+00:00",
   "source": "Yahoo Finance via yfinance; daily price-only research data, no live guarantee or commercial redistribution licence",
   "method": "1D previous local close; 1M and 1Y previous close on or before 30/365 calendar days earlier; local index units.",
   "markets": [
@@ -11,21 +11,17 @@
       "symbol": "^GSPC",
       "lon": -74.0,
       "lat": 40.71,
-      "asOf": "2026-12-16",
-      "close": 6974.08,
-      "1D": 1.17,
-      "1M": -5.966,
-      "1Y": 2.556,
+      "asOf": "2026-12-17",
+      "close": 7196.6,
+      "1D": 3.191,
+      "1M": -1.961,
+      "1Y": 7.069,
       "bases": {
-        "1D": "2026-12-15",
-        "1M": "2026-11-16",
-        "1Y": "2025-12-16"
+        "1D": "2026-12-16",
+        "1M": "2026-11-17",
+        "1Y": "2025-12-17"
       },
       "history": [
-        [
-          "2026-09-16",
-          7551.81
-        ],
         [
           "2026-09-17",
           7637.76
@@ -281,6 +277,10 @@
         [
           "2026-12-16",
           6974.08
+        ],
+        [
+          "2026-12-17",
+          7196.6
         ]
       ]
     },
@@ -291,21 +291,17 @@
       "symbol": "^GSPTSE",
       "lon": -79.38,
       "lat": 43.65,
-      "asOf": "2026-12-16",
-      "close": 34241.102,
-      "1D": 0.059,
-      "1M": -4.146,
-      "1Y": 9.523,
+      "asOf": "2026-12-17",
+      "close": 34530.09,
+      "1D": 0.844,
+      "1M": -2.223,
+      "1Y": 10.496,
       "bases": {
-        "1D": "2026-12-15",
-        "1M": "2026-11-16",
-        "1Y": "2025-12-16"
+        "1D": "2026-12-16",
+        "1M": "2026-11-17",
+        "1Y": "2025-12-17"
       },
       "history": [
-        [
-          "2026-09-16",
-          35491.301
-        ],
         [
           "2026-09-17",
           35874.301
@@ -561,6 +557,10 @@
         [
           "2026-12-16",
           34241.102
+        ],
+        [
+          "2026-12-17",
+          34530.09
         ]
       ]
     },
@@ -571,21 +571,17 @@
       "symbol": "^BVSP",
       "lon": -46.63,
       "lat": -23.55,
-      "asOf": "2026-12-16",
-      "close": 163610.0,
-      "1D": 0.704,
-      "1M": -3.358,
-      "1Y": 3.173,
+      "asOf": "2026-12-17",
+      "close": 165026.188,
+      "1D": 0.866,
+      "1M": -2.821,
+      "1Y": 4.894,
       "bases": {
-        "1D": "2026-12-15",
-        "1M": "2026-11-16",
-        "1Y": "2025-12-16"
+        "1D": "2026-12-16",
+        "1M": "2026-11-17",
+        "1Y": "2025-12-17"
       },
       "history": [
-        [
-          "2026-09-14",
-          185501.0
-        ],
         [
           "2026-09-15",
           186503.0
@@ -841,6 +837,10 @@
         [
           "2026-12-16",
           163610.0
+        ],
+        [
+          "2026-12-17",
+          165026.188
         ]
       ]
     },
@@ -851,21 +851,17 @@
       "symbol": "^MXX",
       "lon": -99.13,
       "lat": 19.43,
-      "asOf": "2026-12-16",
-      "close": 67429.0,
-      "1D": -1.004,
-      "1M": -5.303,
-      "1Y": 6.639,
+      "asOf": "2026-12-17",
+      "close": 68198.43,
+      "1D": 1.141,
+      "1M": -3.112,
+      "1Y": 9.069,
       "bases": {
-        "1D": "2026-12-15",
-        "1M": "2026-11-13",
-        "1Y": "2025-12-16"
+        "1D": "2026-12-16",
+        "1M": "2026-11-17",
+        "1Y": "2025-12-17"
       },
       "history": [
-        [
-          "2026-09-14",
-          64216.98
-        ],
         [
           "2026-09-15",
           63507.109
@@ -1121,6 +1117,10 @@
         [
           "2026-12-16",
           67429.0
+        ],
+        [
+          "2026-12-17",
+          68198.43
         ]
       ]
     },
@@ -6446,10 +6446,20 @@
     }
   ],
   "errors": {
+    "GBR": "Close unavailable or stale",
+    "DEU": "Close unavailable or stale",
+    "FRA": "Close unavailable or stale",
+    "ESP": "Close unavailable or stale",
+    "ITA": "Close unavailable or stale",
+    "CHE": "Close unavailable or stale",
+    "NLD": "Close unavailable or stale",
+    "SWE": "Close unavailable or stale",
     "CHN": "Close unavailable or stale",
     "HKG": "Close unavailable or stale",
     "IND": "Close unavailable or stale",
+    "AUS": "Close unavailable or stale",
     "SGP": "Close unavailable or stale",
+    "ZAF": "Close unavailable or stale",
     "IDN": "Close unavailable or stale",
     "TWN": "Close unavailable or stale"
   },
