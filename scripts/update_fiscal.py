@@ -153,6 +153,66 @@ def cash(today):
             "unit": "miliarde USD", "dates": [d for d, _ in s], "tga": [v for _, v in s]}
 
 
+NY = "https://markets.newyorkfed.org/api"
+
+
+def parse_soma(j):
+    """Weekly Fed securities holdings (SOMA), trillions USD."""
+    out = {}
+    for r in (j.get("soma") or {}).get("summary", []) if isinstance(j.get("soma"), dict) else j.get("soma", []):
+        try:
+            d = day(r["asOfDate"])
+        except (KeyError, ValueError, TypeError):
+            continue
+        v = num(r.get("total"))
+        if v is not None and 1e11 < v < 2e13:
+            out[d] = round(v * 1e-12, 4)
+    return [[d, out[d]] for d in sorted(out)]
+
+
+def parse_rrp(j):
+    """Reverse repo accepted per day (all operations of the day summed), billions USD."""
+    out = {}
+    for o in (j.get("repo") or {}).get("operations", []):
+        if o.get("operationType") != "Reverse Repo":
+            continue
+        try:
+            d = day(o["operationDate"])
+        except (KeyError, ValueError, TypeError):
+            continue
+        v = num(o.get("totalAmtAccepted"))
+        if v is not None and 0 <= v < 5e12:
+            out[d] = out.get(d, 0) + v
+    return [[d, round(out[d] * 1e-9, 3)] for d in sorted(out)]
+
+
+def parse_sofr(j):
+    out = {}
+    for r in j.get("refRates", []):
+        try:
+            d = day(r["effectiveDate"])
+        except (KeyError, ValueError, TypeError):
+            continue
+        v = num(r.get("percentRate"))
+        if r.get("type") == "SOFR" and v is not None and -1 < v < 25:
+            out[d] = [round(v, 3), num(r.get("volumeInBillions"))]
+    return [[d] + out[d] for d in sorted(out)]
+
+
+def liquidity(today):
+    start = (today - timedelta(days=1100)).isoformat()
+    soma = [x for x in parse_soma(get(f"{NY}/soma/summary.json")) if x[0] >= start]
+    rrp = parse_rrp(get(f"{NY}/rp/reverserepo/propositions/search.json?startDate={start}&endDate={today.isoformat()}"))
+    sofr = parse_sofr(get(f"{NY}/rates/secured/sofr/last/780.json"))
+    if len(soma) < 50 or len(rrp) < 200 or len(sofr) < 200:
+        raise ValueError("liquidity series too short")
+    return {"source": "Federal Reserve Bank of New York, Markets Data", "url": "https://www.newyorkfed.org/markets/data-hub", "licence": "Date publice NY Fed; termenii de reutilizare nu au putut fi citiți automat",
+            "asOf": max(soma[-1][0], rrp[-1][0], sofr[-1][0]),
+            "soma": {"asOf": soma[-1][0], "unit": "trilioane USD", "dates": [d for d, _ in soma], "values": [v for _, v in soma]},
+            "rrp": {"asOf": rrp[-1][0], "unit": "miliarde USD", "dates": [d for d, _ in rrp], "values": [v for _, v in rrp]},
+            "sofr": {"asOf": sofr[-1][0], "unit": "%", "dates": [r[0] for r in sofr], "values": [r[1] for r in sofr], "volume": [r[2] for r in sofr]}}
+
+
 def parse_cat(j, n):
     out = []
     for r in j.get("results", []):
@@ -205,7 +265,7 @@ def main():
     except Exception:
         old = {}
     out = {"version": 1, "checkedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"), "sections": {}, "errors": {}}
-    for name, fn in (("auctions", auctions), ("debt", debt), ("cash", cash), ("contracts", contracts)):
+    for name, fn in (("auctions", auctions), ("debt", debt), ("cash", cash), ("liquidity", liquidity), ("contracts", contracts)):
         try:
             out["sections"][name] = fn(today)
         except Exception as e:  # keep last good values, say so

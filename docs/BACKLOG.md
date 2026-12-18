@@ -14,7 +14,7 @@ Ranked by value/effort. Built in order without asking; tick when shipped. Out of
 - [ ] 10. (Fiscal and Puls use pointer events, 36px controls done; still open: keyboard focus on canvases, pointer events in the other terminals) Charts: pointer events, tap pins tooltip, keyboard focus, 36px targets on phone - M
 - [x] 11. Phone layout defects (positioning table, rates labels/legend, earth title, fiscal end label) - S
 - [x] 12. Round axis ticks (shared nice-ticks helper) - S
-- [ ] 13. Dollar liquidity panel (NY Fed SOMA, RRP, SOFR) in Fiscal - M
+- [x] 13. Dollar liquidity panel (NY Fed SOMA, RRP, SOFR) in Fiscal - M
 - [ ] 14. Own economic calendar instead of the Investing.com iframe - M
 - [ ] 15. World map of policy rates and inflation in Rates - M/L
 - [ ] 16. Earth: load core satellites first, Starlink/OneWeb later - M

@@ -2,6 +2,11 @@
 
 Shared log for every AI or human contributor (ChatGPT, Claude, owner). Newest entry first. Check the latest `main` head before writing; never force-push.
 
+## Cycle 28 - Critic loop, round 5 (2026-12-18)
+- Fiscal: new section `liquidity` in `data/fiscal.json` (`liquidity()` in `update_fiscal.py`, parsers `parse_soma`, `parse_rrp`, `parse_sofr`; New York Fed Markets Data API, no key): SOMA holdings weekly (tril. USD), reverse repo accepted per day (mld. USD), SOFR daily (%). Panel `.fi-liq` with canvases `fi-soma`, `fi-rrp`, `fi-sofr`, drawn by `drawSeries` and tied to the shared hover time.
+- `drawSeries` adds 22% headroom so the value label never covers the line.
+- Sources register row `nyfed` is marked non-commercial: the NY Fed terms page could not be read by script. Check by hand before any commercial use.
+
 ## Cycle 27 - Critic loop, round 4 (2026-12-18)
 - Home hero board: `highlights.board` in `data/sources.json` (built by `board()` in `update_sources_status.py`: US 10Y, EUR/RON, BTC, Fear & Greed, US debt, Nasdaq net speculators; value + last 60 real points + date + deep link). Drawn by `board()` in `home-terminals.js` into `#dy-board` with inline SVG sparklines; styles `.dy-board`, `.dy-fig` in `dynasty.css`.
 - Touch: `onPoint` / `onLeave` helpers (pointer events; a touch tooltip stays after lift) in `fiscal.js` and `pulse.js`; canvases get `touch-action:pan-y`; controls are 36px tall under 700px; thin dark scrollbars site-wide (`positioning.css`).

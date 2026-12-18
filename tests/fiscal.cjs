@@ -29,4 +29,7 @@ for(const k of ['auctions','debt','cash','contracts']){const x=raw.sections[k];a
 const html=read('fiscal.html');assert(/Content-Security-Policy/.test(html)&&!/style=|<style|onclick=/.test(html.replace(/<link[^>]*>|<meta[^>]*>/g,'')),'CSP-clean page');
 assert(!/innerHTML/.test(read('fiscal.js')),'no innerHTML');
 for(const id of ['fi-auc','fi-buy','fi-debt','fi-cash','fi-months','fi-bars','fi-rows','fi-facts','fi-lines','fi-heroes','fi-foot','fi-tip','fi-find','fi-by'])assert(html.includes('id="'+id+'"'),'element '+id);
+if(raw.sections.liquidity){const q=m.liq;assert(q&&q.soma&&q.rrp&&q.sofr,'liquidity has three series');assert(q.soma.v.every(x=>x>1&&x<15),'SOMA in trillions');assert(q.rrp.v.every(x=>x>=0&&x<4000),'RRP in billions');assert(q.sofr.v.every(x=>x>-1&&x<25),'SOFR in percent');for(const k of ['soma','rrp','sofr'])for(let i=1;i<q[k].t.length;i++)assert(q[k].t[i]>q[k].t[i-1],k+' dates ascending')}
+for(const id of ['fi-soma','fi-rrp','fi-sofr'])assert(html.includes('id="'+id+'"'),id+' canvas');
+assert(F.model({sections:{liquidity:{soma:{dates:['2026-01-01'],values:[1,2]}}}})===null,'broken liquidity is dropped');
 console.log('fiscal ok: '+m.auc.length+' auctions to '+raw.sections.auctions.asOf+', debt to '+raw.sections.debt.asOf+', '+c.recipients.length+' recipients');

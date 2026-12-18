@@ -1,9 +1,9 @@
 /* ZAFA Fiscal Terminal (on top of positioning.css) */
 .fi-heroes .fi-hero{cursor:default}
 .fi-heroes .fi-hero .p{white-space:normal;line-height:1.35}
-.fi-grid{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-areas:"auc one" "debt cash" "months rank"}
-.fi-auc{grid-area:auc}.fi-one{grid-area:one}.fi-debt{grid-area:debt}.fi-cash{grid-area:cash}.fi-months{grid-area:months}.fi-rank{grid-area:rank}
-#fi-auc{height:330px}#fi-buy{height:120px;margin-top:4px}#fi-debt,#fi-cash{height:230px}#fi-months{height:260px;cursor:default}
+.fi-grid{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-areas:"auc one" "debt cash" "liq liq" "months rank"}
+.fi-auc{grid-area:auc}.fi-one{grid-area:one}.fi-debt{grid-area:debt}.fi-cash{grid-area:cash}.fi-liq{grid-area:liq}.fi-months{grid-area:months}.fi-rank{grid-area:rank}
+#fi-auc{height:330px}#fi-buy{height:120px;margin-top:4px}#fi-debt,#fi-cash{height:230px}#fi-soma,#fi-rrp,#fi-sofr{height:190px}#fi-months{height:260px;cursor:default}
 .fi-lines{display:flex;flex-wrap:wrap;gap:4px;margin:2px 0 8px}
 .fi-lines .ps-btn{padding:3px 8px;font:11px var(--mono)}
 .fi-legend{display:flex;flex-wrap:wrap;gap:4px 16px;margin:6px 0 0;font:10.5px var(--mono);color:var(--muted)}
@@ -42,3 +42,8 @@
  #fi-auc{height:230px}
 }
 @media (max-width:560px){.fi-bars li{grid-template-columns:18px minmax(0,1fr) auto}.fi-bars .b{display:none}.fi-table th:nth-child(3),.fi-table td:nth-child(3){display:none}}
+
+.fi-liq-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.fi-liq-grid figure{margin:0;min-width:0}
+.fi-liq-grid figcaption{font:10.5px var(--mono);letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+@media (max-width:900px){.fi-liq-grid{grid-template-columns:1fr}}

@@ -26,4 +26,7 @@ c = uf.parse_cat({"results": [{"name": "B", "amount": 2e9, "code": "x"}, {"name"
 assert c == [["A", 5.0, ""], ["B", 2.0, "x"]], c
 m = uf.parse_months({"results": [{"time_period": {"fiscal_year": "2027", "month": "1"}, "aggregated_amount": 1e9}, {"time_period": {"fiscal_year": "2026", "month": "12"}, "aggregated_amount": 2e9}, {"time_period": {"fiscal_year": "2026", "month": "4"}, "aggregated_amount": 3e9}]})
 assert m == [["2026-01", 3.0], ["2026-09", 2.0], ["2026-10", 1.0]], m
+assert uf.parse_soma({"soma": {"summary": [{"asOfDate": "2026-12-16", "total": "6369048339049.60"}, {"asOfDate": "bad", "total": "1"}, {"asOfDate": "2026-12-09", "total": ""}]}}) == [["2026-12-16", 6.369]]
+assert uf.parse_rrp({"repo": {"operations": [{"operationDate": "2026-05-13", "operationType": "Reverse Repo", "totalAmtAccepted": 110000000}, {"operationDate": "2026-05-13", "operationType": "Reverse Repo", "totalAmtAccepted": 3609000000}, {"operationDate": "2026-05-14", "operationType": "Repo", "totalAmtAccepted": 5}, {"operationDate": "2026-05-12", "operationType": "Reverse Repo", "totalAmtAccepted": 0}]}}) == [["2026-05-12", 0.0], ["2026-05-13", 3.719]]
+assert uf.parse_sofr({"refRates": [{"effectiveDate": "2026-12-16", "type": "SOFR", "percentRate": 4.18, "volumeInBillions": 3297}, {"effectiveDate": "2026-12-15", "type": "EFFR", "percentRate": 4.1}, {"effectiveDate": "2026-12-14", "type": "SOFR", "percentRate": 99}]}) == [["2026-12-16", 4.18, 3297.0]]
 print("fiscal parsers ok")

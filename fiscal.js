@@ -35,8 +35,9 @@ function model(raw){
   }
  var d=s.debt;if(d&&Array.isArray(d.dates)&&d.dates.length===d.total.length)m.debt={t:d.dates.map(T),v:d.total,p:d.public||[],info:d};
  var c=s.cash;if(c&&Array.isArray(c.dates)&&c.dates.length===c.tga.length)m.cash={t:c.dates.map(T),v:c.tga,info:c};
+ var q=s.liquidity;if(q){m.liq={info:q};['soma','rrp','sofr'].forEach(function(n){var x=q[n];if(x&&Array.isArray(x.dates)&&Array.isArray(x.values)&&x.dates.length===x.values.length&&x.dates.length)m.liq[n]={t:x.dates.map(T),v:x.values,asOf:x.asOf}});if(!m.liq.soma&&!m.liq.rrp&&!m.liq.sofr)delete m.liq}
  var k=s.contracts;if(k&&Array.isArray(k.months))m.con=k;
- if(!m.auc&&!m.debt&&!m.cash&&!m.con)return null;
+ if(!m.auc&&!m.debt&&!m.cash&&!m.con&&!m.liq)return null;
  var lo=Infinity,hi=-Infinity;[m.debt,m.cash].forEach(function(x){if(x&&x.t.length){lo=Math.min(lo,x.t[0]);hi=Math.max(hi,x.t[x.t.length-1])}});
  if(m.auc&&m.auc.length){lo=Math.min(lo,m.auc[0].t);hi=Math.max(hi,m.auc[m.auc.length-1].t)}
  m.lo=lo;m.hi=hi;return m;
@@ -69,7 +70,7 @@ function geom(f,right){return {l:46,r:f.w-(right?46:10),top:10,bot:f.h-22,t0:rig
 
 function drawSeries(id,s,color,dec,unit,extra){
  var f=fit($(id));if(!f)return;if(!s){empty(f,'Date indisponibile acum');return}
- var g=geom(f),rg=range(s.v.concat(extra?extra.v:[]));if(!rg)return;frame(f,g);yAxis(f,g,rg[0],rg[1],dec);
+ var g=geom(f),rg=range(s.v.concat(extra?extra.v:[]));if(!rg)return;rg=[rg[0],rg[1]+(rg[1]-rg[0])*.22];frame(f,g);yAxis(f,g,rg[0],rg[1],dec);
  function y(v){return g.bot-(v-rg[0])/(rg[1]-rg[0])*(g.bot-g.top)}
  function path(ts,vs,c,w){f.x.strokeStyle=c;f.x.lineWidth=w;f.x.beginPath();var on=false;for(var i=0;i<ts.length;i++){if(vs[i]==null)continue;var px=xOf(ts[i],g),py=y(vs[i]);if(on)f.x.lineTo(px,py);else{f.x.moveTo(px,py);on=true}}f.x.stroke()}
  if(extra)path(extra.t,extra.v,'rgba(242,236,220,.4)',1);
@@ -178,7 +179,7 @@ function live(){
 
 /* ---------- interaction ---------- */
 function setLine(l,keep){if(!R.lines||!R.lines[l])return;S.line=l;if(!keep||!S.pick||S.pick.line!==l)S.pick=keep&&S.pick&&S.pick.line===l?S.pick:null;lines();detail();table();drawAuctions();try{var h='#'+encodeURIComponent(l);if(W.location.hash!==h)W.history.replaceState(null,'',h)}catch(e){}}
-function draw(){drawAuctions();drawSeries('fi-debt',R.debt,GOLDL,2,'tril. $',R.debt?{t:R.debt.t,v:R.debt.p}:null);drawSeries('fi-cash',R.cash,JADE,0,'mld. $');drawMonths()}
+function draw(){drawAuctions();drawSeries('fi-debt',R.debt,GOLDL,2,'tril. $',R.debt?{t:R.debt.t,v:R.debt.p}:null);drawSeries('fi-cash',R.cash,JADE,0,'mld. $');var q=R.liq||{};drawSeries('fi-soma',q.soma,GOLDL,2,'tril. $');drawSeries('fi-rrp',q.rrp,BLUE,0,'mld. $');drawSeries('fi-sofr',q.sofr,IVORY,2,'%');drawMonths()}
 function showTip(ev,lines2){if(!tip)return;tip.replaceChildren();lines2.forEach(function(s,i){tip.append(el(i?'span':'b','',s));tip.append(el('br'))});tip.hidden=false;var r=tip.getBoundingClientRect(),x=ev.clientX+14,y=ev.clientY+14;if(x+r.width>W.innerWidth-8)x=ev.clientX-r.width-14;if(y+r.height>W.innerHeight-8)y=ev.clientY-r.height-14;tip.style.left=x+'px';tip.style.top=y+'px'}
 function hideTip(){if(tip)tip.hidden=true}
 function timeAt(cv,ev){var g=cv._g;if(!g)return null;var r=cv.getBoundingClientRect(),px=ev.clientX-r.left;if(px<g.l||px>g.r)return null;return g.t0+(px-g.l)/(g.r-g.l)*(g.t1-g.t0)}
@@ -186,7 +187,7 @@ function timeAt(cv,ev){var g=cv._g;if(!g)return null;var r=cv.getBoundingClientR
 function onPoint(n,fn){n.addEventListener('pointermove',fn);n.addEventListener('pointerdown',fn)}
 function onLeave(n,fn){n.addEventListener('pointerleave',function(e){if(e.pointerType!=='touch')fn(e)})}
 function bind(){
- ['fi-auc','fi-buy','fi-debt','fi-cash'].forEach(function(id){var cv=$(id);
+ ['fi-auc','fi-buy','fi-debt','fi-cash','fi-soma','fi-rrp','fi-sofr'].forEach(function(id){var cv=$(id);if(!cv)return;
   onPoint(cv,function(ev){var t=timeAt(cv,ev);if(t==null){if(S.hover!=null){S.hover=null;draw()}hideTip();return}S.hover=t;draw();
    if(id==='fi-auc'||id==='fi-buy'){var a=nearest(R.lines[S.line]);if(a)showTip(ev,[S.line+' · '+dlabel(a.t),'cerere '+num(a.btc,2)+'×'+(a.rate==null?'':' · rata '+num(a.rate,3)+'%'),'indirecți '+num(a.ind,1)+'% · direcți '+num(a.dir,1)+'% · dealeri '+num(a.dea,1)+'%','sumă '+num(a.off,1)+' mld. $']);else hideTip()}
    else hideTip()});

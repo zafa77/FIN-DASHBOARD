@@ -9,7 +9,7 @@
 <meta name="description" content="Licitațiile de titluri de stat ale SUA, datoria publică, contul Trezoreriei și contractele federale.">
 <link rel="icon" href="./assets/dragon-seal.svg">
 <link rel="stylesheet" href="./positioning.css?v=3">
-<link rel="stylesheet" href="./fiscal.css?v=1">
+<link rel="stylesheet" href="./fiscal.css?v=2">
 <link rel="stylesheet" href="./zafa-nav.css?v=3">
 <link rel="stylesheet" href="./zafa-search.css?v=1">
 </head>
@@ -62,6 +62,15 @@
    <div class="ps-canvas-wrap"><canvas id="fi-cash" role="img" aria-label="Soldul contului Trezoreriei"></canvas></div>
   </article>
 
+  <article class="ps-panel fi-liq">
+   <header><h2>Lichiditatea în dolari</h2><p>Trei măsuri publicate de Fed New York, pe aceeași axă de timp ca restul paginii. Când Fed își micșorează portofoliul sau contul Trezoreriei crește, în sistemul bancar rămân mai puțini bani.</p></header>
+   <div class="fi-liq-grid">
+    <figure><figcaption>Portofoliul Fed (SOMA) · săptămânal</figcaption><div class="ps-canvas-wrap"><canvas id="fi-soma" role="img" aria-label="Titlurile deținute de Fed, în trilioane de dolari"></canvas></div></figure>
+    <figure><figcaption>Reverse repo la Fed · zilnic</figcaption><div class="ps-canvas-wrap"><canvas id="fi-rrp" role="img" aria-label="Sume parcate la Fed prin reverse repo, în miliarde de dolari"></canvas></div></figure>
+    <figure><figcaption>SOFR · rata peste noapte garantată</figcaption><div class="ps-canvas-wrap"><canvas id="fi-sofr" role="img" aria-label="Rata SOFR, în procente"></canvas></div></figure>
+   </div>
+  </article>
+
   <article class="ps-panel fi-months">
    <header><h2>Contracte federale pe luni</h2><p>Obligații contractuale noi, în miliarde de dolari. Ultimele 3 luni (hașurate) sunt incomplete: agențiile raportează cu întârziere.</p></header>
    <div class="ps-canvas-wrap"><canvas id="fi-months" role="img" aria-label="Contracte federale pe luni"></canvas></div>
@@ -83,6 +92,6 @@
 <script src="./zafa-nav.js?v=2"></script>
 <script src="./zafa-links.js?v=1"></script>
 <script src="./zafa-search.js?v=3"></script>
-<script src="./fiscal.js?v=4"></script>
+<script src="./fiscal.js?v=6"></script>
 </body>
 </html>
