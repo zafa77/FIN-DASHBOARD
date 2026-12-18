@@ -60,7 +60,7 @@ const delay=ms=>new Promise(r=>setTimeout(r,ms));
  assert.equal(cells[0].querySelector('strong').textContent,'—');
  assert.equal(d.querySelectorAll('#zt-alt-intelligence .zt-alt-card').length,9);
  assert.equal(d.querySelectorAll('#zt-correlation-matrix td').length,4);
- assert.ok(d.querySelector('#zt-correlation-matrix').textContent.includes('-0.80'));
+ assert.ok(d.querySelector('#zt-correlation-matrix').textContent.includes('\u22120,80'),'correlation uses a comma and a real minus');
  w.location.hash='#zafa-agents';w.dispatchEvent(new w.Event('hashchange'));
  assert.equal(d.getElementById('zafa-intelligence').hidden,false);
  assert.equal(d.getElementById('overview').hidden,true);
