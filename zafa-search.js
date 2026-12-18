@@ -5,6 +5,8 @@ var KIND={page:'Pagină',cftc:'Poziționare CFTC',coin:'Crypto',bank:'Bancă cen
 var ORDER=['page','cftc','market','bank','rate','auction','fx','coin','topic','choke','contract','source'];
 var EXTRA=[['Orderflow','https://zafa77.github.io/ZAFA-ORDERFLOW-TERMINAL/terminal.html','Terminalul de tranzacționare ZAFA'],['ISS pe orbită','./earth.html#sat=25544','Stația Spațială Internațională, pe Earth 3D']];
 function norm(x){return String(x==null?'':x).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase()}
+/* English and everyday words for things the index names in Romanian or by ticker */
+var ALIAS={gold:['aur'],oil:['petrol','wti','brent'],crude:['petrol'],gas:['gaz'],yield:['randament'],yields:['randament'],rate:['dobanzi','rata'],rates:['dobanzi','rates'],debt:['datorie'],inflation:['inflatie'],unemployment:['somaj'],wheat:['grau'],corn:['porumb'],silver:['argint'],copper:['cupru'],sugar:['zahar'],coffee:['cafea'],cotton:['bumbac'],stocks:['actiuni','burse'],bonds:['titluri','obligatiuni'],dollar:['dolar'],fed:['federal reserve','fomc'],bnr:['romania'],ecb:['bce'],bce:['zona euro'],ships:['nave'],fires:['incendii'],earthquake:['cutremur'],satellites:['sateliti'],sources:['surse'],settings:['setari'],news:['puls'],bitcoin:['btc'],ethereum:['eth'],auction:['licitatie'],auctions:['licitatii'],spending:['contracte'],world:['lume'],markets:['piete'],bursa:['burse']};
 function pages(){
  var out=[],nav=W.ZafaNav&&W.ZafaNav.items||[];
  Array.prototype.forEach.call(nav,function(i){if(i.h)out.push(['page',i.t,'',i.h]);else Array.prototype.forEach.call(i.g,function(r){out.push(['page',r[0],r[2],r[1]])})});
@@ -16,8 +18,8 @@ function search(list,q,max){
  if(!words.length)return list.filter(function(x){return x.k==='page'}).slice(0,max||30);
  var first=words[0],hits=[];
  list.forEach(function(x,i){
-  for(var w=0;w<words.length;w++)if(x.a.indexOf(words[w])<0)return;
-  var at=x.n.indexOf(first),sc=at===0?0:(at>0&&/[\s\/·(-]/.test(x.n.charAt(at-1)))?1:at>0?2:3;
+  for(var w=0;w<words.length;w++)if(x.a.indexOf(words[w])<0&&!(ALIAS[words[w]]||[]).some(function(al){return x.a.indexOf(al)>=0}))return;
+  var at=x.n.indexOf(first);if(at<0)(ALIAS[first]||[]).some(function(al){at=x.n.indexOf(al);return at>=0});var sc=at===0?0:(at>0&&/[\s\/·(-]/.test(x.n.charAt(at-1)))?1:at>0?2:3;
   hits.push({x:x,sc:sc*100+ORDER.indexOf(x.k)*2+(x.n===norm(q)?-50:0),i:i});
  });
  hits.sort(function(a,b){return a.sc-b.sc||a.i-b.i});

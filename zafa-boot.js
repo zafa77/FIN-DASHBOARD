@@ -3,6 +3,7 @@
       4 minutes (the files change at most every 15). Each caller still gets its own Response.
    2. TradingView widgets start only when they come near the screen. */
 (function(W,D){'use strict';
+try{if(W.location.hash==='#settings')W.history.replaceState(null,'','#instalare')}catch(e){}   // old name of the settings page
 var TTL=240000,C=new Map();
 function key(u){
  try{var x=new URL(u,W.location.href);

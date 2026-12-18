@@ -2,6 +2,11 @@
 
 Shared log for every AI or human contributor (ChatGPT, Claude, owner). Newest entry first. Check the latest `main` head before writing; never force-push.
 
+## Cycle 36 - Critic audit 2, round 5 (2026-12-18)
+- A14 Rates: the history legend also shows 10Y-3M and the 10-year breakeven (nominal minus TIPS real), from series already in `rates.json`.
+- A15: `404.html` (dark, site menu and search; uses `<base href="/FIN-DASHBOARD/">`, so its CSP has `base-uri 'self'`; cannot be previewed from a local server at `/`), `robots.txt`, canonical + Open Graph tags on the home page (no image: only SVG art exists), `#settings` redirects to `#instalare` in `zafa-boot.js`, and `ALIAS` in `zafa-search.js` lets English words find Romanian entries (gold, oil, yield, debt, settings...).
+- A13 (part): thin dark scrollbars on the home/workspace pages and Earth.
+
 ## Cycle 35 - Critic audit 2, round 4 (2026-12-18)
 - A10 Earth: `settled(r)` in `earth-agents.js` (exported on `ZafaAgents`) takes the newest hour that is at least 3 hours older than the latest EIA-930 point and compares it with the same hour a day before. The Macro agent and the Legaturi row use it instead of the published `change24h` (Southwest: published -19.4% on a partial hour, settled +3.3%). The hero title fades 6.5 s after load, before agent labels cross it.
 - A12 (part) Positioning scatter: labels flip to the left near the right edge, stay below the corner captions and are skipped when they would cover another label (selected and hovered always show).

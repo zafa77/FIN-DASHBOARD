@@ -40,3 +40,6 @@ for(const p of pages){const s=read(p);assert(/zafa-search\.js\?v=\d+/.test(s)&&/
 assert(!/innerHTML|\.style\.|setAttribute\('style'/.test(read('zafa-search.js')),'search builds with DOM nodes and classes only');
 assert(/window\.ZafaSearch/.test(read('dragon-terminal.js')),'old palette hands over to the global search');
 console.log('zafa search ok: '+idx.items.length+' items, '+pages.length+' pages');
+// English words find Romanian entries
+for(const [q,re] of [['gold',/aur/i],['oil',/petrol|WTI|Brent/i],['yield',/randament/i],['debt',/datorie/i],['settings',/Set/i]]){const r=top(q,8);assert.ok(r.length&&r.some(x=>re.test(x.l+' '+x.s)),q+' finds '+re)}
+console.log('search synonyms ok');

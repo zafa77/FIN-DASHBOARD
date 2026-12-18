@@ -118,6 +118,8 @@ function drawHist(){
  timeAxis(x,L,Tp2,Wd,H2);cursorLine(x,L,Tp,Wd,Tp2+H2-Tp);
  var t=cur();x.font='11px ui-monospace,Menlo,monospace';x.textAlign='left';
  var parts=[[GOLD,'Nominal '+S.tenor+' '+num(valAt(nom,t),2)+'%']];if(real)parts.push([JADE,'Real '+num(valAt(real,t),2)+'%']);parts.push([BLUE,'Fed efectiv '+num(valAt(R.effr,t),2)+'%']);parts.push([valAt(sp,t)<0?CRIM:JADE,'10A−2A '+num(valAt(sp,t),2,true)+' pp']);
+ var y10=R.ten['10Y'],m3=R.ten['3M'],r10=R.real['10Y'],a10=y10?valAt(y10,t):null,a3=m3?valAt(m3,t):null,b10=r10?valAt(r10,t):null;
+ if(a10!=null&&a3!=null)parts.push([a10-a3<0?CRIM:JADE,'10A−3L '+num(a10-a3,2,true)+' pp']);if(a10!=null&&b10!=null)parts.push([IVORY,'Inflație așteptată 10A (breakeven) '+num(a10-b10,2)+'%']);
  var px0=L+6,py0=Tp+12;parts.forEach(function(p){var w=x.measureText(p[1]).width;if(px0+w>L+Wd&&px0>L+6){px0=L+6;py0+=14}x.fillStyle=p[0];x.fillText(p[1],px0,py0);px0+=w+14});
  R._histGeo={L:L,Wd:Wd,Tp:Tp,H:f.h};
  if(W.ZafaLinks)W.ZafaLinks.fill(D.getElementById('rt-links'),'tenor',S.tenor);D.getElementById('rt-hist-title').textContent='Istoric · '+S.tenor+' · '+dlabel(R.t0)+' – '+dlabel(R.t1);

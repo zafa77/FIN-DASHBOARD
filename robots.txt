@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Disallow: /FIN-DASHBOARD/private.html

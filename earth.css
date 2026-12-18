@@ -186,3 +186,7 @@ line.hi{stroke-opacity:1;stroke-width:2.2}
 .ea-mk-row i:before{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:#ffffff33}
 .ea-mk-row u{position:absolute;top:0;bottom:0;display:block;text-decoration:none}
 .ea-mk-row em{font:12px var(--mono);font-style:normal;text-align:right}
+
+/* thin dark scrollbars, as on the terminal pages */
+*{scrollbar-width:thin;scrollbar-color:#3a4a45 transparent}
+::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-thumb{background:#3a4a45;border-radius:4px}::-webkit-scrollbar-track{background:transparent}
