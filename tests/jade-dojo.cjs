@@ -28,7 +28,7 @@ function fakeCtx(){const calls=[];const g={addColorStop(){}};return new Proxy({c
  assert.ok(d.getElementById('sector-momentum').classList.contains('jg-collapsed'));
  d.querySelector('.jg-table-toggle').click();assert.ok(!d.getElementById('sector-momentum').classList.contains('jg-collapsed'));
  d.querySelector('.jg-tab[data-period="1D"]').click();assert.equal(w.ZafaJadeGalaxy.workspace.period,'1D');
- assert.match(d.querySelector('.jg-foot').textContent,/2026-12-03/);assert.match(d.querySelector('.jg-list').textContent,/\+1,80%/);
+ assert.match(d.querySelector('.jg-foot').textContent,/3 dec 2026/);assert.match(d.querySelector('.jg-list').textContent,/\+1,80%/);
  // dojo: latest report selected, readout shows real net %OI and weekly change
  const N=w.ZafaNinjaDojo;assert.equal(N.index,2);
  let r=d.querySelector('.nd-read').textContent;assert.match(r,/\+25,9%/);assert.match(r,/-1,1%/);assert.match(r,/\+6,9 pp/);
