@@ -41,4 +41,7 @@ function mount(){
 }
 W.ZafaNav={items:ITEMS,build:build,file:file};
 if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',mount);else mount();
+/* A link to a panel (#fi-cash, #rt-energy): the panels get their height only after the data is drawn, so scroll again then. */
+function toPanel(){var h=(W.location&&W.location.hash||'').slice(1);if(!/^(fi|rt|cr|pu|ps)-[a-z-]+$/.test(h))return;var e=D.getElementById(h);if(e&&e.scrollIntoView){var p=e.closest?e.closest('section,article,.ps-panel')||e:e;p.scrollIntoView({block:'start'})}}
+if(W.addEventListener&&W.setTimeout)W.addEventListener('load',function(){W.setTimeout(toPanel,900);W.setTimeout(toPanel,2500)});
 })(window,document);
