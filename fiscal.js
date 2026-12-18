@@ -25,6 +25,14 @@ function mean(a){var s=0,n=0;a.forEach(function(v){if(v!=null&&isFinite(v)){s+=v
 
 /* ---------- model ---------- */
 function lineOf(kind,key){return kind==='TIPS'?'TIPS '+key:kind==='FRN'?'FRN':kind==='CMB'?'CMB':key}
+/* Net dollar liquidity, the usual market shorthand: what the Fed holds minus what sits idle in the Treasury's account and in reverse repo.
+   Here the Fed side is the SOMA portfolio (securities held outright), not the whole balance sheet, so the level is an approximation; the direction is what matters.
+   One point per SOMA week; a week is skipped when the daily TGA or RRP value is older than 10 days. Result in trillions of dollars. */
+function netLiq(soma,cash,rrp){
+ if(!soma||!cash||!rrp)return null;var t=[],v=[];
+ soma.t.forEach(function(ts,i){var a=at(cash.t,ts),b=at(rrp.t,ts),s=soma.v[i];if(a<0||b<0||s==null||cash.v[a]==null||rrp.v[b]==null)return;if(ts-cash.t[a]>10*DAY||ts-rrp.t[b]>10*DAY)return;t.push(ts);v.push((s*1000-cash.v[a]-rrp.v[b])/1000)});
+ return t.length>=2?{t:t,v:v,asOf:soma.asOf}:null;
+}
 function model(raw){
  var s=raw&&raw.sections;if(!s)return null;var m={errors:raw.errors||{},checkedAt:raw.checkedAt};
  var a=s.auctions;
@@ -36,6 +44,7 @@ function model(raw){
  var d=s.debt;if(d&&Array.isArray(d.dates)&&d.dates.length===d.total.length)m.debt={t:d.dates.map(T),v:d.total,p:d.public||[],info:d};
  var c=s.cash;if(c&&Array.isArray(c.dates)&&c.dates.length===c.tga.length)m.cash={t:c.dates.map(T),v:c.tga,info:c};
  var q=s.liquidity;if(q){m.liq={info:q};['soma','rrp','sofr'].forEach(function(n){var x=q[n];if(x&&Array.isArray(x.dates)&&Array.isArray(x.values)&&x.dates.length===x.values.length&&x.dates.length)m.liq[n]={t:x.dates.map(T),v:x.values,asOf:x.asOf}});if(!m.liq.soma&&!m.liq.rrp&&!m.liq.sofr)delete m.liq}
+ if(m.liq){var nl=netLiq(m.liq.soma,m.cash,m.liq.rrp);if(nl)m.liq.net=nl}
  var k=s.contracts;if(k&&Array.isArray(k.months))m.con=k;
  if(!m.auc&&!m.debt&&!m.cash&&!m.con&&!m.liq)return null;
  var lo=Infinity,hi=-Infinity;[m.debt,m.cash].forEach(function(x){if(x&&x.t.length){lo=Math.min(lo,x.t[0]);hi=Math.max(hi,x.t[x.t.length-1])}});
@@ -196,7 +205,7 @@ function live(){
 
 /* ---------- interaction ---------- */
 function setLine(l,keep){if(!R.lines||!R.lines[l])return;S.line=l;if(!keep||!S.pick||S.pick.line!==l)S.pick=keep&&S.pick&&S.pick.line===l?S.pick:null;lines();detail();table();drawAuctions();try{var h='#'+encodeURIComponent(l);if(W.location.hash!==h)W.history.replaceState(null,'',h)}catch(e){}}
-function draw(){drawAuctions();drawSeries('fi-debt',R.debt,GOLDL,2,'tril. $',R.debt?{t:R.debt.t,v:R.debt.p}:null);drawSeries('fi-cash',R.cash,JADE,0,'mld. $');var q=R.liq||{};drawSeries('fi-soma',q.soma,GOLDL,2,'tril. $');drawSeries('fi-rrp',q.rrp,BLUE,0,'mld. $');drawSeries('fi-sofr',q.sofr,IVORY,2,'%');drawMonths()}
+function draw(){drawAuctions();drawSeries('fi-debt',R.debt,GOLDL,2,'tril. $',R.debt?{t:R.debt.t,v:R.debt.p}:null);drawSeries('fi-cash',R.cash,JADE,0,'mld. $');var q=R.liq||{};drawSeries('fi-net',q.net,JADE,2,'tril. $');drawSeries('fi-soma',q.soma,GOLDL,2,'tril. $');drawSeries('fi-rrp',q.rrp,BLUE,0,'mld. $');drawSeries('fi-sofr',q.sofr,IVORY,2,'%');drawMonths()}
 function showTip(ev,lines2){if(!tip)return;tip.replaceChildren();lines2.forEach(function(s,i){tip.append(el(i?'span':'b','',s));tip.append(el('br'))});tip.hidden=false;var r=tip.getBoundingClientRect(),x=ev.clientX+14,y=ev.clientY+14;if(x+r.width>W.innerWidth-8)x=ev.clientX-r.width-14;if(y+r.height>W.innerHeight-8)y=ev.clientY-r.height-14;tip.style.left=x+'px';tip.style.top=y+'px'}
 function hideTip(){if(tip)tip.hidden=true}
 function timeAt(cv,ev){var g=cv._g;if(!g)return null;var r=cv.getBoundingClientRect(),px=ev.clientX-r.left;if(px<g.l||px>g.r)return null;return g.t0+(px-g.l)/(g.r-g.l)*(g.t1-g.t0)}
@@ -204,7 +213,7 @@ function timeAt(cv,ev){var g=cv._g;if(!g)return null;var r=cv.getBoundingClientR
 function onPoint(n,fn){n.addEventListener('pointermove',fn);n.addEventListener('pointerdown',fn)}
 function onLeave(n,fn){n.addEventListener('pointerleave',function(e){if(e.pointerType!=='touch')fn(e)})}
 function bind(){
- ['fi-auc','fi-buy','fi-debt','fi-cash','fi-soma','fi-rrp','fi-sofr'].forEach(function(id){var cv=$(id);if(!cv)return;
+ ['fi-auc','fi-buy','fi-debt','fi-cash','fi-net','fi-soma','fi-rrp','fi-sofr'].forEach(function(id){var cv=$(id);if(!cv)return;
   onPoint(cv,function(ev){var t=timeAt(cv,ev);if(t==null){if(S.hover!=null){S.hover=null;draw()}hideTip();return}S.hover=t;draw();
    if(id==='fi-auc'||id==='fi-buy'){var a=nearest(R.lines[S.line]);if(a)showTip(ev,[S.line+' · '+dlabel(a.t),'cerere '+num(a.btc,2)+'×'+(a.rate==null?'':' · rata '+num(a.rate,3)+'%'),'indirecți '+num(a.ind,1)+'% · direcți '+num(a.dir,1)+'% · dealeri '+num(a.dea,1)+'%','sumă '+num(a.off,1)+' mld. $']);else hideTip()}
    else hideTip()});
@@ -234,6 +243,6 @@ function boot(){
   W.addEventListener('hashchange',function(){var w='';try{w=decodeURIComponent((W.location.hash||'').slice(1))}catch(e){}if(w&&w!==S.line)setLine(w)});
  }).catch(function(){fail('Datele Trezoreriei nu s-au putut încărca. Reîncarcă pagina.')});
 }
-W.ZafaFiscal={aucStale:aucStale,aucAge:aucAge,fresh:fresh,STALE_DAYS:STALE_DAYS,ticks:ticks,model:model,versus:versus,change:change,lineOf:lineOf,num:num,T:T,at:at,mean:mean};
+W.ZafaFiscal={netLiq:netLiq,aucStale:aucStale,aucAge:aucAge,fresh:fresh,STALE_DAYS:STALE_DAYS,ticks:ticks,model:model,versus:versus,change:change,lineOf:lineOf,num:num,T:T,at:at,mean:mean};
 if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',boot);else boot();
 })();

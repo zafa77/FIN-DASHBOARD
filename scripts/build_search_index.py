@@ -62,6 +62,7 @@ def build():
     for label, sub, href in [
         ("Contul Trezoreriei (TGA)", "Fiscal · soldul de numerar al Trezoreriei SUA, cash balance", "./fiscal.html#fi-cash"),
         ("Datoria publică SUA", "Fiscal · datorie totală, debt to the penny", "./fiscal.html#fi-debt"),
+        ("Lichiditate netă în dolari", "Fiscal · portofoliul Fed − TGA − reverse repo, net liquidity", "./fiscal.html#fi-net"),
         ("Bilanțul Fed (SOMA)", "Fiscal · lichiditate, titluri deținute de Fed", "./fiscal.html#fi-soma"),
         ("Reverse repo (RRP)", "Fiscal · lichiditate parcată la Fed", "./fiscal.html#fi-rrp"),
         ("SOFR", "Fiscal · rata overnight garantată, lichiditate", "./fiscal.html#fi-sofr"),

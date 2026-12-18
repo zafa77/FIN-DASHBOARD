@@ -2,6 +2,9 @@
 
 Shared log for every AI or human contributor (ChatGPT, Claude, owner). Newest entry first. Check the latest `main` head before writing; never force-push.
 
+## Cycle 47 - Critic audit 3, round 8 (2026-12-18)
+- B15 (part): Fiscal shows net dollar liquidity (`netLiq` in `fiscal.js`: SOMA - TGA - RRP, weekly, in trillions; labelled as an approximation because SOMA is not the whole Fed balance sheet). Search finds it ("lichiditate neta").
+
 ## Cycle 46 - More 3D surfaces (user request, 2026-12-18)
 - New shared module `zafa-surface.js` (`ZafaSurface.create(canvas, opts)`): rows x cols x value relief on a 2D canvas, drag/arrow keys rotate, click picks, redraws only when its signature changes. Test: `tests/zafa-surface.cjs` (in CI).
 - Positioning: "Relieful pozitionarii" (market x week x 3-year percentile, pick selects market and week).

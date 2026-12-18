@@ -55,4 +55,4 @@ Clean: no console errors, no overflow at 390px, no dead internal links, 404 work
 - [x] B12. (unchanged count, Aave receipt tokens flagged as copies, "atins ultima data"; the MKR row is left: it is what CoinLore reports) Crypto trust details: three denominators, AETHUSDT without badge, dead MKR row, "minimul istoric" reports first occurrence only - S
 - [x] B13. Positioning: "extrem long" on a net-short position (wording) - S
 - [ ] B14. (labels are Romanian now; still open: repeated figures, caption on the 7-day change) Silk Road Intelligence repeats figures in three formats, English labels, wrong caption on 7-day change - S/M
-- [ ] B15. Features from published files: net dollar liquidity (Fiscal), real policy rates (Rates), "Extreme azi" board on home - M each
+- [ ] B15. (done: net dollar liquidity in Fiscal; still open: real policy rates in Rates, "Extreme azi" board on home) Features from published files: net dollar liquidity (Fiscal), real policy rates (Rates), "Extreme azi" board on home - M each

@@ -54,3 +54,5 @@
 
 .fi-heroes .fi-hero .v{white-space:nowrap}
 @media (max-width:700px){.fi-heroes .fi-hero .v{font-size:18px}}
+
+.fi-liq-grid .fi-net{grid-column:1/-1}#fi-net{height:220px}.fi-net-note{margin:6px 0 4px;font:12px var(--sans);color:var(--muted);max-width:900px}

@@ -9,7 +9,7 @@
 <meta name="description" content="Licitațiile de titluri de stat ale SUA, datoria publică, contul Trezoreriei și contractele federale.">
 <link rel="icon" href="./assets/dragon-seal.svg">
 <link rel="stylesheet" href="./positioning.css?v=6">
-<link rel="stylesheet" href="./fiscal.css?v=4">
+<link rel="stylesheet" href="./fiscal.css?v=5">
 <link rel="stylesheet" href="./zafa-nav.css?v=3">
 <link rel="stylesheet" href="./zafa-search.css?v=1">
 </head>
@@ -64,8 +64,9 @@
   </article>
 
   <article class="ps-panel fi-liq">
-   <header><h2>Lichiditatea în dolari</h2><p>Trei măsuri publicate de Fed New York, pe aceeași axă de timp ca restul paginii. Când Fed își micșorează portofoliul sau contul Trezoreriei crește, în sistemul bancar rămân mai puțini bani.</p></header>
+   <header><h2>Lichiditatea în dolari</h2><p>Lichiditatea netă și cele trei măsuri din care se vede, pe aceeași axă de timp ca restul paginii. Când Fed își micșorează portofoliul sau contul Trezoreriei crește, în sistemul bancar rămân mai puțini bani.</p></header>
    <div class="fi-liq-grid">
+    <figure class="fi-net"><figcaption>Lichiditate netă (aproximare) · portofoliul Fed − contul Trezoreriei − reverse repo · săptămânal</figcaption><div class="ps-canvas-wrap"><canvas id="fi-net" role="img" aria-label="Lichiditatea netă în dolari: portofoliul Fed minus contul Trezoreriei minus reverse repo, în trilioane de dolari"></canvas></div><p class="fi-net-note">Calculat de ZAFA din trei serii oficiale. Folosim portofoliul de titluri al Fed (SOMA), nu tot bilanțul, deci nivelul e aproximativ; contează direcția. Când linia scade, în sistemul bancar rămân mai puțini dolari.</p></figure>
     <figure><figcaption>Portofoliul Fed (SOMA) · săptămânal</figcaption><div class="ps-canvas-wrap"><canvas id="fi-soma" role="img" aria-label="Titlurile deținute de Fed, în trilioane de dolari"></canvas></div></figure>
     <figure><figcaption>Reverse repo la Fed · zilnic</figcaption><div class="ps-canvas-wrap"><canvas id="fi-rrp" role="img" aria-label="Sume parcate la Fed prin reverse repo, în miliarde de dolari"></canvas></div></figure>
     <figure><figcaption>SOFR · rata peste noapte garantată</figcaption><div class="ps-canvas-wrap"><canvas id="fi-sofr" role="img" aria-label="Rata SOFR, în procente"></canvas></div></figure>
@@ -93,6 +94,6 @@
 <script src="./zafa-nav.js?v=3"></script>
 <script src="./zafa-links.js?v=1"></script>
 <script src="./zafa-search.js?v=5"></script>
-<script src="./fiscal.js?v=8"></script>
+<script src="./fiscal.js?v=9"></script>
 </body>
 </html>

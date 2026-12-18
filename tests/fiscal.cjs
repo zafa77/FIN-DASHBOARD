@@ -32,6 +32,13 @@ for(const id of ['fi-auc','fi-buy','fi-debt','fi-cash','fi-months','fi-bars','fi
 if(raw.sections.liquidity){const q=m.liq;assert(q&&q.soma&&q.rrp&&q.sofr,'liquidity has three series');assert(q.soma.v.every(x=>x>1&&x<15),'SOMA in trillions');assert(q.rrp.v.every(x=>x>=0&&x<4000),'RRP in billions');assert(q.sofr.v.every(x=>x>-1&&x<25),'SOFR in percent');for(const k of ['soma','rrp','sofr'])for(let i=1;i<q[k].t.length;i++)assert(q[k].t[i]>q[k].t[i-1],k+' dates ascending')}
 for(const id of ['fi-soma','fi-rrp','fi-sofr'])assert(html.includes('id="'+id+'"'),id+' canvas');
 assert(F.model({sections:{liquidity:{soma:{dates:['2026-01-01'],values:[1,2]}}}})===null,'broken liquidity is dropped');
+// net liquidity = SOMA (trillions) - TGA - RRP (billions), one point per SOMA week, stale daily values skipped
+{const D=864e5,s={t:[10*D,17*D,24*D,60*D],v:[6,6.1,6.2,6.3]},c={t:[9*D,16*D,24*D],v:[800,700,900]},r={t:[10*D,17*D,23*D],v:[100,50,20]};
+ const n=F.netLiq(s,c,r);assert.deepStrictEqual(Array.from(n.t),[10*D,17*D,24*D],'the week with stale daily data is skipped');
+ assert(Math.abs(n.v[0]-5.1)<1e-9&&Math.abs(n.v[1]-5.35)<1e-9&&Math.abs(n.v[2]-5.28)<1e-9);
+ assert.strictEqual(F.netLiq(s,null,r),null);assert.strictEqual(F.netLiq({t:[10*D],v:[6]},c,r),null,'one point is not a series');
+ assert(m.liq&&m.liq.net&&m.liq.net.t.length>50,'published data yields a net liquidity series');
+ const last=m.liq.net.v[m.liq.net.v.length-1];assert(last>3&&last<9,'level is in trillions');}
 // stale auctions: the page leads with series that are current
 {const day=864e5,last=m.auc[m.auc.length-1].t;assert.strictEqual(F.aucStale(m,last+5*day),false,'5 days old is not stale');assert.strictEqual(F.aucStale(m,last+(F.STALE_DAYS+1)*day),true,'older than the limit is stale');assert.strictEqual(F.aucStale({},last),false,'no auctions is not stale');
  const fr=F.fresh(m);assert(fr.length>=2,'fresh series exist');for(const f of fr){assert(Number.isFinite(f.v)&&Number.isFinite(f.d),f.name+' has value and change');assert(html.includes('id="'+f.key+'"'),f.key+' canvas exists')}
