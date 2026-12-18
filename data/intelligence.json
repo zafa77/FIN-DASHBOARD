@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-18T16:17:57+00:00",
+  "checkedAt": "2026-12-18T16:22:16+00:00",
   "lastAttemptAt": {
     "orbit": "2026-12-18T16:17:44+00:00"
   },
@@ -48,7 +48,7 @@
     },
     "weather": {
       "source": "NOAA/NWS active severe/extreme alerts, US",
-      "asOf": "2026-12-18T16:17:45+00:00",
+      "asOf": "2026-12-18T16:22:05+00:00",
       "value": 76,
       "items": [
         {
@@ -88,7 +88,7 @@
     },
     "official": {
       "source": "Federal Reserve official press RSS",
-      "asOf": "2026-12-18T16:17:44+00:00",
+      "asOf": "2026-12-18T16:22:04+00:00",
       "latestPublication": "2026-12-17T20:30:00+00:00",
       "value": 1,
       "items": [
@@ -3784,7 +3784,7 @@
     "energy": {
       "source": "EIA-930 US48 hourly reported demand",
       "asOf": "2026-12-18T15:00:00+00:00",
-      "value": 535118.0,
+      "value": 540152.0,
       "unit": "MWh",
       "history": [
         [
@@ -3977,7 +3977,7 @@
         ],
         [
           "2026-12-18T15:00:00+00:00",
-          535118.0
+          540152.0
         ]
       ],
       "expectedHours": 12
