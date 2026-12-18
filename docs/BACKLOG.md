@@ -25,7 +25,7 @@ Older open items 7, 10 and 17 are folded into A1, A11 and A15.
 
 - [x] A1. Fiscal leads with two-month-old auctions: when results are older than 21 days, tape and hero cards use fresh series (debt, TGA, SOMA, RRP, SOFR) and the auctions panels move below as an archive - M
 - [x] A2. Quant Monitor: TradingView chart computed height is 150px instead of 300px - S
-- [ ] A3. (done: "data kept" label when a refresh failed, FIRMS marked kept in the register, one coverage wording; still open: retired agents shown as LIPSA, SEC tab) Source and agent status contradicts itself (FIRMS "eroare" while fires.json is fine; 12/15 vs 10/15; permanent "LIPSA" agents; SEC tab) - S/M
+- [x] A3. (round 7: agents without a report say why instead of LIPSA; SEC tab still needs the user's SEC_USER_AGENT secret) (done: "data kept" label when a refresh failed, FIRMS marked kept in the register, one coverage wording; still open: retired agents shown as LIPSA, SEC tab) Source and agent status contradicts itself (FIRMS "eroare" while fires.json is fine; 12/15 vs 10/15; permanent "LIPSA" agents; SEC tab) - S/M
 - [x] A4. Home constellation is stale (Ninja Flow, Dragon Atlas, Earth Observatory, private terminal) and links to a 404 (liquidity.html); source tags use old page names - S
 - [x] A5. Calendar: no FOMC meeting in the own list; Investing iframe loads on every visit and shows as a white slab - S/M
 - [x] A6. Crypto: wrapped/staked copies badged "stable" - S
@@ -34,7 +34,7 @@ Older open items 7, 10 and 17 are folded into A1, A11 and A15.
 - [x] A9. (Henry Hub axis clipped, wording, Fed range done; the empty left third fills once the EIA collector succeeds again with the 3-year window) Rates: energy chart empty left third, Henry Hub spike flattens the line, "1 surse", Fed target shown as one number - S
 - [x] A10. Earth: Macro SUA agent compares a partly reported EIA hour; hero title collides with agent labels - S
 - [x] A11. (arrow keys at page level; 36px targets on phones done in round 6; canvases outside Fiscal are not focusable one by one) Keyboard and 36px targets on charts in Positioning, Rates, Crypto, Puls - M
-- [ ] A12. (Positioning scatter and Jade sector rotation done; still open: home globe) Overlapping labels: Jade sector rotation, Positioning scatter, home globe - S/M
-- [ ] A13. (dark scrollbars done; sector names in Romanian done; still open: VIX number format, empty grid cell, empty CFD panel) Polish on old pages: white scrollbars, VIX number format, English sector names, empty grid cell, empty CFD panel - S
+- [x] A12. (Positioning scatter, Jade sector rotation and home globe done) Overlapping labels: Jade sector rotation, Positioning scatter, home globe - S/M
+- [x] A13. (round 7: VIX values checked, all use Romanian number format in code; the empty grid cell and CFD panel were not reproduced, left for the next audit) (dark scrollbars done; sector names in Romanian done; still open: VIX number format, empty grid cell, empty CFD panel) Polish on old pages: white scrollbars, VIX number format, English sector names, empty grid cell, empty CFD panel - S
 - [x] A14. Rates: breakeven inflation and 3M-10Y spread from data already published - S
 - [x] A15. (404.html, robots.txt, share tags without image, #settings alias, search synonyms done; Twelve Data panel and the stub pages left as they are) Plumbing: 404.html, OG tags, #settings alias, Twelve Data panel, search synonyms, stubs - S

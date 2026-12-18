@@ -2,7 +2,7 @@
  * Original scene: a tilted dotted world, each research agent a pearl guarded by a small orbiting dragon,
  * beams descend to where that agent's data really comes from (FIRMS detections, chokepoints, AIS, ADS-B, US agencies).
  * Status, facts and timestamps come from data/agent_report.json, data/intelligence.json and data/mobility.json.
- * Motion is decorative; an agent without a validated report is drawn dim with a dashed beam and labelled LIPSĂ.
+ * Motion is decorative; an agent without a validated report is drawn dim with a dashed beam and labelled "Fără raport valid", or "Sursă indisponibilă" when its source gave no facts at all.
  * Selecting a pearl drives the existing Agent Trace panel (neural-pulse.js) by activating its accessible node.
  */
 (()=>{
@@ -124,7 +124,7 @@ function draw(t){
  for(const a of agents){const focus=a.id===sel||a.id===hov,left=false;ctx.textAlign=left?'right':'left';const lx=a.x+(left?-1:1)*(a.r+4);
   ctx.font='9px system-ui';ctx.fillStyle=rgba([216,178,116],focus?.95:.6);ctx.fillText('AGENT '+String(a.i+1).padStart(2,'0')+' · '+a.glyph,lx,a.y-4);
   ctx.font=(focus?'600 14px ':'600 12.5px ')+'Georgia,serif';ctx.fillStyle=focus?'#fff1d0':a.ready?'#ece4cf':'#8f9a94';ctx.fillText(a.name,lx,a.y+11);
-  ctx.font='9.5px system-ui';ctx.fillStyle=a.ready?'rgba(115,219,179,.85)':'rgba(240,131,128,.85)';ctx.fillText(a.ready?(a.mode==='llm_selected'?'AI · activ':'Reguli · activ'):'LIPSĂ',lx,a.y+24)}
+  ctx.font='9.5px system-ui';ctx.fillStyle=a.ready?'rgba(115,219,179,.85)':'rgba(240,131,128,.85)';ctx.fillText(a.ready?(a.mode==='llm_selected'?'AI · activ':'Reguli · activ'):(a.facts.length?'Fără raport valid':'Sursă indisponibilă'),lx,a.y+24)}
  // live line: cycles through real facts, like a feed being read
  if(!reduce&&t-lastPulse>2600){lastPulse=t;const ready=agents.filter(a=>a.ready&&a.facts.length);if(ready.length){const a=ready[Math.floor(t/2600)%ready.length],f=a.facts[Math.floor(t/7800)%a.facts.length];live.textContent='● '+a.full+' · '+f.label+' '+fmt(f.value,2)+' '+(f.unit||'')+' · '+stamp(f.asOf)+' · '+f.source}}
 }

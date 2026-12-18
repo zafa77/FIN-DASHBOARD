@@ -2,6 +2,11 @@
 
 Shared log for every AI or human contributor (ChatGPT, Claude, owner). Newest entry first. Check the latest `main` head before writing; never force-push.
 
+## Cycle 38 - Critic audit 2, round 7 (2026-12-18)
+- Home globe (`dynasty.js`, atlas emblem): market labels are drawn biggest mover first and a label that would cover another is skipped.
+- Agent constellation (`dragon-agents.js`): an agent without a validated report reads "Fara raport valid", or "Sursa indisponibila" when its source returned no facts (news/GDELT, short volume/FINRA), instead of "LIPSA".
+- Audit 2 is closed; items not reproduced (VIX format, empty grid cell, empty CFD panel) are left for audit 3.
+
 ## Cycle 37 - Critic audit 2, round 6 (2026-12-18)
 - A12 Jade "Sector rotation map" (`neural-pulse.js`): both axes are fitted to the data (always including zero) instead of a symmetric box around the largest move, so bubbles use the whole plot; zero lines are drawn brighter (`.np-zero`) and the quadrant shading follows them.
 - A13: sector names in the sector tables and the contribution calculator are Romanian (same names as Jade Galaxy). `tests/dashboard-smoke.cjs` expects "Tehnologie".
