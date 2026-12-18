@@ -32,4 +32,8 @@ for(const id of ['fi-auc','fi-buy','fi-debt','fi-cash','fi-months','fi-bars','fi
 if(raw.sections.liquidity){const q=m.liq;assert(q&&q.soma&&q.rrp&&q.sofr,'liquidity has three series');assert(q.soma.v.every(x=>x>1&&x<15),'SOMA in trillions');assert(q.rrp.v.every(x=>x>=0&&x<4000),'RRP in billions');assert(q.sofr.v.every(x=>x>-1&&x<25),'SOFR in percent');for(const k of ['soma','rrp','sofr'])for(let i=1;i<q[k].t.length;i++)assert(q[k].t[i]>q[k].t[i-1],k+' dates ascending')}
 for(const id of ['fi-soma','fi-rrp','fi-sofr'])assert(html.includes('id="'+id+'"'),id+' canvas');
 assert(F.model({sections:{liquidity:{soma:{dates:['2026-01-01'],values:[1,2]}}}})===null,'broken liquidity is dropped');
+// stale auctions: the page leads with series that are current
+{const day=864e5,last=m.auc[m.auc.length-1].t;assert.strictEqual(F.aucStale(m,last+5*day),false,'5 days old is not stale');assert.strictEqual(F.aucStale(m,last+(F.STALE_DAYS+1)*day),true,'older than the limit is stale');assert.strictEqual(F.aucStale({},last),false,'no auctions is not stale');
+ const fr=F.fresh(m);assert(fr.length>=2,'fresh series exist');for(const f of fr){assert(Number.isFinite(f.v)&&Number.isFinite(f.d),f.name+' has value and change');assert(html.includes('id="'+f.key+'"'),f.key+' canvas exists')}
+ assert(html.includes('id="fi-archive-note"'),'archive note placeholder');assert(/fi-archive\{grid-template-areas:"note note" "debt cash" "liq liq" "auc one"/.test(require('fs').readFileSync(require('path').join(__dirname,'..','fiscal.css'),'utf8')),'archive order puts current data first')}
 console.log('fiscal ok: '+m.auc.length+' auctions to '+raw.sections.auctions.asOf+', debt to '+raw.sections.debt.asOf+', '+c.recipients.length+' recipients');

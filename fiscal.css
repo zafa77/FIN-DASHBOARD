@@ -2,6 +2,9 @@
 .fi-heroes .fi-hero{cursor:default}
 .fi-heroes .fi-hero .p{white-space:normal;line-height:1.35}
 .fi-grid{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-areas:"auc one" "debt cash" "liq liq" "months rank"}
+.fi-grid.fi-archive{grid-template-areas:"note note" "debt cash" "liq liq" "auc one" "months rank"}
+.fi-note{grid-area:note;margin:0;padding:10px 14px;border:1px solid var(--line);border-left:2px solid var(--gold);color:var(--muted);font:12.5px/1.5 var(--sans,system-ui)}
+.fi-note[hidden]{display:none}
 .fi-auc{grid-area:auc}.fi-one{grid-area:one}.fi-debt{grid-area:debt}.fi-cash{grid-area:cash}.fi-liq{grid-area:liq}.fi-months{grid-area:months}.fi-rank{grid-area:rank}
 #fi-auc{height:330px}#fi-buy{height:120px;margin-top:4px}#fi-debt,#fi-cash{height:230px}#fi-soma,#fi-rrp,#fi-sofr{height:190px}#fi-months{height:260px;cursor:default}
 .fi-lines{display:flex;flex-wrap:wrap;gap:4px;margin:2px 0 8px}
@@ -38,7 +41,8 @@
 .fi-bars .fi-none{display:block;color:var(--dim);border:0;padding:10px 0}
 .ps-tip span{color:var(--muted)}
 @media (max-width:980px){
- .fi-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"auc" "one" "debt" "cash" "months" "rank"}
+ .fi-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"auc" "one" "debt" "cash" "liq" "months" "rank"}
+ .fi-grid.fi-archive{grid-template-areas:"note" "debt" "cash" "liq" "auc" "one" "months" "rank"}
  #fi-auc{height:230px}
 }
 @media (max-width:560px){.fi-bars li{grid-template-columns:18px minmax(0,1fr) auto}.fi-bars .b{display:none}.fi-table th:nth-child(3),.fi-table td:nth-child(3){display:none}}

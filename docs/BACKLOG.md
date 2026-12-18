@@ -19,3 +19,22 @@ Ranked by value/effort. Built in order without asking; tick when shipped. Out of
 - [x] 15. (policy rates map done; inflation stays as the heatmap) World map of policy rates and inflation in Rates - M/L
 - [x] 16. Earth: load core satellites first, Starlink/OneWeb later - M
 - [ ] 17. (description + icon done) Leftovers: meta description, icon, title, retired agents, key panel, search synonyms - S
+
+## Audit 2 (2026-12-18, read-only critic on the live site)
+Older open items 7, 10 and 17 are folded into A1, A11 and A15.
+
+- [x] A1. Fiscal leads with two-month-old auctions: when results are older than 21 days, tape and hero cards use fresh series (debt, TGA, SOMA, RRP, SOFR) and the auctions panels move below as an archive - M
+- [x] A2. Quant Monitor: TradingView chart computed height is 150px instead of 300px - S
+- [ ] A3. Source and agent status contradicts itself (FIRMS "eroare" while fires.json is fine; 12/15 vs 10/15; permanent "LIPSA" agents; SEC tab) - S/M
+- [x] A4. Home constellation is stale (Ninja Flow, Dragon Atlas, Earth Observatory, private terminal) and links to a 404 (liquidity.html); source tags use old page names - S
+- [ ] A5. Calendar: no FOMC meeting in the own list; Investing iframe loads on every visit and shows as a white slab - S/M
+- [ ] A6. Crypto: wrapped/staked copies badged "stable" - S
+- [ ] A7. Crypto: no price history chart (daily closes for BTC/ETH from the public endpoint already in the register) - M
+- [ ] A8. Puls: low-traffic topics rank with noisy ratios; add a volume floor - S
+- [ ] A9. Rates: energy chart empty left third, Henry Hub spike flattens the line, "1 surse", Fed target shown as one number - S
+- [ ] A10. Earth: Macro SUA agent compares a partly reported EIA hour; hero title collides with agent labels - S
+- [ ] A11. Keyboard and 36px targets on charts in Positioning, Rates, Crypto, Puls - M
+- [ ] A12. Overlapping labels: Jade sector rotation, Positioning scatter, home globe - S/M
+- [ ] A13. Polish on old pages: white scrollbars, VIX number format, English sector names, empty grid cell, empty CFD panel - S
+- [ ] A14. Rates: breakeven inflation and 3M-10Y spread from data already published - S
+- [ ] A15. Plumbing: 404.html, OG tags, #settings alias, Twelve Data panel, search synonyms, stubs - S

@@ -19,3 +19,8 @@ const pages=['positioning.html','rates.html','crypto.html','pulse.html','sources
 for(const p of pages){const s=read(p);assert(/zafa-nav\.css\?v=\d+/.test(s)&&/zafa-nav\.js\?v=\d+/.test(s),p+' loads the shared menu');assert(/class="(ps|ea)-top"/.test(s),p+' has a top bar to mount in');assert(!/style=|<style|onclick=/.test(s.replace(/<link[^>]*>/g,'')),p+' stays CSP clean')}
 assert(!/innerHTML|style\.|setAttribute\('style'/.test(read('zafa-nav.js')),'menu builds with DOM nodes and classes only');
 console.log('zafa nav ok: '+mine.length+' links on '+pages.length+' pages');
+// the home constellation lists what the menu lists, and nothing retired
+{const fs=require('fs'),path=require('path'),dy=fs.readFileSync(path.join(__dirname,'..','dynasty.js'),'utf8');const tree=dy.slice(dy.indexOf("const TREE="),dy.indexOf("function Constellation"));
+ const as=require('assert');for(const old of ['Ninja Flow','Dragon Atlas','Earth Observatory','liquidity.html','private.html','#cftc','#np-world'])as(!tree.includes(old),'constellation no longer lists '+old);
+ for(const f of ['positioning.html','rates.html','crypto.html','fiscal.html','pulse.html','earth.html','sources.html','#overview','#quant-monitor','#heatmap','#macro','#zafa-intelligence','#instalare'])as(tree.includes(f),'constellation lists '+f);
+ console.log('constellation matches the menu')}

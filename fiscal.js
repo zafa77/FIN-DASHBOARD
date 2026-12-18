@@ -116,12 +116,26 @@ function drawMonths(){
 }
 
 /* ---------- DOM panels ---------- */
+/* Auction results older than this are an archive: the page then leads with the series that are current. */
+var STALE_DAYS=21;
+function aucAge(m,now){var a=m&&m.auc;return a&&a.length?(now-a[a.length-1].t)/DAY:null}
+function aucStale(m,now){var d=aucAge(m,now);return d!=null&&d>STALE_DAYS}
+/* Fresh daily series as short lines: last value and its change against the previous point. */
+function fresh(m){var out=[],q=m.liq||{};
+ function add(key,name,s,dec,unit,pct){if(!s||s.t.length<2)return;var n=s.t.length-1;out.push({key:key,name:name,t:s.t[n],v:s.v[n],d:s.v[n]-s.v[n-1],dec:dec,unit:unit,pct:!!pct})}
+ add('fi-debt','Datorie',m.debt,2,'tril. $');add('fi-cash','TGA',m.cash,0,'mld. $');add('fi-soma','SOMA',q.soma,3,'tril. $');add('fi-rrp','RRP',q.rrp,1,'mld. $');add('fi-sofr','SOFR',q.sofr,2,'%',true);return out}
 function heroes(){
  var h=$('fi-heroes');h.replaceChildren();
  function card(k,t,v,cls,p){var c=el('div','ps-hero fi-hero');c.append(el('small','',k),el('strong','',t));var vv=el('div','v'+(cls?' '+cls:''),v);c.append(vv,el('div','p',p));h.append(c)}
  if(R.debt){var n=R.debt.v.length-1,dy=change(R.debt,365);card('Datoria publică','Total SUA',num(R.debt.v[n],2)+' tril. $','',dy==null?dlabel(R.debt.t[n]):num(dy,2,true)+' tril. $ într-un an · '+dlabel(R.debt.t[n]))}
  if(R.cash){var c=R.cash.v.length-1,dm=change(R.cash,30);card('Contul Trezoreriei','TGA',num(R.cash.v[c],0)+' mld. $',dm==null?'':dm>=0?'up':'dn',dm==null?dlabel(R.cash.t[c]):num(dm,0,true)+' mld. $ în 30 de zile · '+dlabel(R.cash.t[c]))}
- ['10Y','2Y','13W'].forEach(function(l){var list=R.lines&&R.lines[l];if(!list||!list.length)return;var a=list[list.length-1],v=versus(list,list.length-1,6),old=(Date.now()-a.t)/DAY>45;
+ var stale=aucStale(R,Date.now());
+ if(stale&&R.liq){var q=R.liq;
+  if(q.soma){var a1=q.soma.v.length-1,d1=change(q.soma,365);card('Bilanțul Fed','SOMA',num(q.soma.v[a1],2)+' tril. $',d1==null?'':d1>=0?'up':'dn',(d1==null?'':num(d1,2,true)+' tril. $ într-un an · ')+dlabel(q.soma.t[a1]))}
+  if(q.rrp){var a2=q.rrp.v.length-1,d2=change(q.rrp,30);card('Bani parcați la Fed','Reverse repo',num(q.rrp.v[a2],1)+' mld. $',d2==null?'':d2>=0?'up':'dn',(d2==null?'':num(d2,1,true)+' mld. $ în 30 de zile · ')+dlabel(q.rrp.t[a2]))}
+  if(q.sofr){var a3=q.sofr.v.length-1,d3=change(q.sofr,30);card('Costul banilor peste noapte','SOFR',num(q.sofr.v[a3],2)+'%','',(d3==null?'':num(d3,2,true)+' pp în 30 de zile · ')+dlabel(q.sofr.t[a3]))}
+ }
+ if(!(stale&&R.liq))['10Y','2Y','13W'].forEach(function(l){var list=R.lines&&R.lines[l];if(!list||!list.length)return;var a=list[list.length-1],v=versus(list,list.length-1,6),old=(Date.now()-a.t)/DAY>45;
   card((old?'Sursa e în urmă · ':'Licitație · ')+dlabel(a.t),'Titluri '+l,num(a.btc,2)+'×',v&&v.dBtc!=null?(v.dBtc>=0?'up':'dn'):'',(a.rate==null?'':'rata '+num(a.rate,3)+'% · ')+(v&&v.dBtc!=null?num(v.dBtc,2,true)+' față de media ultimelor '+v.n:'cerere față de ofertă'))});
  if(R.con&&R.con.recipients&&R.con.recipients[0]){var t=R.con.recipients[0];card('Contracte · 90 de zile','Cel mai mare beneficiar',num(t[1],1)+' mld. $','',t[0])}
 }
@@ -134,7 +148,7 @@ function detail(){
  if(!list||!list.length){$('fi-one-title').textContent='Licitația selectată';return}
  var a=S.pick&&S.pick.line===S.line?S.pick:list[list.length-1],i=list.indexOf(a),v=versus(list,i,6);
  if(W.ZafaLinks)W.ZafaLinks.fill($('fi-links'),'line',S.line);
- $('fi-auc-title').textContent='Licitații · titluri '+S.line+' · '+list.length+' în 2 ani';
+ $('fi-auc-title').textContent='Licitații · titluri '+S.line+' · '+list.length+' în 2 ani'+(aucStale(R,Date.now())?' · arhivă până la '+dlabel(R.auc[R.auc.length-1].t):'');
  $('fi-one-title').textContent=S.line+' · '+dlabel(a.t)+(a.reo?' · redeschidere':'');
  $('fi-one-sub').textContent=v?'Comparată cu media celor '+v.n+' licitații anterioare de același fel.':'Prima licitație de acest fel din perioadă.';
  fact(dl,'Suma oferită',num(a.off,1)+' mld. $');fact(dl,'Oferte primite',num(a.ten,1)+' mld. $');fact(dl,'Suma acceptată',num(a.acc,1)+' mld. $');
@@ -160,7 +174,10 @@ function bars(){
  if(!rows.length)ol.append(el('li','fi-none','Nimic în primele '+all.length+' pentru „'+S.q+'”. Lista arată doar cele mai mari sume.'));
 }
 function tape(){
- var run=$('fi-tape-run');run.replaceChildren();if(!R.auc)return;var items=R.auc.filter(function(a){return a.kind!=='CMB'}).slice(-16).reverse();
+ var run=$('fi-tape-run');run.replaceChildren();
+ if(aucStale(R,Date.now())||!R.auc){var fr=fresh(R);if(fr.length){$('fi-tape').setAttribute('aria-label','Ultimele valori zilnice');
+  var put=function(){fr.forEach(function(f){var b=el('button','',f.name+' · '+num(f.v,f.dec)+(f.pct?'%':' '+f.unit)+' · '+num(f.d,f.dec,true)+(f.pct?' pp':'')+' · '+dlabel(f.t));b.type='button';b.addEventListener('click',function(){var c=$(f.key);if(c){c.scrollIntoView({block:'center',behavior:'smooth'});c.focus({preventScroll:true})}});run.append(b)})};put();put();put();return}}
+ if(!R.auc)return;var items=R.auc.filter(function(a){return a.kind!=='CMB'}).slice(-16).reverse();
  function fill(){items.forEach(function(a){var b=el('button','',dlabel(a.t)+' · '+a.line+' · '+num(a.btc,2)+'×'+(a.rate==null?'':' · '+num(a.rate,3)+'%'));b.type='button';b.addEventListener('click',function(){S.pick=a;setLine(a.line,true)});run.append(b)})}fill();fill();
 }
 function foot(){
@@ -170,10 +187,10 @@ function foot(){
  f.append(el('p','','Date publice ale guvernului SUA. Pagina descrie ce s-a publicat; nu este o recomandare de investiții.'));
 }
 function live(){
- var l=$('fi-live'),late=R.auc&&R.auc.length?(Date.now()-R.auc[R.auc.length-1].t)/DAY:0,txt=[];
+ var l=$('fi-live'),late=aucAge(R,Date.now())||0,txt=[];var g=D.querySelector('.fi-grid');if(g)g.classList.toggle('fi-archive',late>STALE_DAYS);var an=$('fi-archive-note');if(an){an.hidden=!(late>STALE_DAYS);if(late>STALE_DAYS)an.textContent='Trezoreria nu a mai publicat rezultate de licitații în setul de date public din '+dlabel(R.auc[R.auc.length-1].t)+'. Până revin, pagina începe cu datoria, contul Trezoreriei și lichiditatea, care sunt la zi; licitațiile rămân mai jos, ca arhivă.'}
  if(R.debt)txt.push('datorie '+dlabel(R.debt.t[R.debt.t.length-1]));
- if(R.auc&&R.auc.length)txt.push('licitații până la '+dlabel(R.auc[R.auc.length-1].t)+(late>21?' (sursa e în urmă)':''));
- l.querySelector('span').textContent=txt.join(' · ');if(late>21||Object.keys(R.errors).length)l.classList.add('stale');
+ if(R.auc&&R.auc.length)txt.push('licitații până la '+dlabel(R.auc[R.auc.length-1].t)+(late>STALE_DAYS?' (sursa e în urmă)':''));
+ l.querySelector('span').textContent=txt.join(' · ');if(Object.keys(R.errors).length)l.classList.add('stale');
  var ch=$('fi-chips');ch.replaceChildren();[['licitații',R.auc?R.auc.length:0],['zile datorie',R.debt?R.debt.t.length:0],['luni contracte',R.con?R.con.months.length:0]].forEach(function(c){var s=el('span','ps-chip',c[0]+' ');s.append(el('b','',String(c[1])));ch.append(s)});
 }
 
@@ -217,6 +234,6 @@ function boot(){
   W.addEventListener('hashchange',function(){var w='';try{w=decodeURIComponent((W.location.hash||'').slice(1))}catch(e){}if(w&&w!==S.line)setLine(w)});
  }).catch(function(){fail('Datele Trezoreriei nu s-au putut încărca. Reîncarcă pagina.')});
 }
-W.ZafaFiscal={ticks:ticks,model:model,versus:versus,change:change,lineOf:lineOf,num:num,T:T,at:at,mean:mean};
+W.ZafaFiscal={aucStale:aucStale,aucAge:aucAge,fresh:fresh,STALE_DAYS:STALE_DAYS,ticks:ticks,model:model,versus:versus,change:change,lineOf:lineOf,num:num,T:T,at:at,mean:mean};
 if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',boot);else boot();
 })();

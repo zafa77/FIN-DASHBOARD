@@ -2,6 +2,12 @@
 
 Shared log for every AI or human contributor (ChatGPT, Claude, owner). Newest entry first. Check the latest `main` head before writing; never force-push.
 
+## Cycle 32 - Critic audit 2, round 1 (2026-12-18)
+- Second read-only audit saved in `docs/BACKLOG.md` as items A1-A15.
+- A1 Fiscal: `aucStale(m,now)` (last result older than `STALE_DAYS`=21). When stale: hero cards show SOMA / reverse repo / SOFR instead of three old auctions, the tape runs on `fresh(m)` (last value and change for debt, TGA, SOMA, RRP, SOFR; click scrolls to the chart), `.fi-grid.fi-archive` puts debt, TGA and liquidity first and the auction panels below with "arhiva pana la <date>", and `#fi-archive-note` explains why. Everything goes back by itself when results resume. TreasuryDirect fallback not attempted (timed out for the critic).
+- A2 Quant Monitor: the TradingView chart used `autosize` and rendered 150px high; now fixed `height:420` in the config and the container.
+- A4 Home constellation: `TREE` in `dynasty.js` lists current pages (Piete with 8, Lume, Orderflow without the 404 liquidity page, Surse & setari); the private terminal hub is gone from the public map; leaf fan narrows for big hubs. `tests/zafa-nav.cjs` fails if retired names return or a menu page is missing. Source tags renamed (Jade Markets, no Ninja Flow).
+
 ## Cycle 31 - Critic loop, round 8 (2026-12-18)
 - Earth: `data/satellites_core.json` (written by `write_core()` in `update_satellites.py`: everything except Starlink and OneWeb, `partial:true`, `total`). `earth.js` boots on the core file (~106 KB instead of ~1.5 MB), then `upgradeSats(full)` swaps in the full set and keeps the selected and hovered satellite by NORAD id. If the core file is missing, the full file is used directly.
 - Fiscal: canvases are focusable; arrows move the shared day (Shift = a week), Home/End jump, Escape releases. Focus ring `.ps-canvas-wrap canvas:focus-visible` in `positioning.css`.
