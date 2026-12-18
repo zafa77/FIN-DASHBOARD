@@ -64,7 +64,7 @@ function render(){
   $('zq-state').textContent+=' · sursă '+Math.round(sourceAge)+' min'+(age-sourceAge>10?' · serie întreruptă / checkpoint blocat':'');
  }
  const feed=window.ZafaCFD?.status?.();
- if(!feed?.privateMode){$('zq-state').textContent=feed?.health?.connected&&Date.now()-Date.parse(feed.health.checkedAt)>=0&&Date.now()-Date.parse(feed.health.checkedAt)<=7200000?'Capital.com verificat prin GitHub · calcule CFD în terminalul privat':'Benzi istorice pe ore (referință US100.cash) · sesiunea curentă se vede doar în terminalul privat';document.getElementById('quant-monitor')?.classList.add('zq-public');}
+ if(!feed?.privateMode){$('zq-state').textContent=feed?.health?.connected&&Date.now()-Date.parse(feed.health.checkedAt)>=0&&Date.now()-Date.parse(feed.health.checkedAt)<=([6,0].includes(new Date().getUTCDay())||(new Date().getUTCDay()===1&&new Date().getUTCHours()<14)?74:26)*36e5?'Capital.com verificat prin GitHub · calcule CFD în terminalul privat':'Benzi istorice pe ore (referință US100.cash) · graficul de mai jos e un widget TradingView; calculele ZAFA pe CFD rămân în terminalul privat';document.getElementById('quant-monitor')?.classList.add('zq-public');}
  else if(feed.error){$('zq-state').textContent='CFD API indisponibil · '+feed.error;}
  else if(!feed.connected){$('zq-state').textContent=feed.configured?'Se verifică conexiunea privată CFD…':'Conectează ACCESS_TOKEN în secțiunea Capital.com';}
  const connect=$('zq-connect');

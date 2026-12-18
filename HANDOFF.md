@@ -2,6 +2,11 @@
 
 Shared log for every AI or human contributor (ChatGPT, Claude, owner). Newest entry first. Check the latest `main` head before writing; never force-push.
 
+## Cycle 40 - Critic audit 3, round 2 (2026-12-18)
+- B1: `terminal.js` `cfdLimit()` (26 h on weekdays, 74 h over the weekend until Monday 14 UTC) replaces the 2 h limit on the Capital.com check; overview status wants the agent report under 13 h and intelligence under 9 h. `quant-panel.js` uses the same CFD window. `scripts/update_sources_status.py`: USGS, NOAA and Fed releases 12 h, EIA-930 14 h (GitHub's hourly cron really lands 1-7 h apart).
+- B3: the public Quant note and the Market Core fact say that live charts on the page are TradingView widgets and that ZAFA's own CFD calculations stay private. All 16 TradingView widgets use locale "ro".
+- B2 (two different "last close" days on one screen) is next.
+
 ## Cycle 39 - Critic audit 3, round 1 (2026-12-18)
 - Audit 3 saved in `docs/BACKLOG.md` as B1-B15.
 - B4: the home Puls card (`scripts/update_sources_status.py`) and the default topic in `pulse.js` skip topics under the 300-view floor.

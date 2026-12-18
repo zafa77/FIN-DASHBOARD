@@ -27,6 +27,8 @@ const num=(v,d=1)=>Number.isFinite(v)?v.toLocaleString('ro-RO',{maximumFractionD
 const date=t=>typeof t==='string'?t.replace('T',' ').slice(0,16):'—';
 const age=t=>typeof t==='string'?(Date.now()-Date.parse(t))/3600000:Infinity;
 const fresh=(t,h)=>Number.isFinite(age(t))&&age(t)>=-0.1&&age(t)<=h;
+/* The Capital.com check runs hourly 12-22 UTC on weekdays only: allow the overnight gap, and the weekend gap until Monday's first run. */
+const cfdLimit=(now=new Date())=>{const d=now.getUTCDay(),h=now.getUTCHours();return d===6||d===0||(d===1&&h<14)?26+48:26};
 const make=(tag,cls,t)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(t!==undefined)e.textContent=t;return e};
 function spark(svg,vals,color='#91b8e4'){
  if(!svg)return;svg.replaceChildren();let v=vals.filter(Number.isFinite);if(v.length<2)return;v=v.slice(-60);const lo=Math.min(...v),hi=Math.max(...v),span=hi-lo||1,w=180,h=34;
@@ -72,7 +74,7 @@ let snapshot={},busy=false;
 const get=async name=>{try{const r=await fetch('./data/'+name+'?v='+Date.now(),{cache:'no-store',signal:typeof AbortSignal.timeout==='function'?AbortSignal.timeout(12000):undefined});return r.ok?await r.json():null}catch{return null}};
 function healthRows(rows,target){if(!target)return;target.replaceChildren();for(const r of rows){const row=make('div','zt-health-row');const left=make('div');const dot=make('i','zt-status-dot');dot.dataset.state=r.state;left.append(dot,document.createTextNode(' '));left.append(make('b','',r.name),make('small','',r.info));const right=make('span','',r.label);row.append(left,right);target.append(row)}}
 function cfdState(){const c=window.ZafaCFD?.status?.(),q=window.ZafaCFD?.get?.().quant,minutes=q?.providerAsOf?age(q.providerAsOf)*60:Infinity;
- if(!c?.privateMode){const verified=c?.health?.connected&&fresh(c.health.checkedAt,2);return {name:'Capital.com CFD',state:verified?'ok':'warn',label:verified?'API verificat · privat':c?.health?'Verificare veche / eroare':'Status neconfirmat',info:c?.health?'GitHub · '+date(c.health.checkedAt)+' UTC · fără prețuri publice':'Feed numeric privat, separat de TradingView'}}
+ if(!c?.privateMode){const verified=c?.health?.connected&&fresh(c.health.checkedAt,cfdLimit());return {name:'Capital.com CFD',state:verified?'ok':'warn',label:verified?'API verificat · privat':c?.health?'Verificare veche / eroare':'Status neconfirmat',info:c?.health?'GitHub · '+date(c.health.checkedAt)+' UTC · fără prețuri publice':'Feed numeric privat, separat de TradingView'}}
  return {name:'Capital.com CFD',state:c?.connected&&q?.marketStatus==='TRADEABLE'&&minutes>=0&&minutes<=7?'ok':'warn',label:c?.error?'Eroare conexiune':!c?.configured?'Necesită token':!c?.connected?'Verificare / indisponibil':q?.marketStatus!=='TRADEABLE'?'Piață închisă / neconfirmată':minutes>7?'Date vechi':'Date recente',info:q?.providerAsOf?'Bară '+date(q.providerAsOf)+' UTC':'Feed numeric privat, separat de TradingView'}}
 function drawHealth(){
  const {alt,report,macro,vix,cot}=snapshot;const feeds=alt?.feeds||{},errors=alt?.errors||{};
@@ -123,7 +125,7 @@ function draw(){
  const br=Number.isFinite(breadth?.advances)&&breadth.covered>=95?100*breadth.advances/breadth.covered:NaN;const bok=Number.isFinite(br)&&fresh(breadth?.asOf,144);
  kpi('breadth',Number.isFinite(br)?num(br,1)+'%':'—',breadth?.asOf?num(breadth.advances,0)+' / '+num(breadth.covered,0)+' în creștere · '+date(breadth.asOf):'Închidere indisponibilă',bok?'ok':'warn');
  const y=macro?.fed,yok=fresh(y?.asOf,480)&&!macro?.warnings?.fed;kpi('yield',Number.isFinite(y?.upper)?num(y.upper,2)+'%':'—','Fed · '+date(y?.asOf)+(yok?'':' · neconfirmat'),yok?'ok':'warn',(y?.changes2y||[]).map(r=>r.upper));
- reportView(report);altView(alt);drawHealth();const ok=fresh(report?.generatedAt,4)&&fresh(alt?.checkedAt,4);$('zt-overview-dot').dataset.state=ok?'ok':'warn';$('zt-overview-status').textContent=ok?'Raport publicat · '+date(report.generatedAt)+' UTC':'Verificare parțială / date expirate';
+ reportView(report);altView(alt);drawHealth();const ok=fresh(report?.generatedAt,13)&&fresh(alt?.checkedAt,9);   // agents run every 6 h; intelligence commits arrive 1-7 h apart$('zt-overview-dot').dataset.state=ok?'ok':'warn';$('zt-overview-status').textContent=ok?'Raport publicat · '+date(report.generatedAt)+' UTC':'Verificare parțială / date expirate';
 }
 async function refresh(){if(busy)return;busy=true;$('zt-overview-dot').dataset.state='loading';$('zt-overview-status').textContent='Se verifică sursele publicate';try{const [alt,report,macro,vix,breadth,cot,sectors,weights]=await Promise.all(['intelligence.json','agent_report.json','macro_indicators.json','vix_30d.json','ndx_breadth.json','cot_tff.json','sector_performance.json','sector_weights.json'].map(get));snapshot={alt,report,macro,vix,breadth,cot,sectors,weights};draw();window.dispatchEvent(new CustomEvent('zafa-terminal-data',{detail:snapshot}))}finally{busy=false}}
 function clock(){const str=new Intl.DateTimeFormat('en-GB',{timeZone:'America/New_York',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).format(new Date());$('zt-ny-clock').textContent='NY '+str}
