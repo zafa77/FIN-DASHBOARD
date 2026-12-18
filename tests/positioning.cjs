@@ -32,7 +32,7 @@ assert.ok(Math.abs(P.chg(up,n-1,1)-0.5)<1e-9,'weekly change in pp');
 assert.ok(Math.abs(P.chg(up,n-1,4)-2)<1e-9,'4-week change in pp');
 assert.equal(P.chg(up,2,4),null,'no change before enough history');
 assert.equal(M.contracts[0].group,'Indici','sorted by group order');
-assert.match(P.pword(95),/extrem long/);assert.match(P.pword(5),/extrem short/);assert.match(P.pword(null),/insuficient/);
+assert.match(P.pword(95),/extrem long/);assert.match(P.pword(100,-5.5),/mai pu.in short/);assert.match(P.pword(0,2.3),/mai pu.in long/);assert.match(P.pword(95,3),/extrem long/);assert.match(P.pword(5),/extrem short/);assert.match(P.pword(null),/insuficient/);
 assert.equal(P.num(-1.5,1,true),'−1,5');assert.equal(P.num(2,1,true),'+2,0');
 assert.equal(P.model({weeks:[],contracts:[]}),null,'empty data is not rendered');
 assert.equal(P.model(null),null);

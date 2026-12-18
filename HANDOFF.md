@@ -2,6 +2,11 @@
 
 Shared log for every AI or human contributor (ChatGPT, Claude, owner). Newest entry first. Check the latest `main` head before writing; never force-push.
 
+## Cycle 44 - Critic audit 3, round 6 (2026-12-18)
+- B13: `pword(p,v)` in `positioning.js` takes the net % of OI; a net-short market at p>=90 reads "cel mai putin short din 3 ani" (and the mirror case for net-long at p<=10).
+- B12: Crypto breadth shows "N neschimbate"; Aave receipt tokens (AETHUSDT...) are flagged as copies in `scripts/update_crypto.py` (takes effect at the next collector run); the Fear & Greed minimum says when it was last reached.
+- B10 (part): the Henry Hub axis in Rates starts at a whole number, never below zero, with four equal whole steps.
+
 ## Cycle 43 - Critic audit 3, round 5 (2026-12-18)
 - B11 (part): on desktop the Crypto market map fills its panel (`crypto.css` min-width 981px: absolute canvas in a flex wrap); `crypto.js` redraws the map with a ResizeObserver when the panel height settles.
 - B9 (part): phones get a faint dragon behind the home hero text (`filter:opacity`, because dynasty.js owns the inline opacity), Fiscal hero values do not wrap, the "/" separator is hidden in terminal headers.

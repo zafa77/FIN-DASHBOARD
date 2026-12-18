@@ -50,7 +50,8 @@ function num(v,d,sign){if(v==null||!isFinite(v))return '—';var s=Math.abs(v).t
 function int(v){if(v==null||!isFinite(v))return '—';var s=Math.round(Math.abs(v)).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.');return (v<0?'−':'')+s}
 function dlabel(iso){var p=String(iso).split('-');if(p.length!==3)return String(iso);return (+p[2])+' '+MONTHS[+p[1]-1]+' '+p[0]}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-function pword(p){if(p==null)return 'istoric insuficient';if(p>=90)return 'extrem long vs. 3 ani';if(p<=10)return 'extrem short vs. 3 ani';if(p>=70)return 'peste media de 3 ani';if(p<=30)return 'sub media de 3 ani';return 'în zona normală'}
+/* v = net % of OI that week. A net-short market at the top of its own 3-year range is "least short", not "extreme long". */
+function pword(p,v){if(p==null)return 'istoric insuficient';if(p>=90)return v!=null&&v<0?'cel mai puțin short din 3 ani':'extrem long vs. 3 ani';if(p<=10)return v!=null&&v>0?'cel mai puțin long din 3 ani':'extrem short vs. 3 ani';if(p>=70)return 'peste media de 3 ani';if(p<=30)return 'sub media de 3 ani';return 'în zona normală'}
 function heatColor(p,a){
  if(p==null)return 'rgba(255,255,255,.03)';
  var t,c0,c1;if(p<50){t=p/50;c0=CRIM;c1=MID}else{t=(p-50)/50;c0=MID;c1=JADE}
@@ -162,7 +163,7 @@ function detailHead(){
  var el=D.getElementById('ps-detail-head'),ls=D.getElementById('ps-ls'),c=cur();if(!el||!c)return;if(W.ZafaLinks)W.ZafaLinks.fill(D.getElementById('ps-links'),'cftc',c.sym);var w=wk();
  var v=c.pct[w],p=c.pr[w];
  el.innerHTML='<small>'+esc(c.group)+' · '+esc(c.sym)+' · '+esc(M.specName[c.report])+'</small><h2>'+esc(c.name)+'</h2><div class="big '+(v>=0?'up':'dn')+'">'+num(v,1,true)+'%</div>'+
-  '<div class="sub">'+esc(dlabel(M.weeks[w]))+' · percentila 3 ani <b>'+(p==null?'—':p)+'</b> ('+esc(pword(p))+') · Δ1 <b>'+num(chg(c,w,1),1,true)+' pp</b> · Δ4 <b>'+num(chg(c,w,4),1,true)+' pp</b> · net <b>'+int(c.net[w])+'</b> · OI '+int(c.oi[w])+'</div>';
+  '<div class="sub">'+esc(dlabel(M.weeks[w]))+' · percentila 3 ani <b>'+(p==null?'—':p)+'</b> ('+esc(pword(p,v))+') · Δ1 <b>'+num(chg(c,w,1),1,true)+' pp</b> · Δ4 <b>'+num(chg(c,w,4),1,true)+' pp</b> · net <b>'+int(c.net[w])+'</b> · OI '+int(c.oi[w])+'</div>';
  function bar(l,s,label){var t=(l||0)+(s||0),pl=t?100*(l||0)/t:50;return '<div>'+esc(label)+'<span class="bar"><i class="l" data-w="'+pl.toFixed(1)+'"></i><i class="s" data-w="'+(100-pl).toFixed(1)+'"></i></span>long '+int(l)+' · short '+int(s)+'</div>'}
  ls.innerHTML=bar(c.sl[w],c.ss[w],M.specName[c.report])+bar(c.ol[w],c.os[w],M.otherName[c.report]);
  Array.prototype.forEach.call(ls.querySelectorAll('.bar i'),function(i){i.style.width=i.getAttribute('data-w')+'%'});
@@ -257,8 +258,8 @@ function heroes(){
  L.forEach(function(c){
   var b=D.createElement('button');b.type='button';b.className='ps-hero';b.setAttribute('aria-pressed',c.sym===S.sel?'true':'false');
   var p=c.pr[w],v=c.pct[w];
-  b.innerHTML='<small>'+esc(c.group)+' · '+esc(c.sym)+'</small><strong>'+esc(c.name)+'</strong><span class="v '+(v>=0?'up':'dn')+'">'+num(v,1,true)+'%</span><canvas aria-hidden="true"></canvas><div class="ps-pbar"><i></i></div><div class="p">p'+p+' · '+esc(pword(p))+'</div>';
-  b.setAttribute('aria-label',c.name+': '+num(v,1,true)+'% din OI, percentila '+p+', '+pword(p));
+  b.innerHTML='<small>'+esc(c.group)+' · '+esc(c.sym)+'</small><strong>'+esc(c.name)+'</strong><span class="v '+(v>=0?'up':'dn')+'">'+num(v,1,true)+'%</span><canvas aria-hidden="true"></canvas><div class="ps-pbar"><i></i></div><div class="p">p'+p+' · '+esc(pword(p,v))+'</div>';
+  b.setAttribute('aria-label',c.name+': '+num(v,1,true)+'% din OI, percentila '+p+', '+pword(p,v));
   b.querySelector('.ps-pbar i').style.left='calc('+p+'% - 1px)';
   b.addEventListener('click',function(){select(c.sym)});
   b.addEventListener('mouseenter',function(){S.hover=c.sym;draw()});b.addEventListener('mouseleave',function(){S.hover=null;draw()});
@@ -276,7 +277,7 @@ function chips(){
 function tape(){
  var el=D.getElementById('ps-tape-run');if(!el)return;var w=last(),items=[];
  M.contracts.forEach(function(c){var p=c.pr[w],d=chg(c,w,1);if(p==null)return;
-  if(p>=90||p<=10)items.push({c:c,s:Math.abs(p-50)+20,t:c.name+' · p'+p+' · '+pword(p),cls:p>=90?'up':'dn'});
+  if(p>=90||p<=10)items.push({c:c,s:Math.abs(p-50)+20,t:c.name+' · p'+p+' · '+pword(p,c.pct[w]),cls:p>=90?'up':'dn'});
   if(d!=null&&Math.abs(d)>=2)items.push({c:c,s:Math.abs(d)*6,t:c.name+' · '+num(d,1,true)+' pp într-o săptămână',cls:d>=0?'up':'dn'})});
  items.sort(function(a,b){return b.s-a.s});items=items.slice(0,14);
  if(!items.length){el.textContent='Nicio piață la extreme în ultimul raport ('+dlabel(M.asOf)+').';return}
@@ -325,7 +326,7 @@ var tip=null;
 function showTip(ev,html){if(!tip)return;tip.innerHTML=html;tip.hidden=false;var r=tip.getBoundingClientRect(),x=ev.clientX+14,y=ev.clientY+14;if(x+r.width>W.innerWidth-8)x=ev.clientX-r.width-14;if(y+r.height>W.innerHeight-8)y=ev.clientY-r.height-14;tip.style.left=x+'px';tip.style.top=y+'px'}
 function hideTip(){if(tip)tip.hidden=true}
 function rel(ev,cv){var r=cv.getBoundingClientRect();return {x:ev.clientX-r.left,y:ev.clientY-r.top}}
-function tipFor(c,w){var p=c.pr[w];return '<b>'+esc(c.sym)+' · '+esc(c.name)+'</b><br>'+esc(dlabel(M.weeks[w]))+'<br>Net: '+num(c.pct[w],1,true)+'% din OI ('+int(c.net[w])+')<br>Percentilă 3 ani: '+(p==null?'—':p)+' · '+esc(pword(p))+'<br>Δ1: '+num(chg(c,w,1),1,true)+' pp · Δ4: '+num(chg(c,w,4),1,true)+' pp'}
+function tipFor(c,w){var p=c.pr[w];return '<b>'+esc(c.sym)+' · '+esc(c.name)+'</b><br>'+esc(dlabel(M.weeks[w]))+'<br>Net: '+num(c.pct[w],1,true)+'% din OI ('+int(c.net[w])+')<br>Percentilă 3 ani: '+(p==null?'—':p)+' · '+esc(pword(p,c.pct[w]))+'<br>Δ1: '+num(chg(c,w,1),1,true)+' pp · Δ4: '+num(chg(c,w,4),1,true)+' pp'}
 function byS(sym){for(var i=0;i<M.contracts.length;i++)if(M.contracts[i].sym===sym)return M.contracts[i];return null}
 function bind(id,move,click){
  var cv=D.getElementById(id);if(!cv)return;

@@ -133,7 +133,7 @@ function drawBreadth(){
  var M=R.coins.filter(function(c){return !c.stable&&chOf(c)!=null}).sort(function(p,q){return chOf(q)-chOf(p)});
  function list(t,L){return '<div><h3>'+t+'</h3><ol>'+L.map(function(c){return '<li><button type="button" data-sym="'+esc(c.sym)+'"><b>'+esc(c.sym)+'</b><span>'+esc(c.name)+'</span><em class="'+(chOf(c)>=0?'up':'dn')+'">'+pct(chOf(c))+'</em></button></li>'}).join('')+'</ol></div>'}
  D.getElementById('cr-movers').innerHTML=list('Cele mai mari creșteri · '+PERL[S.per],M.slice(0,6))+list('Cele mai mari scăderi · '+PERL[S.per],M.slice(-6).reverse());
- D.getElementById('cr-breadth-stats').innerHTML='<span class="up">'+b.up+' cresc</span><span class="dn">'+b.down+' scad</span><span>mediana '+pct(b.median)+'</span>'+(b.beatBtc!=null?'<span>'+b.beatBtc+' din '+(b.n-1)+' bat Bitcoin</span>':'');
+ D.getElementById('cr-breadth-stats').innerHTML='<span class="up">'+b.up+' cresc</span><span class="dn">'+b.down+' scad</span>'+(b.n-b.up-b.down>0?'<span>'+(b.n-b.up-b.down)+' neschimbate</span>':'')+'<span>mediana '+pct(b.median)+'</span>'+(b.beatBtc!=null?'<span>'+b.beatBtc+' din '+(b.n-1)+' bat Bitcoin</span>':'');
 }
 function fngAt(t){var v=R.fng,lo=0,hi=v.t.length-1,r=-1;while(lo<=hi){var m=(lo+hi)>>1;if(v.t[m]<=t){r=m;lo=m+1}else hi=m-1}return r}
 function fngAgo(days){var F=R.fng,k=fngAt(F.t[F.t.length-1]-days*864e5);return k<0?null:F.v[k]}
@@ -145,10 +145,10 @@ function drawGauge(){
 }
 function fngStats(){
  var F=R.fng,el=D.getElementById('cr-fng-stats');if(!F){el.innerHTML='';return}
- var n=F.v.length,y=F.v.slice(-365),avg=y.reduce(function(a,b){return a+b},0)/y.length,ext=y.filter(function(v){return v<25}).length,mn=Math.min.apply(null,F.v),mi=F.v.indexOf(mn);
+ var n=F.v.length,y=F.v.slice(-365),avg=y.reduce(function(a,b){return a+b},0)/y.length,ext=y.filter(function(v){return v<25}).length,mn=Math.min.apply(null,F.v),mi=F.v.lastIndexOf(mn);
  function row(k,v){return '<div><span>'+k+'</span><b class="'+(v==null?'':'z'+ZONES.indexOf(zone(v)))+'">'+(v==null?'—':v)+'</b></div>'}
  el.innerHTML=row('Azi',F.v[n-1])+row('Ieri',fngAgo(1))+row('Acum o săptămână',fngAgo(7))+row('Acum o lună',fngAgo(30))+row('Acum un an',fngAgo(365))+
-  '<p>Media pe ultimele 365 de zile: <b>'+num(avg,0)+'</b>. Zile cu frică extremă în ultimul an: <b>'+ext+'</b>. Minimul istoric: <b>'+mn+'</b>, pe '+esc(dlabel(F.t[mi]))+'.</p>';
+  '<p>Media pe ultimele 365 de zile: <b>'+num(avg,0)+'</b>. Zile cu frică extremă în ultimul an: <b>'+ext+'</b>. Minimul istoric: <b>'+mn+'</b>, atins ultima dată pe '+esc(dlabel(F.t[mi]))+'.</p>';
 }
 function drawFng(){
  var f=fit(D.getElementById('cr-fng'));if(!f||!R.fng)return;var x=f.x,F=R.fng,L=30,Tp=8,Wd=f.w-L-8,Hd=f.h-Tp-20,t0=F.t[0],t1=F.t[F.t.length-1];

@@ -14,7 +14,7 @@ OUT = Path("data/crypto.json")
 UA = "ZAFA-Dashboard/1.0 (https://zafa77.github.io/FIN-DASHBOARD/)"
 STABLE = {"USDT", "USDC", "DAI", "FDUSD", "USDE", "PYUSD", "TUSD", "USDD", "FRAX", "USDS", "RLUSD", "USD1", "USDP", "GUSD", "BUSD", "LUSD", "USDB", "USDX", "USD0", "SUSDE", "EURC", "EURS", "XAUT", "PAXG", "BFUSD", "USDF", "USDG"}
 # Wrapped, staked or bridged copies of another coin: the same asset counted twice. Flag 2 (stables are 1); both are left out of breadth.
-WRAPPED = {"STETH", "WSTETH", "WBTC", "WBETH", "WETH", "WEETH", "RETH", "CBETH", "CBBTC", "BTCB", "LBTC", "SOLVBTC", "EZETH", "RSETH", "METH", "LSETH", "SWETH", "OSETH", "TBTC", "JITOSOL", "MSOL", "BNSOL", "JUPSOL", "WBNB", "WTRX", "WHYPE", "KHYPE", "SUSDS", "SYRUPUSDC", "USDTB", "USDT0", "BSC-USD"}
+WRAPPED = {"STETH", "WSTETH", "WBTC", "WBETH", "WETH", "WEETH", "RETH", "CBETH", "CBBTC", "BTCB", "LBTC", "SOLVBTC", "EZETH", "RSETH", "METH", "LSETH", "SWETH", "OSETH", "TBTC", "JITOSOL", "MSOL", "BNSOL", "JUPSOL", "WBNB", "WTRX", "WHYPE", "KHYPE", "SUSDS", "SYRUPUSDC", "USDTB", "USDT0", "BSC-USD", "AETHUSDT", "AETHUSDC", "AETHWETH", "AETHWBTC", "AETHWSTETH", "AETHWEETH", "ABASUSDC"}
 SNAP_DAYS = 400
 
 
