@@ -32,8 +32,7 @@ function model(raw){
   m.auc=a.rows.filter(function(r){return Array.isArray(r)&&r.length>=12&&typeof r[0]==='string'&&isFinite(r[5])}).map(function(r){
    return {t:T(r[0]),d:r[0],kind:String(r[1]),line:lineOf(String(r[1]),String(r[2])),term:String(r[3]),off:r[4],btc:r[5],rate:r[6],acc:r[7],ten:r[8],ind:r[9],dir:r[10],dea:r[11],reo:!!r[12]}});
   m.aucInfo=a;m.lines={};m.auc.forEach(function(x){(m.lines[x.line]=m.lines[x.line]||[]).push(x)});
-  m.upcoming=Array.isArray(a.upcoming)?a.upcoming:[];
- }
+  }
  var d=s.debt;if(d&&Array.isArray(d.dates)&&d.dates.length===d.total.length)m.debt={t:d.dates.map(T),v:d.total,p:d.public||[],info:d};
  var c=s.cash;if(c&&Array.isArray(c.dates)&&c.dates.length===c.tga.length)m.cash={t:c.dates.map(T),v:c.tga,info:c};
  var k=s.contracts;if(k&&Array.isArray(k.months))m.con=k;
@@ -58,10 +57,11 @@ function frame(f,g){
  var d=new Date(g.t0),y=d.getUTCFullYear(),mo=d.getUTCMonth(),step=(g.t1-g.t0)/DAY>500?6:3;
  for(var i=0;i<60;i++){var t=Date.UTC(y,mo+i,1);if(t>g.t1)break;if(t<g.t0||new Date(t).getUTCMonth()%step)continue;var px=xOf(t,g);x.beginPath();x.moveTo(px+.5,g.top);x.lineTo(px+.5,g.bot);x.stroke();x.textAlign='center';x.fillText(MONTHS[new Date(t).getUTCMonth()]+' '+String(new Date(t).getUTCFullYear()).slice(2),px,g.bot+11)}
 }
+function ticks(lo,hi,n){var raw=(hi-lo)/(n||4);if(!(raw>0))return {v:[lo],d:0};var p=Math.pow(10,Math.floor(Math.log(raw)/Math.LN10)),m=raw/p,st=(m<=1?1:m<=2?2:m<=2.5?2.5:m<=5?5:10)*p,out=[];for(var v=Math.ceil(lo/st-1e-9)*st;v<=hi+st*1e-9;v+=st)out.push(Math.abs(v)<st*1e-9?0:v);var d=Math.max(0,-Math.floor(Math.log(st)/Math.LN10+1e-9));if(st/Math.pow(10,-d)%1>1e-9)d++;return {v:out,d:Math.min(d,4)}}
 function yAxis(f,g,lo,hi,dec,suffix,right){
  var x=f.x;x.font='10.5px "JetBrains Mono",Consolas,monospace';x.textBaseline='middle';
- for(var i=0;i<=4;i++){var v=lo+(hi-lo)*i/4,py=g.bot-(g.bot-g.top)*i/4;if(!right){x.strokeStyle=LINE;x.beginPath();x.moveTo(g.l,py+.5);x.lineTo(g.r,py+.5);x.stroke()}
-  x.fillStyle=right?GOLD:DIM;x.textAlign=right?'left':'right';x.fillText(num(v,dec)+(suffix||''),right?g.r+6:g.l-6,py)}
+ var tk=ticks(lo,hi,4);tk.v.forEach(function(v){var py=g.bot-(v-lo)/(hi-lo)*(g.bot-g.top);if(!right){x.strokeStyle=LINE;x.beginPath();x.moveTo(g.l,py+.5);x.lineTo(g.r,py+.5);x.stroke()}
+  x.fillStyle=right?GOLD:DIM;x.textAlign=right?'left':'right';x.fillText(num(v,tk.d)+(suffix||''),right?g.r+6:g.l-6,py)});
 }
 function cursor(f,g){var t=S.hover;if(t==null||t<g.t0||t>g.t1)return;var px=xOf(t,g);f.x.strokeStyle='rgba(241,213,157,.55)';f.x.lineWidth=1;f.x.beginPath();f.x.moveTo(px+.5,g.top);f.x.lineTo(px+.5,g.bot);f.x.stroke()}
 function range(vals,pad){var lo=Infinity,hi=-Infinity;vals.forEach(function(v){if(v!=null&&isFinite(v)){if(v<lo)lo=v;if(v>hi)hi=v}});if(lo===Infinity)return null;var p=(hi-lo||Math.abs(hi)||1)*(pad==null?.08:pad);return [lo-p,hi+p]}
@@ -76,8 +76,7 @@ function drawSeries(id,s,color,dec,unit,extra){
  path(s.t,s.v,color,1.6);cursor(f,g);
  var k=at(s.t,S.hover!=null?S.hover:s.t[s.t.length-1]);if(k<0)k=0;var px=xOf(s.t[k],g),py=y(s.v[k]);
  f.x.fillStyle=color;f.x.beginPath();f.x.arc(px,py,3.2,0,7);f.x.fill();
- f.x.font='600 12px "JetBrains Mono",Consolas,monospace';f.x.fillStyle=IVORY;f.x.textAlign=px>f.w-170?'right':'left';f.x.textBaseline='bottom';
- f.x.fillText(num(s.v[k],dec)+' '+unit+' · '+dlabel(s.t[k]),px+(px>f.w-170?-8:8),Math.max(24,py-6));
+ var lab=num(s.v[k],dec)+' '+unit+' · '+dlabel(s.t[k]);f.x.font='600 12px "JetBrains Mono",Consolas,monospace';var lw=f.x.measureText(lab).width+12;f.x.fillStyle='rgba(7,13,12,.82)';f.x.fillRect(g.l+6,g.top+2,lw,20);f.x.fillStyle=IVORY;f.x.textAlign='left';f.x.textBaseline='middle';f.x.fillText(lab,g.l+12,g.top+12);
  $(id)._g=g;
 }
 function empty(f,msg){f.x.fillStyle=DIM;f.x.font='12px Inter,"Segoe UI",sans-serif';f.x.textAlign='center';f.x.textBaseline='middle';f.x.fillText(msg,f.w/2,f.h/2)}
@@ -108,7 +107,7 @@ function drawMonths(){
  var f=fit($('fi-months'));if(!f)return;var k=R.con;if(!k){empty(f,'Date indisponibile acum');return}
  var m=k.months.slice(-36),max=Math.max.apply(null,m.map(function(r){return r[1]})),l=46,r=f.w-10,top=10,bot=f.h-22,x=f.x,bw=(r-l)/m.length;
  x.font='10.5px "JetBrains Mono",Consolas,monospace';x.textBaseline='middle';
- for(var i=0;i<=4;i++){var py=bot-(bot-top)*i/4;x.strokeStyle=LINE;x.beginPath();x.moveTo(l,py+.5);x.lineTo(r,py+.5);x.stroke();x.fillStyle=DIM;x.textAlign='right';x.fillText(num(max*i/4,0),l-6,py)}
+ ticks(0,max,4).v.forEach(function(v){var py=bot-(bot-top)*v/max;x.strokeStyle=LINE;x.beginPath();x.moveTo(l,py+.5);x.lineTo(r,py+.5);x.stroke();x.fillStyle=DIM;x.textAlign='right';x.fillText(num(v,0),l-6,py)});
  m.forEach(function(row,i){var h=(bot-top)*row[1]/max,px=l+i*bw,soft=i>=m.length-3,hot=S.month===row[0];x.fillStyle=soft?'rgba(216,178,116,.35)':hot?GOLDL:GOLD;x.fillRect(px+1,bot-h,Math.max(1,bw-2),h);
   if(soft){x.strokeStyle='rgba(216,178,116,.8)';x.setLineDash([2,2]);x.strokeRect(px+1.5,bot-h+.5,Math.max(1,bw-3),h-1);x.setLineDash([])}
   if(row[0].slice(5)==='01'||i===0){x.fillStyle=DIM;x.textAlign='left';x.fillText(row[0].slice(0,4),px,bot+11)}});
@@ -121,8 +120,8 @@ function heroes(){
  function card(k,t,v,cls,p){var c=el('div','ps-hero fi-hero');c.append(el('small','',k),el('strong','',t));var vv=el('div','v'+(cls?' '+cls:''),v);c.append(vv,el('div','p',p));h.append(c)}
  if(R.debt){var n=R.debt.v.length-1,dy=change(R.debt,365);card('Datoria publică','Total SUA',num(R.debt.v[n],2)+' tril. $','',dy==null?dlabel(R.debt.t[n]):num(dy,2,true)+' tril. $ într-un an · '+dlabel(R.debt.t[n]))}
  if(R.cash){var c=R.cash.v.length-1,dm=change(R.cash,30);card('Contul Trezoreriei','TGA',num(R.cash.v[c],0)+' mld. $',dm==null?'':dm>=0?'up':'dn',dm==null?dlabel(R.cash.t[c]):num(dm,0,true)+' mld. $ în 30 de zile · '+dlabel(R.cash.t[c]))}
- ['10Y','2Y','13W'].forEach(function(l){var list=R.lines&&R.lines[l];if(!list||!list.length)return;var a=list[list.length-1],v=versus(list,list.length-1,6);
-  card('Licitație · '+dlabel(a.t),'Titluri '+l,num(a.btc,2)+'×',v&&v.dBtc!=null?(v.dBtc>=0?'up':'dn'):'',(a.rate==null?'':'rata '+num(a.rate,3)+'% · ')+(v&&v.dBtc!=null?num(v.dBtc,2,true)+' față de media ultimelor '+v.n:'cerere față de ofertă'))});
+ ['10Y','2Y','13W'].forEach(function(l){var list=R.lines&&R.lines[l];if(!list||!list.length)return;var a=list[list.length-1],v=versus(list,list.length-1,6),old=(Date.now()-a.t)/DAY>45;
+  card((old?'Sursa e în urmă · ':'Licitație · ')+dlabel(a.t),'Titluri '+l,num(a.btc,2)+'×',v&&v.dBtc!=null?(v.dBtc>=0?'up':'dn'):'',(a.rate==null?'':'rata '+num(a.rate,3)+'% · ')+(v&&v.dBtc!=null?num(v.dBtc,2,true)+' față de media ultimelor '+v.n:'cerere față de ofertă'))});
  if(R.con&&R.con.recipients&&R.con.recipients[0]){var t=R.con.recipients[0];card('Contracte · 90 de zile','Cel mai mare beneficiar',num(t[1],1)+' mld. $','',t[0])}
 }
 function lines(){
@@ -210,6 +209,6 @@ function boot(){
   heroes();lines();detail();table();bars();tape();foot();live();bind();draw();
  }).catch(function(){fail('Datele Trezoreriei nu s-au putut încărca. Reîncarcă pagina.')});
 }
-W.ZafaFiscal={model:model,versus:versus,change:change,lineOf:lineOf,num:num,T:T,at:at,mean:mean};
+W.ZafaFiscal={ticks:ticks,model:model,versus:versus,change:change,lineOf:lineOf,num:num,T:T,at:at,mean:mean};
 if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',boot);else boot();
 })();

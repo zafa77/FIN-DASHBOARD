@@ -70,9 +70,10 @@ function line(x,s,L,Tp,Wd,Hd,lo,hi,col,lw,step){
  for(var k=0;k<s.t.length;k++){var px=xOf(s.t[k],L,Wd),y=Tp+Hd-(s.v[k]-lo)/(hi-lo)*Hd;if(k===0)x.moveTo(px,y);else if(step){x.lineTo(px,py);x.lineTo(px,y)}else x.lineTo(px,y);py=y}
  if(step)x.lineTo(xOf(R.t1,L,Wd),py);x.stroke();
 }
+function ticks(lo,hi,n){var raw=(hi-lo)/(n||4);if(!(raw>0))return {v:[lo],d:0};var p=Math.pow(10,Math.floor(Math.log(raw)/Math.LN10)),m=raw/p,st=(m<=1?1:m<=2?2:m<=2.5?2.5:m<=5?5:10)*p,out=[];for(var v=Math.ceil(lo/st-1e-9)*st;v<=hi+st*1e-9;v+=st)out.push(Math.abs(v)<st*1e-9?0:v);var d=Math.max(0,-Math.floor(Math.log(st)/Math.LN10+1e-9));if(st/Math.pow(10,-d)%1>1e-9)d++;return {v:out,d:Math.min(d,4)}}
 function yAxis(x,L,Tp,Wd,Hd,lo,hi,fmt,right){
  x.font='10px ui-monospace,Menlo,monospace';x.fillStyle=DIM;x.textAlign=right?'left':'right';
- var n=4;for(var k=0;k<=n;k++){var v=lo+(hi-lo)*k/n,y=Tp+Hd-(v-lo)/(hi-lo)*Hd;x.strokeStyle=LINE;x.lineWidth=1;x.beginPath();x.moveTo(L,y);x.lineTo(L+Wd,y);x.stroke();x.fillText(fmt(v),right?L+Wd+4:L-4,y+3)}
+ ticks(lo,hi,4).v.forEach(function(v){var y=Tp+Hd-(v-lo)/(hi-lo)*Hd;x.strokeStyle=LINE;x.lineWidth=1;x.beginPath();x.moveTo(L,y);x.lineTo(L+Wd,y);x.stroke();x.fillText(fmt(v),right?L+Wd+4:L-4,y+3)});
 }
 function timeAxis(x,L,Tp,Wd,Hd){
  x.font='10px ui-monospace,Menlo,monospace';x.fillStyle=DIM;x.textAlign='center';
@@ -142,7 +143,7 @@ function drawBank(){
  D.getElementById('rt-bank-title').textContent=b.country+' · '+b.bank;
  var t=cur(),r=bankRate(b,t);D.getElementById('rt-bank-sub').textContent='Rata la '+dlabel(t)+': '+num(r,2)+'%'+(b.code==='US'?' (mijlocul intervalului țintă, cum îl publică BIS)':'')+'. Ultima observație BIS: '+dlabel(T(b.asOf))+'.';
  var f=fit(D.getElementById('rt-bank'));if(f){var x=f.x,L=40,Rr=12,Tp=10,Wd=f.w-L-Rr,Hd=f.h-Tp-20,rg=range([b.h])||[0,1];
-  yAxis(x,L,Tp,Wd,Hd,rg[0],rg[1],function(v){return num(v,1)+'%'});line(x,b.h,L,Tp,Wd,Hd,rg[0],rg[1],GOLD,2,true);timeAxis(x,L,Tp,Wd,Hd);cursorLine(x,L,Tp,Wd,Hd)}
+  yAxis(x,L,Tp,Wd,Hd,rg[0],rg[1],function(v){return num(v,2)+'%'});line(x,b.h,L,Tp,Wd,Hd,rg[0],rg[1],GOLD,2,true);timeAxis(x,L,Tp,Wd,Hd);cursorLine(x,L,Tp,Wd,Hd)}
  var ol=D.getElementById('rt-changes');ol.innerHTML='';var ch=b.changes.slice().reverse().slice(0,8);
  if(!ch.length){ol.innerHTML='<li class="rt-none">Nicio schimbare a ratei în ultimii 3 ani.</li>';return}
  ch.forEach(function(c){var li=D.createElement('li'),d=c.to-c.from;li.innerHTML='<span>'+esc(dlabel(T(c.date)))+'</span><b class="'+(d<0?'up':'dn')+'">'+num(d*100,0,true)+' pb</b><em>'+num(c.from,2)+'% → '+num(c.to,2)+'%</em>';ol.appendChild(li)});

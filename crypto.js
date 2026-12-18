@@ -80,7 +80,7 @@ function drawMap(){
 function drawCoin(){
  var c=sel();if(!c)return;var m=R.market;
  D.getElementById('cr-coin-title').textContent=c.name+' · '+c.sym;
- D.getElementById('cr-coin-sub').textContent='Locul '+c.rank+' după capitalizare'+(c.stable?' · stablecoin sau token legat de un activ: prețul urmărește ținta, nu piața':'')+'.';
+ D.getElementById('cr-coin-sub').textContent='Locul '+c.rank+' după capitalizare'+(c.stable?' · stablecoin sau copie a altui activ (wrapped, staked, aur): prețul urmărește ținta, nu piața':'')+'.';
  var bars=[['1 oră',c.c1,3],['24 ore',c.c24,10],['7 zile',c.c7,25]].map(function(b){var w=b[1]==null?0:Math.min(50,Math.abs(b[1])/b[2]*50);return '<div class="cr-bar"><span>'+b[0]+'</span><div class="cr-bar-t"><i class="'+(b[1]>=0?'up':'dn')+'" style-w="'+w.toFixed(1)+'"></i></div><b class="'+(b[1]>=0?'up':'dn')+'">'+pct(b[1],2)+'</b></div>'}).join('');
  var share=m&&m.mcap?100*c.mcap/m.mcap:null,mined=c.max&&c.circ?100*c.circ/c.max:null;
  var html='<div class="cr-price">'+esc(price(c.price))+'</div>'+bars+
@@ -161,7 +161,7 @@ function heroes(){
  function hero(k,t,v,cls,sub){cards.push('<div class="ps-hero"><small>'+esc(k)+'</small><strong>'+esc(t)+'</strong><div class="v '+(cls||'')+'">'+esc(v)+'</div><div class="p">'+esc(sub)+'</div></div>')}
  if(m){hero('Toată piața','Capitalizare',money(m.mcap),m.mcapChange>=0?'up':'dn',pct(m.mcapChange)+' în 24 de ore · '+num(m.coins,0)+' monede');hero('Toată piața','Volum 24h',money(m.volume),'',pct(m.volumeChange)+' față de ziua anterioară');hero('Dominanță','Bitcoin',num(m.btcD,1)+'%','','Ethereum '+num(m.ethD,1)+'%')}
  if(btc)hero('Bitcoin · BTC','Preț',price(btc.price),btc.c24>=0?'up':'dn',pct(btc.c24)+' în 24 h · '+pct(btc.c7)+' în 7 zile');
- hero('Top 100 fără stablecoins','În creștere azi',b.up+' din '+b.n,b.up>=b.n/2?'up':'dn','mediana '+pct(b.median)+' în 24 de ore');
+ hero('Top 100 fără stablecoins și copii','În creștere azi',b.up+' din '+b.n,b.up>=b.n/2?'up':'dn','mediana '+pct(b.median)+' în 24 de ore');
  if(F){var v=F.v[F.v.length-1],z=zone(v);hero('Sentiment · alternative.me','Fear & Greed',String(v),v<45?'dn':v>55?'up':'',z[3]+' · ieri '+(fngAgo(1)==null?'—':fngAgo(1)))}
  D.getElementById('cr-heroes').innerHTML=cards.join('');
 }
@@ -188,7 +188,7 @@ function foot(){
  var s=R.s,rows=[];function src(k,label){var v=s[k];if(v)rows.push('<p><b>'+esc(label)+':</b> '+esc(v.source)+'. Actualizat: '+esc(String(v.asOf).replace('T',' ').slice(0,16))+(String(v.asOf).length>10?' UTC':'')+'. Licență: '+esc(v.licence)+'. <a href="'+esc(v.url)+'" rel="noopener" target="_blank">Sursa ↗</a></p>');else rows.push('<p><b>'+esc(label)+':</b> indisponibil acum; sursa nu a răspuns la ultima actualizare.</p>')}
  src('coins','Monede');src('market','Piața');src('fng','Fear & Greed');
  if(R.snaps.length)rows.push('<p>Istoricul propriu al pieței (capitalizare, dominanță, lățime) se adună zi de zi din '+esc(dlabel(T(R.snaps[0].date)))+', doar din observații reale.</p>');
- rows.push('<p>Prețurile nu sunt în timp real: se actualizează automat la câteva ore. Stablecoins și tokenurile legate de aur sunt marcate separat și nu intră în lățimea pieței. Nu este o recomandare de investiții.</p>');
+ rows.push('<p>Prețurile nu sunt în timp real: se actualizează automat la câteva ore. Stablecoins, tokenurile legate de aur și copiile altor monede (wrapped, staked: WBTC, stETH…) sunt marcate separat și nu intră în lățimea pieței. Nu este o recomandare de investiții.</p>');
  D.getElementById('cr-foot').innerHTML=rows.join('');
 }
 function liveLabel(){var l=D.getElementById('cr-live'),bad=Object.keys(R.errors).length;l.classList.toggle('stale',bad>0);l.querySelector('span').textContent='Prețuri din '+hm(R.s.coins.asOf)+(bad?' · '+bad+' surse indisponibile':'')}

@@ -12,6 +12,8 @@ from urllib.request import Request, urlopen
 OUT = Path("data/crypto.json")
 UA = "ZAFA-Dashboard/1.0 (https://zafa77.github.io/FIN-DASHBOARD/)"
 STABLE = {"USDT", "USDC", "DAI", "FDUSD", "USDE", "PYUSD", "TUSD", "USDD", "FRAX", "USDS", "RLUSD", "USD1", "USDP", "GUSD", "BUSD", "LUSD", "USDB", "USDX", "USD0", "SUSDE", "EURC", "EURS", "XAUT", "PAXG", "BFUSD", "USDF", "USDG"}
+# Wrapped, staked or bridged copies of another coin: the same asset counted twice. Flagged like stables.
+WRAPPED = {"STETH", "WSTETH", "WBTC", "WBETH", "WETH", "WEETH", "RETH", "CBETH", "CBBTC", "BTCB", "LBTC", "SOLVBTC", "EZETH", "RSETH", "METH", "LSETH", "SWETH", "OSETH", "TBTC", "JITOSOL", "MSOL", "BNSOL", "JUPSOL", "WBNB", "WTRX", "WHYPE", "KHYPE", "SUSDS", "SYRUPUSDC", "USDTB", "USDT0", "BSC-USD"}
 SNAP_DAYS = 400
 
 
@@ -46,7 +48,7 @@ def coins():
         rows.append([int(c.get("rank") or 0), sym, str(c.get("name") or "")[:40], price,
                      fnum(c.get("percent_change_1h")), fnum(c.get("percent_change_24h")), fnum(c.get("percent_change_7d")),
                      round(cap), round(fnum(c.get("volume24")) or 0), fnum(c.get("csupply")), fnum(c.get("msupply")),
-                     1 if sym.upper() in STABLE else 0, str(c.get("nameid") or "")[:40]])
+                     1 if sym.upper() in STABLE or sym.upper() in WRAPPED else 0, str(c.get("nameid") or "")[:40]])
     if len(rows) < 50:
         raise ValueError("CoinLore returned too few coins")
     rows.sort(key=lambda r: r[0] or 999)

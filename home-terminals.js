@@ -6,11 +6,13 @@ function n(v,d){return typeof v==='number'&&isFinite(v)?v.toLocaleString('ro-RO'
 function day(v){if(typeof v!=='string'||v.length<10)return '';var m=+v.slice(5,7);return m>=1&&m<=12?(+v.slice(8,10))+' '+MON[m-1]+' '+v.slice(0,4):''}
 function join(a){return a.filter(Boolean).join(' · ')}
 function lines(h){
- var o={},e=h.earth,p=h.positioning,r=h.rates,c=h.crypto,s=h.sources;
+ var o={},e=h.earth,p=h.positioning,r=h.rates,c=h.crypto,s=h.sources,f=h.fiscal,u=h.pulse;
  if(e&&n(e.satellites))o.earth=[n(e.satellites)+' sateliți',join([n(e.quakes)&&n(e.quakes)+' cutremure în 7 zile'+(n(e.maxMag,1)?', maxim M'+n(e.maxMag,1):''),n(e.fires)&&n(e.fires)+' detecții termice în 24 h'])];
  if(p&&n(p.markets))o.positioning=[n(p.markets)+' piețe',join([n(p.weeks)&&n(p.weeks)+' săptămâni de istoric',day(p.asOf)&&'raportul din '+day(p.asOf)])];
  if(r&&n(r.us10y,2))o.rates=['SUA 10 ani '+n(r.us10y,2)+'%',join([n(r.us2y,2)&&'2 ani '+n(r.us2y,2)+'%',n(r.eurron,4)&&'EUR/RON '+n(r.eurron,4),day(r.asOf)])];
  if(c&&n(c.btc))o.crypto=['BTC '+n(c.btc)+' $',join([n(c.btc24h,1)&&(c.btc24h>0?'+':'')+n(c.btc24h,1)+'% în 24 h',n(c.fng)&&'Fear & Greed '+n(c.fng),day(c.asOf)])];
+ if(f&&n(f.debt,2))o.fiscal=['Datoria SUA '+n(f.debt,2)+' tril. $',join([n(f.tga)&&'contul Trezoreriei '+n(f.tga)+' mld. $',day(f.asOf)])];
+ if(u&&u.topic&&n(u.ratio,2))o.pulse=[String(u.topic).slice(0,40)+' ×'+n(u.ratio,2),join([n(u.topics)&&n(u.topics)+' subiecte urmărite','față de normalul lui',day(u.asOf)])];
  if(s&&n(s.count))o.sources=[n(s.count)+' surse',n(s.fresh)&&n(s.dated)?n(s.fresh)+' din '+n(s.dated)+' la zi':''];
  return o;
 }

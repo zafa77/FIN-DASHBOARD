@@ -110,7 +110,7 @@ main{position:relative;z-index:1}
 .dy-terms{position:relative;z-index:1;padding:9vh clamp(20px,5vw,80px) 7vh}
 .dy-terms-head{max-width:720px;margin-bottom:28px}
 .dy-terms-head h2{font:500 clamp(28px,3.2vw,44px)/1.1 var(--serif);color:var(--ivory,#f2ecdc);margin:0;letter-spacing:-.5px}
-.dy-terms-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.dy-terms-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .dy-term{display:flex;flex-direction:column;text-decoration:none;color:inherit;border:1px solid #ffffff1c;background:linear-gradient(180deg,#0c1614cc,#070d0ccc);padding:20px 18px 16px;min-height:250px;position:relative;transition:border-color .25s,transform .35s cubic-bezier(.2,.8,.2,1),background .25s}
 .dy-term::before{content:"";position:absolute;left:0;top:0;width:34px;height:1px;background:var(--gold,#d8b274);transition:width .35s}
 .dy-term:hover,.dy-term:focus-visible{border-color:#d8b27488;transform:translateY(-3px);background:linear-gradient(180deg,#111d1acc,#08100fcc)}

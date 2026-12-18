@@ -13,7 +13,7 @@ REVIEWED = "2026-12-17"
 # (id, group, name, feeds what, pages, licence, commercial, note, url, file, path, error key, max age hours)
 R = [
  ("cftc","Piețe","CFTC, Commitments of Traders","Poziționarea speculatorilor pe 44 de piețe futures",["Positioning","Ninja Flow","Earth · Legături"],"Lucrare a guvernului SUA, domeniu public","yes","","https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm","positioning.json","asOf",None,24*11),
- ("yahoo","Piețe","Yahoo Finance","Indici bursieri pe țări, lățimea Nasdaq-100, sesiuni NQ pentru cercetare",["Acasă","Quant Monitor","Earth 3D · Burse"],"Termenii Yahoo: uz personal","no","Pentru uz comercial e nevoie de o licență de date plătită.","https://finance.yahoo.com/","world_markets.json","checkedAt",None,24*4),
+ ("yahoo","Piețe","Yahoo Finance","Indici bursieri pe țări, lățimea Nasdaq-100, sesiuni NQ pentru cercetare",["Acasă","Quant Monitor","Earth 3D · Burse"],"Termenii Yahoo: uz personal","no","Pentru uz comercial e nevoie de o licență de date plătită.","https://finance.yahoo.com/","world_markets.json","checkedAt","*",24*4),
  ("cboe","Piețe","Cboe","Închideri VIX, VIX9D, VIX3M, VVIX, OVX",["Acasă","Earth · Legături"],"Termenii Cboe: uz personal, fără redistribuire comercială","no","","https://www.cboe.com/tradable_products/vix/vix_historical_data/","vix_30d.json","asOf",None,24*5),
  ("ssga","Piețe","State Street (SPDR)","Randamentul sectoarelor și ponderile SPY",["Jade Galaxy"],"Termenii State Street: uz informativ","no","","https://www.ssga.com/","sector_performance.json","asOf",None,24*5),
  ("tradingview","Piețe","TradingView","Graficele și cotațiile din widgeturi",["Acasă"],"Widgeturi oficiale, afișate de TradingView cu atribuire","cond","Datele rămân la TradingView; site-ul nu le stochează.","https://www.tradingview.com/widget/",None,None,None,None),
@@ -22,7 +22,7 @@ R = [
  ("infl","Rate și macro","Eurostat, BLS, ONS","Inflația anuală: UE, zona euro, 27 de țări, SUA, Marea Britanie",["Rates"],"Eurostat: reutilizare liberă cu sursa; BLS: domeniu public; ONS: Open Government Licence","yes","","https://ec.europa.eu/eurostat","rates.json","sections.inflation.asOf","inflation",24*75),
  ("ecb","Rate și macro","Banca Centrală Europeană","14 cursuri de referință față de euro; DXY orientativ",["Rates","Acasă"],"Statistici BCE: reutilizare liberă, comercială sau nu","yes","","https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/","rates.json","sections.fx.asOf","fx",24*5),
  ("eia","Rate și macro","U.S. EIA","Petrol WTI și Brent, gaz Henry Hub; cererea orară de electricitate",["Rates","Earth · Legături"],"Domeniu public; se citează EIA","yes","","https://www.eia.gov/opendata/","rates.json","sections.energy.asOf","energy",24*9),
- ("treasury-auctions","Rate și macro","U.S. Treasury, licitații","Fiecare licitație de titluri de stat: cerere, rată, cumpărători",["Fiscal"],"Lucrare a guvernului SUA, domeniu public","yes","Setul de date poate fi în urmă cu câteva săptămâni.","https://fiscaldata.treasury.gov/datasets/treasury-securities-auctions-data/","fiscal.json","sections.auctions.asOf","auctions",24*75),
+ ("treasury-auctions","Rate și macro","U.S. Treasury, licitații","Fiecare licitație de titluri de stat: cerere, rată, cumpărători",["Fiscal"],"Lucrare a guvernului SUA, domeniu public","yes","Setul de date poate fi în urmă cu câteva săptămâni.","https://fiscaldata.treasury.gov/datasets/treasury-securities-auctions-data/","fiscal.json","sections.auctions.asOf","auctions",24*14),
  ("treasury-debt","Rate și macro","U.S. Treasury, datorie și cash","Datoria publică zilnică și soldul contului Trezoreriei (TGA)",["Fiscal"],"Lucrare a guvernului SUA, domeniu public","yes","","https://fiscaldata.treasury.gov/datasets/debt-to-the-penny/","fiscal.json","sections.debt.asOf","debt",24*6),
  ("usaspending-totals","Rate și macro","USAspending, totaluri","Contracte federale pe agenții, companii, industrii și luni",["Fiscal"],"Lucrare a guvernului SUA, domeniu public","yes","Obligații raportate, nu plăți; ultimele luni sunt incomplete.","https://www.usaspending.gov/","fiscal.json","sections.contracts.asOf","contracts",24*4),
  ("macro","Rate și macro","BLS și New York Fed","Inflația CPI SUA și intervalul țintă al Fed",["Acasă"],"Domeniu public","yes","FRED e folosit doar ca rezervă; termenii FRED limitează uzul comercial.","https://www.bls.gov/cpi/","macro_indicators.json","updatedAt",None,24*4),
@@ -103,6 +103,21 @@ def highlights(cache):
         H["rates"] = h
     except (KeyError, TypeError, ValueError, IndexError): pass
     try:
+        fi = load("fiscal.json")["sections"]
+        h = {"debt": fi["debt"]["total"][-1], "asOf": fi["debt"]["asOf"]}
+        if fi.get("cash") and fi["cash"].get("tga"): h["tga"] = fi["cash"]["tga"][-1]
+        H["fiscal"] = h
+    except (KeyError, TypeError, ValueError, IndexError): pass
+    try:
+        a = load("pulse.json")["sections"]["attention"]; best = None
+        for t in a["topics"]:
+            v = [x for x in t.get("views", []) if isinstance(x, (int, float))]
+            if len(v) < 29: continue
+            base = sorted(v[-29:-1])[14]
+            if base > 0 and (best is None or v[-1] / base > best[1]): best = (t["label"], v[-1] / base)
+        if best: H["pulse"] = {"topic": best[0], "ratio": round(best[1], 2), "topics": len(a["topics"]), "asOf": a["asOf"]}
+    except (KeyError, TypeError, ValueError, IndexError): pass
+    try:
         c = load("crypto.json")["sections"]
         btc = next(x for x in c["coins"]["rows"] if x[1] == "BTC")
         h = {"btc": btc[3], "btc24h": btc[5], "asOf": c["coins"]["asOf"]}
@@ -128,14 +143,15 @@ def build(now=None, base=Path("data")):
             else:
                 raw, ts = parse(dig(d, path))
                 row["asOf"] = raw
-                err = isinstance(d.get("errors"), dict) and ek and d["errors"].get(ek)
+                errs = d.get("errors")
+                err = bool(errs) if ek == "*" else (isinstance(errs, dict) and ek and errs.get(ek))   # "*": any failed part counts
                 if raw is None: row["state"] = "missing"
                 elif err: row["state"] = "kept"      # last good data kept, last refresh failed
                 elif ts is not None and max_h and (now.timestamp() - ts) > max_h * 3600: row["state"] = "late"
                 else: row["state"] = "ok"
                 row["maxAgeHours"] = max_h
         rows.append(row)
-    for f in ("quakes.json", "fires.json", "satellites.json", "positioning.json", "rates.json", "crypto.json"):
+    for f in ("quakes.json", "fires.json", "satellites.json", "positioning.json", "rates.json", "crypto.json", "fiscal.json", "pulse.json"):
         if f not in cache:
             try: cache[f] = json.loads((base / f).read_text(encoding="utf-8"))
             except (OSError, ValueError): cache[f] = None
