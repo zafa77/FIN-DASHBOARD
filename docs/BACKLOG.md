@@ -47,8 +47,8 @@ Clean: no console errors, no overflow at 390px, no dead internal links, 404 work
 - [x] B4. Home advertises a Puls topic under the 300-view floor; pulse.html opens with it selected - S
 - [x] B5. NQ percentile: Dragon Pulse now uses the 3-year history from positioning.json (p94 of 155), same as Positioning - S
 - [ ] B6. (pillar scores read "N fav · M adv"; still open: one headline verdict, others labelled by horizon) Four verdicts for one market with no hierarchy; pillar scores "1 / 2" read as "1 of 2" - M
-- [ ] B7. (done: #vix-metrics, home "24 h", crypto singular; still open: heat cells, correlation matrix, ISO dates, earth separator) Mixed number/date formats: #vix-metrics toFixed, home "24 h: -1.2%", heat cells "34.9% SPX", correlation matrix, ISO dates, crypto "1 surse", earth "3598 detectii" - S
-- [ ] B8. Search misses the site's own metrics (tga, brent, xlk, dxy, cpi, breakeven, lichiditate, cutremur, vix panel, calendar) - S/M
+- [ ] B7. (done: #vix-metrics, home "24 h", crypto singular; heat cells done in round 4; still open: correlation matrix, ISO dates on old pages, earth separator) Mixed number/date formats: #vix-metrics toFixed, home "24 h: -1.2%", heat cells "34.9% SPX", correlation matrix, ISO dates, crypto "1 surse", earth "3598 detectii" - S
+- [x] B8. Search misses the site's own metrics (tga, brent, xlk, dxy, cpi, breakeven, lichiditate, cutremur, vix panel, calendar) - S/M
 - [ ] B9. Phone defects: dragon over hero text, mouse hint on touch, Market Core unreadable, rotation labels, rates legend overlap, fiscal "$" wraps, dangling "ZAFA / ." header - M
 - [ ] B10. Rates: Fed rate shown three ways; "Azi" pinned to curve date; unround energy axis with negative floor; rotation axis ticks; no legend for missing inflation cells - S/M
 - [ ] B11. Blank areas in panels: crypto map canvas 600 of 976px, fiscal contracts months, 11 sector cards in 2 columns, AI & Growth widget 60% wide - S

@@ -43,3 +43,7 @@ console.log('zafa search ok: '+idx.items.length+' items, '+pages.length+' pages'
 // English words find Romanian entries
 for(const [q,re] of [['gold',/aur/i],['oil',/petrol|WTI|Brent/i],['yield',/randament/i],['debt',/datorie/i],['settings',/Set/i]]){const r=top(q,8);assert.ok(r.length&&r.some(x=>re.test(x.l+' '+x.s)),q+' finds '+re)}
 console.log('search synonyms ok');
+// the site's own panels and metrics are findable, and their anchors exist in the page
+for(const q of ['tga','brent','xlk','dxy','cpi','breakeven','lichiditate','cutremur','calendar','sofr','vix']){assert.ok(top(q,8).some(x=>x.k==='panel'),q+' finds a panel')}
+for(const it of idx.items)if(it[0]==='panel'){const [f,h]=it[3].replace('./','').split('#');assert.ok(fs.existsSync(f),f);if(h&&/^(fi|rt)-/.test(h))assert.ok(read(f).includes('id="'+h+'"'),it[3])}
+console.log('search panels ok');

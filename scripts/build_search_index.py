@@ -58,6 +58,37 @@ def build():
     for r in (fi.get("contracts") or {}).get("recipients", [])[:25]:
         if r and r[0]:
             items.append(["contract", str(r[0]).title(), "Contracte federale SUA, 90 de zile", "./fiscal.html"])
+    # Panels and metrics the pages show but no data row names (search "tga", "brent", "xlk", "cpi"...)
+    for label, sub, href in [
+        ("Contul Trezoreriei (TGA)", "Fiscal · soldul de numerar al Trezoreriei SUA, cash balance", "./fiscal.html#fi-cash"),
+        ("Datoria publică SUA", "Fiscal · datorie totală, debt to the penny", "./fiscal.html#fi-debt"),
+        ("Bilanțul Fed (SOMA)", "Fiscal · lichiditate, titluri deținute de Fed", "./fiscal.html#fi-soma"),
+        ("Reverse repo (RRP)", "Fiscal · lichiditate parcată la Fed", "./fiscal.html#fi-rrp"),
+        ("SOFR", "Fiscal · rata overnight garantată, lichiditate", "./fiscal.html#fi-sofr"),
+        ("Contracte federale pe luni", "Fiscal · USAspending", "./fiscal.html#fi-months"),
+        ("Petrol WTI și Brent, gaz Henry Hub", "Rates · energie, prețuri spot EIA", "./rates.html#rt-energy"),
+        ("Inflație pe țări (CPI, HICP)", "Rates · UE, zona euro, SUA, Marea Britanie, România", "./rates.html#rt-infl"),
+        ("Inflație așteptată 10 ani (breakeven)", "Rates · randament nominal minus real, 10 ani", "./rates.html#rt-hist"),
+        ("Curba randamentelor 10 ani − 2 ani", "Rates · spread, inversare", "./rates.html#rt-hist"),
+        ("Cursuri valutare BCE", "Rates · EUR/RON, EUR/USD și altele", "./rates.html#rt-fx"),
+        ("VIX · volatilitate Cboe", "Imperial Macro · ultima închidere și 30 de zile", "./index.html#macro"),
+        ("DXY · indicele dolarului", "Imperial Macro", "./index.html#macro"),
+        ("CPI SUA · inflație", "Imperial Macro", "./index.html#macro"),
+        ("Rata Fed", "Imperial Macro · interval țintă", "./index.html#macro"),
+        ("Calendar economic", "Overview · evenimente oficiale și FOMC", "./index.html#economic-calendar"),
+        ("Lățimea pieței Nasdaq-100", "Overview · câte acțiuni cresc, breadth", "./index.html#overview"),
+        ("Hartă rotație sectoare", "Jade Markets · sector rotation", "./index.html#heatmap"),
+        ("Cutremure USGS", "Earth 3D · seisme magnitudine 2,5+", "./earth.html"),
+        ("Incendii NASA FIRMS", "Earth 3D · detecții termice", "./earth.html"),
+        ("Sateliți pe orbită", "Earth 3D · ISS, GPS, Starlink", "./earth.html"),
+        ("Nave și avioane", "Earth 3D · AIS Baltica, ADS-B", "./earth.html"),
+        ("Fear & Greed crypto", "Crypto · frică și lăcomie din 2018", "./crypto.html"),
+        ("Dominanța Bitcoin", "Crypto · cota din capitalizare", "./crypto.html#BTC"),
+    ]:
+        items.append(["panel", label, sub, href])
+    for sym, name in [("XLK", "Tehnologie"), ("XLF", "Financiar"), ("XLV", "Sănătate"), ("XLY", "Consum discreționar"), ("XLC", "Comunicații"), ("XLI", "Industrie"),
+                      ("XLP", "Consum de bază"), ("XLE", "Energie"), ("XLU", "Utilități"), ("XLRE", "Imobiliare"), ("XLB", "Materiale")]:
+        items.append(["panel", f"{sym} · {name}", "Jade Markets · sector S&P 500", "./index.html#heatmap"])
     s = load("sources.json")
     for x in (s or {}).get("sources", []):
         if x.get("name"):

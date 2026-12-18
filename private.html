@@ -3,7 +3,7 @@
 <head>
 <meta name="zafa-private-mode" content="cloudflare">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-pziOI41NSiasU+Up+g23oWeWJbHJAy55dt4DgDB5h04=' 'sha256-upkH6JqSWck9qzQebtsrbmiFLoFXI+3Vpo9+NdtqCWw=' 'sha256-44JisN5+TQ2SnaRtYszCHGdIbCwSxauQYxDAnJSfToQ=' 'sha256-1Rg8JUONV1m9xhWxkjZSHEvghQyLoj7cd0n89y1J9To=' 'sha256-hCiELIaCxkr22cnly/ffpxN9TBVEmMf0+iVaxoubt7U='; style-src 'self' 'unsafe-inline'; connect-src 'self' https://zafa-cfd-gateway.andreizamfirescu2502.workers.dev https://cdn.jsdelivr.net https://earthquake.usgs.gov https://api.twelvedata.com https://fapi.binance.com; img-src 'self' data: https://gibs.earthdata.nasa.gov https://tiles.maps.eox.at https://ibasemaps-api.arcgis.com; font-src 'self' data:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-WXAEZ5b0l+qmziNCKYGP0PBL3thvlgYwSv5q2Zoio7k=' 'sha256-upkH6JqSWck9qzQebtsrbmiFLoFXI+3Vpo9+NdtqCWw=' 'sha256-44JisN5+TQ2SnaRtYszCHGdIbCwSxauQYxDAnJSfToQ=' 'sha256-1Rg8JUONV1m9xhWxkjZSHEvghQyLoj7cd0n89y1J9To=' 'sha256-hCiELIaCxkr22cnly/ffpxN9TBVEmMf0+iVaxoubt7U='; style-src 'self' 'unsafe-inline'; connect-src 'self' https://zafa-cfd-gateway.andreizamfirescu2502.workers.dev https://cdn.jsdelivr.net https://earthquake.usgs.gov https://api.twelvedata.com https://fapi.binance.com; img-src 'self' data: https://gibs.earthdata.nasa.gov https://tiles.maps.eox.at https://ibasemaps-api.arcgis.com; font-src 'self' data:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0a0e19">
 <title>ZAFA MARKET REBORN · Privat</title>
@@ -375,7 +375,7 @@ body .private-feed,body #contributie,body .nav a[href="#contributie"]{display:no
 </style>
 <script src="./zafa-boot.js?v=5"></script>
 <script src="./zafa-nav.js?v=2"></script>
-<script src="./zafa-search.js?v=4"></script>
+<script src="./zafa-search.js?v=5"></script>
 <link rel="stylesheet" href="./global-intelligence.css?v=2">
 <link rel="stylesheet" href="./terminal.css?v=4">
 <link rel="stylesheet" href="./neural-pulse.css?v=3">
@@ -1383,7 +1383,7 @@ function renderNative(){
    a.style.background=colour(v);a.style.flexBasis=(weighted?Math.max(12,weight*2.25):23)+'%';
    const h=document.createElement('strong');h.textContent=ticker;
    const b=document.createElement('b');b.textContent=showReturn(v);
-   const detail=document.createElement('small');detail.textContent=name+(weighted?' · '+weight.toFixed(1)+'% SPX':' · 5D '+showReturn(histReturn(ticker,5)));
+   const detail=document.createElement('small');detail.textContent=name+(weighted?' · '+weight.toLocaleString('ro-RO',{minimumFractionDigits:1,maximumFractionDigits:1})+'% SPX':' · 5D '+showReturn(histReturn(ticker,5)));
    a.append(h,b,detail);e.append(a);
   }
  };

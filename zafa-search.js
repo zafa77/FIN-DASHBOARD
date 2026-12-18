@@ -1,8 +1,8 @@
 /* ZAFA global search (Ctrl+K) on every page: pages, CFTC markets, coins, central banks, rates, topics, exchanges, straits, sources.
    The index is data/search.json (scripts/build_search_index.py). Built with DOM nodes and classes only (strict CSP). */
 (function(W,D){'use strict';
-var KIND={page:'Pagină',cftc:'Poziționare CFTC',coin:'Crypto',bank:'Bancă centrală',rate:'Dobânzi',fx:'Curs valutar',auction:'Licitație',contract:'Contract federal',topic:'Puls',market:'Bursă',choke:'Strâmtoare',source:'Sursă'};
-var ORDER=['page','cftc','market','bank','rate','auction','fx','coin','topic','choke','contract','source'];
+var KIND={page:'Pagină',panel:'Panou',cftc:'Poziționare CFTC',coin:'Crypto',bank:'Bancă centrală',rate:'Dobânzi',fx:'Curs valutar',auction:'Licitație',contract:'Contract federal',topic:'Puls',market:'Bursă',choke:'Strâmtoare',source:'Sursă'};
+var ORDER=['page','panel','cftc','market','bank','rate','auction','fx','coin','topic','choke','contract','source'];
 var EXTRA=[['Orderflow','https://zafa77.github.io/ZAFA-ORDERFLOW-TERMINAL/terminal.html','Terminalul de tranzacționare ZAFA'],['ISS pe orbită','./earth.html#sat=25544','Stația Spațială Internațională, pe Earth 3D']];
 function norm(x){return String(x==null?'':x).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase()}
 /* English and everyday words for things the index names in Romanian or by ticker */

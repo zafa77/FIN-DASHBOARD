@@ -2,6 +2,10 @@
 
 Shared log for every AI or human contributor (ChatGPT, Claude, owner). Newest entry first. Check the latest `main` head before writing; never force-push.
 
+## Cycle 42 - Critic audit 3, round 4 (2026-12-18)
+- B8: `scripts/build_search_index.py` adds 35 "panel" entries (Fiscal liquidity series, Rates energy/inflation/breakeven/FX, VIX/DXY/CPI/Fed in Imperial Macro, calendar, breadth, 11 sectors, Earth layers, Fear & Greed). `zafa-search.js` has the kind "Panou" (v=5). Fiscal and Rates entries link to element ids (`#fi-cash`, `#rt-energy`); the test checks those ids exist.
+- B7 (part): sector cells use Romanian decimals ("34,9% SPX").
+
 ## Cycle 41 - Critic audit 3, round 3 (2026-12-18)
 - B5: `dragon-pulse.js` loads `data/positioning.json` once and passes `pos3` (NQ net % of OI for both trader groups, 155 weeks) into `evaluate`; the percentile uses it when it has 52+ points, else the 26-report history. Test added in `tests/dragon-pulse.cjs` (jsdom, CI only).
 - B2 (part): the Dragon Pulse header names the session used for breadth, VIX and sectors.
