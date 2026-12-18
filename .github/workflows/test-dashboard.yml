@@ -45,6 +45,11 @@ on:
       - 'zafa-nav.js'
       - 'zafa-nav.css'
       - 'tests/zafa-nav.cjs'
+      - 'zafa-search.js'
+      - 'zafa-search.css'
+      - 'tests/zafa-search.cjs'
+      - 'scripts/build_search_index.py'
+      - 'data/search.json'
       - 'home-terminals.js'
       - 'tests/home-terminals.cjs'
       - 'data/crypto.json'
@@ -151,6 +156,9 @@ jobs:
           node tests/zafa-boot.cjs
           node --check zafa-nav.js
           node tests/zafa-nav.cjs
+          node --check zafa-search.js
+          node tests/zafa-search.cjs
+          python -m py_compile scripts/build_search_index.py
           node --check home-terminals.js
           node tests/home-terminals.cjs
           node --check earth.js

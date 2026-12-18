@@ -1,0 +1,30 @@
+/* ZAFA global search (Ctrl+K) */
+.zs-open{display:inline-flex;align-items:center;gap:8px;font:12px Inter,"Segoe UI",system-ui,sans-serif;letter-spacing:.3px;color:#c9c8bb;background:#ffffff08;border:1px solid #ffffff24;border-radius:2px;padding:6px 10px;cursor:pointer;white-space:nowrap}
+.zs-open:hover,.zs-open:focus-visible{border-color:#d8b274;color:#f1d59d}
+.zs-open kbd{font:10px "JetBrains Mono",Consolas,monospace;color:#6d7d77;border:1px solid #ffffff1f;padding:1px 5px;border-radius:2px}
+.zn{display:flex;align-items:center;gap:8px}
+.dy-shell-top .dy-nav .zs-open{margin-left:6px}
+.zs{width:min(640px,94vw);max-height:min(76vh,640px);padding:0;border:1px solid #d8b27455;border-radius:3px;background:#070d0cfa;color:#f2ecdc;box-shadow:0 30px 80px #000c;font:14px/1.45 Inter,"Segoe UI",system-ui,sans-serif;overflow:hidden}
+.zs[open]{display:flex;flex-direction:column}
+.zs::backdrop{background:#020403b8;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.zs-head{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid #ffffff14}
+.zs-ico{color:#d8b274;font-size:18px;line-height:1}
+.zs-in{flex:1;min-width:0;background:none;border:0;outline:0;color:#f2ecdc;font:16px Inter,"Segoe UI",system-ui,sans-serif}
+.zs-in::placeholder{color:#6d7d77}
+.zs-in::-webkit-search-cancel-button{display:none}
+.zs-x{font:10px "JetBrains Mono",Consolas,monospace;color:#9aaba4;background:none;border:1px solid #ffffff24;border-radius:2px;padding:3px 7px;cursor:pointer}
+.zs-x:hover{border-color:#d8b274;color:#f1d59d}
+.zs-rows{overflow:auto;padding:6px;flex:1;min-height:0}
+.zs-row{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;background:none;border:0;border-left:2px solid transparent;color:inherit;font:inherit;padding:8px 10px;cursor:pointer}
+.zs-row:hover,.zs-row:focus-visible{background:#d8b27414;border-left-color:#d8b274;outline:0}
+.zs-t{min-width:0}
+.zs-t b{display:block;font-weight:600;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.zs-t small{display:block;font-size:11.5px;color:#8a9a94;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.zs-k{flex:none;font:10px "JetBrains Mono",Consolas,monospace;font-style:normal;letter-spacing:1px;text-transform:uppercase;color:#9aaba4;border:1px solid #ffffff1f;border-radius:2px;padding:2px 6px}
+.zs-k-page{color:#f1d59d;border-color:#d8b27455}
+.zs-k-cftc,.zs-k-market,.zs-k-coin{color:#73dbb3;border-color:#73dbb340}
+.zs-empty{margin:18px 12px;color:#9aaba4;font-size:13px}
+.zs-note{margin:0;padding:8px 14px;border-top:1px solid #ffffff14;font:10.5px "JetBrains Mono",Consolas,monospace;color:#6d7d77;min-height:30px}
+@media (max-width:1180px){.zs-open kbd{display:none}}
+@media (max-width:700px){.zs-open span{font-size:0}.zs-open span:before{content:"⌕";font-size:15px}.zs-open{padding:5px 9px}.zs{max-height:82vh}.zs-k{display:none}}
+.wrap .zt-top-actions .dragon-command{display:none}

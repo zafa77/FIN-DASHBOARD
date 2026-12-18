@@ -73,7 +73,7 @@ function boot(){
  D.addEventListener('keydown',e=>{if(e.key==='Escape'&&isOpen&&!(e.target&&e.target.tagName==='INPUT'))close()});
  W.fetch('./data/world_markets.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
   M=clean(j);const b=$('ea-mk-open');if(!M){if(b)b.title='Datele burselor sunt indisponibile acum';return}
-  if(b)b.disabled=false;E.onOverlay(overlay);if(W.location.hash==='#burse')open();
+  if(b)b.disabled=false;E.onOverlay(overlay);const hs=W.location.hash||'';if(hs==='#burse'||hs.indexOf('#burse=')===0){const iso=decodeURIComponent(hs.split('=')[1]||''),mm=iso&&M.markets.find(m=>m.iso===iso);if(mm)sel=mm;open();if(mm)pick(mm,true)}
  }).catch(()=>{});
 }
 W.ZafaEarthMarkets={clean:clean,ranked:ranked,pct:pct,col:col,day:day};

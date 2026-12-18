@@ -2,6 +2,13 @@
 
 Shared log for every AI or human contributor (ChatGPT, Claude, owner). Newest entry first. Check the latest `main` head before writing; never force-push.
 
+## Cycle 23 - global search, Ctrl+K (2026-12-18)
+- `zafa-search.js` + `zafa-search.css` (new), loaded on index.html and the six terminal pages (after `zafa-nav.js`, which index.html now loads too for the page list). Ctrl+K or the "⌕ Caută" button opens one palette: pages, 44 CFTC markets, 100 coins, 39 central banks, Treasury tenors, 14 FX pairs, 48 Puls topics, 23 exchanges, 28 straits, 34 sources. Diacritics ignored, every word must match, pages rank first.
+- Index: `data/search.json` (~20 KB) built by `scripts/build_search_index.py` from the published data files; `.github/workflows/update-search.yml` rebuilds it every 6 h and commits only when it changed. Satellites are not indexed (12,775); Earth keeps its own satellite search.
+- Deep links added so results open the item: `pulse.html#<topic id>`, `earth.html#burse=<ISO>`. Existing ones reused: `positioning.html#SYM`, `crypto.html#SYM`, `rates.html#TENOR@BANK`, `earth.html#cp=<name>`. A result on the page you are on sets the hash and reloads.
+- The old palette in `dragon-terminal.js` hands over to `ZafaSearch.open()` when present; its button is hidden by CSS.
+- `tests/zafa-search.cjs`: ranking, index shape, every deep link resolves in the published data (coins: at least 80%, the top 100 shifts between builds).
+
 ## Cycle 22 - one visual style (2026-12-18)
 - `zafa-nav.js` + `zafa-nav.css` (new): the home page menu (Acasă · Piețe ▾ · Lume ▾ · Surse · Setări) is now mounted on all six terminal pages (positioning, rates, crypto, pulse, sources, earth), replacing the single "Acasă ↗" back link. Built with DOM nodes and classes only (strict CSP). Below 1180px (Earth: below 1500px) it collapses to one "Meniu" button. `tests/zafa-nav.cjs` fails if this menu and the `dy-nav` menu in index.html drift apart, so edit both together.
 - `dynasty-shell.css`: old workspace pages (Dragon Command, Shadow Quant, Jade Markets, Imperial Macro, Silk Road, Settings) restyled to the terminal look: breadcrumb title hidden, the workspace banner became the page intro (mono eyebrow, large serif title, lead), section and inner h1 titles reduced to panel size, tape in mono with one hairline, Market Core nodes in black/gold instead of slate blue. CSS only, no markup or JS changed.

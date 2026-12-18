@@ -1,0 +1,41 @@
+name: ATLAS - search index (built from published data files)
+on:
+  push:
+    paths:
+      - 'scripts/build_search_index.py'
+      - '.github/workflows/update-search.yml'
+  schedule:
+    - cron: '35 */6 * * *'
+  workflow_dispatch:
+concurrency:
+  group: zafa-search-index
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  search-index:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/build_search_index.py
+      - name: Publish only when the index changed
+        run: |
+          git add data/search.json
+          if git diff --cached --quiet; then
+            echo 'Search index unchanged'
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'data: search index'
+          for attempt in 1 2 3 4; do
+            git pull --rebase origin main || exit 1
+            if git push origin HEAD:main; then exit 0; fi
+            sleep $((attempt * 3))
+          done
+          exit 1

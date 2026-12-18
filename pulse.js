@@ -201,6 +201,7 @@ function boot(){
   if(!m){fail('Datele de atenție sunt indisponibile');return}
   S.topics=m.topics;S.days=m.days;S.last=m.last;S.day=m.last;
   var top=m.topics.filter(function(t){return t.r[m.last]!=null}).sort(function(a,b){return b.r[m.last]-a.r[m.last]})[0];S.sel=(top||m.topics[0]).id;
+  var want='';try{want=decodeURIComponent((W.location&&W.location.hash||'').slice(1))}catch(e){}if(want&&m.topics.some(function(t){return t.id===want}))S.sel=want;
   var rg=$('pu-range');rg.max=String(m.last);rg.min=String(Math.max(0,m.days.length-SPAN));
   $('pu-live').querySelector('span').textContent='Wikipedia până la '+day(m.asOf)+(j.errors&&j.errors.attention?' · ultima actualizare a eșuat':'');
   var chips=$('pu-chips');chips.replaceChildren();[['subiecte',m.topics.length],['zile',m.days.length],['anunțuri',S.official&&S.official.items?S.official.items.length:0]].forEach(function(c){var s=el('span','ps-chip',c[0]+' ');s.append(el('b','',String(c[1])));chips.append(s)});
