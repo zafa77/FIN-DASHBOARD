@@ -14,12 +14,14 @@ const E=win.ZafaEarth,A=win.ZafaAgents;assert.ok(E&&A,'modules load');
 assert.equal(A.AGENTS.length,6,'six agents');
 
 // synthetic data
+// 48 hourly points ending 2026-12-17T16:00Z; f(hoursBeforeEnd) gives the value, the newest hour is `lastV` (a partial report)
+const EH=(f,lastV)=>Array.from({length:48},(_,i)=>{const back=47-i;return [new Date(Date.UTC(2026,11,17,16)-back*36e5).toISOString(),back===0?lastV:back<24?f(back):50000*(f(back)===30000?.6:1)]});
 const ep=Date.UTC(2026,11,17,0,0,0);
 const hist=Array.from({length:28},(_,i)=>['2026-11-'+String(10+i).padStart(2,'0'),100]);hist.push(['2026-12-13',40]);
 const intel={feeds:{
  chokepoints:{items:[{name:'Strait of Hormuz',value:40,change7d:-35,asOf:'2026-12-13',tankers:10,containers:5,cargo:25,history:hist},{name:'Suez Canal',value:60,change7d:2,asOf:'2026-12-13',tankers:9,containers:20,cargo:31,history:hist.slice(0,-1).concat([['2026-12-13',100]])}]},
  orbit:{asOf:'2026-12-17T12:00:00Z',points:[[25,7,600,'2026-12-17T11:00:00Z'],[25.5,7.5,300,'2026-12-17T10:00:00Z'],[51,26,80,'2026-12-17T09:00:00Z'],[1,1,5,'bad']]},
- regional_energy:{items:[{id:'TEX',name:'Texas (ERCOT)',value:50000,change24h:-18,asOf:'2026-12-17T16:00:00Z'},{id:'ZZZ',name:'Nowhere',value:1,change24h:50}]},
+ regional_energy:{items:[{id:'TEX',name:'Texas (ERCOT)',value:50000,change24h:-18,asOf:'2026-12-17T16:00:00Z',history:EH(d=>d<4?41000:50000,30000)},{id:'CAL',name:'California',value:9000,change24h:-70,asOf:'2026-12-17T16:00:00Z',history:EH(()=>30000,9000)},{id:'ZZZ',name:'Nowhere',value:1,change24h:50}]},
  weather:{asOf:'2026-12-17',items:[{name:'Flood Warning',count:22},{name:'Storm Warning',count:14}]},
  volcurve:{asOf:'2026-12-16',items:[{name:'VIX',value:26},{name:'VIX3M',value:24}]}}};
 const mob={feeds:{aircraft:{asOf:'2026-12-17T16:53:00Z',points:[[26,44.5,1,5000,90,'Bucharest'],[26,44.6,1,35000,90,'Bucharest'],[0,51,1,30000,0,'London']]},ships:{points:[]}}};
@@ -48,7 +50,7 @@ assert.equal(P.find(f=>f.title.includes('KC')).place,'ICE New York');
 
 // macro: unknown region ignored, inverted VIX curve flagged
 const M=A.rules.macro(intel);
-assert.ok(M.some(f=>/Texas/.test(f.title)&&f.far));assert.ok(!M.some(f=>/Nowhere/.test(f.title)));
+assert.ok(M.some(f=>/Texas/.test(f.title)&&f.far));assert.ok(!M.some(f=>/California/.test(f.title)&&f.far),'a partly reported newest hour raises no alarm');{const q=A.settled({history:EH(()=>30000,9000)});assert.ok(q&&Math.abs(q.ch)<1e-9&&q.v===30000,'settled hour ignores the newest three');assert.equal(A.settled({history:[]}),null)}assert.ok(!M.some(f=>/Nowhere/.test(f.title)));
 assert.ok(M.some(f=>/curbă inversată/.test(f.title)&&f.far));
 
 // aerial and orbital

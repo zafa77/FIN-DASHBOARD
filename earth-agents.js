@@ -22,6 +22,8 @@ const MONTHS=['ian','feb','mar','apr','mai','iun','iul','aug','sep','oct','nov',
 /* ---------- helpers ---------- */
 const pad=n=>String(n).padStart(2,'0');
 function num(v,d){if(v==null||!isFinite(v))return '—';return Math.abs(v).toFixed(d||0).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,'.').replace(/^/,v<0?'−':'')}
+/* The newest EIA-930 hours are often only partly reported. Compare an hour that is at least 3 hours older than the newest one with the same hour a day before. */
+function settled(r){const h=Array.isArray(r&&r.history)?r.history:[];if(h.length<30)return null;const last=Date.parse(h[h.length-1][0]);let i=h.length-1;while(i>=0&&last-Date.parse(h[i][0])<3*36e5)i--;if(i<0)return null;const t=Date.parse(h[i][0]),v=h[i][1];let p=null;for(let k=i-1;k>=0;k--){const d=t-Date.parse(h[k][0]);if(d===864e5){p=h[k][1];break}if(d>864e5)break}if(!isFinite(v)||!isFinite(p)||!p)return null;return {t:t,v:v,ch:100*(v/p-1)}}
 function sgn(v,d){return v==null||!isFinite(v)?'—':(v>0?'+':'')+num(v,d)}
 function day(s){const d=new Date(String(s).length<=10?s+'T00:00:00Z':s);return isNaN(d)?String(s):d.getUTCDate()+' '+MONTHS[d.getUTCMonth()]}
 function hm(ms){const d=new Date(ms);return pad(d.getUTCHours())+':'+pad(d.getUTCMinutes())+' UTC'}
@@ -124,8 +126,8 @@ function positioning(P){
 }
 function macro(intel){
  const f=intel&&intel.feeds,out=[];if(!f)return out;
- const re=f.regional_energy;if(re&&Array.isArray(re.items))re.items.forEach(r=>{const c=EIA[r.id];if(!c||!isFinite(r.value))return;
-  out.push(F('mac',{title:'Consum electric '+r.name+': '+sgn(r.change24h,1)+'% în 24 h',text:'Cerere raportată '+num(r.value,0)+' MW la '+hm(Date.parse(r.asOf))+', '+sgn(r.change24h,1)+'% față de aceeași oră de ieri (EIA-930).',lat:c[0],lon:c[1],place:r.name,src:'EIA-930',asOf:r.asOf,score:Math.min(60,Math.abs(r.change24h||0)*4),far:Math.abs(r.change24h||0)>=15,links:'region:'+r.id,tags:[fold(r.name),fold(r.id)]}))});
+ const re=f.regional_energy;if(re&&Array.isArray(re.items))re.items.forEach(r=>{const c=EIA[r.id],q=settled(r);if(!c||!q)return;
+  out.push(F('mac',{title:'Consum electric '+r.name+': '+sgn(q.ch,1)+'% în 24 h',text:'Cerere raportată '+num(q.v,0)+' MW la '+hm(q.t)+', '+sgn(q.ch,1)+'% față de aceeași oră cu o zi înainte (EIA-930). Ultimele 3 ore nu sunt folosite: sunt adesea raportate parțial.',lat:c[0],lon:c[1],place:r.name,src:'EIA-930',asOf:new Date(q.t).toISOString(),score:Math.min(60,Math.abs(q.ch)*4),far:Math.abs(q.ch)>=15,links:'region:'+r.id,tags:[fold(r.name),fold(r.id)]}))});
  const w=f.weather;if(w&&Array.isArray(w.items)&&w.items.length){const tot=w.items.reduce((s,i)=>s+(+i.count||0),0);
   out.push(F('mac',{title:tot+' alerte meteo severe active în SUA',text:'NOAA/NWS: '+w.items.slice(0,3).map(i=>i.name+' '+i.count).join(', ')+'.',lat:39,lon:-98,place:'SUA',src:'NOAA / NWS',asOf:w.asOf,score:Math.min(40,tot/3),tags:['alerte','vreme','noaa']}))}
  const t=f.passengers;if(t&&Array.isArray(t.history)&&t.history.length>14){const h=t.history,last=h[h.length-1],st=stats(h.slice(-29,-1).map(r=>+r[1]));
@@ -148,7 +150,7 @@ function match(q,L,ctx){
 }
 function top(L){const best={};L.forEach(f=>{if(!best[f.agent]||f.score>best[f.agent].score)best[f.agent]=f});return AGENTS.map(a=>best[a.id]).filter(Boolean)}
 
-const api={ctx:()=>CTX,AGENTS:AGENTS,HQ:HQ,rules:{maritime:maritime,thermal:thermal,orbital:orbital,orbitalFor:orbitalFor,aerial:aerial,positioning:positioning,macro:macro},all:all,match:match,top:top,region:region,fold:fold};
+const api={settled:settled,ctx:()=>CTX,AGENTS:AGENTS,HQ:HQ,rules:{maritime:maritime,thermal:thermal,orbital:orbital,orbitalFor:orbitalFor,aerial:aerial,positioning:positioning,macro:macro},all:all,match:match,top:top,region:region,fold:fold};
 W.ZafaAgents=api;
 
 /* ---------- flight and UI ---------- */
@@ -236,7 +238,7 @@ function boot(){
   CTX={E:E,intel:E.data.intel,mob:E.data.mob,pos:pos};FINDINGS=all(CTX);
   try{D.dispatchEvent(new CustomEvent('zafa:ctx'))}catch(e){}
   E.onOverlay(draw);
-  const T=top(FINDINGS);T.forEach((f,i)=>setTimeout(()=>dispatch(f),reduce?0:900+i*650));
+  const T=top(FINDINGS);T.forEach((f,i)=>setTimeout(()=>dispatch(f),reduce?0:900+i*650));setTimeout(()=>{if(E.hideHero)E.hideHero()},reduce?3000:6500);   // the title would sit under the agents' labels
   patrolTimer=setInterval(patrol,reduce?60000:16000);
   setInterval(()=>{const o=FINDINGS.filter(f=>f.agent!=='orb');FINDINGS=o.concat(orbital(E))},60000);
  })});

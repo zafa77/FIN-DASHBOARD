@@ -180,7 +180,7 @@ function drawScatter(anim){
  [0,10,50,90,100].forEach(function(p){txt(x,String(p),X(p),h-6,DIM,'10px Consolas,monospace','center')});
  [-lim,0,lim].forEach(function(d){txt(x,num(d,0,true),pl-4,Y(d),DIM,'10px Consolas,monospace','right','middle')});
  txt(x,'extrem short (p≤10)',pl+4,pt+10,'rgba(224,100,95,.8)','10px Inter,system-ui');txt(x,'extrem long (p≥90)',w-pr-4,pt+10,'rgba(115,219,179,.8)','10px Inter,system-ui','right');
- var moving=false,hits=[];
+ var moving=false,hits=[],boxes=[];
  keys.forEach(function(k){var t=T[k],d=dots[k];if(!d||!anim||reduce){d=dots[k]={p:t.p,d:t.d}}else{d.p+=(t.p-d.p)*.22;d.d+=(t.d-d.d)*.22;if(Math.abs(t.p-d.p)>.05||Math.abs(t.d-d.d)>.01)moving=true;else{d.p=t.p;d.d=t.d}}});
  Object.keys(dots).forEach(function(k){if(!T[k])delete dots[k]});
  var sorted=keys.slice().sort(function(a){return a===S.sel?1:0});
@@ -190,7 +190,8 @@ function drawScatter(anim){
   if(sel&&!reduce){x.shadowColor=GOLDL;x.shadowBlur=16}
   x.beginPath();x.arc(px,py,sel?6:hov?5:3.6,0,7);x.fill();x.shadowBlur=0;x.globalAlpha=1;
   if(sel){x.strokeStyle=GOLDL;x.lineWidth=1.2;x.beginPath();x.arc(px,py,10,0,7);x.stroke()}
-  if(sel||hov||t.p>=93||t.p<=7||Math.abs(t.d)>=lim*.6)txt(x,k,px+8,py-6,sel?GOLDL:'#c8d2ce','10.5px Consolas,monospace');
+  if(sel||hov||t.p>=93||t.p<=7||Math.abs(t.d)>=lim*.6){x.font='10.5px Consolas,monospace';var tw=x.measureText(k).width,right=px+8+tw>w-pr,lx=right?px-8-tw:px+8,ly=Math.max(pt+22,py-6),bx={a:lx-2,b:ly-11,c:lx+tw+2,d:ly+3},hit=boxes.some(function(o){return bx.a<o.c&&o.a<bx.c&&bx.b<o.d&&o.b<bx.d});
+   if(sel||hov||!hit){boxes.push(bx);txt(x,k,lx,ly,sel?GOLDL:'#c8d2ce','10.5px Consolas,monospace')}}
   hits.push({sym:k,x:px,y:py});
  });
  if(!keys.length)txt(x,'Nu sunt destule date pentru săptămâna aleasă',w/2,h/2,DIM,'12px Inter','center');

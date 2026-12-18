@@ -67,10 +67,10 @@ function measure(key,ctx){
   return M(Object.assign(base,{label:'Consum electric SUA (48 state)',value:num(last/1000,0)+' GW',sub:sgn(ch,1)+'% față de ieri, aceeași oră',series:h,far:ch!=null&&Math.abs(ch)>=12,src:'EIA-930',asOf:e.asOf,lat:PLACES.US[0],lon:PLACES.US[1]}));
  }
  if(kind==='region'){
-  const r=f.regional_energy&&(f.regional_energy.items||[]).find(i=>i.id===arg);if(!r||!isFinite(r.value))return null;
+  const r=f.regional_energy&&(f.regional_energy.items||[]).find(i=>i.id===arg);if(!r||!isFinite(r.value))return null;const q=W.ZafaAgents&&W.ZafaAgents.settled?W.ZafaAgents.settled(r):null;
   const h=(r.history||[]).map(x=>+x[1]),same=[];for(let k=24;k<h.length;k+=24)same.push(h[h.length-1-k]);const st=zOf(h[h.length-1],same);
-  return M(Object.assign(base,{label:'Consum electric '+r.name,value:num(r.value/1000,1)+' GW',sub:sgn(r.change24h,1)+'% în 24 h'+(st?' · z '+sgn(st.z,1)+' vs. aceeași oră, '+st.n+' zile':''),series:h.slice(-168),stat:st?{kind:'z',v:st.z}:null,
-   far:(st&&Math.abs(st.z)>=2)||Math.abs(r.change24h||0)>=15,src:'EIA-930',asOf:r.asOf,lat:EIA[arg]?EIA[arg][0]:null,lon:EIA[arg]?EIA[arg][1]:null}));
+  return M(Object.assign(base,{label:'Consum electric '+r.name,value:num(r.value/1000,1)+' GW',sub:(q?sgn(q.ch,1)+'% în 24 h (oră completă)':'schimbare indisponibilă')+(st?' · z '+sgn(st.z,1)+' vs. aceeași oră, '+st.n+' zile':''),series:h.slice(-168),stat:st?{kind:'z',v:st.z}:null,
+   far:(st&&Math.abs(st.z)>=2)||(q?Math.abs(q.ch)>=15:false),src:'EIA-930',asOf:r.asOf,lat:EIA[arg]?EIA[arg][0]:null,lon:EIA[arg]?EIA[arg][1]:null}));
  }
  if(kind==='thermal'){
   const o=f.orbit;if(!o||!Array.isArray(o.points))return null;let n=0,frp=0;o.points.forEach(p=>{const lat=+p[1],lon=+p[0];if(lat>=GULF[0]&&lat<=GULF[1]&&lon>=GULF[2]&&lon<=GULF[3]&&isFinite(+p[2])){n++;frp+=+p[2]}});

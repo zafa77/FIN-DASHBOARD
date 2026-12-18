@@ -2,6 +2,11 @@
 
 Shared log for every AI or human contributor (ChatGPT, Claude, owner). Newest entry first. Check the latest `main` head before writing; never force-push.
 
+## Cycle 35 - Critic audit 2, round 4 (2026-12-18)
+- A10 Earth: `settled(r)` in `earth-agents.js` (exported on `ZafaAgents`) takes the newest hour that is at least 3 hours older than the latest EIA-930 point and compares it with the same hour a day before. The Macro agent and the Legaturi row use it instead of the published `change24h` (Southwest: published -19.4% on a partial hour, settled +3.3%). The hero title fades 6.5 s after load, before agent labels cross it.
+- A12 (part) Positioning scatter: labels flip to the left near the right edge, stay below the corner captions and are skipped when they would cover another label (selected and hovered always show).
+- A11 note: arrow keys already drive the shared cursor in Positioning, Rates and Puls (document-level handlers); nothing changed there.
+
 ## Cycle 34 - Critic audit 2, round 3 (2026-12-18)
 - A7 Crypto: `history()` in `update_crypto.py` stores one year of daily BTC and ETH prices (CoinGecko public endpoint, keyless, attribution, personal use) in `sections.history`; `drawHist()` draws it in the selected-coin panel with the yearly change, min and max. Other coins keep the three bars. A failed fetch keeps the previous section.
 - A8 Puls: `FLOOR`=300 views a day (median of the last 28 days). Topics under it (`low`) stay on the heatmap but are out of hero cards and the tape, and sit dimmed at the end of the ranking with "volum mic". 15 of 48 topics are under the floor today.
