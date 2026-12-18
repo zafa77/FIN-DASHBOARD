@@ -84,6 +84,33 @@ def parse_fed(text):
     return out
 
 
+def parse_fomc(text):
+    """Scheduled FOMC meetings from the Fed's own calendar page: the decision is published at 2:00 p.m. Eastern on the last day."""
+    out = []
+    for block in re.split(r"(?=<h4[^>]*>\s*(?:<a[^>]*>)?\s*\d{4} FOMC Meetings)", text):
+        ym = re.match(r"<h4[^>]*>\s*(?:<a[^>]*>)?\s*(\d{4}) FOMC Meetings", block)
+        if not ym:
+            continue
+        year = int(ym.group(1))
+        for mm, dd in re.findall(r'fomc-meeting__month[^>]*>\s*<strong>([^<]+)</strong>\s*</div>\s*<div[^>]*fomc-meeting__date[^>]*>([^<]+)<', block):
+            if "unscheduled" in dd.lower() or "notation" in dd.lower():
+                continue
+            month = mm.strip().split("/")[-1].lower()
+            month = next((k for k in MONTHS if k.startswith(month[:3])), None)
+            days = re.findall(r"\d{1,2}", dd)
+            if not month or not days:
+                continue
+            try:
+                d = date(year, MONTHS[month], int(days[-1]))
+            except ValueError:
+                continue
+            ev = event(d, "2:00 p.m.", "FOMC Meeting" + (" · with Summary of Economic Projections" if "*" in dd else ""), "Federal Reserve", "Fed",
+                       "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm")
+            if ev:
+                out.append(ev)
+    return out
+
+
 def parse_bea(text):
     out, year = [], None
     for m in re.finditer(r"<tr[^>]*>([\s\S]*?)</tr>|Year(?:\s|&nbsp;)+(\d{4})", text):
@@ -129,6 +156,7 @@ def parse_census(text):
 
 
 SOURCES = (("fed", "Federal Reserve", "https://www.federalreserve.gov/json/calendar.json", parse_fed),
+           ("fomc", "Federal Reserve, FOMC calendar", "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm", parse_fomc),
            ("bea", "Bureau of Economic Analysis", "https://www.bea.gov/news/schedule", parse_bea),
            ("census", "U.S. Census Bureau", "https://www.census.gov/economic-indicators/calendar-listview.html", parse_census))
 
@@ -137,7 +165,7 @@ def window(events, today, back=2, ahead=60):
     lo, hi = (today - timedelta(days=back)).isoformat(), (today + timedelta(days=ahead)).isoformat()
     seen, out = set(), []
     for e in sorted(events, key=lambda e: (e["day"], e["utc"] or "", e["title"])):
-        k = (e["day"], e["title"].lower())
+        k = (e["day"], "fomc meeting" if e["title"].lower().startswith("fomc meeting") else e["title"].lower())
         if lo <= e["day"] <= hi and k not in seen:
             seen.add(k); out.append(e)
     return out
@@ -161,7 +189,7 @@ def main():
             out["sources"][key] = {"name": name, "url": url, "events": len(got)}
         except Exception as e:  # keep that source's last good events, say so
             out["errors"][key] = f"{type(e).__name__}: {str(e)[:160]}"
-            events += [x for x in old.get("events", []) if x.get("src") == {"fed": "Federal Reserve", "bea": "BEA", "census": "Census Bureau"}[key]]
+            events += [x for x in old.get("events", []) if x.get("src") == {"fed": "Federal Reserve", "fomc": "Federal Reserve", "bea": "BEA", "census": "Census Bureau"}[key]]
     out["events"] = window(events, today)
     if not out["events"]:
         print("no events; keeping previous file", out["errors"]); sys.exit(1)

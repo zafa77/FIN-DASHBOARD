@@ -45,7 +45,10 @@ function render(){
  box.append(el('p','zc-note','Doar programul oficial, fără prognoze și fără rezultate. '+(S.data.missing||'')+(errs.length?' Surse care nu au răspuns la ultima verificare: '+errs.join(', ')+'.':'')+' Verificat: '+String(S.data.checkedAt||'').slice(0,16).replace('T',' ')+' UTC.'));
  box.hidden=false;
 }
+/* The Investing.com table is requested only when its panel is opened. */
+function lazyFrame(){var d=D.querySelector('#economic-calendar details.economic-calendar-details');if(!d)return;function go(){if(!d.open)return;var f=d.querySelector('iframe[data-src]');if(f){f.src=f.getAttribute('data-src');f.removeAttribute('data-src')}}d.addEventListener('toggle',go);go()}
 function boot(){
+ lazyFrame();
  if(!D.getElementById('zafa-calendar')||!W.fetch)return;
  W.fetch('./data/calendar.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(function(j){if(j&&Array.isArray(j.events)){S.data=j;render()}}).catch(function(){});
 }

@@ -25,10 +25,10 @@ Older open items 7, 10 and 17 are folded into A1, A11 and A15.
 
 - [x] A1. Fiscal leads with two-month-old auctions: when results are older than 21 days, tape and hero cards use fresh series (debt, TGA, SOMA, RRP, SOFR) and the auctions panels move below as an archive - M
 - [x] A2. Quant Monitor: TradingView chart computed height is 150px instead of 300px - S
-- [ ] A3. Source and agent status contradicts itself (FIRMS "eroare" while fires.json is fine; 12/15 vs 10/15; permanent "LIPSA" agents; SEC tab) - S/M
+- [ ] A3. (done: "data kept" label when a refresh failed, FIRMS marked kept in the register, one coverage wording; still open: retired agents shown as LIPSA, SEC tab) Source and agent status contradicts itself (FIRMS "eroare" while fires.json is fine; 12/15 vs 10/15; permanent "LIPSA" agents; SEC tab) - S/M
 - [x] A4. Home constellation is stale (Ninja Flow, Dragon Atlas, Earth Observatory, private terminal) and links to a 404 (liquidity.html); source tags use old page names - S
-- [ ] A5. Calendar: no FOMC meeting in the own list; Investing iframe loads on every visit and shows as a white slab - S/M
-- [ ] A6. Crypto: wrapped/staked copies badged "stable" - S
+- [x] A5. Calendar: no FOMC meeting in the own list; Investing iframe loads on every visit and shows as a white slab - S/M
+- [x] A6. Crypto: wrapped/staked copies badged "stable" - S
 - [ ] A7. Crypto: no price history chart (daily closes for BTC/ETH from the public endpoint already in the register) - M
 - [ ] A8. Puls: low-traffic topics rank with noisy ratios; add a volume floor - S
 - [ ] A9. Rates: energy chart empty left third, Henry Hub spike flattens the line, "1 surse", Fed target shown as one number - S

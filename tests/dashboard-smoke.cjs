@@ -95,7 +95,8 @@ async function scenario(withKey) {
   assert.equal(calendar.open,false,'Calendar remains collapsed initially');
   const frame=calendar.querySelector('iframe');
   assert.ok(frame,'Investing.com calendar iframe embedded');
-  const url=new URL(frame.src);
+  assert.equal(frame.getAttribute('src'),null,'Investing.com is not requested until the panel opens');
+  const url=new URL(frame.getAttribute('data-src'));
   assert.equal(url.origin,'https://sslecal2.investing.com','Official calendar embed host retained');
   assert.equal(url.searchParams.get('columns'),'exc_flags,exc_currency,exc_importance,exc_actual,exc_forecast,exc_previous','User-supplied economic columns retained');
   assert.equal(url.searchParams.get('countries'),'25,32,6,37,72,22,17,39,14,10,35,43,56,36,110,11,26,12,4,5','User-supplied countries retained');

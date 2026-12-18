@@ -167,6 +167,8 @@ def build(now=None, base=Path("data")):
     now = now or datetime.now(timezone.utc)
     cache = {}
     rows = []
+    try: orbit_failed = bool(json.loads((base / "intelligence.json").read_text(encoding="utf-8")).get("errors", {}).get("orbit"))
+    except (OSError, ValueError, AttributeError): orbit_failed = False
     for (sid, group, name, what, pages, lic, com, note, url, f, path, ek, max_h) in R:
         row = {"id": sid, "group": group, "name": name, "what": what, "pages": pages, "licence": lic,
                "commercial": com, "note": note, "url": url, "file": f, "asOf": None, "state": "static"}
@@ -183,7 +185,7 @@ def build(now=None, base=Path("data")):
                 errs = d.get("errors")
                 err = bool(errs) if ek == "*" else (isinstance(errs, dict) and ek and errs.get(ek))   # "*": any failed part counts
                 if raw is None: row["state"] = "missing"
-                elif err: row["state"] = "kept"      # last good data kept, last refresh failed
+                elif err or (sid == "firms" and orbit_failed): row["state"] = "kept"      # last good data kept, last refresh failed
                 elif ts is not None and max_h and (now.timestamp() - ts) > max_h * 3600: row["state"] = "late"
                 else: row["state"] = "ok"
                 row["maxAgeHours"] = max_h

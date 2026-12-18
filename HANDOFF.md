@@ -2,6 +2,11 @@
 
 Shared log for every AI or human contributor (ChatGPT, Claude, owner). Newest entry first. Check the latest `main` head before writing; never force-push.
 
+## Cycle 33 - Critic audit 2, round 2 (2026-12-18)
+- A6 Crypto: collector flag 11 is now 1 = stablecoin / gold token, 2 = wrapped or staked copy; `crypto.js` shows "stable" or "copie" and a matching sentence. Both stay out of breadth.
+- A5 Calendar: `parse_fomc()` reads scheduled meetings from the Fed's FOMC calendar page (the JSON feed stops at the current month); decision at 2:00 p.m. Eastern on the last day; `window()` shows a meeting once when both Fed sources list it. The Investing.com iframe has `data-src` and gets its `src` only when its panel opens (`lazyFrame()` in `zafa-calendar.js`); its white box is 652px, centred.
+- A3 (part): Guardian rows say "Date pastrate · ultima actualizare a esuat" when data is recent but the last refresh failed (FIRMS really is failing: `errors.orbit`); the sources register marks `firms` as kept in that case; coverage reads "N din 15 module au date (M cu AI)" in both places. Not done: retired agents and the SEC tab are still rendered.
+
 ## Cycle 32 - Critic audit 2, round 1 (2026-12-18)
 - Second read-only audit saved in `docs/BACKLOG.md` as items A1-A15.
 - A1 Fiscal: `aucStale(m,now)` (last result older than `STALE_DAYS`=21). When stale: hero cards show SOMA / reverse repo / SOFR instead of three old auctions, the tape runs on `fresh(m)` (last value and change for debt, TGA, SOMA, RRP, SOFR; click scrolls to the chart), `.fi-grid.fi-archive` puts debt, TGA and liquidity first and the auction panels below with "arhiva pana la <date>", and `#fi-archive-note` explains why. Everything goes back by itself when results resume. TreasuryDirect fallback not attempted (timed out for the critic).

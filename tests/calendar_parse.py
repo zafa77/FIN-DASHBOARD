@@ -27,6 +27,14 @@ assert bea == [{"day": "2026-12-23", "utc": "2026-12-23T13:30Z", "title": "GDP (
 cen = uc.parse_census('<tr><td><a href="/x">Construction Spending</a></td><td sorttable_customkey="1">January 4, 2027</td><td>10:00 AM</td><td>November 2026</td></tr><tr><th>Indicator</th></tr>')
 assert [(e["day"], e["utc"], e["title"], e["key"]) for e in cen] == [("2027-01-04", "2027-01-04T15:00Z", "Construction Spending · November 2026", False)], cen
 
+fomc = uc.parse_fomc('<div><h4><a id="1">2026 FOMC Meetings</a></h4><div class="row fomc-meeting"><div class="fomc-meeting__month col"><strong>December</strong></div> <div class="fomc-meeting__date col">8-9*</div></div></div>'
+                     '<h4><a id="2">2027 FOMC Meetings</a></h4><div class="fomc-meeting__month a"><strong>January</strong></div><div class="fomc-meeting__date b">26-27</div>'
+                     '<div class="fomc-meeting__month a"><strong>Apr/May</strong></div><div class="fomc-meeting__date b">30-1</div>'
+                     '<div class="fomc-meeting__month a"><strong>March</strong></div><div class="fomc-meeting__date b">3 (unscheduled)</div>')
+assert [(e["day"], e["utc"], e["title"], e["key"]) for e in fomc] == [("2026-12-09", "2026-12-09T19:00Z", "FOMC Meeting · with Summary of Economic Projections", True),
+    ("2027-01-27", "2027-01-27T19:00Z", "FOMC Meeting", True), ("2027-05-01", "2027-05-01T18:00Z", "FOMC Meeting", True)], fomc
+assert len([e for e in uc.window(fed + fomc, date(2026, 12, 8)) if e["title"].startswith("FOMC Meeting") and e["day"] == "2026-12-09"]) == 1   # the same meeting from two Fed sources shows once
+
 w = uc.window(fed + fed + bea + cen, date(2026, 12, 18))
 assert [e["day"] for e in w] == ["2026-12-16", "2026-12-23", "2027-01-04"], w   # older than 2 days dropped, duplicates removed, sorted
 print("calendar parsers ok")

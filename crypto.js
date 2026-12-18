@@ -51,7 +51,7 @@ function squarify(vals,x,y,w,h){
 }
 function model(raw){
  var s=raw&&raw.sections;if(!s||!s.coins||!Array.isArray(s.coins.rows)||!s.coins.rows.length)return null;
- var coins=s.coins.rows.map(function(r){return {rank:r[0],sym:r[1],name:r[2],price:r[3],c1:r[4],c24:r[5],c7:r[6],mcap:r[7],vol:r[8],circ:r[9],max:r[10],stable:!!r[11],slug:r[12],turn:r[7]?r[8]/r[7]:null}});
+ var coins=s.coins.rows.map(function(r){return {rank:r[0],sym:r[1],name:r[2],price:r[3],c1:r[4],c24:r[5],c7:r[6],mcap:r[7],vol:r[8],circ:r[9],max:r[10],stable:!!r[11],copy:r[11]===2,slug:r[12],turn:r[7]?r[8]/r[7]:null}});
  var by={};coins.forEach(function(c){by[c.sym]=c});
  var f=s.fng&&Array.isArray(s.fng.dates)?{t:s.fng.dates.map(T),v:s.fng.values,dates:s.fng.dates}:null;
  return {raw:raw,s:s,coins:coins,by:by,market:s.market||null,fng:f,snaps:raw.snapshots||[],errors:raw.errors||{}};
@@ -80,7 +80,7 @@ function drawMap(){
 function drawCoin(){
  var c=sel();if(!c)return;var m=R.market;
  D.getElementById('cr-coin-title').textContent=c.name+' · '+c.sym;if(W.ZafaLinks)W.ZafaLinks.fill(D.getElementById('cr-links'),'coin',c.sym);
- D.getElementById('cr-coin-sub').textContent='Locul '+c.rank+' după capitalizare'+(c.stable?' · stablecoin sau copie a altui activ (wrapped, staked, aur): prețul urmărește ținta, nu piața':'')+'.';
+ D.getElementById('cr-coin-sub').textContent='Locul '+c.rank+' după capitalizare'+(c.copy?' · copie a altui activ (wrapped sau staked): prețul urmărește moneda de bază și ar fi numărat de două ori':c.stable?' · stablecoin sau token legat de aur: prețul urmărește ținta, nu piața':'')+'.';
  var bars=[['1 oră',c.c1,3],['24 ore',c.c24,10],['7 zile',c.c7,25]].map(function(b){var w=b[1]==null?0:Math.min(50,Math.abs(b[1])/b[2]*50);return '<div class="cr-bar"><span>'+b[0]+'</span><div class="cr-bar-t"><i class="'+(b[1]>=0?'up':'dn')+'" style-w="'+w.toFixed(1)+'"></i></div><b class="'+(b[1]>=0?'up':'dn')+'">'+pct(b[1],2)+'</b></div>'}).join('');
  var share=m&&m.mcap?100*c.mcap/m.mcap:null,mined=c.max&&c.circ?100*c.circ/c.max:null;
  var html='<div class="cr-price">'+esc(price(c.price))+'</div>'+bars+
@@ -181,7 +181,7 @@ function table(){
  var key={rank:'rank',name:'name',price:'price',ch1h:'c1',ch24h:'c24',ch7d:'c7',mcap:'mcap',vol:'vol',turn:'turn'}[k];
  L.sort(function(a,b){var p=a[key],q2=b[key];if(p==null)return 1;if(q2==null)return -1;return (typeof p==='string'?p.localeCompare(q2):p-q2)*d});
  var tb=D.querySelector('#cr-tab tbody');
- tb.innerHTML=L.map(function(c){function ch(v){return '<td class="'+(v>=0?'up':'dn')+'">'+pct(v,2)+'</td>'}return '<tr data-sym="'+esc(c.sym)+'"'+(c===s?' class="sel"':'')+'><td>'+c.rank+'</td><td><b>'+esc(c.sym)+'</b> <span>'+esc(c.name)+'</span>'+(c.stable?' <em>stable</em>':'')+'</td><td>'+esc(price(c.price))+'</td>'+ch(c.c1)+ch(c.c24)+ch(c.c7)+'<td>'+esc(money(c.mcap))+'</td><td>'+esc(money(c.vol))+'</td><td>'+(c.turn==null?'—':num(100*c.turn,1)+'%')+'</td></tr>'}).join('')||'<tr><td colspan="9" class="ps-empty">Nicio monedă nu se potrivește.</td></tr>';
+ tb.innerHTML=L.map(function(c){function ch(v){return '<td class="'+(v>=0?'up':'dn')+'">'+pct(v,2)+'</td>'}return '<tr data-sym="'+esc(c.sym)+'"'+(c===s?' class="sel"':'')+'><td>'+c.rank+'</td><td><b>'+esc(c.sym)+'</b> <span>'+esc(c.name)+'</span>'+(c.stable?' <em>'+(c.copy?'copie':'stable')+'</em>':'')+'</td><td>'+esc(price(c.price))+'</td>'+ch(c.c1)+ch(c.c24)+ch(c.c7)+'<td>'+esc(money(c.mcap))+'</td><td>'+esc(money(c.vol))+'</td><td>'+(c.turn==null?'—':num(100*c.turn,1)+'%')+'</td></tr>'}).join('')||'<tr><td colspan="9" class="ps-empty">Nicio monedă nu se potrivește.</td></tr>';
  [].forEach.call(D.querySelectorAll('#cr-tab th'),function(th){th.setAttribute('aria-sort',th.dataset.k===k?(d>0?'ascending':'descending'):'none')});
 }
 function foot(){
