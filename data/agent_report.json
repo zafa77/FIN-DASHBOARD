@@ -31,10 +31,10 @@
     {
       "a": "DXY indicativ",
       "b": "Nasdaq-100 cash index",
-      "r": 0.15,
+      "r": 0.121,
       "n": 60,
-      "start": "2026-09-22",
-      "end": "2026-12-16",
+      "start": "2026-09-23",
+      "end": "2026-12-17",
       "sources": [
         "ECB/FRED",
         "Yahoo Finance ^NDX daily close (log change)"
@@ -42,7 +42,7 @@
       "method": "Pearson of changes over common observation dates"
     }
   ],
-  "generatedAt": "2026-12-17T22:53:38.169384+00:00",
+  "generatedAt": "2026-12-18T01:42:44.494545+00:00",
   "agents": [
     {
       "id": "macro",
@@ -133,8 +133,7 @@
         }
       ],
       "status": "ready",
-      "mode": "rules_fallback",
-      "aiError": "ValueError"
+      "mode": "llm_selected"
     },
     {
       "id": "market",
@@ -143,8 +142,8 @@
         {
           "id": "breadth",
           "label": "NDX advances",
-          "value": 89.1089,
-          "asOf": "2026-12-17",
+          "value": 65.3465,
+          "asOf": "2026-12-16",
           "source": "Yahoo/Nasdaq breadth",
           "unit": "%",
           "usable": true
@@ -259,8 +258,8 @@
         {
           "id": "weather",
           "label": "Active severe/extreme US alerts",
-          "value": 87,
-          "asOf": "2026-12-17T22:52:59+00:00",
+          "value": 89,
+          "asOf": "2026-12-18T01:41:51+00:00",
           "source": "NOAA/NWS active severe/extreme alerts, US",
           "unit": "alerts",
           "usable": true
@@ -290,21 +289,12 @@
           "asOf": "2026-12-17T21:48:00+00:00",
           "source": "NASA FIRMS VIIRS NOAA-20 NRT, nominal/high confidence, 24h",
           "unit": "detections",
-          "usable": true
+          "usable": false
         }
       ],
-      "notes": [
-        {
-          "id": "context",
-          "ids": [
-            "orbit"
-          ],
-          "text": "Anomaliile termice pot include incendii și activitate industrială; nu reprezintă direct producție de petrol sau gaze.",
-          "direction": "neutral"
-        }
-      ],
-      "status": "ready",
-      "mode": "llm_selected"
+      "notes": [],
+      "status": "unavailable",
+      "mode": "rules"
     },
     {
       "id": "official",
@@ -314,7 +304,7 @@
           "id": "official",
           "label": "Fed press releases 24h",
           "value": 3,
-          "asOf": "2026-12-17T22:52:59+00:00",
+          "asOf": "2026-12-18T01:41:51+00:00",
           "source": "Federal Reserve official press RSS",
           "unit": "releases",
           "usable": true
@@ -340,8 +330,8 @@
         {
           "id": "energy",
           "label": "US48 hourly reported demand",
-          "value": 508047.0,
-          "asOf": "2026-12-17T22:00:00+00:00",
+          "value": 532946.0,
+          "asOf": "2026-12-18T00:00:00+00:00",
           "source": "EIA-930 US48 hourly reported demand",
           "unit": "MWh",
           "usable": true
@@ -412,8 +402,7 @@
         }
       ],
       "status": "ready",
-      "mode": "rules_fallback",
-      "aiError": "HTTP 429"
+      "mode": "llm_selected"
     },
     {
       "id": "shortvolume",
@@ -489,7 +478,7 @@
       "Market Agent: Tehnologia este sub presiune lunar.",
       "Risk Agent: Volatilitatea implicită a crescut; atenție la risc."
     ],
-    "ready": 13,
+    "ready": 12,
     "total": 15,
     "execution": "Fără confirmare CFD live. Nu este semnal de intrare și nu reprezintă probabilitate predictivă."
   },
