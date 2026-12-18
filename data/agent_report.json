@@ -42,7 +42,7 @@
       "method": "Pearson of changes over common observation dates"
     }
   ],
-  "generatedAt": "2026-12-18T16:22:51.985103+00:00",
+  "generatedAt": "2026-12-18T16:29:40.865121+00:00",
   "agents": [
     {
       "id": "macro",
@@ -151,8 +151,8 @@
         {
           "id": "tech",
           "label": "XLK 1M",
-          "value": -4.902,
-          "asOf": "2026-12-16",
+          "value": 1.325,
+          "asOf": "2026-12-17",
           "source": "State Street NAV",
           "unit": "%",
           "usable": true
@@ -172,8 +172,8 @@
           "ids": [
             "tech"
           ],
-          "text": "Tehnologia este sub presiune lunar.",
-          "direction": "negative"
+          "text": "Tehnologia nu arată o direcție lunară puternică.",
+          "direction": "neutral"
         }
       ],
       "status": "ready",
@@ -259,7 +259,7 @@
           "id": "weather",
           "label": "Active severe/extreme US alerts",
           "value": 76,
-          "asOf": "2026-12-18T16:22:05+00:00",
+          "asOf": "2026-12-18T16:28:53+00:00",
           "source": "NOAA/NWS active severe/extreme alerts, US",
           "unit": "alerts",
           "usable": true
@@ -313,7 +313,7 @@
           "id": "official",
           "label": "Fed press releases 24h",
           "value": 1,
-          "asOf": "2026-12-18T16:22:04+00:00",
+          "asOf": "2026-12-18T16:28:52+00:00",
           "source": "Federal Reserve official press RSS",
           "unit": "releases",
           "usable": true
@@ -480,14 +480,12 @@
     }
   ],
   "supervisor": {
-    "summary": "Context mixt; există factori favorabili și nefavorabili.",
+    "summary": "Context parțial favorabil riscului.",
     "positive": [
       "Market Agent: Participare largă la ultima închidere.",
       "Risk Agent: Volatilitatea implicită a scăzut, dar nu garantează creșterea Nasdaq."
     ],
-    "negative": [
-      "Market Agent: Tehnologia este sub presiune lunar."
-    ],
+    "negative": [],
     "ready": 13,
     "total": 15,
     "execution": "Fără confirmare CFD live. Nu este semnal de intrare și nu reprezintă probabilitate predictivă."
