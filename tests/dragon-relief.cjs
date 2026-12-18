@@ -1,0 +1,22 @@
+'use strict';
+// Relief panels of the older tabs: models are built only from published files, stale markets are flagged, nothing is invented.
+const assert=require('assert'),fs=require('fs'),path=require('path'),vm=require('vm');
+const root=path.join(__dirname,'..'),read=f=>fs.readFileSync(path.join(root,f),'utf8');
+const win={};const ctx={window:win,document:{readyState:'complete',querySelector(){return null}}};win.setTimeout=()=>0;vm.createContext(ctx);
+vm.runInContext(read('dragon-relief.js'),ctx);
+const R=win.ZafaRelief;assert.ok(R);
+assert.strictEqual(R.worldModel(null),null);assert.strictEqual(R.worldModel({markets:[]}),null);assert.strictEqual(R.inflModel({}),null);
+const hist=(a)=>a.map((v,i)=>['2026-01-'+String(i+1).padStart(2,'0'),v]);
+const ten=[100,101,102,103,104,105,106,107,108,110];
+const m=R.worldModel({markets:[{iso:'AAA',country:'A',name:'a',asOf:'2026-01-10',history:hist(ten)},{iso:'BBB',country:'B',name:'b',asOf:'2026-01-10',history:hist(ten.map(v=>200-v))},{iso:'CCC',country:'C',name:'c',asOf:'2026-01-05',history:hist(ten).slice(0,5).concat([['2025-12-31',1],['2025-12-30',1],['2025-12-29',1],['2025-12-28',1],['2025-12-27',1]])}]});
+assert.strictEqual(m.days.length,10);assert.deepStrictEqual(m.cols.map(c=>c.iso),['AAA','CCC','BBB'],'sorted by total change');
+assert.ok(Math.abs(m.cols[0].total-10)<1e-9);assert.strictEqual(m.cols[1].stale,true);assert.ok(Math.abs(m.cols[1].total-4)<1e-9,'a stale market stays flat at its last close');
+assert.ok(m.cols[2].total<0);
+const w=R.worldModel(JSON.parse(read('data/world_markets.json')));assert.ok(w&&w.cols.length>=10&&w.days.length>=30,'published world markets build a relief');
+w.cols.forEach(c=>c.v.forEach(v=>assert.ok(v===null||Number.isFinite(v))));
+const i=R.inflModel(JSON.parse(read('data/rates.json')));assert.ok(i&&i.rows.length>=10&&i.rows.every(r=>r.values.length===i.months.length));
+const h=read('index.html');for(const f of ['zafa-surface.js','zafa-depth.js','dragon-relief.js','zafa-depth.css'])assert.ok(h.includes('./'+f+'?v='),'index loads '+f);
+assert.ok(h.indexOf('zafa-surface.js')<h.indexOf('dragon-relief.js'));
+const css=read('zafa-depth.css');assert.ok(/prefers-reduced-motion:reduce/.test(css),'motion can be turned off');
+const d=read('zafa-depth.js');assert.ok(/prefers-reduced-motion/.test(d)&&!/fetch\(/.test(d),'depth script makes no requests');
+console.log('dragon relief ok: '+w.cols.length+' markets x '+w.days.length+' days, '+i.rows.length+' countries x '+i.months.length+' months');

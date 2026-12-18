@@ -2,6 +2,12 @@
 
 Shared log for every AI or human contributor (ChatGPT, Claude, owner). Newest entry first. Check the latest `main` head before writing; never force-push.
 
+## Cycle 48 - Depth and motion for the old market tabs (user request, 2026-12-18)
+- User: Dragon Command, Shadow Quant and Imperial Macro look flat and static.
+- `zafa-depth.css` + `zafa-depth.js` (index.html only): graph stages (`.np-stage`, `.np-chart-stage`) sit in perspective, sway slowly and tilt with the pointer; links flow constantly, orbit and core ring turn, core glows, nodes float; cards rise in on first view and lift on hover. All off under prefers-reduced-motion; sway off on phones.
+- `dragon-relief.js`: two 3D reliefs on the shared ZafaSurface module, inserted by script: "Relieful burselor" after Market Core (data/world_markets.json, % change since first day, stale markets named) and "Relieful inflatiei" after the Macro lab (data/rates.json, fetched only when the Macro tab is on screen). Test: `tests/dragon-relief.cjs` (in CI).
+- Shadow Quant got motion only (no 3D chart): the site publishes no history that would make an honest surface there.
+
 ## Cycle 47 - Critic audit 3, round 8 (2026-12-18)
 - B15 (part): Fiscal shows net dollar liquidity (`netLiq` in `fiscal.js`: SOMA - TGA - RRP, weekly, in trillions; labelled as an approximation because SOMA is not the whole Fed balance sheet). Search finds it ("lichiditate neta").
 

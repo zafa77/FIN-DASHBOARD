@@ -1,0 +1,37 @@
+/* ZAFA depth and motion for the older market tabs (Dragon Command, Shadow Quant, Imperial Macro).
+   Everything here is decoration on top of existing panels; prefers-reduced-motion turns all of it off. */
+.np-stage,.np-chart-stage{perspective:1100px}
+.np-stage>svg,.np-chart-stage>svg{transform-origin:50% 55%;transition:transform .28s ease-out;will-change:transform;animation:zd-sway 16s ease-in-out infinite alternate}
+.zd-live>svg{animation:none}
+@keyframes zd-sway{0%{transform:rotateX(9deg) rotateY(-7deg)}50%{transform:rotateX(5deg) rotateY(3deg)}100%{transform:rotateX(8deg) rotateY(8deg)}}
+.np-stage{background:radial-gradient(ellipse at var(--zd-x,50%) var(--zd-y,50%),#2a6a7a33,transparent 60%),radial-gradient(ellipse at center,#1c3e5438,transparent 65%)}
+/* links: a slow constant stream toward the core; orbit and dashed ring turn */
+.np-wire:not([data-state=missing]) .np-wire-flow{opacity:.5;animation:zd-flow 2.8s linear infinite}
+.np-wire.np-selected .np-wire-flow{opacity:.95;animation-duration:1.3s}
+@keyframes zd-flow{to{stroke-dashoffset:-44}}
+.np-orbit{animation:zd-turn 40s linear infinite}
+.np-core-dashed{animation:zd-turn 18s linear infinite reverse}
+@keyframes zd-turn{to{stroke-dashoffset:-200}}
+.np-core-body{animation:zd-glow 4.5s ease-in-out infinite}
+@keyframes zd-glow{0%,100%{filter:drop-shadow(0 0 3px rgba(115,219,179,.25))}50%{filter:drop-shadow(0 0 16px rgba(115,219,179,.6))}}
+.np-node,.np-macro-node,.np-bubble{animation:zd-float 7s ease-in-out infinite}
+.np-node:nth-of-type(2n),.np-macro-node:nth-of-type(2n),.np-bubble:nth-of-type(2n){animation-duration:9s;animation-delay:-3s}
+.np-node:nth-of-type(3n),.np-bubble:nth-of-type(3n){animation-duration:11s;animation-delay:-6s}
+@keyframes zd-float{0%,100%{translate:0 0}50%{translate:0 -5px}}
+/* cards rise into place the first time they are seen, and lift a little under the pointer */
+.zd-rise{opacity:0;transform:translateY(22px) scale(.985)}
+.zd-rise.zd-in{opacity:1;transform:none;transition:opacity .6s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.np-quant-cell,.np-macro-factor,.zq-panel{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.np-quant-cell:hover,.np-macro-factor:hover,.zq-panel:hover{transform:translateY(-4px);box-shadow:0 14px 30px #0008,0 0 0 1px #d8b27444;border-color:#d8b27466}
+/* a slow light passes along the top edge of each panel */
+.np-panel::after,.zd-relief::after{content:"";position:absolute;left:0;top:0;height:1px;width:38%;background:linear-gradient(90deg,transparent,#f1d59dcc,transparent);animation:zd-sheen 7s linear infinite;pointer-events:none}
+@keyframes zd-sheen{0%{transform:translateX(-110%)}100%{transform:translateX(380%)}}
+/* 3D relief panels added by dragon-relief.js */
+.zd-relief .zs-canvas{display:block;width:100%;height:430px;cursor:grab;touch-action:pan-y}
+.zd-relief .zs-canvas:active{cursor:grabbing}.zd-relief .zs-canvas:focus-visible{outline:1px solid #d8b274;outline-offset:2px}
+.zd-relief .zd-note{font-size:11px;color:#8399ab;margin:8px 0 0}
+@media (max-width:700px){.zd-relief .zs-canvas{height:300px}.np-stage>svg,.np-chart-stage>svg{animation:none}}
+@media (prefers-reduced-motion:reduce){
+ .np-stage>svg,.np-chart-stage>svg,.np-wire-flow,.np-orbit,.np-core-dashed,.np-core-body,.np-node,.np-macro-node,.np-bubble,.np-panel::after,.zd-relief::after{animation:none!important}
+ .zd-rise{opacity:1;transform:none}
+}

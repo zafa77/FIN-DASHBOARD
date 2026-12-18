@@ -57,6 +57,10 @@ on:
       - 'zafa-search.css'
       - 'tests/zafa-search.cjs'
       - 'zafa-surface.js'
+      - 'zafa-depth.js'
+      - 'zafa-depth.css'
+      - 'dragon-relief.js'
+      - 'tests/dragon-relief.cjs'
       - 'tests/zafa-surface.cjs'
       - 'scripts/build_search_index.py'
       - 'data/search.json'
@@ -186,6 +190,9 @@ jobs:
           node tests/zafa-search.cjs
           node --check zafa-surface.js
           node tests/zafa-surface.cjs
+          node --check zafa-depth.js
+          node --check dragon-relief.js
+          node tests/dragon-relief.cjs
           python -m py_compile scripts/build_search_index.py
           node --check home-terminals.js
           node tests/home-terminals.cjs
