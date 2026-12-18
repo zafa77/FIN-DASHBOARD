@@ -237,7 +237,7 @@ async function scenario(withKey) {
   const techButton=[...doc.querySelectorAll('#public-weight-grid .public-weight-item')].find(x=>x.textContent.includes('XLK'));
   assert.ok(techButton,'XLK legend button');
   techButton.click();
-  assert.ok(doc.getElementById('sector-pie-center-label').textContent.includes('Technology'),'Selected slice shows name');
+  assert.ok(doc.getElementById('sector-pie-center-label').textContent.includes('Tehnologie'),'Selected slice shows name');
   assert.equal(doc.getElementById('sector-pie-center-value').textContent,weights.weights.XLK.toLocaleString('ro-RO',{minimumFractionDigits:2,maximumFractionDigits:2})+'%','Selected slice matches current issuer weight');
   assert.equal(techButton.getAttribute('aria-pressed'),'true','Pie selection accessible');
   techButton.click();

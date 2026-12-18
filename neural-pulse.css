@@ -17,3 +17,5 @@
 @media(prefers-reduced-motion:reduce){.np-hero-head,.np-stage{animation:none}}
 
 .np-agent-trace .np-detail-facts{position:relative;padding-left:13px;border-left:1px solid #3c5971}.np-agent-trace .np-fact{position:relative}.np-agent-trace .np-fact:before{content:'';position:absolute;left:-14px;top:17px;width:10px;border-top:1px solid var(--np-color)}.np-agent-trace .np-fact:after{content:'';position:absolute;left:-17px;top:14px;width:6px;height:6px;border-radius:50%;background:var(--np-color)}.np-private .card[hidden]{display:none!important}
+
+.np-axis.np-zero{stroke:#8fa3ad;stroke-opacity:.55}

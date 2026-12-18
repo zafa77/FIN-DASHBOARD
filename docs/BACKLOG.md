@@ -33,8 +33,8 @@ Older open items 7, 10 and 17 are folded into A1, A11 and A15.
 - [x] A8. Puls: low-traffic topics rank with noisy ratios; add a volume floor - S
 - [x] A9. (Henry Hub axis clipped, wording, Fed range done; the empty left third fills once the EIA collector succeeds again with the 3-year window) Rates: energy chart empty left third, Henry Hub spike flattens the line, "1 surse", Fed target shown as one number - S
 - [x] A10. Earth: Macro SUA agent compares a partly reported EIA hour; hero title collides with agent labels - S
-- [ ] A11. (Positioning, Rates and Puls already move the shared cursor with the arrow keys at page level; still open: 36px targets on phones, focusable canvases) Keyboard and 36px targets on charts in Positioning, Rates, Crypto, Puls - M
-- [ ] A12. (Positioning scatter done; still open: Jade sector rotation, home globe) Overlapping labels: Jade sector rotation, Positioning scatter, home globe - S/M
-- [ ] A13. (dark scrollbars done; still open: VIX number format, English sector names, empty grid cell, empty CFD panel) Polish on old pages: white scrollbars, VIX number format, English sector names, empty grid cell, empty CFD panel - S
+- [x] A11. (arrow keys at page level; 36px targets on phones done in round 6; canvases outside Fiscal are not focusable one by one) Keyboard and 36px targets on charts in Positioning, Rates, Crypto, Puls - M
+- [ ] A12. (Positioning scatter and Jade sector rotation done; still open: home globe) Overlapping labels: Jade sector rotation, Positioning scatter, home globe - S/M
+- [ ] A13. (dark scrollbars done; sector names in Romanian done; still open: VIX number format, empty grid cell, empty CFD panel) Polish on old pages: white scrollbars, VIX number format, English sector names, empty grid cell, empty CFD panel - S
 - [x] A14. Rates: breakeven inflation and 3M-10Y spread from data already published - S
 - [x] A15. (404.html, robots.txt, share tags without image, #settings alias, search synonyms done; Twelve Data panel and the stub pages left as they are) Plumbing: 404.html, OG tags, #settings alias, Twelve Data panel, search synonyms, stubs - S

@@ -31,3 +31,5 @@
 @media (max-width:640px){.pu-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.pu-bar{grid-template-columns:120px minmax(0,1fr) 52px}.ps-heroes{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 .pu-bar.low{opacity:.5}.pu-bar.low em{color:var(--dim);font-size:9.5px}
+
+@media (max-width:700px){.pu-bar,.pu-groups button,.pu-off-chips button{min-height:36px}}

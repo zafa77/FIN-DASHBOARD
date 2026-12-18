@@ -68,3 +68,5 @@
 @media (max-width:560px){.cr-heroes .ps-hero .v{font-size:19px;white-space:nowrap}}
 
 .cr-hist{margin-top:12px}.cr-hist p{margin:0 0 4px;font:10.5px var(--mono);color:var(--muted)}.cr-hist p b.up{color:var(--jade)}.cr-hist p b.dn{color:#e0645f}#cr-hist{height:150px}
+
+@media (max-width:700px){.cr-movers button,.cr-table th button,.cr-table tbody tr{min-height:36px;height:36px}}

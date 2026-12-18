@@ -2,6 +2,11 @@
 
 Shared log for every AI or human contributor (ChatGPT, Claude, owner). Newest entry first. Check the latest `main` head before writing; never force-push.
 
+## Cycle 37 - Critic audit 2, round 6 (2026-12-18)
+- A12 Jade "Sector rotation map" (`neural-pulse.js`): both axes are fitted to the data (always including zero) instead of a symmetric box around the largest move, so bubbles use the whole plot; zero lines are drawn brighter (`.np-zero`) and the quadrant shading follows them.
+- A13: sector names in the sector tables and the contribution calculator are Romanian (same names as Jade Galaxy). `tests/dashboard-smoke.cjs` expects "Tehnologie".
+- A11: 36px minimum height on phones for tenor chips and FX cards (Rates), topic rows and filter chips (Puls), mover buttons (Crypto).
+
 ## Cycle 36 - Critic audit 2, round 5 (2026-12-18)
 - A14 Rates: the history legend also shows 10Y-3M and the 10-year breakeven (nominal minus TIPS real), from series already in `rates.json`.
 - A15: `404.html` (dark, site menu and search; uses `<base href="/FIN-DASHBOARD/">`, so its CSP has `base-uri 'self'`; cannot be previewed from a local server at `/`), `robots.txt`, canonical + Open Graph tags on the home page (no image: only SVG art exists), `#settings` redirects to `#instalare` in `zafa-boot.js`, and `ALIAS` in `zafa-search.js` lets English words find Romanian entries (gold, oil, yield, debt, settings...).
