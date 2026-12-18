@@ -124,7 +124,42 @@ def highlights(cache):
         if c.get("fng") and c["fng"].get("values"): h["fng"] = c["fng"]["values"][-1]; h["fngAsOf"] = c["fng"]["dates"][-1]
         H["crypto"] = h
     except (KeyError, TypeError, ValueError, IndexError, StopIteration): pass
+    H["board"] = board(load)
     return H
+
+def board(load):
+    """Six headline figures with a short real history each, for the first screen of the home page.
+    Every value is the last one in a published file; a figure that cannot be read is left out."""
+    B = []
+    def tail(v, n=60):
+        return [round(x, 4) for x in v[-n:] if isinstance(x, (int, float))]
+    def add(i, label, value, fmt, as_of, href, series, note=""):
+        if isinstance(value, (int, float)) and as_of:
+            B.append({"id": i, "label": label, "value": value, "fmt": fmt, "asOf": str(as_of)[:10], "href": href, "series": series if len(series) >= 10 else [], "note": note})
+    try:
+        c = load("rates.json")["sections"]["curve"]; j = c["tenors"].index("10Y")
+        add("us10y", "SUA 10 ani", c["values"][-1][j], "pct2", c["dates"][-1], "./rates.html#10Y", tail([r[j] for r in c["values"]]))
+    except (KeyError, TypeError, ValueError, IndexError): pass
+    try:
+        for cur in load("rates.json")["sections"]["fx"]["currencies"]:
+            if cur.get("code") == "RON": add("eurron", "EUR/RON", cur["values"][-1], "n4", cur["dates"][-1], "./rates.html", tail(cur["values"]))
+    except (KeyError, TypeError, ValueError, IndexError): pass
+    try:
+        c = load("crypto.json")["sections"]; btc = next(x for x in c["coins"]["rows"] if x[1] == "BTC")
+        add("btc", "Bitcoin", btc[3], "usd0", c["coins"]["asOf"], "./crypto.html#BTC", [], "24 h: %+.1f%%" % btc[5] if isinstance(btc[5], (int, float)) else "")
+        f = c.get("fng") or {}
+        if f.get("values"): add("fng", "Fear & Greed", f["values"][-1], "int", f["dates"][-1], "./crypto.html", tail(f["values"]))
+    except (KeyError, TypeError, ValueError, IndexError, StopIteration): pass
+    try:
+        d = load("fiscal.json")["sections"]["debt"]
+        add("debt", "Datoria SUA", d["total"][-1], "tril2", d["dates"][-1], "./fiscal.html", tail(d["total"]))
+    except (KeyError, TypeError, ValueError, IndexError): pass
+    try:
+        p = load("positioning.json"); nq = next(c for c in p["contracts"] if c["sym"] == "NQ")
+        net = [(a - b) / o * 100 for a, b, o in zip(nq["specLong"], nq["specShort"], nq["oi"]) if o]
+        add("nq", "Nasdaq · speculatori", round(net[-1], 2), "signed1", p["asOf"], "./positioning.html#NQ", tail(net), "net, % din contracte")
+    except (KeyError, TypeError, ValueError, IndexError, StopIteration): pass
+    return B
 
 def build(now=None, base=Path("data")):
     now = now or datetime.now(timezone.utc)

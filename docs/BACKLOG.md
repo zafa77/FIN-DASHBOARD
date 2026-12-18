@@ -10,9 +10,9 @@ Ranked by value/effort. Built in order without asking; tick when shipped. Out of
 - [x] 6. Shadow Quant public page half empty: hide private-only panels/buttons - M
 - [ ] 7. (hero cards marked, `upcoming` dropped) Fiscal auctions stale: try TreasuryDirect fallback from CI; draw or drop `upcoming` - M
 - [x] 8. 3D yield-curve surface in Rates - M
-- [ ] 9. Home: board of live figures above the fold - M
-- [ ] 10. Charts: pointer events, tap pins tooltip, keyboard focus, 36px targets on phone - M
-- [ ] 11. Phone layout defects (positioning table, rates labels/legend, earth title, fiscal end label) - S
+- [x] 9. Home: board of live figures above the fold - M
+- [ ] 10. (Fiscal and Puls use pointer events, 36px controls done; still open: keyboard focus on canvases, pointer events in the other terminals) Charts: pointer events, tap pins tooltip, keyboard focus, 36px targets on phone - M
+- [x] 11. Phone layout defects (positioning table, rates labels/legend, earth title, fiscal end label) - S
 - [x] 12. Round axis ticks (shared nice-ticks helper) - S
 - [ ] 13. Dollar liquidity panel (NY Fed SOMA, RRP, SOFR) in Fiscal - M
 - [ ] 14. Own economic calendar instead of the Investing.com iframe - M

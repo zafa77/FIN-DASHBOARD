@@ -2,6 +2,11 @@
 
 Shared log for every AI or human contributor (ChatGPT, Claude, owner). Newest entry first. Check the latest `main` head before writing; never force-push.
 
+## Cycle 27 - Critic loop, round 4 (2026-12-18)
+- Home hero board: `highlights.board` in `data/sources.json` (built by `board()` in `update_sources_status.py`: US 10Y, EUR/RON, BTC, Fear & Greed, US debt, Nasdaq net speculators; value + last 60 real points + date + deep link). Drawn by `board()` in `home-terminals.js` into `#dy-board` with inline SVG sparklines; styles `.dy-board`, `.dy-fig` in `dynasty.css`.
+- Touch: `onPoint` / `onLeave` helpers (pointer events; a touch tooltip stays after lift) in `fiscal.js` and `pulse.js`; canvases get `touch-action:pan-y`; controls are 36px tall under 700px; thin dark scrollbars site-wide (`positioning.css`).
+- Phone: Rates curve labels skip collisions, the history legend wraps, Earth title is small on phones.
+
 ## Cycle 26 - Critic loop, round 3 (2026-12-18)
 - `zafa-links.js` (`W.ZafaLinks.related(kind,key)` / `fill(el,kind,key)`, kinds tenor, line, cftc, coin, topic): fixed table of the same subject on other terminals. Each terminal has a `<p class="zl">` row ("Vezi și") filled from its selection code; styles in `zafa-nav.css`. `tests/zafa-links.cjs` checks every link exists in the published data.
 - positioning, rates, crypto, pulse and fiscal listen to `hashchange` (their own hash writes use `replaceState`, so no loop). `zafa-search.js` no longer reloads when the page has `ZafaLinks`.

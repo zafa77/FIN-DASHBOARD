@@ -126,7 +126,7 @@ function bars(){
  list.forEach(function(t){var r=t.r[S.day],k=Math.max(-1,Math.min(1,Math.log(r)/lim)),b=el('button','pu-bar');b.type='button';b.setAttribute('aria-pressed',String(t.id===S.sel));
   var i=el('i'),bb=el('b');bb.style.background=colour(r);bb.style.left=(k>=0?50:50+k*50)+'%';bb.style.width=Math.max(.6,Math.abs(k)*50)+'%';i.append(bb);
   b.append(el('span','',t.label),i,el('em',tone(r),mult(r)));b.addEventListener('click',function(){select(t.id)});
-  b.addEventListener('mouseenter',function(){S.hover=t.id;heat();scatter()});b.addEventListener('mouseleave',function(){S.hover=null;heat();scatter()});host.append(b)});
+  b.addEventListener('mouseenter',function(){S.hover=t.id;heat();scatter()});onLeave(b,function(){S.hover=null;heat();scatter()});host.append(b)});
 }
 function heroes(){
  var host=$('pu-heroes');host.replaceChildren();
@@ -163,19 +163,22 @@ function draw(){
  $('pu-range').value=String(S.day);$('pu-day').textContent=day(S.days[S.day]);
  heroes();heat();detail();scatter();bars();
 }
+/* pointer events: mouse and touch alike; on touch the tooltip stays after the finger lifts */
+function onPoint(n,fn){n.addEventListener('pointermove',fn);n.addEventListener('pointerdown',fn)}
+function onLeave(n,fn){n.addEventListener('pointerleave',function(e){if(e.pointerType!=='touch')fn(e)})}
 function select(id){if(!topic(id))return;S.sel=id;var t=topic(id);if(S.group!=='Toate'&&t.group!==S.group){S.group='Toate';groups()}draw()}
 function setDay(i){S.day=Math.max(0,Math.min(S.last,i));draw()}
 function stop(){if(S.timer){W.clearInterval(S.timer);S.timer=null}var p=$('pu-play');p.textContent='▶ Redă';p.setAttribute('aria-pressed','false')}
 function tip(e,html){var t=$('pu-tip');if(!html){t.hidden=true;return}t.replaceChildren.apply(t,html);t.hidden=false;t.style.left=Math.min(W.innerWidth-290,e.clientX+14)+'px';t.style.top=(e.clientY+14)+'px'}
 function wire(){
  var hc=$('pu-heat');
- hc.addEventListener('mousemove',function(e){var h=heatAt(e);var id=h?h.t.id:null;if(id!==S.hover){S.hover=id;heat();scatter()}
+ onPoint(hc,function(e){var h=heatAt(e);var id=h?h.t.id:null;if(id!==S.hover){S.hover=id;heat();scatter()}
   if(h&&h.d!=null)tip(e,[el('b','',h.t.label),el('div','',day(S.days[h.d])),el('div','',h.t.views[h.d]==null?'fără date':num(h.t.views[h.d])+' vizualizări · '+mult(h.t.r[h.d])+' față de normal')]);else tip(e,null)});
- hc.addEventListener('mouseleave',function(e){S.hover=null;tip(e,null);heat();scatter()});
+ onLeave(hc,function(e){S.hover=null;tip(e,null);heat();scatter()});
  hc.addEventListener('click',function(e){var h=heatAt(e);if(!h)return;stop();S.sel=h.t.id;if(h.d!=null)S.day=Math.min(S.last,h.d);draw()});
  var sc=$('pu-scatter'),near=function(e){var r=sc.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top,best=null,bd=1e9;DOTS.forEach(function(d){var q=Math.hypot(d.x-px,d.y-py);if(q<d.r+6&&q<bd){bd=q;best=d}});return best};
- sc.addEventListener('mousemove',function(e){var d=near(e),id=d?d.t.id:null;if(id!==S.hover){S.hover=id;heat();scatter()}tip(e,d?[el('b','',d.t.label),el('div','','zi '+mult(d.t.r[S.day])+' · 7 zile '+mult(d.t.r7[S.day])),el('div','',num(d.t.views[S.day])+' vizualizări')]:null)});
- sc.addEventListener('mouseleave',function(e){S.hover=null;tip(e,null);heat();scatter()});
+ onPoint(sc,function(e){var d=near(e),id=d?d.t.id:null;if(id!==S.hover){S.hover=id;heat();scatter()}tip(e,d?[el('b','',d.t.label),el('div','','zi '+mult(d.t.r[S.day])+' · 7 zile '+mult(d.t.r7[S.day])),el('div','',num(d.t.views[S.day])+' vizualizări')]:null)});
+ onLeave(sc,function(e){S.hover=null;tip(e,null);heat();scatter()});
  sc.addEventListener('click',function(e){var d=near(e);if(d)select(d.t.id)});
  var ln=$('pu-line'),at=function(e){if(!LINE)return null;var r=ln.getBoundingClientRect();return Math.round((e.clientX-r.left-LINE.L)/(LINE.w-LINE.L-LINE.R)*(LINE.n-1))};
  ln.addEventListener('click',function(e){var i=at(e);if(i!=null){stop();setDay(i)}});

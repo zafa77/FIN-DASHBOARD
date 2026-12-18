@@ -95,7 +95,7 @@ function drawCurve(){
  yAxis(x,L,Tp,Wd,Hd,lo,hi,function(v){return num(v,1)+'%'});
  function xm(tn){return L+Math.sqrt(TEN_Y[tn]/30)*Wd}
  x.font='10px ui-monospace,Menlo,monospace';x.textAlign='center';
- R.tenors.forEach(function(tn){var px=xm(tn);x.fillStyle=tn===S.tenor?GOLDL:DIM;x.fillText(tn,px,Tp+Hd+14);if(tn===S.tenor){x.strokeStyle='rgba(216,178,116,.25)';x.beginPath();x.moveTo(px,Tp);x.lineTo(px,Tp+Hd);x.stroke()}});
+ var selX=R.ten[S.tenor]?xm(S.tenor):-99,lastX=-99;R.tenors.forEach(function(tn){var px=xm(tn),show=tn===S.tenor||(px-lastX>=24&&Math.abs(px-selX)>=24);if(show){x.fillStyle=tn===S.tenor?GOLDL:DIM;x.fillText(tn,px,Tp+Hd+14);if(tn!==S.tenor)lastX=px}if(tn===S.tenor){x.strokeStyle='rgba(216,178,116,.25)';x.beginPath();x.moveTo(px,Tp);x.lineTo(px,Tp+Hd);x.stroke()}});
  function draw1(vals,col,lw,dots){if(!vals)return;x.strokeStyle=col;x.lineWidth=lw;x.beginPath();var st=false;R.tenors.forEach(function(tn,j){var v=vals[j];if(v==null)return;var px=xm(tn),y=Tp+Hd-(v-lo)/(hi-lo)*Hd;if(!st){x.moveTo(px,y);st=true}else x.lineTo(px,y)});x.stroke();
   if(dots)R.tenors.forEach(function(tn,j){var v=vals[j];if(v==null)return;var px=xm(tn),y=Tp+Hd-(v-lo)/(hi-lo)*Hd;x.fillStyle=col;x.beginPath();x.arc(px,y,tn===S.tenor?4:2.6,0,7);x.fill()})}
  draw1(c,'rgba(109,125,119,.8)',1.2);draw1(b,'rgba(242,236,220,.6)',1.2);draw1(a,GOLD,2.4,true);
@@ -118,7 +118,7 @@ function drawHist(){
  timeAxis(x,L,Tp2,Wd,H2);cursorLine(x,L,Tp,Wd,Tp2+H2-Tp);
  var t=cur();x.font='11px ui-monospace,Menlo,monospace';x.textAlign='left';
  var parts=[[GOLD,'Nominal '+S.tenor+' '+num(valAt(nom,t),2)+'%']];if(real)parts.push([JADE,'Real '+num(valAt(real,t),2)+'%']);parts.push([BLUE,'Fed efectiv '+num(valAt(R.effr,t),2)+'%']);parts.push([valAt(sp,t)<0?CRIM:JADE,'10A−2A '+num(valAt(sp,t),2,true)+' pp']);
- var px0=L+6;parts.forEach(function(p){x.fillStyle=p[0];x.fillText(p[1],px0,Tp+12);px0+=x.measureText(p[1]).width+14});
+ var px0=L+6,py0=Tp+12;parts.forEach(function(p){var w=x.measureText(p[1]).width;if(px0+w>L+Wd&&px0>L+6){px0=L+6;py0+=14}x.fillStyle=p[0];x.fillText(p[1],px0,py0);px0+=w+14});
  R._histGeo={L:L,Wd:Wd,Tp:Tp,H:f.h};
  if(W.ZafaLinks)W.ZafaLinks.fill(D.getElementById('rt-links'),'tenor',S.tenor);D.getElementById('rt-hist-title').textContent='Istoric · '+S.tenor+' · '+dlabel(R.t0)+' – '+dlabel(R.t1);
 }

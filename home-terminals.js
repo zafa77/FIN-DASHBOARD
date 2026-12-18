@@ -24,10 +24,28 @@ function fill(o){
   if(s&&L[1]){s.textContent=L[1];s.hidden=false}
  });
 }
+var NS='http://www.w3.org/2000/svg';
+function fmt(v,f){return f==='pct2'?n(v,2)+'%':f==='n4'?n(v,4):f==='usd0'?n(v)+' $':f==='tril2'?n(v,2)+' tril. $':f==='signed1'?(v>0?'+':'')+n(v,1)+'%':n(v)}
+function spark(s){
+ var w=120,h=30,lo=Math.min.apply(null,s),hi=Math.max.apply(null,s),sp=hi-lo||1,pts=s.map(function(v,i){return (i/(s.length-1)*w).toFixed(1)+','+(h-2-(v-lo)/sp*(h-4)).toFixed(1)}).join(' ');
+ var g=D.createElementNS(NS,'svg');g.setAttribute('viewBox','0 0 '+w+' '+h);g.setAttribute('preserveAspectRatio','none');g.setAttribute('aria-hidden','true');
+ var p=D.createElementNS(NS,'polyline');p.setAttribute('points',pts);p.setAttribute('fill','none');p.setAttribute('stroke',s[s.length-1]>=s[0]?'#73dbb3':'#e0645f');p.setAttribute('stroke-width','1.4');p.setAttribute('vector-effect','non-scaling-stroke');g.appendChild(p);return g;
+}
+function board(B){
+ var box=D.getElementById('dy-board');if(!box||!Array.isArray(B))return;box.textContent='';
+ B.forEach(function(b){
+  if(!b||typeof b.value!=='number'||!/^\.\/[a-z]+\.html(#[\w@-]+)?$/.test(b.href||''))return;
+  var a=D.createElement('a');a.className='dy-fig';a.href=b.href;
+  var k=D.createElement('small');k.textContent=b.label;var v=D.createElement('strong');v.textContent=fmt(b.value,b.fmt);
+  a.appendChild(k);a.appendChild(v);if(Array.isArray(b.series)&&b.series.length>=10)a.appendChild(spark(b.series));
+  var d=D.createElement('span');d.textContent=join([b.note,day(b.asOf)]);a.appendChild(d);box.appendChild(a);
+ });
+ box.hidden=!box.children.length;
+}
 function boot(){
  if(!D.querySelector('.dy-term'))return;
- W.fetch('./data/sources.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.highlights)fill(lines(j.highlights))}).catch(function(){});
+ W.fetch('./data/sources.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.highlights){fill(lines(j.highlights));board(j.highlights.board)}}).catch(function(){});
 }
-W.ZafaHomeTerminals={lines:lines,day:day};
+W.ZafaHomeTerminals={lines:lines,day:day,fmt:fmt};
 if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',boot);else boot();
 })(window,document);

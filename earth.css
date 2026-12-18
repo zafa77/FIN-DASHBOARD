@@ -97,7 +97,7 @@ a{color:inherit}
  .ea-layers{max-width:46vw}
  .ea-page,.ea-back{display:none}
  .ea-stage{position:relative;inset:auto;height:64vh;margin-top:0}
- .ea-hero{left:14px;top:12px;right:14px}.ea-hero p{display:none}
+ .ea-hero{left:14px;top:12px;right:14px}.ea-hero p{display:none}.ea-hero h1{font-size:17px;letter-spacing:.2px;text-shadow:0 0 12px #000,0 0 4px #000}
  .ea-side{position:relative;left:auto;top:auto;bottom:auto;width:auto;height:60vh;margin:10px}
  .ea-drawer{position:fixed;left:8px;right:8px;top:auto;bottom:8px;width:auto;max-height:55vh}
  .ea-time{position:relative;left:auto;transform:none;bottom:auto;width:auto;margin:10px}

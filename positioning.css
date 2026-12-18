@@ -142,3 +142,9 @@ a{color:inherit}
 .ps-groups-t th{color:var(--dim);font-weight:500}
 .ps-groups-t td.up{color:var(--jade)}.ps-groups-t td.dn{color:var(--crimson)}
 .ps-groups-note{font:10.5px var(--mono);color:var(--dim);margin:6px 0 0}
+
+/* thin dark scrollbars everywhere, and controls big enough for a thumb on phones */
+*{scrollbar-width:thin;scrollbar-color:#3a4a45 transparent}
+::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-thumb{background:#3a4a45;border-radius:4px}::-webkit-scrollbar-track{background:transparent}
+.ps-canvas-wrap canvas{touch-action:pan-y}
+@media (max-width:700px){.ps-btn,.ps-seg button{min-height:36px;min-width:36px}.ps-time input{min-height:36px}}
