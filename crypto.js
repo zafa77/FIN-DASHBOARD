@@ -79,7 +79,7 @@ function drawMap(){
 }
 function drawCoin(){
  var c=sel();if(!c)return;var m=R.market;
- D.getElementById('cr-coin-title').textContent=c.name+' · '+c.sym;
+ D.getElementById('cr-coin-title').textContent=c.name+' · '+c.sym;if(W.ZafaLinks)W.ZafaLinks.fill(D.getElementById('cr-links'),'coin',c.sym);
  D.getElementById('cr-coin-sub').textContent='Locul '+c.rank+' după capitalizare'+(c.stable?' · stablecoin sau copie a altui activ (wrapped, staked, aur): prețul urmărește ținta, nu piața':'')+'.';
  var bars=[['1 oră',c.c1,3],['24 ore',c.c24,10],['7 zile',c.c7,25]].map(function(b){var w=b[1]==null?0:Math.min(50,Math.abs(b[1])/b[2]*50);return '<div class="cr-bar"><span>'+b[0]+'</span><div class="cr-bar-t"><i class="'+(b[1]>=0?'up':'dn')+'" style-w="'+w.toFixed(1)+'"></i></div><b class="'+(b[1]>=0?'up':'dn')+'">'+pct(b[1],2)+'</b></div>'}).join('');
  var share=m&&m.mcap?100*c.mcap/m.mcap:null,mined=c.max&&c.circ?100*c.circ/c.max:null;
@@ -236,7 +236,7 @@ function boot(){
  var ctl=W.AbortController?new AbortController():null,to=setTimeout(function(){if(ctl)ctl.abort()},20000);
  W.fetch('./data/crypto.json',{cache:'no-store',signal:ctl&&ctl.signal}).then(function(r){clearTimeout(to);if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(function(raw){
   R=model(raw);if(!R){fail('Datele crypto sunt indisponibile acum.');return}
-  readHash();syncSeg();bind();tape();foot();liveLabel();fngStats();drawAll();
+  readHash();if(W.addEventListener)W.addEventListener('hashchange',function(){readHash();syncSeg();drawAll()});syncSeg();bind();tape();foot();liveLabel();fngStats();drawAll();
   if(!R.fng){D.querySelector('.cr-fng').innerHTML='<p class="ps-empty">Indicele Fear &amp; Greed este indisponibil acum. Revine la următoarea actualizare.</p>'}
  }).catch(function(){fail('Datele crypto nu s-au putut încărca. Reîncarcă pagina.')});
 }

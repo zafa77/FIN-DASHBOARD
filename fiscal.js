@@ -132,6 +132,7 @@ function detail(){
  var list=R.lines&&R.lines[S.line],dl=$('fi-facts');dl.replaceChildren();
  if(!list||!list.length){$('fi-one-title').textContent='Licitația selectată';return}
  var a=S.pick&&S.pick.line===S.line?S.pick:list[list.length-1],i=list.indexOf(a),v=versus(list,i,6);
+ if(W.ZafaLinks)W.ZafaLinks.fill($('fi-links'),'line',S.line);
  $('fi-auc-title').textContent='Licitații · titluri '+S.line+' · '+list.length+' în 2 ani';
  $('fi-one-title').textContent=S.line+' · '+dlabel(a.t)+(a.reo?' · redeschidere':'');
  $('fi-one-sub').textContent=v?'Comparată cu media celor '+v.n+' licitații anterioare de același fel.':'Prima licitație de acest fel din perioadă.';
@@ -207,6 +208,7 @@ function boot(){
   var want='';try{want=decodeURIComponent((W.location&&W.location.hash||'').slice(1))}catch(e){}
   var av=R.lines?available():[];if(want&&R.lines&&R.lines[want])S.line=want;else if(av.indexOf(S.line)<0&&av.length)S.line=av[0];
   heroes();lines();detail();table();bars();tape();foot();live();bind();draw();
+  W.addEventListener('hashchange',function(){var w='';try{w=decodeURIComponent((W.location.hash||'').slice(1))}catch(e){}if(w&&w!==S.line)setLine(w)});
  }).catch(function(){fail('Datele Trezoreriei nu s-au putut încărca. Reîncarcă pagina.')});
 }
 W.ZafaFiscal={ticks:ticks,model:model,versus:versus,change:change,lineOf:lineOf,num:num,T:T,at:at,mean:mean};

@@ -43,3 +43,10 @@
  .zn{position:static;margin-left:auto}
  .zn .zn-list,.zn-tight .zn-list{left:8px;right:8px;width:auto;top:100%}
 }
+
+/* "Vezi și": the same subject on another terminal */
+.zl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0 8px;font:11px var(--mono,ui-monospace,Consolas,monospace)}
+.zl[hidden]{display:none}
+.zl span{color:#6d7d77;letter-spacing:1.5px;text-transform:uppercase;font-size:10px;margin-right:2px}
+.zl a{color:#f1d59d;text-decoration:none;border:1px solid #d8b27455;padding:4px 9px;border-radius:2px;background:#d8b2740d;white-space:nowrap}
+.zl a:hover,.zl a:focus-visible{border-color:#d8b274;background:#d8b27422;outline:0}

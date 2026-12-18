@@ -6,10 +6,10 @@ Ranked by value/effort. Built in order without asking; tick when shipped. Out of
 - [x] 2. Home strip: add Fiscal and Puls cards, fix count, rename chapters 04/05 - S
 - [x] 3. Crypto: flag wrapped/staked copies (STETH, WBTC...) like stables, out of breadth - S
 - [x] 4. Home downloads private-only code (leaflet, world-observatory, ninja-dojo, cfd); self-host Natural Earth - S/M
-- [ ] 5. Terminals react to `hashchange`; "Vezi și" chips linking terminals - M
+- [x] 5. Terminals react to `hashchange`; "Vezi și" chips linking terminals - M
 - [x] 6. Shadow Quant public page half empty: hide private-only panels/buttons - M
 - [ ] 7. (hero cards marked, `upcoming` dropped) Fiscal auctions stale: try TreasuryDirect fallback from CI; draw or drop `upcoming` - M
-- [ ] 8. 3D yield-curve surface in Rates - M
+- [x] 8. 3D yield-curve surface in Rates - M
 - [ ] 9. Home: board of live figures above the fold - M
 - [ ] 10. Charts: pointer events, tap pins tooltip, keyboard focus, 36px targets on phone - M
 - [ ] 11. Phone layout defects (positioning table, rates labels/legend, earth title, fiscal end label) - S

@@ -2,6 +2,11 @@
 
 Shared log for every AI or human contributor (ChatGPT, Claude, owner). Newest entry first. Check the latest `main` head before writing; never force-push.
 
+## Cycle 26 - Critic loop, round 3 (2026-12-18)
+- `zafa-links.js` (`W.ZafaLinks.related(kind,key)` / `fill(el,kind,key)`, kinds tenor, line, cftc, coin, topic): fixed table of the same subject on other terminals. Each terminal has a `<p class="zl">` row ("Vezi și") filled from its selection code; styles in `zafa-nav.css`. `tests/zafa-links.cjs` checks every link exists in the published data.
+- positioning, rates, crypto, pulse and fiscal listen to `hashchange` (their own hash writes use `replaceState`, so no loop). `zafa-search.js` no longer reloads when the page has `ZafaLinks`.
+- Rates: `drawSurface()` in `rates.js` (canvas `#rt-surf`): date x maturity x yield mesh, painter-sorted quads, gold ridge at the cursor day, ivory line for the selected tenor; drag or arrow keys rotate (`SF.yaw`, `SF.pitch`), click picks day and tenor.
+
 ## Cycle 25 - Critic loop, rounds 1-2 (2026-12-18)
 - The owner asked for an autonomous loop: a read-only critic subagent audits the site, the ranked list lives in `docs/BACKLOG.md`, items are built in order without asking. Skip anything needing money, accounts, keys or installs.
 - Round 1: `update_sources_status.py` (auctions late after 14 days; error key `"*"` = any failed part), WRAPPED set in `update_crypto.py` (flag index 11, same as stables), shared `ticks()` nice-axis helper in `fiscal.js` and `rates.js`, Fiscal and Puls cards on home (`highlights.fiscal`, `highlights.pulse`).

@@ -29,7 +29,7 @@ function go(x){
  close();var u;try{u=new URL(x.h,W.location.href)}catch(e){return}
  var home=!!D.querySelector('.dy-nav'),toHome=u.origin===W.location.origin&&/(^|\/)(index\.html)?$/.test(u.pathname);
  if(home&&toHome){if(u.hash)W.location.hash=u.hash;return}
- if(u.origin===W.location.origin&&u.pathname===W.location.pathname){if(u.hash)W.location.hash=u.hash;W.location.reload();return}
+ if(u.origin===W.location.origin&&u.pathname===W.location.pathname){if(u.hash)W.location.hash=u.hash;if(!W.ZafaLinks)W.location.reload();return}   // terminals with zafa-links follow the hash themselves
  W.location.href=u.href;
 }
 function render(){

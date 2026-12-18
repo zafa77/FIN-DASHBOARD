@@ -159,7 +159,7 @@ function groupTable(){
 }
 function detailHead(){
  groupTable();
- var el=D.getElementById('ps-detail-head'),ls=D.getElementById('ps-ls'),c=cur();if(!el||!c)return;var w=wk();
+ var el=D.getElementById('ps-detail-head'),ls=D.getElementById('ps-ls'),c=cur();if(!el||!c)return;if(W.ZafaLinks)W.ZafaLinks.fill(D.getElementById('ps-links'),'cftc',c.sym);var w=wk();
  var v=c.pct[w],p=c.pr[w];
  el.innerHTML='<small>'+esc(c.group)+' · '+esc(c.sym)+' · '+esc(M.specName[c.report])+'</small><h2>'+esc(c.name)+'</h2><div class="big '+(v>=0?'up':'dn')+'">'+num(v,1,true)+'%</div>'+
   '<div class="sub">'+esc(dlabel(M.weeks[w]))+' · percentila 3 ani <b>'+(p==null?'—':p)+'</b> ('+esc(pword(p))+') · Δ1 <b>'+num(chg(c,w,1),1,true)+' pp</b> · Δ4 <b>'+num(chg(c,w,4),1,true)+' pp</b> · net <b>'+int(c.net[w])+'</b> · OI '+int(c.oi[w])+'</div>';
@@ -373,7 +373,7 @@ function load(){
 }
 function start(raw){
  M=model(raw);if(!M||!M.contracts.length){fail('Datele CFTC sunt indisponibile acum. Nu afișăm valori inventate.');return}
- S.week=last();S.sel=(M.contracts.filter(function(c){return c.sym==='NQ'})[0]||M.contracts[0]).sym;readHash();
+ S.week=last();S.sel=(M.contracts.filter(function(c){return c.sym==='NQ'})[0]||M.contracts[0]).sym;readHash();if(W.addEventListener)W.addEventListener('hashchange',function(){readHash();syncDom();draw()});
  groupsUi();chips();tape();live();syncDom();draw();
 }
 var api={groupRows:groupRows,model:model,stats:stats,chg:chg,heatColor:heatColor,pword:pword,num:num,state:S,select:select,setWeek:setWeek,setGroup:setGroup,play:play,

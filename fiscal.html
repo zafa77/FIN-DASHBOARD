@@ -10,7 +10,7 @@
 <link rel="icon" href="./assets/dragon-seal.svg">
 <link rel="stylesheet" href="./positioning.css?v=2">
 <link rel="stylesheet" href="./fiscal.css?v=1">
-<link rel="stylesheet" href="./zafa-nav.css?v=2">
+<link rel="stylesheet" href="./zafa-nav.css?v=3">
 <link rel="stylesheet" href="./zafa-search.css?v=1">
 </head>
 <body>
@@ -38,6 +38,7 @@
  <section class="ps-grid fi-grid">
   <article class="ps-panel fi-auc">
    <header><h2 id="fi-auc-title">Licitații</h2><p>Sus: cererea (bid-to-cover, de câte ori a fost acoperită suma oferită) și rata la care s-a vândut. Jos: cine a cumpărat. Clic pe o licitație pentru detalii.</p></header>
+   <p class="zl" id="fi-links" hidden></p>
    <div class="fi-lines" id="fi-lines" role="group" aria-label="Maturitate"></div>
    <div class="ps-canvas-wrap"><canvas id="fi-auc" role="img" aria-label="Bid-to-cover și rata pe licitații"></canvas></div>
    <div class="ps-canvas-wrap"><canvas id="fi-buy" role="img" aria-label="Structura cumpărătorilor pe licitații"></canvas></div>
@@ -80,7 +81,8 @@
 </main>
 <div class="ps-tip" id="fi-tip" role="status" hidden></div>
 <script src="./zafa-nav.js?v=2"></script>
-<script src="./zafa-search.js?v=2"></script>
-<script src="./fiscal.js?v=2"></script>
+<script src="./zafa-links.js?v=1"></script>
+<script src="./zafa-search.js?v=3"></script>
+<script src="./fiscal.js?v=3"></script>
 </body>
 </html>

@@ -30,6 +30,8 @@ on:
       - 'fiscal.js'
       - 'fiscal.css'
       - 'tests/fiscal.cjs'
+      - 'zafa-links.js'
+      - 'tests/zafa-links.cjs'
       - 'tests/fiscal_parse.py'
       - 'scripts/update_fiscal.py'
       - 'earth-markets.js'
@@ -151,6 +153,8 @@ jobs:
           python -m py_compile scripts/update_crypto.py
           node --check fiscal.js
           node tests/fiscal.cjs
+          node --check zafa-links.js
+          node tests/zafa-links.cjs
           python -m py_compile scripts/update_fiscal.py
           python tests/fiscal_parse.py
           python -I tests/mobility_ais.py
