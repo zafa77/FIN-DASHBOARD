@@ -42,7 +42,7 @@
       "method": "Pearson of changes over common observation dates"
     }
   ],
-  "generatedAt": "2026-12-19T21:39:44.528094+00:00",
+  "generatedAt": "2026-12-19T22:18:38.971474+00:00",
   "agents": [
     {
       "id": "macro",
@@ -133,7 +133,8 @@
         }
       ],
       "status": "ready",
-      "mode": "llm_selected"
+      "mode": "rules_fallback",
+      "aiError": "ValueError"
     },
     {
       "id": "market",
@@ -258,16 +259,25 @@
         {
           "id": "weather",
           "label": "Active severe/extreme US alerts",
-          "value": 112,
-          "asOf": "2026-12-19T18:33:42+00:00",
+          "value": 124,
+          "asOf": "2026-12-19T22:17:53+00:00",
           "source": "NOAA/NWS active severe/extreme alerts, US",
           "unit": "alerts",
-          "usable": false
+          "usable": true
         }
       ],
-      "notes": [],
-      "status": "unavailable",
-      "mode": "rules"
+      "notes": [
+        {
+          "id": "context",
+          "ids": [
+            "weather"
+          ],
+          "text": "Alertele meteo sunt context operațional; numărul lor nu măsoară pierderi economice sau direcția Nasdaq.",
+          "direction": "neutral"
+        }
+      ],
+      "status": "ready",
+      "mode": "llm_selected"
     },
     {
       "id": "orbit",
@@ -276,8 +286,8 @@
         {
           "id": "orbit",
           "label": "VIIRS detections 24h",
-          "value": 35816,
-          "asOf": "2026-12-19T17:45:00+00:00",
+          "value": 39177,
+          "asOf": "2026-12-19T21:11:00+00:00",
           "source": "NASA FIRMS VIIRS NOAA-20 NRT, nominal/high confidence, 24h",
           "unit": "detections",
           "usable": true
@@ -294,7 +304,8 @@
         }
       ],
       "status": "ready",
-      "mode": "llm_selected"
+      "mode": "rules_fallback",
+      "aiError": "ValueError"
     },
     {
       "id": "official",
@@ -304,15 +315,24 @@
           "id": "official",
           "label": "Fed press releases 24h",
           "value": 0,
-          "asOf": "2026-12-19T18:33:42+00:00",
+          "asOf": "2026-12-19T22:17:52+00:00",
           "source": "Federal Reserve official press RSS",
           "unit": "releases",
-          "usable": false
+          "usable": true
         }
       ],
-      "notes": [],
-      "status": "unavailable",
-      "mode": "rules"
+      "notes": [
+        {
+          "id": "context",
+          "ids": [
+            "official"
+          ],
+          "text": "Monitorizare a comunicatelor oficiale; numărul comunicatelor nu reprezintă sentiment sau surpriză monetară.",
+          "direction": "neutral"
+        }
+      ],
+      "status": "ready",
+      "mode": "llm_selected"
     },
     {
       "id": "energy",
@@ -321,8 +341,8 @@
         {
           "id": "energy",
           "label": "US48 hourly reported demand",
-          "value": 502448.0,
-          "asOf": "2026-12-19T17:00:00+00:00",
+          "value": 471789.0,
+          "asOf": "2026-12-19T21:00:00+00:00",
           "source": "EIA-930 US48 hourly reported demand",
           "unit": "MWh",
           "usable": true
@@ -393,7 +413,8 @@
         }
       ],
       "status": "ready",
-      "mode": "llm_selected"
+      "mode": "rules_fallback",
+      "aiError": "HTTP 429"
     },
     {
       "id": "shortvolume",
@@ -428,7 +449,8 @@
         }
       ],
       "status": "ready",
-      "mode": "llm_selected"
+      "mode": "rules_fallback",
+      "aiError": "HTTP 429"
     },
     {
       "id": "contracts",
@@ -455,7 +477,8 @@
         }
       ],
       "status": "ready",
-      "mode": "llm_selected"
+      "mode": "rules_fallback",
+      "aiError": "HTTP 429"
     }
   ],
   "supervisor": {
@@ -466,7 +489,7 @@
       "Risk Agent: Volatilitatea implicită a scăzut, dar nu garantează creșterea Nasdaq."
     ],
     "negative": [],
-    "ready": 11,
+    "ready": 13,
     "total": 15,
     "execution": "Fără confirmare CFD live. Nu este semnal de intrare și nu reprezintă probabilitate predictivă."
   },
