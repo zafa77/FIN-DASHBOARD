@@ -42,7 +42,7 @@
       "method": "Pearson of changes over common observation dates"
     }
   ],
-  "generatedAt": "2026-12-19T05:42:11.692663+00:00",
+  "generatedAt": "2026-12-19T06:27:59.113416+00:00",
   "agents": [
     {
       "id": "macro",
@@ -223,8 +223,8 @@
         {
           "id": "attention",
           "label": "Wikipedia attention ratio",
-          "value": 1.03,
-          "asOf": "2026-12-17",
+          "value": 0.94,
+          "asOf": "2026-12-18",
           "source": "Wikimedia",
           "unit": "x",
           "usable": true
@@ -258,16 +258,25 @@
         {
           "id": "weather",
           "label": "Active severe/extreme US alerts",
-          "value": 99,
-          "asOf": "2026-12-19T02:06:23+00:00",
+          "value": 101,
+          "asOf": "2026-12-19T06:26:56+00:00",
           "source": "NOAA/NWS active severe/extreme alerts, US",
           "unit": "alerts",
-          "usable": false
+          "usable": true
         }
       ],
-      "notes": [],
-      "status": "unavailable",
-      "mode": "rules"
+      "notes": [
+        {
+          "id": "context",
+          "ids": [
+            "weather"
+          ],
+          "text": "Alertele meteo sunt context operațional; numărul lor nu măsoară pierderi economice sau direcția Nasdaq.",
+          "direction": "neutral"
+        }
+      ],
+      "status": "ready",
+      "mode": "llm_selected"
     },
     {
       "id": "orbit",
@@ -276,16 +285,25 @@
         {
           "id": "orbit",
           "label": "VIIRS detections 24h",
-          "value": 44397,
-          "asOf": "2026-12-18T19:49:00+00:00",
+          "value": 2772,
+          "asOf": "2026-12-19T06:23:00+00:00",
           "source": "NASA FIRMS VIIRS NOAA-20 NRT, nominal/high confidence, 24h",
           "unit": "detections",
-          "usable": false
+          "usable": true
         }
       ],
-      "notes": [],
-      "status": "unavailable",
-      "mode": "rules"
+      "notes": [
+        {
+          "id": "context",
+          "ids": [
+            "orbit"
+          ],
+          "text": "Anomaliile termice pot include incendii și activitate industrială; nu reprezintă direct producție de petrol sau gaze.",
+          "direction": "neutral"
+        }
+      ],
+      "status": "ready",
+      "mode": "llm_selected"
     },
     {
       "id": "official",
@@ -295,15 +313,25 @@
           "id": "official",
           "label": "Fed press releases 24h",
           "value": 0,
-          "asOf": "2026-12-19T02:06:22+00:00",
+          "asOf": "2026-12-19T06:26:56+00:00",
           "source": "Federal Reserve official press RSS",
           "unit": "releases",
-          "usable": false
+          "usable": true
         }
       ],
-      "notes": [],
-      "status": "unavailable",
-      "mode": "rules"
+      "notes": [
+        {
+          "id": "context",
+          "ids": [
+            "official"
+          ],
+          "text": "Monitorizare a comunicatelor oficiale; numărul comunicatelor nu reprezintă sentiment sau surpriză monetară.",
+          "direction": "neutral"
+        }
+      ],
+      "status": "ready",
+      "mode": "rules_fallback",
+      "aiError": "HTTP 429"
     },
     {
       "id": "energy",
@@ -312,8 +340,8 @@
         {
           "id": "energy",
           "label": "US48 hourly reported demand",
-          "value": 511409.0,
-          "asOf": "2026-12-19T01:00:00+00:00",
+          "value": 494034.0,
+          "asOf": "2026-12-19T05:00:00+00:00",
           "source": "EIA-930 US48 hourly reported demand",
           "unit": "MWh",
           "usable": true
@@ -330,7 +358,8 @@
         }
       ],
       "status": "ready",
-      "mode": "llm_selected"
+      "mode": "rules_fallback",
+      "aiError": "HTTP 429"
     },
     {
       "id": "maritime",
@@ -357,7 +386,8 @@
         }
       ],
       "status": "ready",
-      "mode": "llm_selected"
+      "mode": "rules_fallback",
+      "aiError": "HTTP 429"
     },
     {
       "id": "volcurve",
@@ -366,8 +396,8 @@
         {
           "id": "volcurve",
           "label": "VIX3M minus VIX",
-          "value": 1.63,
-          "asOf": "2026-12-17",
+          "value": 2.9,
+          "asOf": "2026-12-18",
           "source": "Cboe daily volatility index closes",
           "unit": "pts",
           "usable": true
@@ -384,7 +414,8 @@
         }
       ],
       "status": "ready",
-      "mode": "llm_selected"
+      "mode": "rules_fallback",
+      "aiError": "HTTP 429"
     },
     {
       "id": "shortvolume",
@@ -419,7 +450,8 @@
         }
       ],
       "status": "ready",
-      "mode": "llm_selected"
+      "mode": "rules_fallback",
+      "aiError": "HTTP 429"
     },
     {
       "id": "contracts",
@@ -432,21 +464,12 @@
           "asOf": "2026-12-16",
           "source": "USAspending federal contract transactions, top 100 by positive obligation in 45 days, minimum $10m",
           "unit": "actions",
-          "usable": true
+          "usable": false
         }
       ],
-      "notes": [
-        {
-          "id": "context",
-          "ids": [
-            "contracts"
-          ],
-          "text": "Top 100 tranzacții contractuale ordonate după obligație pozitivă, minimum 10 mil. USD, ultimele 45 de zile; nu totalul federal și nu un semnal intraday.",
-          "direction": "neutral"
-        }
-      ],
-      "status": "ready",
-      "mode": "llm_selected"
+      "notes": [],
+      "status": "unavailable",
+      "mode": "rules"
     }
   ],
   "supervisor": {
@@ -457,7 +480,7 @@
       "Risk Agent: Volatilitatea implicită a scăzut, dar nu garantează creșterea Nasdaq."
     ],
     "negative": [],
-    "ready": 10,
+    "ready": 12,
     "total": 15,
     "execution": "Fără confirmare CFD live. Nu este semnal de intrare și nu reprezintă probabilitate predictivă."
   },
