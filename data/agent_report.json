@@ -42,7 +42,7 @@
       "method": "Pearson of changes over common observation dates"
     }
   ],
-  "generatedAt": "2026-12-19T02:07:16.900300+00:00",
+  "generatedAt": "2026-12-19T05:42:11.692663+00:00",
   "agents": [
     {
       "id": "macro",
@@ -177,8 +177,7 @@
         }
       ],
       "status": "ready",
-      "mode": "rules_fallback",
-      "aiError": "HTTP 429"
+      "mode": "llm_selected"
     },
     {
       "id": "risk",
@@ -263,21 +262,12 @@
           "asOf": "2026-12-19T02:06:23+00:00",
           "source": "NOAA/NWS active severe/extreme alerts, US",
           "unit": "alerts",
-          "usable": true
+          "usable": false
         }
       ],
-      "notes": [
-        {
-          "id": "context",
-          "ids": [
-            "weather"
-          ],
-          "text": "Alertele meteo sunt context operațional; numărul lor nu măsoară pierderi economice sau direcția Nasdaq.",
-          "direction": "neutral"
-        }
-      ],
-      "status": "ready",
-      "mode": "llm_selected"
+      "notes": [],
+      "status": "unavailable",
+      "mode": "rules"
     },
     {
       "id": "orbit",
@@ -308,22 +298,12 @@
           "asOf": "2026-12-19T02:06:22+00:00",
           "source": "Federal Reserve official press RSS",
           "unit": "releases",
-          "usable": true
+          "usable": false
         }
       ],
-      "notes": [
-        {
-          "id": "context",
-          "ids": [
-            "official"
-          ],
-          "text": "Monitorizare a comunicatelor oficiale; numărul comunicatelor nu reprezintă sentiment sau surpriză monetară.",
-          "direction": "neutral"
-        }
-      ],
-      "status": "ready",
-      "mode": "rules_fallback",
-      "aiError": "HTTP 429"
+      "notes": [],
+      "status": "unavailable",
+      "mode": "rules"
     },
     {
       "id": "energy",
@@ -350,8 +330,7 @@
         }
       ],
       "status": "ready",
-      "mode": "rules_fallback",
-      "aiError": "HTTP 429"
+      "mode": "llm_selected"
     },
     {
       "id": "maritime",
@@ -378,8 +357,7 @@
         }
       ],
       "status": "ready",
-      "mode": "rules_fallback",
-      "aiError": "HTTP 429"
+      "mode": "llm_selected"
     },
     {
       "id": "volcurve",
@@ -406,8 +384,7 @@
         }
       ],
       "status": "ready",
-      "mode": "rules_fallback",
-      "aiError": "HTTP 429"
+      "mode": "llm_selected"
     },
     {
       "id": "shortvolume",
@@ -442,8 +419,7 @@
         }
       ],
       "status": "ready",
-      "mode": "rules_fallback",
-      "aiError": "HTTP 429"
+      "mode": "llm_selected"
     },
     {
       "id": "contracts",
@@ -470,8 +446,7 @@
         }
       ],
       "status": "ready",
-      "mode": "rules_fallback",
-      "aiError": "HTTP 429"
+      "mode": "llm_selected"
     }
   ],
   "supervisor": {
@@ -482,7 +457,7 @@
       "Risk Agent: Volatilitatea implicită a scăzut, dar nu garantează creșterea Nasdaq."
     ],
     "negative": [],
-    "ready": 12,
+    "ready": 10,
     "total": 15,
     "execution": "Fără confirmare CFD live. Nu este semnal de intrare și nu reprezintă probabilitate predictivă."
   },
