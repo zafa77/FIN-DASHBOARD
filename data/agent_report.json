@@ -42,7 +42,7 @@
       "method": "Pearson of changes over common observation dates"
     }
   ],
-  "generatedAt": "2026-12-19T00:42:12.963375+00:00",
+  "generatedAt": "2026-12-19T01:36:58.773984+00:00",
   "agents": [
     {
       "id": "macro",
@@ -105,8 +105,8 @@
         {
           "id": "net",
           "label": "CFTC net/OI",
-          "value": -0.915,
-          "asOf": "2026-12-14",
+          "value": 2.301,
+          "asOf": "2026-12-16",
           "source": "CFTC",
           "unit": "%",
           "usable": true
@@ -114,8 +114,8 @@
         {
           "id": "delta",
           "label": "CFTC net/OI change",
-          "value": -0.223,
-          "asOf": "2026-12-14",
+          "value": 3.216,
+          "asOf": "2026-12-16",
           "source": "CFTC",
           "unit": "pp",
           "usable": true
@@ -128,8 +128,8 @@
             "net",
             "delta"
           ],
-          "text": "Poziționarea netă nu s-a îmbunătățit. CFTC este săptămânal, nu intraday.",
-          "direction": "neutral"
+          "text": "Poziționarea netă a fondurilor cu levier s-a îmbunătățit.",
+          "direction": "positive"
         }
       ],
       "status": "ready",
@@ -142,8 +142,8 @@
         {
           "id": "breadth",
           "label": "NDX advances",
-          "value": 83.1683,
-          "asOf": "2026-12-18",
+          "value": 91.0891,
+          "asOf": "2026-12-17",
           "source": "Yahoo/Nasdaq breadth",
           "unit": "%",
           "usable": true
@@ -258,8 +258,8 @@
         {
           "id": "weather",
           "label": "Active severe/extreme US alerts",
-          "value": 111,
-          "asOf": "2026-12-19T00:41:32+00:00",
+          "value": 113,
+          "asOf": "2026-12-19T01:36:15+00:00",
           "source": "NOAA/NWS active severe/extreme alerts, US",
           "unit": "alerts",
           "usable": true
@@ -304,7 +304,7 @@
           "id": "official",
           "label": "Fed press releases 24h",
           "value": 0,
-          "asOf": "2026-12-19T00:41:31+00:00",
+          "asOf": "2026-12-19T01:36:14+00:00",
           "source": "Federal Reserve official press RSS",
           "unit": "releases",
           "usable": true
@@ -330,7 +330,7 @@
         {
           "id": "energy",
           "label": "US48 hourly reported demand",
-          "value": 510711.0,
+          "value": 512936.0,
           "asOf": "2026-12-19T00:00:00+00:00",
           "source": "EIA-930 US48 hourly reported demand",
           "unit": "MWh",
@@ -471,6 +471,7 @@
   "supervisor": {
     "summary": "Context parțial favorabil riscului.",
     "positive": [
+      "Institutional Agent: Poziționarea netă a fondurilor cu levier s-a îmbunătățit.",
       "Market Agent: Participare largă la ultima închidere.",
       "Risk Agent: Volatilitatea implicită a scăzut, dar nu garantează creșterea Nasdaq."
     ],
