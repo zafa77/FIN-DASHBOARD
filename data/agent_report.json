@@ -42,7 +42,7 @@
       "method": "Pearson of changes over common observation dates"
     }
   ],
-  "generatedAt": "2026-12-19T01:36:58.773984+00:00",
+  "generatedAt": "2026-12-19T02:07:16.900300+00:00",
   "agents": [
     {
       "id": "macro",
@@ -177,7 +177,8 @@
         }
       ],
       "status": "ready",
-      "mode": "llm_selected"
+      "mode": "rules_fallback",
+      "aiError": "HTTP 429"
     },
     {
       "id": "risk",
@@ -258,8 +259,8 @@
         {
           "id": "weather",
           "label": "Active severe/extreme US alerts",
-          "value": 113,
-          "asOf": "2026-12-19T01:36:15+00:00",
+          "value": 99,
+          "asOf": "2026-12-19T02:06:23+00:00",
           "source": "NOAA/NWS active severe/extreme alerts, US",
           "unit": "alerts",
           "usable": true
@@ -304,7 +305,7 @@
           "id": "official",
           "label": "Fed press releases 24h",
           "value": 0,
-          "asOf": "2026-12-19T01:36:14+00:00",
+          "asOf": "2026-12-19T02:06:22+00:00",
           "source": "Federal Reserve official press RSS",
           "unit": "releases",
           "usable": true
@@ -321,7 +322,8 @@
         }
       ],
       "status": "ready",
-      "mode": "llm_selected"
+      "mode": "rules_fallback",
+      "aiError": "HTTP 429"
     },
     {
       "id": "energy",
@@ -330,8 +332,8 @@
         {
           "id": "energy",
           "label": "US48 hourly reported demand",
-          "value": 512936.0,
-          "asOf": "2026-12-19T00:00:00+00:00",
+          "value": 511409.0,
+          "asOf": "2026-12-19T01:00:00+00:00",
           "source": "EIA-930 US48 hourly reported demand",
           "unit": "MWh",
           "usable": true
@@ -348,7 +350,8 @@
         }
       ],
       "status": "ready",
-      "mode": "llm_selected"
+      "mode": "rules_fallback",
+      "aiError": "HTTP 429"
     },
     {
       "id": "maritime",
@@ -375,7 +378,8 @@
         }
       ],
       "status": "ready",
-      "mode": "llm_selected"
+      "mode": "rules_fallback",
+      "aiError": "HTTP 429"
     },
     {
       "id": "volcurve",
@@ -402,7 +406,8 @@
         }
       ],
       "status": "ready",
-      "mode": "llm_selected"
+      "mode": "rules_fallback",
+      "aiError": "HTTP 429"
     },
     {
       "id": "shortvolume",
@@ -437,7 +442,8 @@
         }
       ],
       "status": "ready",
-      "mode": "llm_selected"
+      "mode": "rules_fallback",
+      "aiError": "HTTP 429"
     },
     {
       "id": "contracts",
