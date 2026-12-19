@@ -42,7 +42,7 @@
       "method": "Pearson of changes over common observation dates"
     }
   ],
-  "generatedAt": "2026-12-19T13:22:57.771079+00:00",
+  "generatedAt": "2026-12-19T15:36:08.382708+00:00",
   "agents": [
     {
       "id": "macro",
@@ -258,8 +258,8 @@
         {
           "id": "weather",
           "label": "Active severe/extreme US alerts",
-          "value": 114,
-          "asOf": "2026-12-19T13:22:07+00:00",
+          "value": 110,
+          "asOf": "2026-12-19T15:35:24+00:00",
           "source": "NOAA/NWS active severe/extreme alerts, US",
           "unit": "alerts",
           "usable": true
@@ -276,7 +276,8 @@
         }
       ],
       "status": "ready",
-      "mode": "llm_selected"
+      "mode": "rules_fallback",
+      "aiError": "ValueError"
     },
     {
       "id": "orbit",
@@ -285,8 +286,8 @@
         {
           "id": "orbit",
           "label": "VIIRS detections 24h",
-          "value": 13604,
-          "asOf": "2026-12-19T11:31:00+00:00",
+          "value": 32663,
+          "asOf": "2026-12-19T13:31:00+00:00",
           "source": "NASA FIRMS VIIRS NOAA-20 NRT, nominal/high confidence, 24h",
           "unit": "detections",
           "usable": true
@@ -313,7 +314,7 @@
           "id": "official",
           "label": "Fed press releases 24h",
           "value": 0,
-          "asOf": "2026-12-19T13:22:06+00:00",
+          "asOf": "2026-12-19T15:35:24+00:00",
           "source": "Federal Reserve official press RSS",
           "unit": "releases",
           "usable": true
@@ -330,7 +331,8 @@
         }
       ],
       "status": "ready",
-      "mode": "llm_selected"
+      "mode": "rules_fallback",
+      "aiError": "HTTP 429"
     },
     {
       "id": "energy",
@@ -339,8 +341,8 @@
         {
           "id": "energy",
           "label": "US48 hourly reported demand",
-          "value": 478615.0,
-          "asOf": "2026-12-19T12:00:00+00:00",
+          "value": 510156.0,
+          "asOf": "2026-12-19T14:00:00+00:00",
           "source": "EIA-930 US48 hourly reported demand",
           "unit": "MWh",
           "usable": true
@@ -411,8 +413,7 @@
         }
       ],
       "status": "ready",
-      "mode": "rules_fallback",
-      "aiError": "HTTP 429"
+      "mode": "llm_selected"
     },
     {
       "id": "shortvolume",
