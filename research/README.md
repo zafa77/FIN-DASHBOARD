@@ -34,6 +34,7 @@ X["cpi_yoy"] = zd.pit("us_cpi", bars.index, transform="yoy")["value"]
 
 - `pit()` dă, pentru fiecare bară, ultima valoare publicată înainte de ea. `transform` poate fi `level`, `diff`, `pct` sau `yoy`. Variația anuală se calculează cu valorile cunoscute atunci, nu cu cele revizuite ulterior.
 - Implicit, o valoare publicată în ziua D se folosește din D+1, ora 00:00 UTC. E o regulă prudentă. Pentru intraday poți da ora reală a publicării, de exemplu `delay="13h30min"` pentru CPI (08:30 ET iarna).
+- Barele din MT5 (ora serverului = New York + 7) se convertesc cu `zd.mt5_time_to_utc(df["time"])` înainte de `pit()`.
 - Datele se citesc de pe site. Pentru o copie locală setezi `ZAFA_DATA_URL` sau dai `base="C:/.../FIN-DASHBOARD/data/history"`.
 
 ## Limite

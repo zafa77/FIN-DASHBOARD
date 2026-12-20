@@ -140,6 +140,18 @@ def pit(series, times, transform="level", delay="1D", base=None):
     return pd.DataFrame({"value": out["value"].to_numpy(), "obs_date": out["obs_date"].to_numpy()}, index=idx)
 
 
+def mt5_time_to_utc(seconds, offset_hours=7):
+    """MT5 bar times (epoch seconds in server wall-clock time) to a UTC DatetimeIndex.
+
+    Brokers such as FTMO keep the server clock at New York + 7 hours all year, so the
+    stored seconds are not real UTC. Server time minus offset_hours is New York wall time,
+    which is then converted to UTC with the US daylight-saving rules.
+    """
+    ny = pd.to_datetime(pd.Series(seconds), unit="s") - pd.Timedelta(hours=offset_hours)
+    ny = ny.dt.tz_localize("America/New_York", ambiguous="NaT", nonexistent="shift_forward")
+    return pd.DatetimeIndex(ny.dt.tz_convert("UTC"))
+
+
 def features(series_list, times, transform="level", delay="1D", base=None):
     """Several series at once: one column per series (values only)."""
     return pd.DataFrame({s: pit(s, times, transform, delay, base)["value"] for s in series_list})

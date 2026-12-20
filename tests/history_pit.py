@@ -80,3 +80,12 @@ with tempfile.TemporaryDirectory() as tmp:
     f = zd.features(["cpi"], u, base=base)
     assert list(f.columns) == ["cpi"] and list(f["cpi"]) == [102, 100]
 print("zafa_data point-in-time ok")
+
+# MT5 server time (New York + 7 h) to UTC: 09:30 NY is 14:30 UTC in winter, 13:30 UTC in summer
+import calendar
+from datetime import datetime as _dt
+w = calendar.timegm(_dt(2026, 1, 15, 16, 30).timetuple())   # server 16:30 = NY 09:30 (EST)
+s = calendar.timegm(_dt(2026, 7, 15, 16, 30).timetuple())   # server 16:30 = NY 09:30 (EDT)
+u = zd.mt5_time_to_utc([w, s])
+assert str(u[0]) == "2026-01-15 14:30:00+00:00" and str(u[1]) == "2026-07-15 13:30:00+00:00", u
+print("mt5 time ok")

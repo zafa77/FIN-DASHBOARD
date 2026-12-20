@@ -22,6 +22,7 @@ import json
 import math
 import os
 import sys
+import time
 import zipfile
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
@@ -169,19 +170,36 @@ def alfred_rows(series_id, key):
     return rows
 
 
-def fred_csv(series_id):
-    q = urlencode({"id": series_id, "cosd": START.isoformat()})
-    text = fetch("https://fred.stlouisfed.org/graph/fredgraph.csv?" + q).decode("utf-8-sig")
+def fred_values(series_id, key):
+    """Current values since START: FRED API when a key is set, else the public CSV (retried)."""
+    if key:
+        q = urlencode({"series_id": series_id, "api_key": key, "file_type": "json",
+                       "observation_start": START.isoformat()})
+        obs = json.loads(fetch("https://api.stlouisfed.org/fred/series/observations?" + q))["observations"]
+        rows = [(o.get("date"), o.get("value")) for o in obs]
+    else:
+        q = urlencode({"id": series_id, "cosd": START.isoformat()})
+        text = None
+        for wait in (0, 8, 20, 45):
+            time.sleep(wait or 2)  # fredgraph refuses bursts with HTTP 403
+            try:
+                text = fetch("https://fred.stlouisfed.org/graph/fredgraph.csv?" + q).decode("utf-8-sig")
+                break
+            except Exception as exc:
+                last = exc
+        if text is None:
+            raise last
+        rows = [(r.get("observation_date") or r.get("DATE") or r.get("date"), r.get(series_id))
+                for r in csv.DictReader(io.StringIO(text))]
     out = {}
-    for r in csv.DictReader(io.StringIO(text)):
-        d = r.get("observation_date") or r.get("DATE") or r.get("date")
+    for d, v in rows:
         try:
             if d and date.fromisoformat(d) <= TODAY:
-                out[d] = number(r[series_id])
-        except (KeyError, ValueError):
-            continue
+                out[d] = number(v)
+        except (TypeError, ValueError):
+            continue  # "." = no observation that day
     if not out:
-        raise ValueError("empty FRED CSV")
+        raise ValueError("no FRED observations")
     return out
 
 
@@ -277,7 +295,7 @@ def main():
         path = OUT / (sid + ".csv")
         rows = read_rows(path)
         try:
-            rows = merge_first_seen(rows, fred_csv(src), lag, TODAY)
+            rows = merge_first_seen(rows, fred_values(src, key), lag, TODAY)
             write_rows(path, rows)
         except Exception as exc:
             errors.append(f"{sid}: {type(exc).__name__}: {exc}")
