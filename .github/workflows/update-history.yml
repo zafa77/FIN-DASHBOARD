@@ -1,0 +1,68 @@
+name: ZAFA - Point-in-time history archive
+on:
+  push:
+    paths:
+      - 'scripts/update_history.py'
+      - '.github/workflows/update-history.yml'
+  workflow_dispatch:
+    inputs:
+      full:
+        description: 'Re-download every CFTC year since 2015 (1 = yes)'
+        required: false
+        default: '0'
+  schedule:
+    - cron: '23 23 * * *'
+concurrency:
+  group: zafa-history-archive
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  history:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build data/history from ALFRED, FRED, Cboe and CFTC
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+          HISTORY_FULL: ${{ github.event.inputs.full == '1' && '1' || '0' }}
+        run: python scripts/update_history.py
+      - name: Summary as an annotation (readable without signing in)
+        if: always()
+        run: |
+          python - <<'PY'
+          import json, pathlib
+          p = pathlib.Path("data/history/catalog.json")
+          if not p.exists():
+              print("::warning title=history::catalog.json not written"); raise SystemExit
+          c = json.loads(p.read_text(encoding="utf-8"))
+          s = [x for x in c["series"] if x["rows"]]
+          kinds = {}
+          for x in s: kinds[x["kind"]] = kinds.get(x["kind"], 0) + 1
+          lines = [f"{len(s)}/{len(c['series'])} series, {sum(x['rows'] for x in s)} rows, kinds {kinds}"]
+          lines += [f"{x['id']}: {x['first']}..{x['last']} rows {x['rows']} revised {x['revisedDates']}" for x in s if x["kind"] != "cftc"]
+          lines += [f"cot: {x['id']} {x['first']}..{x['last']}" for x in s if x["id"] in ("cot_es_spec_net_pct", "cot_nq_spec_net_pct", "cot_gc_spec_net_pct")]
+          lines += ["error: " + e for e in c["errors"][:15]]
+          print("::notice title=history::" + "%0A".join(l.replace("%", "%25") for l in lines))
+          PY
+      - name: Publish only from main
+        if: github.ref == 'refs/heads/main'
+        run: |
+          git add data/history
+          if git diff --cached --quiet; then
+            echo "No new history rows"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "data: point-in-time history archive"
+          for attempt in 1 2 3 4; do
+            git pull --rebase origin main || exit 1
+            if git push origin HEAD:main; then exit 0; fi
+            sleep $((attempt * 3))
+          done
+          exit 1
