@@ -114,6 +114,8 @@ on:
       - 'quant-panel.js'
       - 'cfd-gateway/**'
       - 'scripts/backtest_decision_engine.py'
+      - 'scripts/update_history.py'
+      - 'research/**'
       - 'tests/**'
       - 'data/**'
       - '.github/workflows/test-dashboard.yml'
@@ -128,6 +130,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Install pandas for the zafa_data check
+        run: python -m pip install --quiet 'pandas>=2.2,<4'
       - name: Install DOM runtime for test
         run: npm install --no-save --ignore-scripts jsdom@26.1.0
       - name: Render dashboard and verify quote/history/VIX with mocked API
@@ -215,3 +219,5 @@ jobs:
           python -m py_compile scripts/update_intelligence.py
           python tests/test_earth_intelligence.py
           python -m py_compile scripts/backtest_decision_engine.py
+          python -m py_compile scripts/update_history.py research/zafa_data.py
+          python -I tests/history_pit.py

@@ -2,6 +2,14 @@
 
 Shared log for every AI or human contributor (ChatGPT, Claude, owner). Newest entry first. Check the latest `main` head before writing; never force-push.
 
+## Cycle 52 - Point-in-time history archive for strategy research (user request, 2026-12-20)
+- User wants FIN-DASHBOARD to feed their strategy project (zafa-quant) with macro/micro history since 2015, without look-ahead.
+- `scripts/update_history.py` builds `data/history/<id>.csv` (`date,value,known_from`) plus `data/history/catalog.json`: 11 ALFRED vintage series (CPI, core CPI, core PCE, unemployment, payrolls, claims, real GDP, industrial production, retail sales, housing starts, M2; needs `FRED_API_KEY`), 19 FRED rate/liquidity/FX series, 7 Cboe volatility indexes, and speculator net / net % OI for the 44 contracts of `update_positioning.py` (imported, not copied).
+- fred/cboe/cftc files are append-only: backfilled rows use date + `lagDays` as estimated release, a later change is a new row stamped with the day it was seen. ALFRED files are rebuilt from ALFRED (kept if ALFRED returns <90% of archived rows). CFTC years 2015+ are downloaded only on the first run or with `HISTORY_FULL=1`; after that the current year plus the weekly file.
+- Workflow `update-history.yml`: daily 23:23 UTC + manual (`full` input). Commits only from main; on other branches it is a dry run that posts a summary annotation.
+- `research/zafa_data.py` (pandas): `catalog`, `vintages`, `snapshot`, `events`, `pit`, `features`. Default delay: a value known on D is used from D+1 00:00 UTC. Docs in `research/README.md` (Romanian). Test: `tests/history_pit.py` (in CI, installs pandas).
+- Known gaps: release dates before the archive started are estimated for fred/cboe/cftc; CFTC shutdown delays (2018-19, 2025) not modelled; no intraday prices, consensus or European data yet.
+
 ## Cycle 51 - Audit 3 round 11: phones and Silk Road labels (2026-12-18)
 - zafa-depth.css: at <=640px `.np-stage` scrolls sideways with a 640px SVG (no tilt) instead of a thumbnail.
 - rates.js: history legend entries get a dark backing rectangle.
