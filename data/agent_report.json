@@ -42,7 +42,7 @@
       "method": "Pearson of changes over common observation dates"
     }
   ],
-  "generatedAt": "2026-12-20T23:41:27.505877+00:00",
+  "generatedAt": "2026-12-21T05:53:02.944549+00:00",
   "agents": [
     {
       "id": "macro",
@@ -258,8 +258,8 @@
         {
           "id": "weather",
           "label": "Active severe/extreme US alerts",
-          "value": 175,
-          "asOf": "2026-12-20T23:40:39+00:00",
+          "value": 176,
+          "asOf": "2026-12-21T05:52:17+00:00",
           "source": "NOAA/NWS active severe/extreme alerts, US",
           "unit": "alerts",
           "usable": true
@@ -304,7 +304,7 @@
           "id": "official",
           "label": "Fed press releases 24h",
           "value": 0,
-          "asOf": "2026-12-20T23:40:38+00:00",
+          "asOf": "2026-12-21T05:52:17+00:00",
           "source": "Federal Reserve official press RSS",
           "unit": "releases",
           "usable": true
@@ -330,8 +330,8 @@
         {
           "id": "energy",
           "label": "US48 hourly reported demand",
-          "value": 469039.0,
-          "asOf": "2026-12-20T22:00:00+00:00",
+          "value": 466123.0,
+          "asOf": "2026-12-21T05:00:00+00:00",
           "source": "EIA-930 US48 hourly reported demand",
           "unit": "MWh",
           "usable": true
@@ -361,21 +361,12 @@
           "asOf": "2026-12-11",
           "source": "IMF PortWatch daily reported-port aggregate",
           "unit": "calls",
-          "usable": true
+          "usable": false
         }
       ],
-      "notes": [
-        {
-          "id": "context",
-          "ids": [
-            "maritime"
-          ],
-          "text": "Traficul portuar agregat este publicat cu întârziere; nu măsoară direct producția industrială sau fluxul de capital.",
-          "direction": "neutral"
-        }
-      ],
-      "status": "ready",
-      "mode": "llm_selected"
+      "notes": [],
+      "status": "unavailable",
+      "mode": "rules"
     },
     {
       "id": "volcurve",
@@ -437,8 +428,7 @@
         }
       ],
       "status": "ready",
-      "mode": "rules_fallback",
-      "aiError": "HTTP 429"
+      "mode": "llm_selected"
     },
     {
       "id": "contracts",
@@ -477,7 +467,7 @@
       "Risk Agent: Volatilitatea implicită a scăzut, dar nu garantează creșterea Nasdaq."
     ],
     "negative": [],
-    "ready": 12,
+    "ready": 11,
     "total": 15,
     "execution": "Fără confirmare CFD live. Nu este semnal de intrare și nu reprezintă probabilitate predictivă."
   },
