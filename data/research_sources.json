@@ -1,28 +1,24 @@
 {
-  "checkedAt": "2026-12-20T23:42:45.503102+00:00",
+  "checkedAt": "2026-12-21T05:55:39.242012+00:00",
   "feeds": {
     "stablecoins": {
       "source": "DefiLlama",
-      "asOf": "2026-12-20T00:00:00+00:00",
+      "asOf": "2026-12-21T00:00:00+00:00",
       "items": [
         {
           "label": "USD stablecoin supply",
-          "value": 278.99878575229997,
+          "value": 279.12746371728997,
           "unit": "mld. USD",
           "detail": "Capitalizare agregată, nu lichiditate disponibilă pe Nasdaq"
         },
         {
           "label": "Schimbare 7 zile",
-          "value": -0.743511733726443,
+          "value": -0.6875484898375639,
           "unit": "%",
           "detail": "Față de observația anterioară cu cel puțin 7 zile"
         }
       ],
       "history": [
-        [
-          "2026-10-22T00:00:00+00:00",
-          300.333471044
-        ],
         [
           "2026-10-23T00:00:00+00:00",
           299.898124599
@@ -257,29 +253,33 @@
         ],
         [
           "2026-12-20T00:00:00+00:00",
-          278.99878575229997
+          279.004693427
+        ],
+        [
+          "2026-12-21T00:00:00+00:00",
+          279.12746371728997
         ]
       ]
     },
     "crypto": {
       "source": "CoinGecko",
-      "asOf": "2026-12-20T23:41:58+00:00",
+      "asOf": "2026-12-21T05:53:09+00:00",
       "items": [
         {
           "label": "Crypto market cap",
-          "value": 1.7178387455758186,
+          "value": 1.7063771860913897,
           "unit": "tril. USD",
           "detail": ""
         },
         {
           "label": "Bitcoin dominance",
-          "value": 54.17473705712504,
+          "value": 54.015006502603235,
           "unit": "%",
           "detail": ""
         },
         {
           "label": "Capitalizare 24h",
-          "value": -6.019060447840701,
+          "value": -5.6663277817324404,
           "unit": "%",
           "detail": ""
         }
@@ -288,7 +288,7 @@
     },
     "polymarket": {
       "source": "Polymarket Gamma",
-      "asOf": "2026-12-20T23:42:43.985943+00:00",
+      "asOf": "2026-12-21T05:55:37.611015+00:00",
       "items": [
         {
           "label": "Will no Fed rate hikes happen in 2027?",
@@ -298,37 +298,37 @@
         },
         {
           "label": "Will 1 Fed rate hike happen in 2027?",
-          "value": 27.0,
+          "value": 27.500000000000004,
           "unit": "%",
           "detail": "Preț indicativ YES · expirare 2028-01-01 · nu probabilitate certă"
         },
         {
           "label": "Will 2 Fed rate hikes happen in 2027?",
-          "value": 38.0,
+          "value": 38.5,
           "unit": "%",
           "detail": "Preț indicativ YES · expirare 2028-01-01 · nu probabilitate certă"
         },
         {
           "label": "Will 3 Fed rate hikes happen in 2027?",
-          "value": 24.0,
+          "value": 24.5,
           "unit": "%",
           "detail": "Preț indicativ YES · expirare 2028-01-01 · nu probabilitate certă"
         },
         {
           "label": "Will 4 Fed rate hikes happen in 2027?",
-          "value": 2.8000000000000003,
+          "value": 2.75,
           "unit": "%",
           "detail": "Preț indicativ YES · expirare 2028-01-01 · nu probabilitate certă"
         },
         {
           "label": "Will 5 Fed rate hikes happen in 2027?",
-          "value": 1.0,
+          "value": 0.95,
           "unit": "%",
           "detail": "Preț indicativ YES · expirare 2028-01-01 · nu probabilitate certă"
         },
         {
           "label": "Will 6 Fed rate hikes happen in 2027?",
-          "value": 1.6,
+          "value": 1.4500000000000002,
           "unit": "%",
           "detail": "Preț indicativ YES · expirare 2028-01-01 · nu probabilitate certă"
         },
@@ -343,7 +343,7 @@
     },
     "kalshi": {
       "source": "Kalshi public market data",
-      "asOf": "2026-12-20T23:42:43.483313+00:00",
+      "asOf": "2026-12-21T05:55:37.391257+00:00",
       "items": [
         {
           "label": "Will the upper bound of the federal funds rate be above 6.00% following the Fed's Apr 28, 2027 meeting?",
