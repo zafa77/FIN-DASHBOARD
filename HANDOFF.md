@@ -2,6 +2,9 @@
 
 Shared log for every AI or human contributor (ChatGPT, Claude, owner). Newest entry first. Check the latest `main` head before writing; never force-push.
 
+## Cycle 53 - CLAUDE.md map (user request, 2026-12-21)
+- New `CLAUDE.md`: short map of pages, collectors, data, history archive, docs and tests, plus the link to `zafa77/zafa-quant` (its `/brain/` page maps both repos and reads this repo's git history, HANDOFF cycles and `data/history/catalog.json`). No new behaviour rules.
+
 ## Cycle 52 - Point-in-time history archive for strategy research (user request, 2026-12-20)
 - User wants FIN-DASHBOARD to feed their strategy project (zafa-quant) with macro/micro history since 2015, without look-ahead.
 - `scripts/update_history.py` builds `data/history/<id>.csv` (`date,value,known_from`) plus `data/history/catalog.json`: 11 ALFRED vintage series (CPI, core CPI, core PCE, unemployment, payrolls, claims, real GDP, industrial production, retail sales, housing starts, M2; needs `FRED_API_KEY`), 19 FRED rate/liquidity/FX series, 7 Cboe volatility indexes, and speculator net / net % OI for the 44 contracts of `update_positioning.py` (imported, not copied).
