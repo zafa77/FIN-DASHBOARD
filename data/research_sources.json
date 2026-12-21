@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-21T05:55:39.242012+00:00",
+  "checkedAt": "2026-12-21T15:49:48.823564+00:00",
   "feeds": {
     "stablecoins": {
       "source": "DefiLlama",
@@ -7,13 +7,13 @@
       "items": [
         {
           "label": "USD stablecoin supply",
-          "value": 279.12746371728997,
+          "value": 279.07922157421,
           "unit": "mld. USD",
           "detail": "Capitalizare agregată, nu lichiditate disponibilă pe Nasdaq"
         },
         {
           "label": "Schimbare 7 zile",
-          "value": -0.6875484898375639,
+          "value": -0.7047128542163605,
           "unit": "%",
           "detail": "Față de observația anterioară cu cel puțin 7 zile"
         }
@@ -257,29 +257,29 @@
         ],
         [
           "2026-12-21T00:00:00+00:00",
-          279.12746371728997
+          279.07922157421
         ]
       ]
     },
     "crypto": {
       "source": "CoinGecko",
-      "asOf": "2026-12-21T05:53:09+00:00",
+      "asOf": "2026-12-21T15:44:37+00:00",
       "items": [
         {
           "label": "Crypto market cap",
-          "value": 1.7063771860913897,
+          "value": 1.7127314854965672,
           "unit": "tril. USD",
           "detail": ""
         },
         {
           "label": "Bitcoin dominance",
-          "value": 54.015006502603235,
+          "value": 53.08955734321482,
           "unit": "%",
           "detail": ""
         },
         {
           "label": "Capitalizare 24h",
-          "value": -5.6663277817324404,
+          "value": -3.2618959662538876,
           "unit": "%",
           "detail": ""
         }
@@ -288,11 +288,11 @@
     },
     "polymarket": {
       "source": "Polymarket Gamma",
-      "asOf": "2026-12-21T05:55:37.611015+00:00",
+      "asOf": "2026-12-21T15:49:47.052615+00:00",
       "items": [
         {
           "label": "Will no Fed rate hikes happen in 2027?",
-          "value": 6.0,
+          "value": 5.5,
           "unit": "%",
           "detail": "Preț indicativ YES · expirare 2028-01-01 · nu probabilitate certă"
         },
@@ -328,7 +328,7 @@
         },
         {
           "label": "Will 6 Fed rate hikes happen in 2027?",
-          "value": 1.4500000000000002,
+          "value": 1.4000000000000001,
           "unit": "%",
           "detail": "Preț indicativ YES · expirare 2028-01-01 · nu probabilitate certă"
         },
@@ -343,7 +343,7 @@
     },
     "kalshi": {
       "source": "Kalshi public market data",
-      "asOf": "2026-12-21T05:55:37.391257+00:00",
+      "asOf": "2026-12-21T15:49:46.875370+00:00",
       "items": [
         {
           "label": "Will the upper bound of the federal funds rate be above 6.00% following the Fed's Apr 28, 2027 meeting?",
@@ -394,14 +394,14 @@
           "detail": "Ultimul preț YES · 2027-03-17 · nu probabilitate certă"
         },
         {
-          "label": "Will the upper bound of the federal funds rate be above 5.00% following the Fed's Mar 17, 2027 meeting?",
+          "label": "Will the upper bound of the federal funds rate be above 5.25% following the Fed's Mar 17, 2027 meeting?",
           "value": 2.0,
           "unit": "%",
           "detail": "Ultimul preț YES · 2027-03-17 · nu probabilitate certă"
         },
         {
-          "label": "Will the upper bound of the federal funds rate be above 4.75% following the Fed's Mar 17, 2027 meeting?",
-          "value": 5.0,
+          "label": "Will the upper bound of the federal funds rate be above 5.00% following the Fed's Mar 17, 2027 meeting?",
+          "value": 2.0,
           "unit": "%",
           "detail": "Ultimul preț YES · 2027-03-17 · nu probabilitate certă"
         }
