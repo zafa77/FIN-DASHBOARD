@@ -42,7 +42,7 @@
       "method": "Pearson of changes over common observation dates"
     }
   ],
-  "generatedAt": "2026-12-21T06:14:56.340033+00:00",
+  "generatedAt": "2026-12-21T15:45:12.123052+00:00",
   "agents": [
     {
       "id": "macro",
@@ -258,8 +258,8 @@
         {
           "id": "weather",
           "label": "Active severe/extreme US alerts",
-          "value": 176,
-          "asOf": "2026-12-21T05:52:17+00:00",
+          "value": 156,
+          "asOf": "2026-12-21T15:44:22+00:00",
           "source": "NOAA/NWS active severe/extreme alerts, US",
           "unit": "alerts",
           "usable": true
@@ -285,16 +285,25 @@
         {
           "id": "orbit",
           "label": "VIIRS detections 24h",
-          "value": 39177,
-          "asOf": "2026-12-19T21:11:00+00:00",
+          "value": 27981,
+          "asOf": "2026-12-21T12:46:00+00:00",
           "source": "NASA FIRMS VIIRS NOAA-20 NRT, nominal/high confidence, 24h",
           "unit": "detections",
-          "usable": false
+          "usable": true
         }
       ],
-      "notes": [],
-      "status": "unavailable",
-      "mode": "rules"
+      "notes": [
+        {
+          "id": "context",
+          "ids": [
+            "orbit"
+          ],
+          "text": "Anomaliile termice pot include incendii și activitate industrială; nu reprezintă direct producție de petrol sau gaze.",
+          "direction": "neutral"
+        }
+      ],
+      "status": "ready",
+      "mode": "llm_selected"
     },
     {
       "id": "official",
@@ -304,7 +313,7 @@
           "id": "official",
           "label": "Fed press releases 24h",
           "value": 0,
-          "asOf": "2026-12-21T05:52:17+00:00",
+          "asOf": "2026-12-21T15:44:21+00:00",
           "source": "Federal Reserve official press RSS",
           "unit": "releases",
           "usable": true
@@ -330,8 +339,8 @@
         {
           "id": "energy",
           "label": "US48 hourly reported demand",
-          "value": 466123.0,
-          "asOf": "2026-12-21T05:00:00+00:00",
+          "value": 512477.0,
+          "asOf": "2026-12-21T14:00:00+00:00",
           "source": "EIA-930 US48 hourly reported demand",
           "unit": "MWh",
           "usable": true
@@ -361,12 +370,21 @@
           "asOf": "2026-12-11",
           "source": "IMF PortWatch daily reported-port aggregate",
           "unit": "calls",
-          "usable": false
+          "usable": true
         }
       ],
-      "notes": [],
-      "status": "unavailable",
-      "mode": "rules"
+      "notes": [
+        {
+          "id": "context",
+          "ids": [
+            "maritime"
+          ],
+          "text": "Traficul portuar agregat este publicat cu întârziere; nu măsoară direct producția industrială sau fluxul de capital.",
+          "direction": "neutral"
+        }
+      ],
+      "status": "ready",
+      "mode": "llm_selected"
     },
     {
       "id": "volcurve",
@@ -393,7 +411,8 @@
         }
       ],
       "status": "ready",
-      "mode": "llm_selected"
+      "mode": "rules_fallback",
+      "aiError": "HTTP 429"
     },
     {
       "id": "shortvolume",
@@ -410,8 +429,8 @@
         {
           "id": "passengers",
           "label": "US airport checkpoint screenings",
-          "value": 2580921,
-          "asOf": "2026-12-17",
+          "value": 2629581,
+          "asOf": "2026-12-20",
           "source": "TSA daily US checkpoint screenings",
           "unit": "people",
           "usable": true
@@ -428,7 +447,8 @@
         }
       ],
       "status": "ready",
-      "mode": "llm_selected"
+      "mode": "rules_fallback",
+      "aiError": "HTTP 429"
     },
     {
       "id": "contracts",
@@ -455,7 +475,8 @@
         }
       ],
       "status": "ready",
-      "mode": "llm_selected"
+      "mode": "rules_fallback",
+      "aiError": "HTTP 429"
     }
   ],
   "supervisor": {
@@ -466,7 +487,7 @@
       "Risk Agent: Volatilitatea implicită a scăzut, dar nu garantează creșterea Nasdaq."
     ],
     "negative": [],
-    "ready": 11,
+    "ready": 13,
     "total": 15,
     "execution": "Fără confirmare CFD live. Nu este semnal de intrare și nu reprezintă probabilitate predictivă."
   },
