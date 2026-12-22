@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T21:02:20+00:00",
+  "updatedAt": "2026-12-22T23:57:22+00:00",
   "source": "Official BLS / NY Fed / U.S. Treasury / ECB / FRED",
   "sourceUrls": [
     "https://api.bls.gov/publicAPI/v2/timeseries/data/CUUR0000SA0",
