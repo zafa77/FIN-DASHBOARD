@@ -7,8 +7,8 @@
       "b": "DXY indicativ",
       "r": -0.015,
       "n": 60,
-      "start": "2026-09-25",
-      "end": "2026-12-18",
+      "start": "2026-09-28",
+      "end": "2026-12-21",
       "sources": [
         "Cboe",
         "ECB/FRED"
@@ -20,8 +20,8 @@
       "b": "Nasdaq-100 cash index",
       "r": -0.927,
       "n": 60,
-      "start": "2026-09-24",
-      "end": "2026-12-18",
+      "start": "2026-09-25",
+      "end": "2026-12-21",
       "sources": [
         "Cboe",
         "Yahoo Finance ^NDX daily close (log change)"
@@ -42,7 +42,7 @@
       "method": "Pearson of changes over common observation dates"
     }
   ],
-  "generatedAt": "2026-12-22T14:34:45.296802+00:00",
+  "generatedAt": "2026-12-22T17:36:16.584364+00:00",
   "agents": [
     {
       "id": "macro",
@@ -186,8 +186,8 @@
         {
           "id": "vix",
           "label": "VIX close",
-          "value": 17.39,
-          "asOf": "2026-12-18",
+          "value": 17.0,
+          "asOf": "2026-12-21",
           "source": "Cboe",
           "unit": "pts",
           "usable": true
@@ -195,8 +195,8 @@
         {
           "id": "vix5",
           "label": "VIX change 5D",
-          "value": -5.86,
-          "asOf": "2026-12-18",
+          "value": -7.61,
+          "asOf": "2026-12-21",
           "source": "Cboe",
           "unit": "pts",
           "usable": true
@@ -223,7 +223,7 @@
         {
           "id": "attention",
           "label": "Wikipedia attention ratio",
-          "value": 0.94,
+          "value": 0.97,
           "asOf": "2026-12-21",
           "source": "Wikimedia",
           "unit": "x",
@@ -258,8 +258,8 @@
         {
           "id": "weather",
           "label": "Active severe/extreme US alerts",
-          "value": 159,
-          "asOf": "2026-12-22T11:45:15+00:00",
+          "value": 194,
+          "asOf": "2026-12-22T17:35:13+00:00",
           "source": "NOAA/NWS active severe/extreme alerts, US",
           "unit": "alerts",
           "usable": true
@@ -285,8 +285,8 @@
         {
           "id": "orbit",
           "label": "VIIRS detections 24h",
-          "value": 9563,
-          "asOf": "2026-12-22T10:30:00+00:00",
+          "value": 36153,
+          "asOf": "2026-12-22T15:11:00+00:00",
           "source": "NASA FIRMS VIIRS NOAA-20 NRT, nominal/high confidence, 24h",
           "unit": "detections",
           "usable": true
@@ -313,7 +313,7 @@
           "id": "official",
           "label": "Fed press releases 24h",
           "value": 1,
-          "asOf": "2026-12-22T11:45:14+00:00",
+          "asOf": "2026-12-22T17:35:12+00:00",
           "source": "Federal Reserve official press RSS",
           "unit": "releases",
           "usable": true
@@ -339,8 +339,8 @@
         {
           "id": "energy",
           "label": "US48 hourly reported demand",
-          "value": 440882.0,
-          "asOf": "2026-12-22T10:00:00+00:00",
+          "value": 496717.0,
+          "asOf": "2026-12-22T16:00:00+00:00",
           "source": "EIA-930 US48 hourly reported demand",
           "unit": "MWh",
           "usable": true
@@ -366,16 +366,25 @@
         {
           "id": "maritime",
           "label": "Reported daily port calls",
-          "value": 4696,
-          "asOf": "2026-12-11",
+          "value": 4740,
+          "asOf": "2026-12-18",
           "source": "IMF PortWatch daily reported-port aggregate",
           "unit": "calls",
-          "usable": false
+          "usable": true
         }
       ],
-      "notes": [],
-      "status": "unavailable",
-      "mode": "rules"
+      "notes": [
+        {
+          "id": "context",
+          "ids": [
+            "maritime"
+          ],
+          "text": "Traficul portuar agregat este publicat cu întârziere; nu măsoară direct producția industrială sau fluxul de capital.",
+          "direction": "neutral"
+        }
+      ],
+      "status": "ready",
+      "mode": "llm_selected"
     },
     {
       "id": "volcurve",
@@ -402,7 +411,8 @@
         }
       ],
       "status": "ready",
-      "mode": "llm_selected"
+      "mode": "rules_fallback",
+      "aiError": "HTTP 429"
     },
     {
       "id": "shortvolume",
@@ -419,8 +429,8 @@
         {
           "id": "passengers",
           "label": "US airport checkpoint screenings",
-          "value": 2629581,
-          "asOf": "2026-12-20",
+          "value": 2635582,
+          "asOf": "2026-12-21",
           "source": "TSA daily US checkpoint screenings",
           "unit": "people",
           "usable": true
@@ -477,7 +487,7 @@
       "Risk Agent: Volatilitatea implicită a scăzut, dar nu garantează creșterea Nasdaq."
     ],
     "negative": [],
-    "ready": 12,
+    "ready": 13,
     "total": 15,
     "execution": "Fără confirmare CFD live. Nu este semnal de intrare și nu reprezintă probabilitate predictivă."
   },
