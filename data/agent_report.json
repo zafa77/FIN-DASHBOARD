@@ -42,7 +42,7 @@
       "method": "Pearson of changes over common observation dates"
     }
   ],
-  "generatedAt": "2026-12-22T19:28:22.734091+00:00",
+  "generatedAt": "2026-12-22T23:30:53.941127+00:00",
   "agents": [
     {
       "id": "macro",
@@ -61,7 +61,7 @@
           "id": "fed",
           "label": "Fed target upper",
           "value": 4.25,
-          "asOf": "2026-12-18",
+          "asOf": "2026-12-21",
           "source": "NY Fed/FRED",
           "unit": "%",
           "usable": true
@@ -73,7 +73,7 @@
           "asOf": "2026-12-21",
           "source": "ECB/FRED",
           "unit": "pts",
-          "usable": true
+          "usable": false
         }
       ],
       "notes": [
@@ -84,14 +84,6 @@
             "fed"
           ],
           "text": "Inflația și dobânda oferă context de politică monetară, nu un semnal intraday.",
-          "direction": "neutral"
-        },
-        {
-          "id": "dollar",
-          "ids": [
-            "dxy"
-          ],
-          "text": "Dolarul indicativ este un factor de context, nu o relație cauzală garantată.",
           "direction": "neutral"
         }
       ],
@@ -262,21 +254,12 @@
           "asOf": "2026-12-22T19:27:27+00:00",
           "source": "NOAA/NWS active severe/extreme alerts, US",
           "unit": "alerts",
-          "usable": true
+          "usable": false
         }
       ],
-      "notes": [
-        {
-          "id": "context",
-          "ids": [
-            "weather"
-          ],
-          "text": "Alertele meteo sunt context operațional; numărul lor nu măsoară pierderi economice sau direcția Nasdaq.",
-          "direction": "neutral"
-        }
-      ],
-      "status": "ready",
-      "mode": "llm_selected"
+      "notes": [],
+      "status": "unavailable",
+      "mode": "rules"
     },
     {
       "id": "orbit",
@@ -316,21 +299,12 @@
           "asOf": "2026-12-22T19:27:26+00:00",
           "source": "Federal Reserve official press RSS",
           "unit": "releases",
-          "usable": true
+          "usable": false
         }
       ],
-      "notes": [
-        {
-          "id": "context",
-          "ids": [
-            "official"
-          ],
-          "text": "Monitorizare a comunicatelor oficiale; numărul comunicatelor nu reprezintă sentiment sau surpriză monetară.",
-          "direction": "neutral"
-        }
-      ],
-      "status": "ready",
-      "mode": "llm_selected"
+      "notes": [],
+      "status": "unavailable",
+      "mode": "rules"
     },
     {
       "id": "energy",
@@ -446,8 +420,7 @@
         }
       ],
       "status": "ready",
-      "mode": "rules_fallback",
-      "aiError": "HTTP 429"
+      "mode": "llm_selected"
     },
     {
       "id": "contracts",
@@ -486,7 +459,7 @@
       "Risk Agent: Volatilitatea implicită a scăzut, dar nu garantează creșterea Nasdaq."
     ],
     "negative": [],
-    "ready": 13,
+    "ready": 11,
     "total": 15,
     "execution": "Fără confirmare CFD live. Nu este semnal de intrare și nu reprezintă probabilitate predictivă."
   },
