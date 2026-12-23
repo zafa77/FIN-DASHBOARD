@@ -7,8 +7,8 @@
       "b": "DXY indicativ",
       "r": -0.015,
       "n": 60,
-      "start": "2026-09-28",
-      "end": "2026-12-21",
+      "start": "2026-09-29",
+      "end": "2026-12-22",
       "sources": [
         "Cboe",
         "ECB/FRED"
@@ -42,7 +42,7 @@
       "method": "Pearson of changes over common observation dates"
     }
   ],
-  "generatedAt": "2026-12-23T17:32:07.723351+00:00",
+  "generatedAt": "2026-12-23T21:24:17.267997+00:00",
   "agents": [
     {
       "id": "macro",
@@ -61,7 +61,7 @@
           "id": "fed",
           "label": "Fed target upper",
           "value": 4.25,
-          "asOf": "2026-12-21",
+          "asOf": "2026-12-22",
           "source": "NY Fed/FRED",
           "unit": "%",
           "usable": true
@@ -69,11 +69,11 @@
         {
           "id": "dxy",
           "label": "DXY indicative 5D",
-          "value": 0.33,
-          "asOf": "2026-12-21",
+          "value": 0.01,
+          "asOf": "2026-12-23",
           "source": "ECB/FRED",
           "unit": "pts",
-          "usable": false
+          "usable": true
         }
       ],
       "notes": [
@@ -84,6 +84,14 @@
             "fed"
           ],
           "text": "Inflația și dobânda oferă context de politică monetară, nu un semnal intraday.",
+          "direction": "neutral"
+        },
+        {
+          "id": "dollar",
+          "ids": [
+            "dxy"
+          ],
+          "text": "Dolarul indicativ este un factor de context, nu o relație cauzală garantată.",
           "direction": "neutral"
         }
       ],
@@ -134,8 +142,8 @@
         {
           "id": "breadth",
           "label": "NDX advances",
-          "value": 46.0,
-          "asOf": "2026-12-21",
+          "value": 52.0,
+          "asOf": "2026-12-23",
           "source": "Yahoo/Nasdaq breadth",
           "unit": "%",
           "usable": true
@@ -250,8 +258,8 @@
         {
           "id": "weather",
           "label": "Active severe/extreme US alerts",
-          "value": 240,
-          "asOf": "2026-12-23T17:31:14+00:00",
+          "value": 274,
+          "asOf": "2026-12-23T21:23:11+00:00",
           "source": "NOAA/NWS active severe/extreme alerts, US",
           "unit": "alerts",
           "usable": true
@@ -277,8 +285,8 @@
         {
           "id": "orbit",
           "label": "VIIRS detections 24h",
-          "value": 30712,
-          "asOf": "2026-12-23T14:39:00+00:00",
+          "value": 35399,
+          "asOf": "2026-12-23T19:52:00+00:00",
           "source": "NASA FIRMS VIIRS NOAA-20 NRT, nominal/high confidence, 24h",
           "unit": "detections",
           "usable": true
@@ -305,7 +313,7 @@
           "id": "official",
           "label": "Fed press releases 24h",
           "value": 0,
-          "asOf": "2026-12-23T17:31:13+00:00",
+          "asOf": "2026-12-23T21:23:10+00:00",
           "source": "Federal Reserve official press RSS",
           "unit": "releases",
           "usable": true
@@ -331,8 +339,8 @@
         {
           "id": "energy",
           "label": "US48 hourly reported demand",
-          "value": 509766.0,
-          "asOf": "2026-12-23T16:00:00+00:00",
+          "value": 501907.0,
+          "asOf": "2026-12-23T20:00:00+00:00",
           "source": "EIA-930 US48 hourly reported demand",
           "unit": "MWh",
           "usable": true
