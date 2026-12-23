@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-23T02:40:16.912597+00:00",
+  "checkedAt": "2026-12-23T16:46:49.069742+00:00",
   "source": "Yahoo Finance via yfinance; daily price-only research data, no live guarantee or commercial redistribution licence",
   "method": "1D previous local close; 1M and 1Y previous close on or before 30/365 calendar days earlier; local index units.",
   "markets": [
@@ -4211,15 +4211,15 @@
       "symbol": "^NSEI",
       "lon": 72.88,
       "lat": 19.08,
-      "asOf": "2026-12-22",
-      "close": 25465.199,
-      "1D": -0.381,
-      "1M": -1.3,
-      "1Y": -2.702,
+      "asOf": "2026-12-23",
+      "close": 25526.0,
+      "1D": -0.143,
+      "1M": 0.696,
+      "1Y": -2.487,
       "bases": {
         "1D": "2026-12-21",
-        "1M": "2026-11-20",
-        "1Y": "2025-12-22"
+        "1M": "2026-11-23",
+        "1Y": "2025-12-23"
       },
       "history": [
         [
@@ -4479,8 +4479,8 @@
           25562.551
         ],
         [
-          "2026-12-22",
-          25465.199
+          "2026-12-23",
+          25526.0
         ]
       ]
     },
@@ -4771,15 +4771,15 @@
       "symbol": "^AXJO",
       "lon": 151.21,
       "lat": -33.87,
-      "asOf": "2026-12-22",
-      "close": 8890.6,
-      "1D": 0.172,
-      "1M": 3.468,
-      "1Y": 2.192,
+      "asOf": "2026-12-23",
+      "close": 8968.5,
+      "1D": 1.05,
+      "1M": 4.643,
+      "1Y": 1.965,
       "bases": {
         "1D": "2026-12-21",
-        "1M": "2026-11-20",
-        "1Y": "2025-12-22"
+        "1M": "2026-11-23",
+        "1Y": "2025-12-23"
       },
       "history": [
         [
@@ -5039,8 +5039,8 @@
           8875.3
         ],
         [
-          "2026-12-22",
-          8890.6
+          "2026-12-23",
+          8968.5
         ]
       ]
     },
@@ -5331,15 +5331,15 @@
       "symbol": "^J200.JO",
       "lon": 28.04,
       "lat": -26.2,
-      "asOf": "2026-12-22",
-      "close": 101584.5,
-      "1D": 0.39,
-      "1M": 4.907,
-      "1Y": -6.272,
+      "asOf": "2026-12-23",
+      "close": 102631.383,
+      "1D": 1.424,
+      "1M": 4.016,
+      "1Y": -5.839,
       "bases": {
         "1D": "2026-12-21",
-        "1M": "2026-11-20",
-        "1Y": "2025-12-22"
+        "1M": "2026-11-23",
+        "1Y": "2025-12-23"
       },
       "history": [
         [
@@ -5599,8 +5599,8 @@
           101190.297
         ],
         [
-          "2026-12-22",
-          101584.5
+          "2026-12-23",
+          102631.383
         ]
       ]
     },
@@ -5611,15 +5611,15 @@
       "symbol": "XU100.IS",
       "lon": 28.98,
       "lat": 41.01,
-      "asOf": "2026-12-22",
-      "close": 10929.59,
-      "1D": -1.517,
-      "1M": -1.812,
-      "1Y": -3.373,
+      "asOf": "2026-12-23",
+      "close": 10949.43,
+      "1D": -1.339,
+      "1M": -1.396,
+      "1Y": -3.02,
       "bases": {
         "1D": "2026-12-21",
-        "1M": "2026-11-20",
-        "1Y": "2025-12-22"
+        "1M": "2026-11-23",
+        "1Y": "2025-12-23"
       },
       "history": [
         [
@@ -5879,8 +5879,8 @@
           11098.0
         ],
         [
-          "2026-12-22",
-          10929.59
+          "2026-12-23",
+          10949.43
         ]
       ]
     },
@@ -5891,21 +5891,17 @@
       "symbol": "^JKSE",
       "lon": 106.85,
       "lat": -6.21,
-      "asOf": "2026-12-21",
-      "close": 5191.832,
-      "1D": 0.006,
-      "1M": 0.884,
-      "1Y": -39.697,
+      "asOf": "2026-12-23",
+      "close": 5189.205,
+      "1D": -0.051,
+      "1M": -0.511,
+      "1Y": -39.553,
       "bases": {
-        "1D": "2026-12-18",
-        "1M": "2026-11-20",
-        "1Y": "2025-12-19"
+        "1D": "2026-12-21",
+        "1M": "2026-11-23",
+        "1Y": "2025-12-23"
       },
       "history": [
-        [
-          "2026-09-22",
-          6277.044
-        ],
         [
           "2026-09-23",
           6374.912
@@ -6161,6 +6157,10 @@
         [
           "2026-12-21",
           5191.832
+        ],
+        [
+          "2026-12-23",
+          5189.205
         ]
       ]
     },
@@ -6446,6 +6446,10 @@
     }
   ],
   "errors": {
+    "USA": "Close unavailable or stale",
+    "CAN": "Close unavailable or stale",
+    "BRA": "Close unavailable or stale",
+    "MEX": "Close unavailable or stale",
     "GBR": "Close unavailable or stale",
     "DEU": "Close unavailable or stale",
     "FRA": "Close unavailable or stale",
@@ -6453,11 +6457,7 @@
     "ITA": "Close unavailable or stale",
     "CHE": "Close unavailable or stale",
     "NLD": "Close unavailable or stale",
-    "SWE": "Close unavailable or stale",
-    "IND": "Close unavailable or stale",
-    "AUS": "Close unavailable or stale",
-    "ZAF": "Close unavailable or stale",
-    "TUR": "Close unavailable or stale"
+    "SWE": "Close unavailable or stale"
   },
   "expected": 23
 }
