@@ -42,7 +42,7 @@
       "method": "Pearson of changes over common observation dates"
     }
   ],
-  "generatedAt": "2026-12-23T02:51:17.740843+00:00",
+  "generatedAt": "2026-12-23T03:20:09.360312+00:00",
   "agents": [
     {
       "id": "macro",
@@ -250,8 +250,8 @@
         {
           "id": "weather",
           "label": "Active severe/extreme US alerts",
-          "value": 250,
-          "asOf": "2026-12-23T02:50:32+00:00",
+          "value": 253,
+          "asOf": "2026-12-23T03:19:17+00:00",
           "source": "NOAA/NWS active severe/extreme alerts, US",
           "unit": "alerts",
           "usable": true
@@ -268,7 +268,8 @@
         }
       ],
       "status": "ready",
-      "mode": "llm_selected"
+      "mode": "rules_fallback",
+      "aiError": "ValueError"
     },
     {
       "id": "orbit",
@@ -305,7 +306,7 @@
           "id": "official",
           "label": "Fed press releases 24h",
           "value": 0,
-          "asOf": "2026-12-23T02:50:32+00:00",
+          "asOf": "2026-12-23T03:19:16+00:00",
           "source": "Federal Reserve official press RSS",
           "unit": "releases",
           "usable": true
@@ -331,7 +332,7 @@
         {
           "id": "energy",
           "label": "US48 hourly reported demand",
-          "value": 505075.0,
+          "value": 509331.0,
           "asOf": "2026-12-23T02:00:00+00:00",
           "source": "EIA-930 US48 hourly reported demand",
           "unit": "MWh",
