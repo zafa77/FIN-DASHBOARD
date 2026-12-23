@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-22T22:14:47.394305+00:00",
+  "checkedAt": "2026-12-23T02:40:16.912597+00:00",
   "source": "Yahoo Finance via yfinance; daily price-only research data, no live guarantee or commercial redistribution licence",
   "method": "1D previous local close; 1M and 1Y previous close on or before 30/365 calendar days earlier; local index units.",
   "markets": [
@@ -851,21 +851,17 @@
       "symbol": "^MXX",
       "lon": -99.13,
       "lat": 19.43,
-      "asOf": "2026-12-21",
-      "close": 69650.219,
-      "1D": -0.268,
-      "1M": 1.487,
-      "1Y": 8.885,
+      "asOf": "2026-12-22",
+      "close": 70671.148,
+      "1D": 1.466,
+      "1M": 2.975,
+      "1Y": 9.097,
       "bases": {
-        "1D": "2026-12-18",
+        "1D": "2026-12-21",
         "1M": "2026-11-20",
-        "1Y": "2025-12-19"
+        "1Y": "2025-12-22"
       },
       "history": [
-        [
-          "2026-09-18",
-          63375.93
-        ],
         [
           "2026-09-21",
           63536.961
@@ -1121,6 +1117,10 @@
         [
           "2026-12-21",
           69650.219
+        ],
+        [
+          "2026-12-22",
+          70671.148
         ]
       ]
     },
@@ -6446,7 +6446,16 @@
     }
   ],
   "errors": {
+    "GBR": "Close unavailable or stale",
+    "DEU": "Close unavailable or stale",
+    "FRA": "Close unavailable or stale",
+    "ESP": "Close unavailable or stale",
+    "ITA": "Close unavailable or stale",
+    "CHE": "Close unavailable or stale",
+    "NLD": "Close unavailable or stale",
+    "SWE": "Close unavailable or stale",
     "IND": "Close unavailable or stale",
+    "AUS": "Close unavailable or stale",
     "ZAF": "Close unavailable or stale",
     "TUR": "Close unavailable or stale"
   },
