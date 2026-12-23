@@ -42,7 +42,7 @@
       "method": "Pearson of changes over common observation dates"
     }
   ],
-  "generatedAt": "2026-12-23T14:17:27.358383+00:00",
+  "generatedAt": "2026-12-23T15:52:46.087747+00:00",
   "agents": [
     {
       "id": "macro",
@@ -250,16 +250,25 @@
         {
           "id": "weather",
           "label": "Active severe/extreme US alerts",
-          "value": 252,
-          "asOf": "2026-12-23T07:21:52+00:00",
+          "value": 243,
+          "asOf": "2026-12-23T15:52:00+00:00",
           "source": "NOAA/NWS active severe/extreme alerts, US",
           "unit": "alerts",
-          "usable": false
+          "usable": true
         }
       ],
-      "notes": [],
-      "status": "unavailable",
-      "mode": "rules"
+      "notes": [
+        {
+          "id": "context",
+          "ids": [
+            "weather"
+          ],
+          "text": "Alertele meteo sunt context operațional; numărul lor nu măsoară pierderi economice sau direcția Nasdaq.",
+          "direction": "neutral"
+        }
+      ],
+      "status": "ready",
+      "mode": "llm_selected"
     },
     {
       "id": "orbit",
@@ -268,8 +277,8 @@
         {
           "id": "orbit",
           "label": "VIIRS detections 24h",
-          "value": 5780,
-          "asOf": "2026-12-23T06:53:00+00:00",
+          "value": 29248,
+          "asOf": "2026-12-23T13:54:00+00:00",
           "source": "NASA FIRMS VIIRS NOAA-20 NRT, nominal/high confidence, 24h",
           "unit": "detections",
           "usable": true
@@ -286,7 +295,8 @@
         }
       ],
       "status": "ready",
-      "mode": "llm_selected"
+      "mode": "rules_fallback",
+      "aiError": "ValueError"
     },
     {
       "id": "official",
@@ -296,15 +306,24 @@
           "id": "official",
           "label": "Fed press releases 24h",
           "value": 0,
-          "asOf": "2026-12-23T07:21:52+00:00",
+          "asOf": "2026-12-23T15:51:59+00:00",
           "source": "Federal Reserve official press RSS",
           "unit": "releases",
-          "usable": false
+          "usable": true
         }
       ],
-      "notes": [],
-      "status": "unavailable",
-      "mode": "rules"
+      "notes": [
+        {
+          "id": "context",
+          "ids": [
+            "official"
+          ],
+          "text": "Monitorizare a comunicatelor oficiale; numărul comunicatelor nu reprezintă sentiment sau surpriză monetară.",
+          "direction": "neutral"
+        }
+      ],
+      "status": "ready",
+      "mode": "llm_selected"
     },
     {
       "id": "energy",
@@ -313,8 +332,8 @@
         {
           "id": "energy",
           "label": "US48 hourly reported demand",
-          "value": 457206.0,
-          "asOf": "2026-12-23T06:00:00+00:00",
+          "value": 489726.0,
+          "asOf": "2026-12-23T15:00:00+00:00",
           "source": "EIA-930 US48 hourly reported demand",
           "unit": "MWh",
           "usable": true
@@ -385,7 +404,8 @@
         }
       ],
       "status": "ready",
-      "mode": "llm_selected"
+      "mode": "rules_fallback",
+      "aiError": "HTTP 429"
     },
     {
       "id": "shortvolume",
@@ -402,8 +422,8 @@
         {
           "id": "passengers",
           "label": "US airport checkpoint screenings",
-          "value": 2635582,
-          "asOf": "2026-12-21",
+          "value": 2767735,
+          "asOf": "2026-12-22",
           "source": "TSA daily US checkpoint screenings",
           "unit": "people",
           "usable": true
@@ -420,7 +440,8 @@
         }
       ],
       "status": "ready",
-      "mode": "llm_selected"
+      "mode": "rules_fallback",
+      "aiError": "HTTP 429"
     },
     {
       "id": "contracts",
@@ -429,8 +450,8 @@
         {
           "id": "contracts",
           "label": "Sample of major federal contract actions",
-          "value": 85,
-          "asOf": "2026-12-18",
+          "value": 86,
+          "asOf": "2026-12-21",
           "source": "USAspending federal contract transactions, top 100 by positive obligation in 45 days, minimum $10m",
           "unit": "actions",
           "usable": true
@@ -447,7 +468,8 @@
         }
       ],
       "status": "ready",
-      "mode": "llm_selected"
+      "mode": "rules_fallback",
+      "aiError": "HTTP 429"
     }
   ],
   "supervisor": {
@@ -458,7 +480,7 @@
       "Risk Agent: Volatilitatea implicită a scăzut, dar nu garantează creșterea Nasdaq."
     ],
     "negative": [],
-    "ready": 11,
+    "ready": 13,
     "total": 15,
     "execution": "Fără confirmare CFD live. Nu este semnal de intrare și nu reprezintă probabilitate predictivă."
   },
