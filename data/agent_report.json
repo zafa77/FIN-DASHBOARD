@@ -7,8 +7,8 @@
       "b": "DXY indicativ",
       "r": -0.015,
       "n": 60,
-      "start": "2026-09-29",
-      "end": "2026-12-22",
+      "start": "2026-09-30",
+      "end": "2026-12-23",
       "sources": [
         "Cboe",
         "ECB/FRED"
@@ -18,10 +18,10 @@
     {
       "a": "VIX",
       "b": "Nasdaq-100 cash index",
-      "r": -0.925,
+      "r": -0.926,
       "n": 60,
-      "start": "2026-09-28",
-      "end": "2026-12-22",
+      "start": "2026-09-29",
+      "end": "2026-12-23",
       "sources": [
         "Cboe",
         "Yahoo Finance ^NDX daily close (log change)"
@@ -42,7 +42,7 @@
       "method": "Pearson of changes over common observation dates"
     }
   ],
-  "generatedAt": "2026-12-24T02:44:36.396052+00:00",
+  "generatedAt": "2026-12-24T02:54:46.739134+00:00",
   "agents": [
     {
       "id": "macro",
@@ -186,8 +186,8 @@
         {
           "id": "vix",
           "label": "VIX close",
-          "value": 17.35,
-          "asOf": "2026-12-22",
+          "value": 15.68,
+          "asOf": "2026-12-23",
           "source": "Cboe",
           "unit": "pts",
           "usable": true
@@ -195,8 +195,8 @@
         {
           "id": "vix5",
           "label": "VIX change 5D",
-          "value": -8.05,
-          "asOf": "2026-12-22",
+          "value": -8.09,
+          "asOf": "2026-12-23",
           "source": "Cboe",
           "unit": "pts",
           "usable": true
@@ -258,8 +258,8 @@
         {
           "id": "weather",
           "label": "Active severe/extreme US alerts",
-          "value": 260,
-          "asOf": "2026-12-24T02:43:58+00:00",
+          "value": 258,
+          "asOf": "2026-12-24T02:53:59+00:00",
           "source": "NOAA/NWS active severe/extreme alerts, US",
           "unit": "alerts",
           "usable": true
@@ -313,7 +313,7 @@
           "id": "official",
           "label": "Fed press releases 24h",
           "value": 0,
-          "asOf": "2026-12-24T02:43:58+00:00",
+          "asOf": "2026-12-24T02:53:59+00:00",
           "source": "Federal Reserve official press RSS",
           "unit": "releases",
           "usable": true
@@ -339,7 +339,7 @@
         {
           "id": "energy",
           "label": "US48 hourly reported demand",
-          "value": 509059.0,
+          "value": 507513.0,
           "asOf": "2026-12-24T02:00:00+00:00",
           "source": "EIA-930 US48 hourly reported demand",
           "unit": "MWh",
