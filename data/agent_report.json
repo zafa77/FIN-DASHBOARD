@@ -42,7 +42,7 @@
       "method": "Pearson of changes over common observation dates"
     }
   ],
-  "generatedAt": "2026-12-24T17:26:46.860900+00:00",
+  "generatedAt": "2026-12-24T17:50:15.855665+00:00",
   "agents": [
     {
       "id": "macro",
@@ -142,8 +142,8 @@
         {
           "id": "breadth",
           "label": "NDX advances",
-          "value": 52.0,
-          "asOf": "2026-12-23",
+          "value": 75.7576,
+          "asOf": "2026-12-24",
           "source": "Yahoo/Nasdaq breadth",
           "unit": "%",
           "usable": true
@@ -164,8 +164,8 @@
           "ids": [
             "breadth"
           ],
-          "text": "Participare echilibrată la ultima închidere.",
-          "direction": "neutral"
+          "text": "Participare largă la ultima închidere.",
+          "direction": "positive"
         },
         {
           "id": "leadership",
@@ -227,21 +227,12 @@
           "asOf": "2026-12-23",
           "source": "Wikimedia",
           "unit": "x",
-          "usable": true
+          "usable": false
         }
       ],
-      "notes": [
-        {
-          "id": "interest",
-          "ids": [
-            "attention"
-          ],
-          "text": "Interesul public față de subiectul monitorizat este contextual; nu măsoară ordine sau fluxuri de capital.",
-          "direction": "neutral"
-        }
-      ],
-      "status": "ready",
-      "mode": "llm_selected"
+      "notes": [],
+      "status": "unavailable",
+      "mode": "rules"
     },
     {
       "id": "news",
@@ -258,8 +249,8 @@
         {
           "id": "weather",
           "label": "Active severe/extreme US alerts",
-          "value": 288,
-          "asOf": "2026-12-24T17:26:02+00:00",
+          "value": 286,
+          "asOf": "2026-12-24T17:49:30+00:00",
           "source": "NOAA/NWS active severe/extreme alerts, US",
           "unit": "alerts",
           "usable": true
@@ -285,8 +276,8 @@
         {
           "id": "orbit",
           "label": "VIIRS detections 24h",
-          "value": 26530,
-          "asOf": "2026-12-24T15:18:00+00:00",
+          "value": 26566,
+          "asOf": "2026-12-24T17:45:00+00:00",
           "source": "NASA FIRMS VIIRS NOAA-20 NRT, nominal/high confidence, 24h",
           "unit": "detections",
           "usable": true
@@ -313,7 +304,7 @@
           "id": "official",
           "label": "Fed press releases 24h",
           "value": 0,
-          "asOf": "2026-12-24T17:26:02+00:00",
+          "asOf": "2026-12-24T17:49:29+00:00",
           "source": "Federal Reserve official press RSS",
           "unit": "releases",
           "usable": true
@@ -339,8 +330,8 @@
         {
           "id": "energy",
           "label": "US48 hourly reported demand",
-          "value": 509175.0,
-          "asOf": "2026-12-24T16:00:00+00:00",
+          "value": 508841.0,
+          "asOf": "2026-12-24T17:00:00+00:00",
           "source": "EIA-930 US48 hourly reported demand",
           "unit": "MWh",
           "usable": true
@@ -411,8 +402,7 @@
         }
       ],
       "status": "ready",
-      "mode": "rules_fallback",
-      "aiError": "HTTP 429"
+      "mode": "llm_selected"
     },
     {
       "id": "shortvolume",
@@ -482,13 +472,14 @@
   "supervisor": {
     "summary": "Context mixt; există factori favorabili și nefavorabili.",
     "positive": [
+      "Market Agent: Participare largă la ultima închidere.",
       "Market Agent: Tehnologia are avans lunar.",
       "Risk Agent: Volatilitatea implicită a scăzut, dar nu garantează creșterea Nasdaq."
     ],
     "negative": [
       "Institutional Agent: Poziționarea netă nu s-a îmbunătățit. CFTC este săptămânal, nu intraday."
     ],
-    "ready": 13,
+    "ready": 12,
     "total": 15,
     "execution": "Fără confirmare CFD live. Nu este semnal de intrare și nu reprezintă probabilitate predictivă."
   },
