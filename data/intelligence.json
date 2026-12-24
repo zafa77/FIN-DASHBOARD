@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-24T17:18:51+00:00",
+  "checkedAt": "2026-12-24T17:26:13+00:00",
   "lastAttemptAt": {
     "orbit": "2026-12-24T17:18:39+00:00"
   },
@@ -11,13 +11,19 @@
   "feeds": {
     "attention": {
       "source": "Wikimedia pageviews, English Wikipedia, user daily",
-      "asOf": "2026-12-22",
+      "asOf": "2026-12-23",
       "items": [
         {
           "name": "Artificial intelligence",
-          "date": "2026-12-22",
-          "views": 19124,
-          "ratio": 1.39
+          "date": "2026-12-23",
+          "views": 14562,
+          "ratio": 1.06
+        },
+        {
+          "name": "Nvidia",
+          "date": "2026-12-23",
+          "views": 5335,
+          "ratio": 0.98
         },
         {
           "name": "Apple Inc.",
@@ -26,29 +32,23 @@
           "ratio": 0.86
         },
         {
-          "name": "Microsoft",
-          "date": "2026-12-22",
-          "views": 2726,
-          "ratio": 0.83
-        },
-        {
-          "name": "Nvidia",
-          "date": "2026-12-22",
-          "views": 4726,
-          "ratio": 0.81
-        },
-        {
           "name": "Advanced Micro Devices",
           "date": "2026-12-23",
           "views": 65,
           "ratio": 0.79
+        },
+        {
+          "name": "Microsoft",
+          "date": "2026-12-23",
+          "views": 2515,
+          "ratio": 0.78
         }
       ],
       "expectedHours": 96
     },
     "weather": {
       "source": "NOAA/NWS active severe/extreme alerts, US",
-      "asOf": "2026-12-24T17:18:40+00:00",
+      "asOf": "2026-12-24T17:26:02+00:00",
       "value": 288,
       "items": [
         {
@@ -88,7 +88,7 @@
     },
     "official": {
       "source": "Federal Reserve official press RSS",
-      "asOf": "2026-12-24T17:18:39+00:00",
+      "asOf": "2026-12-24T17:26:02+00:00",
       "latestPublication": "2026-12-21T21:00:00+00:00",
       "value": 0,
       "items": [
