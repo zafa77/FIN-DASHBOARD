@@ -42,7 +42,7 @@
       "method": "Pearson of changes over common observation dates"
     }
   ],
-  "generatedAt": "2026-12-24T17:19:24.886413+00:00",
+  "generatedAt": "2026-12-24T17:26:46.860900+00:00",
   "agents": [
     {
       "id": "macro",
@@ -151,8 +151,8 @@
         {
           "id": "tech",
           "label": "XLK 1M",
-          "value": 10.592,
-          "asOf": "2026-12-22",
+          "value": 2.761,
+          "asOf": "2026-12-23",
           "source": "State Street NAV",
           "unit": "%",
           "usable": true
@@ -223,8 +223,8 @@
         {
           "id": "attention",
           "label": "Wikipedia attention ratio",
-          "value": 1.39,
-          "asOf": "2026-12-22",
+          "value": 1.06,
+          "asOf": "2026-12-23",
           "source": "Wikimedia",
           "unit": "x",
           "usable": true
@@ -259,7 +259,7 @@
           "id": "weather",
           "label": "Active severe/extreme US alerts",
           "value": 288,
-          "asOf": "2026-12-24T17:18:40+00:00",
+          "asOf": "2026-12-24T17:26:02+00:00",
           "source": "NOAA/NWS active severe/extreme alerts, US",
           "unit": "alerts",
           "usable": true
@@ -313,7 +313,7 @@
           "id": "official",
           "label": "Fed press releases 24h",
           "value": 0,
-          "asOf": "2026-12-24T17:18:39+00:00",
+          "asOf": "2026-12-24T17:26:02+00:00",
           "source": "Federal Reserve official press RSS",
           "unit": "releases",
           "usable": true
@@ -357,8 +357,7 @@
         }
       ],
       "status": "ready",
-      "mode": "rules_fallback",
-      "aiError": "ValueError"
+      "mode": "llm_selected"
     },
     {
       "id": "maritime",
