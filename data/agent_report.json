@@ -42,7 +42,7 @@
       "method": "Pearson of changes over common observation dates"
     }
   ],
-  "generatedAt": "2026-12-24T17:50:15.855665+00:00",
+  "generatedAt": "2026-12-24T19:13:18.412509+00:00",
   "agents": [
     {
       "id": "macro",
@@ -437,8 +437,7 @@
         }
       ],
       "status": "ready",
-      "mode": "rules_fallback",
-      "aiError": "HTTP 429"
+      "mode": "llm_selected"
     },
     {
       "id": "contracts",
