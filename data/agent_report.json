@@ -42,7 +42,7 @@
       "method": "Pearson of changes over common observation dates"
     }
   ],
-  "generatedAt": "2026-12-24T10:40:02.636566+00:00",
+  "generatedAt": "2026-12-24T17:19:24.886413+00:00",
   "agents": [
     {
       "id": "macro",
@@ -258,8 +258,8 @@
         {
           "id": "weather",
           "label": "Active severe/extreme US alerts",
-          "value": 286,
-          "asOf": "2026-12-24T10:38:58+00:00",
+          "value": 288,
+          "asOf": "2026-12-24T17:18:40+00:00",
           "source": "NOAA/NWS active severe/extreme alerts, US",
           "unit": "alerts",
           "usable": true
@@ -285,8 +285,8 @@
         {
           "id": "orbit",
           "label": "VIIRS detections 24h",
-          "value": 7010,
-          "asOf": "2026-12-24T09:53:00+00:00",
+          "value": 26530,
+          "asOf": "2026-12-24T15:18:00+00:00",
           "source": "NASA FIRMS VIIRS NOAA-20 NRT, nominal/high confidence, 24h",
           "unit": "detections",
           "usable": true
@@ -313,7 +313,7 @@
           "id": "official",
           "label": "Fed press releases 24h",
           "value": 0,
-          "asOf": "2026-12-24T10:38:58+00:00",
+          "asOf": "2026-12-24T17:18:39+00:00",
           "source": "Federal Reserve official press RSS",
           "unit": "releases",
           "usable": true
@@ -339,8 +339,8 @@
         {
           "id": "energy",
           "label": "US48 hourly reported demand",
-          "value": 416553.0,
-          "asOf": "2026-12-24T10:00:00+00:00",
+          "value": 509175.0,
+          "asOf": "2026-12-24T16:00:00+00:00",
           "source": "EIA-930 US48 hourly reported demand",
           "unit": "MWh",
           "usable": true
@@ -357,7 +357,8 @@
         }
       ],
       "status": "ready",
-      "mode": "llm_selected"
+      "mode": "rules_fallback",
+      "aiError": "ValueError"
     },
     {
       "id": "maritime",
@@ -384,8 +385,7 @@
         }
       ],
       "status": "ready",
-      "mode": "rules_fallback",
-      "aiError": "HTTP 429"
+      "mode": "llm_selected"
     },
     {
       "id": "volcurve",
@@ -412,7 +412,8 @@
         }
       ],
       "status": "ready",
-      "mode": "llm_selected"
+      "mode": "rules_fallback",
+      "aiError": "HTTP 429"
     },
     {
       "id": "shortvolume",
@@ -429,8 +430,8 @@
         {
           "id": "passengers",
           "label": "US airport checkpoint screenings",
-          "value": 2767735,
-          "asOf": "2026-12-22",
+          "value": 2855105,
+          "asOf": "2026-12-23",
           "source": "TSA daily US checkpoint screenings",
           "unit": "people",
           "usable": true
@@ -447,7 +448,8 @@
         }
       ],
       "status": "ready",
-      "mode": "llm_selected"
+      "mode": "rules_fallback",
+      "aiError": "HTTP 429"
     },
     {
       "id": "contracts",
