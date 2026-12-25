@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-25T02:40:40.496986+00:00",
+  "checkedAt": "2026-12-25T16:43:54.121614+00:00",
   "source": "Yahoo Finance via yfinance; daily price-only research data, no live guarantee or commercial redistribution licence",
   "method": "1D previous local close; 1M and 1Y previous close on or before 30/365 calendar days earlier; local index units.",
   "markets": [
@@ -292,7 +292,7 @@
       "lon": -79.38,
       "lat": 43.65,
       "asOf": "2026-12-24",
-      "close": 35460.25,
+      "close": 35460.301,
       "1D": 0.526,
       "1M": 4.411,
       "1Y": 10.814,
@@ -560,7 +560,7 @@
         ],
         [
           "2026-12-24",
-          35460.25
+          35460.301
         ]
       ]
     },
@@ -5611,21 +5611,17 @@
       "symbol": "XU100.IS",
       "lon": 28.98,
       "lat": 41.01,
-      "asOf": "2026-12-24",
-      "close": 11094.4,
-      "1D": 1.324,
-      "1M": 1.172,
-      "1Y": -2.167,
+      "asOf": "2026-12-25",
+      "close": 11073.51,
+      "1D": -0.188,
+      "1M": 3.921,
+      "1Y": -2.351,
       "bases": {
-        "1D": "2026-12-23",
-        "1M": "2026-11-24",
+        "1D": "2026-12-24",
+        "1M": "2026-11-25",
         "1Y": "2025-12-24"
       },
       "history": [
-        [
-          "2026-09-24",
-          12888.3
-        ],
         [
           "2026-09-25",
           12899.4
@@ -5881,6 +5877,10 @@
         [
           "2026-12-24",
           11094.4
+        ],
+        [
+          "2026-12-25",
+          11073.51
         ]
       ]
     },
