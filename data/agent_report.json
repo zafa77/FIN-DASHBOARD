@@ -5,10 +5,10 @@
     {
       "a": "VIX",
       "b": "DXY indicativ",
-      "r": -0.015,
+      "r": -0.013,
       "n": 60,
-      "start": "2026-09-30",
-      "end": "2026-12-23",
+      "start": "2026-10-01",
+      "end": "2026-12-24",
       "sources": [
         "Cboe",
         "ECB/FRED"
@@ -18,10 +18,10 @@
     {
       "a": "VIX",
       "b": "Nasdaq-100 cash index",
-      "r": -0.926,
+      "r": -0.927,
       "n": 60,
-      "start": "2026-09-29",
-      "end": "2026-12-23",
+      "start": "2026-09-30",
+      "end": "2026-12-24",
       "sources": [
         "Cboe",
         "Yahoo Finance ^NDX daily close (log change)"
@@ -31,10 +31,10 @@
     {
       "a": "DXY indicativ",
       "b": "Nasdaq-100 cash index",
-      "r": 0.125,
+      "r": 0.122,
       "n": 60,
-      "start": "2026-09-29",
-      "end": "2026-12-23",
+      "start": "2026-09-30",
+      "end": "2026-12-24",
       "sources": [
         "ECB/FRED",
         "Yahoo Finance ^NDX daily close (log change)"
@@ -42,7 +42,7 @@
       "method": "Pearson of changes over common observation dates"
     }
   ],
-  "generatedAt": "2026-12-24T23:04:13.376472+00:00",
+  "generatedAt": "2026-12-25T02:45:55.862052+00:00",
   "agents": [
     {
       "id": "macro",
@@ -142,7 +142,7 @@
         {
           "id": "breadth",
           "label": "NDX advances",
-          "value": 75.7576,
+          "value": 74.0,
           "asOf": "2026-12-24",
           "source": "Yahoo/Nasdaq breadth",
           "unit": "%",
@@ -186,8 +186,8 @@
         {
           "id": "vix",
           "label": "VIX close",
-          "value": 15.68,
-          "asOf": "2026-12-23",
+          "value": 14.82,
+          "asOf": "2026-12-24",
           "source": "Cboe",
           "unit": "pts",
           "usable": true
@@ -195,8 +195,8 @@
         {
           "id": "vix5",
           "label": "VIX change 5D",
-          "value": -8.09,
-          "asOf": "2026-12-23",
+          "value": -5.56,
+          "asOf": "2026-12-24",
           "source": "Cboe",
           "unit": "pts",
           "usable": true
@@ -227,12 +227,21 @@
           "asOf": "2026-12-23",
           "source": "Wikimedia",
           "unit": "x",
-          "usable": false
+          "usable": true
         }
       ],
-      "notes": [],
-      "status": "unavailable",
-      "mode": "rules"
+      "notes": [
+        {
+          "id": "interest",
+          "ids": [
+            "attention"
+          ],
+          "text": "Interesul public față de subiectul monitorizat este contextual; nu măsoară ordine sau fluxuri de capital.",
+          "direction": "neutral"
+        }
+      ],
+      "status": "ready",
+      "mode": "llm_selected"
     },
     {
       "id": "news",
@@ -249,8 +258,8 @@
         {
           "id": "weather",
           "label": "Active severe/extreme US alerts",
-          "value": 281,
-          "asOf": "2026-12-24T23:03:27+00:00",
+          "value": 277,
+          "asOf": "2026-12-25T02:45:11+00:00",
           "source": "NOAA/NWS active severe/extreme alerts, US",
           "unit": "alerts",
           "usable": true
@@ -280,21 +289,12 @@
           "asOf": "2026-12-24T22:49:00+00:00",
           "source": "NASA FIRMS VIIRS NOAA-20 NRT, nominal/high confidence, 24h",
           "unit": "detections",
-          "usable": true
+          "usable": false
         }
       ],
-      "notes": [
-        {
-          "id": "context",
-          "ids": [
-            "orbit"
-          ],
-          "text": "Anomaliile termice pot include incendii și activitate industrială; nu reprezintă direct producție de petrol sau gaze.",
-          "direction": "neutral"
-        }
-      ],
-      "status": "ready",
-      "mode": "llm_selected"
+      "notes": [],
+      "status": "unavailable",
+      "mode": "rules"
     },
     {
       "id": "official",
@@ -304,7 +304,7 @@
           "id": "official",
           "label": "Fed press releases 24h",
           "value": 0,
-          "asOf": "2026-12-24T23:03:26+00:00",
+          "asOf": "2026-12-25T02:45:09+00:00",
           "source": "Federal Reserve official press RSS",
           "unit": "releases",
           "usable": true
@@ -330,8 +330,8 @@
         {
           "id": "energy",
           "label": "US48 hourly reported demand",
-          "value": 497918.0,
-          "asOf": "2026-12-24T22:00:00+00:00",
+          "value": 505109.0,
+          "asOf": "2026-12-25T01:00:00+00:00",
           "source": "EIA-930 US48 hourly reported demand",
           "unit": "MWh",
           "usable": true
@@ -384,8 +384,8 @@
         {
           "id": "volcurve",
           "label": "VIX3M minus VIX",
-          "value": 3.48,
-          "asOf": "2026-12-23",
+          "value": 3.89,
+          "asOf": "2026-12-24",
           "source": "Cboe daily volatility index closes",
           "unit": "pts",
           "usable": true
