@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-25T16:43:54.121614+00:00",
+  "checkedAt": "2026-12-25T22:00:35.089216+00:00",
   "source": "Yahoo Finance via yfinance; daily price-only research data, no live guarantee or commercial redistribution licence",
   "method": "1D previous local close; 1M and 1Y previous close on or before 30/365 calendar days earlier; local index units.",
   "markets": [
@@ -6445,6 +6445,9 @@
       ]
     }
   ],
-  "errors": {},
+  "errors": {
+    "GBR": "Close unavailable or stale",
+    "TUR": "Close unavailable or stale"
+  },
   "expected": 23
 }
