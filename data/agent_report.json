@@ -42,7 +42,7 @@
       "method": "Pearson of changes over common observation dates"
     }
   ],
-  "generatedAt": "2026-12-25T03:13:22.022552+00:00",
+  "generatedAt": "2026-12-25T06:55:03.511002+00:00",
   "agents": [
     {
       "id": "macro",
@@ -262,21 +262,12 @@
           "asOf": "2026-12-25T03:12:39+00:00",
           "source": "NOAA/NWS active severe/extreme alerts, US",
           "unit": "alerts",
-          "usable": true
+          "usable": false
         }
       ],
-      "notes": [
-        {
-          "id": "context",
-          "ids": [
-            "weather"
-          ],
-          "text": "Alertele meteo sunt context operațional; numărul lor nu măsoară pierderi economice sau direcția Nasdaq.",
-          "direction": "neutral"
-        }
-      ],
-      "status": "ready",
-      "mode": "llm_selected"
+      "notes": [],
+      "status": "unavailable",
+      "mode": "rules"
     },
     {
       "id": "orbit",
@@ -307,21 +298,12 @@
           "asOf": "2026-12-25T03:12:38+00:00",
           "source": "Federal Reserve official press RSS",
           "unit": "releases",
-          "usable": true
+          "usable": false
         }
       ],
-      "notes": [
-        {
-          "id": "context",
-          "ids": [
-            "official"
-          ],
-          "text": "Monitorizare a comunicatelor oficiale; numărul comunicatelor nu reprezintă sentiment sau surpriză monetară.",
-          "direction": "neutral"
-        }
-      ],
-      "status": "ready",
-      "mode": "llm_selected"
+      "notes": [],
+      "status": "unavailable",
+      "mode": "rules"
     },
     {
       "id": "energy",
@@ -375,8 +357,7 @@
         }
       ],
       "status": "ready",
-      "mode": "rules_fallback",
-      "aiError": "HTTP 429"
+      "mode": "llm_selected"
     },
     {
       "id": "volcurve",
@@ -466,7 +447,7 @@
       ],
       "status": "ready",
       "mode": "rules_fallback",
-      "aiError": "HTTP 429"
+      "aiError": "ValueError"
     }
   ],
   "supervisor": {
@@ -479,7 +460,7 @@
     "negative": [
       "Institutional Agent: Poziționarea netă nu s-a îmbunătățit. CFTC este săptămânal, nu intraday."
     ],
-    "ready": 12,
+    "ready": 10,
     "total": 15,
     "execution": "Fără confirmare CFD live. Nu este semnal de intrare și nu reprezintă probabilitate predictivă."
   },
