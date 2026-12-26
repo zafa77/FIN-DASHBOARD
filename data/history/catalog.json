@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-25T03:14:04+00:00",
+ "updatedAt": "2026-12-26T03:08:49+00:00",
  "columns": {
   "date": "observation date",
   "value": "value as published",
@@ -206,10 +206,10 @@
    "lagDays": 0,
    "note": "",
    "file": "fed_target_upper.csv",
-   "rows": 4376,
+   "rows": 4377,
    "first": "2015-01-01",
-   "last": "2026-12-24",
-   "lastKnownFrom": "2026-12-24",
+   "last": "2026-12-25",
+   "lastKnownFrom": "2026-12-25",
    "revisedDates": 0
   },
   {
@@ -223,10 +223,10 @@
    "lagDays": 0,
    "note": "",
    "file": "fed_target_lower.csv",
-   "rows": 4376,
+   "rows": 4377,
    "first": "2015-01-01",
-   "last": "2026-12-24",
-   "lastKnownFrom": "2026-12-24",
+   "last": "2026-12-25",
+   "lastKnownFrom": "2026-12-25",
    "revisedDates": 0
   },
   {
