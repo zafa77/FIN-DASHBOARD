@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-26T02:58:06+00:00",
+  "checkedAt": "2026-12-26T03:07:24+00:00",
   "lastAttemptAt": {
-    "orbit": "2026-12-26T02:35:20+00:00"
+    "orbit": "2026-12-26T03:07:11+00:00"
   },
   "configured": {
     "orbit": true,
@@ -48,12 +48,12 @@
     },
     "weather": {
       "source": "NOAA/NWS active severe/extreme alerts, US",
-      "asOf": "2026-12-26T02:57:56+00:00",
-      "value": 168,
+      "asOf": "2026-12-26T03:07:12+00:00",
+      "value": 166,
       "items": [
         {
           "name": "Flood Warning",
-          "count": 117
+          "count": 116
         },
         {
           "name": "Coastal Flood Warning",
@@ -73,7 +73,7 @@
         },
         {
           "name": "Heavy Freezing Spray Warning",
-          "count": 6
+          "count": 5
         },
         {
           "name": "High Wind Watch",
@@ -88,7 +88,7 @@
     },
     "official": {
       "source": "Federal Reserve official press RSS",
-      "asOf": "2026-12-26T02:57:56+00:00",
+      "asOf": "2026-12-26T03:07:11+00:00",
       "latestPublication": "2026-12-21T21:00:00+00:00",
       "value": 0,
       "items": [
@@ -24723,8 +24723,8 @@
     }
   },
   "errors": {
-    "orbit": "FIRMS unavailable",
     "news": "HTTP Error 429: Too Many Requests",
+    "orbit": "FIRMS unavailable",
     "shortvolume": "No complete FINRA daily selected-stock file"
   }
 }
