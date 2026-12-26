@@ -42,7 +42,7 @@
       "method": "Pearson of changes over common observation dates"
     }
   ],
-  "generatedAt": "2026-12-25T23:03:46.725208+00:00",
+  "generatedAt": "2026-12-26T02:36:01.262390+00:00",
   "agents": [
     {
       "id": "macro",
@@ -142,7 +142,7 @@
         {
           "id": "breadth",
           "label": "NDX advances",
-          "value": 73.7374,
+          "value": 74.0,
           "asOf": "2026-12-24",
           "source": "Yahoo/Nasdaq breadth",
           "unit": "%",
@@ -258,8 +258,8 @@
         {
           "id": "weather",
           "label": "Active severe/extreme US alerts",
-          "value": 176,
-          "asOf": "2026-12-25T23:03:02+00:00",
+          "value": 169,
+          "asOf": "2026-12-26T02:35:21+00:00",
           "source": "NOAA/NWS active severe/extreme alerts, US",
           "unit": "alerts",
           "usable": true
@@ -289,21 +289,12 @@
           "asOf": "2026-12-25T20:57:00+00:00",
           "source": "NASA FIRMS VIIRS NOAA-20 NRT, nominal/high confidence, 24h",
           "unit": "detections",
-          "usable": true
+          "usable": false
         }
       ],
-      "notes": [
-        {
-          "id": "context",
-          "ids": [
-            "orbit"
-          ],
-          "text": "Anomaliile termice pot include incendii și activitate industrială; nu reprezintă direct producție de petrol sau gaze.",
-          "direction": "neutral"
-        }
-      ],
-      "status": "ready",
-      "mode": "llm_selected"
+      "notes": [],
+      "status": "unavailable",
+      "mode": "rules"
     },
     {
       "id": "official",
@@ -313,7 +304,7 @@
           "id": "official",
           "label": "Fed press releases 24h",
           "value": 0,
-          "asOf": "2026-12-25T23:03:01+00:00",
+          "asOf": "2026-12-26T02:35:21+00:00",
           "source": "Federal Reserve official press RSS",
           "unit": "releases",
           "usable": true
@@ -339,8 +330,8 @@
         {
           "id": "energy",
           "label": "US48 hourly reported demand",
-          "value": 460310.0,
-          "asOf": "2026-12-25T22:00:00+00:00",
+          "value": 499929.0,
+          "asOf": "2026-12-26T02:00:00+00:00",
           "source": "EIA-930 US48 hourly reported demand",
           "unit": "MWh",
           "usable": true
@@ -411,8 +402,7 @@
         }
       ],
       "status": "ready",
-      "mode": "rules_fallback",
-      "aiError": "HTTP 429"
+      "mode": "llm_selected"
     },
     {
       "id": "shortvolume",
@@ -489,7 +479,7 @@
     "negative": [
       "Institutional Agent: Poziționarea netă nu s-a îmbunătățit. CFTC este săptămânal, nu intraday."
     ],
-    "ready": 13,
+    "ready": 12,
     "total": 15,
     "execution": "Fără confirmare CFD live. Nu este semnal de intrare și nu reprezintă probabilitate predictivă."
   },
