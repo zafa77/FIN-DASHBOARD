@@ -42,7 +42,7 @@
       "method": "Pearson of changes over common observation dates"
     }
   ],
-  "generatedAt": "2026-12-27T13:56:08.693114+00:00",
+  "generatedAt": "2026-12-27T15:28:17.498359+00:00",
   "agents": [
     {
       "id": "macro",
@@ -258,16 +258,26 @@
         {
           "id": "weather",
           "label": "Active severe/extreme US alerts",
-          "value": 148,
-          "asOf": "2026-12-27T07:22:57+00:00",
+          "value": 144,
+          "asOf": "2026-12-27T15:27:28+00:00",
           "source": "NOAA/NWS active severe/extreme alerts, US",
           "unit": "alerts",
-          "usable": false
+          "usable": true
         }
       ],
-      "notes": [],
-      "status": "unavailable",
-      "mode": "rules"
+      "notes": [
+        {
+          "id": "context",
+          "ids": [
+            "weather"
+          ],
+          "text": "Alertele meteo sunt context operațional; numărul lor nu măsoară pierderi economice sau direcția Nasdaq.",
+          "direction": "neutral"
+        }
+      ],
+      "status": "ready",
+      "mode": "rules_fallback",
+      "aiError": "ValueError"
     },
     {
       "id": "orbit",
@@ -276,8 +286,8 @@
         {
           "id": "orbit",
           "label": "VIIRS detections 24h",
-          "value": 4917,
-          "asOf": "2026-12-27T07:18:00+00:00",
+          "value": 16142,
+          "asOf": "2026-12-27T12:42:00+00:00",
           "source": "NASA FIRMS VIIRS NOAA-20 NRT, nominal/high confidence, 24h",
           "unit": "detections",
           "usable": true
@@ -304,15 +314,24 @@
           "id": "official",
           "label": "Fed press releases 24h",
           "value": 0,
-          "asOf": "2026-12-27T07:22:56+00:00",
+          "asOf": "2026-12-27T15:27:28+00:00",
           "source": "Federal Reserve official press RSS",
           "unit": "releases",
-          "usable": false
+          "usable": true
         }
       ],
-      "notes": [],
-      "status": "unavailable",
-      "mode": "rules"
+      "notes": [
+        {
+          "id": "context",
+          "ids": [
+            "official"
+          ],
+          "text": "Monitorizare a comunicatelor oficiale; numărul comunicatelor nu reprezintă sentiment sau surpriză monetară.",
+          "direction": "neutral"
+        }
+      ],
+      "status": "ready",
+      "mode": "llm_selected"
     },
     {
       "id": "energy",
@@ -321,8 +340,8 @@
         {
           "id": "energy",
           "label": "US48 hourly reported demand",
-          "value": 463388.0,
-          "asOf": "2026-12-27T06:00:00+00:00",
+          "value": 468350.0,
+          "asOf": "2026-12-27T14:00:00+00:00",
           "source": "EIA-930 US48 hourly reported demand",
           "unit": "MWh",
           "usable": true
@@ -410,8 +429,8 @@
         {
           "id": "passengers",
           "label": "US airport checkpoint screenings",
-          "value": 1978631,
-          "asOf": "2026-12-25",
+          "value": 2732629,
+          "asOf": "2026-12-26",
           "source": "TSA daily US checkpoint screenings",
           "unit": "people",
           "usable": true
@@ -429,7 +448,7 @@
       ],
       "status": "ready",
       "mode": "rules_fallback",
-      "aiError": "ValueError"
+      "aiError": "HTTP 429"
     },
     {
       "id": "contracts",
@@ -470,7 +489,7 @@
     "negative": [
       "Institutional Agent: Poziționarea netă nu s-a îmbunătățit. CFTC este săptămânal, nu intraday."
     ],
-    "ready": 11,
+    "ready": 13,
     "total": 15,
     "execution": "Fără confirmare CFD live. Nu este semnal de intrare și nu reprezintă probabilitate predictivă."
   },
