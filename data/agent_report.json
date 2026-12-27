@@ -42,7 +42,7 @@
       "method": "Pearson of changes over common observation dates"
     }
   ],
-  "generatedAt": "2026-12-27T15:28:17.498359+00:00",
+  "generatedAt": "2026-12-27T20:46:08.328827+00:00",
   "agents": [
     {
       "id": "macro",
@@ -258,8 +258,8 @@
         {
           "id": "weather",
           "label": "Active severe/extreme US alerts",
-          "value": 144,
-          "asOf": "2026-12-27T15:27:28+00:00",
+          "value": 183,
+          "asOf": "2026-12-27T20:45:08+00:00",
           "source": "NOAA/NWS active severe/extreme alerts, US",
           "unit": "alerts",
           "usable": true
@@ -276,8 +276,7 @@
         }
       ],
       "status": "ready",
-      "mode": "rules_fallback",
-      "aiError": "ValueError"
+      "mode": "llm_selected"
     },
     {
       "id": "orbit",
@@ -286,8 +285,8 @@
         {
           "id": "orbit",
           "label": "VIIRS detections 24h",
-          "value": 16142,
-          "asOf": "2026-12-27T12:42:00+00:00",
+          "value": 27597,
+          "asOf": "2026-12-27T20:20:00+00:00",
           "source": "NASA FIRMS VIIRS NOAA-20 NRT, nominal/high confidence, 24h",
           "unit": "detections",
           "usable": true
@@ -314,7 +313,7 @@
           "id": "official",
           "label": "Fed press releases 24h",
           "value": 0,
-          "asOf": "2026-12-27T15:27:28+00:00",
+          "asOf": "2026-12-27T20:45:07+00:00",
           "source": "Federal Reserve official press RSS",
           "unit": "releases",
           "usable": true
@@ -340,8 +339,8 @@
         {
           "id": "energy",
           "label": "US48 hourly reported demand",
-          "value": 468350.0,
-          "asOf": "2026-12-27T14:00:00+00:00",
+          "value": 469293.0,
+          "asOf": "2026-12-27T19:00:00+00:00",
           "source": "EIA-930 US48 hourly reported demand",
           "unit": "MWh",
           "usable": true
@@ -412,7 +411,8 @@
         }
       ],
       "status": "ready",
-      "mode": "llm_selected"
+      "mode": "rules_fallback",
+      "aiError": "HTTP 429"
     },
     {
       "id": "shortvolume",
