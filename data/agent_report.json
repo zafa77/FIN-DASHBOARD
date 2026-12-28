@@ -42,7 +42,7 @@
       "method": "Pearson of changes over common observation dates"
     }
   ],
-  "generatedAt": "2026-12-28T09:57:19.715776+00:00",
+  "generatedAt": "2026-12-28T20:51:52.102581+00:00",
   "agents": [
     {
       "id": "macro",
@@ -268,8 +268,8 @@
         {
           "id": "weather",
           "label": "Active severe/extreme US alerts",
-          "value": 202,
-          "asOf": "2026-12-28T09:56:35+00:00",
+          "value": 234,
+          "asOf": "2026-12-28T20:51:12+00:00",
           "source": "NOAA/NWS active severe/extreme alerts, US",
           "unit": "alerts",
           "usable": true
@@ -295,8 +295,8 @@
         {
           "id": "orbit",
           "label": "VIIRS detections 24h",
-          "value": 8422,
-          "asOf": "2026-12-28T08:39:00+00:00",
+          "value": 26582,
+          "asOf": "2026-12-28T20:02:00+00:00",
           "source": "NASA FIRMS VIIRS NOAA-20 NRT, nominal/high confidence, 24h",
           "unit": "detections",
           "usable": true
@@ -323,7 +323,7 @@
           "id": "official",
           "label": "Fed press releases 24h",
           "value": 0,
-          "asOf": "2026-12-28T09:56:35+00:00",
+          "asOf": "2026-12-28T20:51:11+00:00",
           "source": "Federal Reserve official press RSS",
           "unit": "releases",
           "usable": true
@@ -349,8 +349,8 @@
         {
           "id": "energy",
           "label": "US48 hourly reported demand",
-          "value": 430202.0,
-          "asOf": "2026-12-28T09:00:00+00:00",
+          "value": 499083.0,
+          "asOf": "2026-12-28T20:00:00+00:00",
           "source": "EIA-930 US48 hourly reported demand",
           "unit": "MWh",
           "usable": true
@@ -439,8 +439,8 @@
         {
           "id": "passengers",
           "label": "US airport checkpoint screenings",
-          "value": 2732629,
-          "asOf": "2026-12-26",
+          "value": 2879446,
+          "asOf": "2026-12-27",
           "source": "TSA daily US checkpoint screenings",
           "unit": "people",
           "usable": true
