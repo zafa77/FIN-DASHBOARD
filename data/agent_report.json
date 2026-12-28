@@ -42,7 +42,7 @@
       "method": "Pearson of changes over common observation dates"
     }
   ],
-  "generatedAt": "2026-12-27T22:38:20.564425+00:00",
+  "generatedAt": "2026-12-28T01:21:10.468635+00:00",
   "agents": [
     {
       "id": "macro",
@@ -246,10 +246,29 @@
     {
       "id": "news",
       "name": "News Agent",
-      "facts": [],
-      "notes": [],
-      "status": "unavailable",
-      "mode": "rules"
+      "facts": [
+        {
+          "id": "news",
+          "label": "News coverage share",
+          "value": 3.6839,
+          "asOf": "2026-12-28T00:00:00+00:00",
+          "source": "GDELT",
+          "unit": "%",
+          "usable": true
+        }
+      ],
+      "notes": [
+        {
+          "id": "coverage",
+          "ids": [
+            "news"
+          ],
+          "text": "Intensitatea știrilor monitorizate nu măsoară sentimentul și nu stabilește direcția Nasdaq.",
+          "direction": "neutral"
+        }
+      ],
+      "status": "ready",
+      "mode": "llm_selected"
     },
     {
       "id": "weather",
@@ -258,8 +277,8 @@
         {
           "id": "weather",
           "label": "Active severe/extreme US alerts",
-          "value": 183,
-          "asOf": "2026-12-27T20:45:08+00:00",
+          "value": 197,
+          "asOf": "2026-12-28T01:20:11+00:00",
           "source": "NOAA/NWS active severe/extreme alerts, US",
           "unit": "alerts",
           "usable": true
@@ -289,21 +308,12 @@
           "asOf": "2026-12-27T20:20:00+00:00",
           "source": "NASA FIRMS VIIRS NOAA-20 NRT, nominal/high confidence, 24h",
           "unit": "detections",
-          "usable": true
+          "usable": false
         }
       ],
-      "notes": [
-        {
-          "id": "context",
-          "ids": [
-            "orbit"
-          ],
-          "text": "Anomaliile termice pot include incendii și activitate industrială; nu reprezintă direct producție de petrol sau gaze.",
-          "direction": "neutral"
-        }
-      ],
-      "status": "ready",
-      "mode": "llm_selected"
+      "notes": [],
+      "status": "unavailable",
+      "mode": "rules"
     },
     {
       "id": "official",
@@ -313,7 +323,7 @@
           "id": "official",
           "label": "Fed press releases 24h",
           "value": 0,
-          "asOf": "2026-12-27T20:45:07+00:00",
+          "asOf": "2026-12-28T01:20:08+00:00",
           "source": "Federal Reserve official press RSS",
           "unit": "releases",
           "usable": true
@@ -339,8 +349,8 @@
         {
           "id": "energy",
           "label": "US48 hourly reported demand",
-          "value": 469293.0,
-          "asOf": "2026-12-27T19:00:00+00:00",
+          "value": 491843.0,
+          "asOf": "2026-12-28T00:00:00+00:00",
           "source": "EIA-930 US48 hourly reported demand",
           "unit": "MWh",
           "usable": true
@@ -457,7 +467,7 @@
         {
           "id": "contracts",
           "label": "Sample of major federal contract actions",
-          "value": 85,
+          "value": 86,
           "asOf": "2026-12-24",
           "source": "USAspending federal contract transactions, top 100 by positive obligation in 45 days, minimum $10m",
           "unit": "actions",
