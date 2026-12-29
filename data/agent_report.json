@@ -42,7 +42,7 @@
       "method": "Pearson of changes over common observation dates"
     }
   ],
-  "generatedAt": "2026-12-29T04:23:33.675495+00:00",
+  "generatedAt": "2026-12-29T04:39:29.538356+00:00",
   "agents": [
     {
       "id": "macro",
@@ -151,11 +151,11 @@
         {
           "id": "tech",
           "label": "XLK 1M",
-          "value": 2.761,
-          "asOf": "2026-12-23",
+          "value": 6.663,
+          "asOf": "2026-12-24",
           "source": "State Street NAV",
           "unit": "%",
-          "usable": false
+          "usable": true
         }
       ],
       "notes": [
@@ -166,6 +166,14 @@
           ],
           "text": "Participare echilibrată la ultima închidere.",
           "direction": "neutral"
+        },
+        {
+          "id": "leadership",
+          "ids": [
+            "tech"
+          ],
+          "text": "Tehnologia are avans lunar.",
+          "direction": "positive"
         }
       ],
       "status": "ready",
@@ -215,7 +223,7 @@
         {
           "id": "attention",
           "label": "Wikipedia attention ratio",
-          "value": 0.97,
+          "value": 1.17,
           "asOf": "2026-12-28",
           "source": "Wikimedia",
           "unit": "x",
@@ -261,7 +269,7 @@
           "id": "weather",
           "label": "Active severe/extreme US alerts",
           "value": 200,
-          "asOf": "2026-12-29T04:22:47+00:00",
+          "asOf": "2026-12-29T04:38:42+00:00",
           "source": "NOAA/NWS active severe/extreme alerts, US",
           "unit": "alerts",
           "usable": true
@@ -315,7 +323,7 @@
           "id": "official",
           "label": "Fed press releases 24h",
           "value": 0,
-          "asOf": "2026-12-29T04:22:47+00:00",
+          "asOf": "2026-12-29T04:38:42+00:00",
           "source": "Federal Reserve official press RSS",
           "unit": "releases",
           "usable": true
@@ -341,8 +349,8 @@
         {
           "id": "energy",
           "label": "US48 hourly reported demand",
-          "value": 517885.0,
-          "asOf": "2026-12-29T03:00:00+00:00",
+          "value": 501328.0,
+          "asOf": "2026-12-29T04:00:00+00:00",
           "source": "EIA-930 US48 hourly reported demand",
           "unit": "MWh",
           "usable": true
@@ -404,7 +412,8 @@
         }
       ],
       "status": "ready",
-      "mode": "llm_selected"
+      "mode": "rules_fallback",
+      "aiError": "HTTP 429"
     },
     {
       "id": "shortvolume",
@@ -439,8 +448,7 @@
         }
       ],
       "status": "ready",
-      "mode": "rules_fallback",
-      "aiError": "HTTP 429"
+      "mode": "llm_selected"
     },
     {
       "id": "contracts",
@@ -472,8 +480,10 @@
     }
   ],
   "supervisor": {
-    "summary": "Context parțial nefavorabil riscului.",
-    "positive": [],
+    "summary": "Context mixt; există factori favorabili și nefavorabili.",
+    "positive": [
+      "Market Agent: Tehnologia are avans lunar."
+    ],
     "negative": [
       "Institutional Agent: Poziționarea netă nu s-a îmbunătățit. CFTC este săptămânal, nu intraday."
     ],
