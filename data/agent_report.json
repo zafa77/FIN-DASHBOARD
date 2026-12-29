@@ -42,7 +42,7 @@
       "method": "Pearson of changes over common observation dates"
     }
   ],
-  "generatedAt": "2026-12-29T04:39:29.538356+00:00",
+  "generatedAt": "2026-12-29T07:38:33.038690+00:00",
   "agents": [
     {
       "id": "macro",
@@ -412,8 +412,7 @@
         }
       ],
       "status": "ready",
-      "mode": "rules_fallback",
-      "aiError": "HTTP 429"
+      "mode": "llm_selected"
     },
     {
       "id": "shortvolume",
