@@ -42,7 +42,7 @@
       "method": "Pearson of changes over common observation dates"
     }
   ],
-  "generatedAt": "2026-12-29T12:46:37.601562+00:00",
+  "generatedAt": "2026-12-29T18:06:27.052254+00:00",
   "agents": [
     {
       "id": "macro",
@@ -250,16 +250,25 @@
         {
           "id": "news",
           "label": "News coverage share",
-          "value": 3.6839,
-          "asOf": "2026-12-28T00:00:00+00:00",
+          "value": 4.4206,
+          "asOf": "2026-12-29T16:30:00+00:00",
           "source": "GDELT",
           "unit": "%",
-          "usable": false
+          "usable": true
         }
       ],
-      "notes": [],
-      "status": "unavailable",
-      "mode": "rules"
+      "notes": [
+        {
+          "id": "coverage",
+          "ids": [
+            "news"
+          ],
+          "text": "Intensitatea știrilor monitorizate nu măsoară sentimentul și nu stabilește direcția Nasdaq.",
+          "direction": "neutral"
+        }
+      ],
+      "status": "ready",
+      "mode": "llm_selected"
     },
     {
       "id": "weather",
@@ -268,8 +277,8 @@
         {
           "id": "weather",
           "label": "Active severe/extreme US alerts",
-          "value": 188,
-          "asOf": "2026-12-29T12:45:38+00:00",
+          "value": 193,
+          "asOf": "2026-12-29T18:05:37+00:00",
           "source": "NOAA/NWS active severe/extreme alerts, US",
           "unit": "alerts",
           "usable": true
@@ -295,8 +304,8 @@
         {
           "id": "orbit",
           "label": "VIIRS detections 24h",
-          "value": 7786,
-          "asOf": "2026-12-29T11:44:00+00:00",
+          "value": 33105,
+          "asOf": "2026-12-29T17:57:00+00:00",
           "source": "NASA FIRMS VIIRS NOAA-20 NRT, nominal/high confidence, 24h",
           "unit": "detections",
           "usable": true
@@ -323,7 +332,7 @@
           "id": "official",
           "label": "Fed press releases 24h",
           "value": 0,
-          "asOf": "2026-12-29T12:45:37+00:00",
+          "asOf": "2026-12-29T18:05:35+00:00",
           "source": "Federal Reserve official press RSS",
           "unit": "releases",
           "usable": true
@@ -349,8 +358,8 @@
         {
           "id": "energy",
           "label": "US48 hourly reported demand",
-          "value": 477571.0,
-          "asOf": "2026-12-29T11:00:00+00:00",
+          "value": 510519.0,
+          "asOf": "2026-12-29T17:00:00+00:00",
           "source": "EIA-930 US48 hourly reported demand",
           "unit": "MWh",
           "usable": true
@@ -367,7 +376,8 @@
         }
       ],
       "status": "ready",
-      "mode": "llm_selected"
+      "mode": "rules_fallback",
+      "aiError": "HTTP 429"
     },
     {
       "id": "maritime",
@@ -376,16 +386,25 @@
         {
           "id": "maritime",
           "label": "Reported daily port calls",
-          "value": 4740,
-          "asOf": "2026-12-18",
+          "value": 3684,
+          "asOf": "2026-12-25",
           "source": "IMF PortWatch daily reported-port aggregate",
           "unit": "calls",
-          "usable": false
+          "usable": true
         }
       ],
-      "notes": [],
-      "status": "unavailable",
-      "mode": "rules"
+      "notes": [
+        {
+          "id": "context",
+          "ids": [
+            "maritime"
+          ],
+          "text": "Traficul portuar agregat este publicat cu întârziere; nu măsoară direct producția industrială sau fluxul de capital.",
+          "direction": "neutral"
+        }
+      ],
+      "status": "ready",
+      "mode": "llm_selected"
     },
     {
       "id": "volcurve",
@@ -412,7 +431,8 @@
         }
       ],
       "status": "ready",
-      "mode": "llm_selected"
+      "mode": "rules_fallback",
+      "aiError": "HTTP 429"
     },
     {
       "id": "shortvolume",
@@ -429,8 +449,8 @@
         {
           "id": "passengers",
           "label": "US airport checkpoint screenings",
-          "value": 2879446,
-          "asOf": "2026-12-27",
+          "value": 2651487,
+          "asOf": "2026-12-28",
           "source": "TSA daily US checkpoint screenings",
           "unit": "people",
           "usable": true
@@ -487,7 +507,7 @@
     "negative": [
       "Institutional Agent: Poziționarea netă nu s-a îmbunătățit. CFTC este săptămânal, nu intraday."
     ],
-    "ready": 12,
+    "ready": 14,
     "total": 15,
     "execution": "Fără confirmare CFD live. Nu este semnal de intrare și nu reprezintă probabilitate predictivă."
   },
