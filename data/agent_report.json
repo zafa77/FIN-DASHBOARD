@@ -42,7 +42,7 @@
       "method": "Pearson of changes over common observation dates"
     }
   ],
-  "generatedAt": "2026-12-29T20:26:41.862936+00:00",
+  "generatedAt": "2026-12-29T20:52:19.924806+00:00",
   "agents": [
     {
       "id": "macro",
@@ -250,16 +250,25 @@
         {
           "id": "news",
           "label": "News coverage share",
-          "value": 4.4206,
-          "asOf": "2026-12-29T16:30:00+00:00",
+          "value": 4.3783,
+          "asOf": "2026-12-29T19:45:00+00:00",
           "source": "GDELT",
           "unit": "%",
-          "usable": false
+          "usable": true
         }
       ],
-      "notes": [],
-      "status": "unavailable",
-      "mode": "rules"
+      "notes": [
+        {
+          "id": "coverage",
+          "ids": [
+            "news"
+          ],
+          "text": "Intensitatea știrilor monitorizate nu măsoară sentimentul și nu stabilește direcția Nasdaq.",
+          "direction": "neutral"
+        }
+      ],
+      "status": "ready",
+      "mode": "llm_selected"
     },
     {
       "id": "weather",
@@ -268,8 +277,8 @@
         {
           "id": "weather",
           "label": "Active severe/extreme US alerts",
-          "value": 193,
-          "asOf": "2026-12-29T18:15:35+00:00",
+          "value": 190,
+          "asOf": "2026-12-29T20:51:30+00:00",
           "source": "NOAA/NWS active severe/extreme alerts, US",
           "unit": "alerts",
           "usable": true
@@ -295,8 +304,8 @@
         {
           "id": "orbit",
           "label": "VIIRS detections 24h",
-          "value": 33105,
-          "asOf": "2026-12-29T17:57:00+00:00",
+          "value": 38340,
+          "asOf": "2026-12-29T19:43:00+00:00",
           "source": "NASA FIRMS VIIRS NOAA-20 NRT, nominal/high confidence, 24h",
           "unit": "detections",
           "usable": true
@@ -326,21 +335,12 @@
           "asOf": "2026-12-29T18:15:35+00:00",
           "source": "Federal Reserve official press RSS",
           "unit": "releases",
-          "usable": true
+          "usable": false
         }
       ],
-      "notes": [
-        {
-          "id": "context",
-          "ids": [
-            "official"
-          ],
-          "text": "Monitorizare a comunicatelor oficiale; numărul comunicatelor nu reprezintă sentiment sau surpriză monetară.",
-          "direction": "neutral"
-        }
-      ],
-      "status": "ready",
-      "mode": "llm_selected"
+      "notes": [],
+      "status": "unavailable",
+      "mode": "rules"
     },
     {
       "id": "energy",
@@ -349,8 +349,8 @@
         {
           "id": "energy",
           "label": "US48 hourly reported demand",
-          "value": 510519.0,
-          "asOf": "2026-12-29T17:00:00+00:00",
+          "value": 493179.0,
+          "asOf": "2026-12-29T20:00:00+00:00",
           "source": "EIA-930 US48 hourly reported demand",
           "unit": "MWh",
           "usable": true
@@ -421,8 +421,7 @@
         }
       ],
       "status": "ready",
-      "mode": "rules_fallback",
-      "aiError": "HTTP 429"
+      "mode": "llm_selected"
     },
     {
       "id": "shortvolume",
@@ -457,8 +456,7 @@
         }
       ],
       "status": "ready",
-      "mode": "rules_fallback",
-      "aiError": "HTTP 429"
+      "mode": "llm_selected"
     },
     {
       "id": "contracts",
