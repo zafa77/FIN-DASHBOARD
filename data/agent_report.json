@@ -42,7 +42,7 @@
       "method": "Pearson of changes over common observation dates"
     }
   ],
-  "generatedAt": "2026-12-29T18:16:26.315193+00:00",
+  "generatedAt": "2026-12-29T20:26:41.862936+00:00",
   "agents": [
     {
       "id": "macro",
@@ -142,8 +142,8 @@
         {
           "id": "breadth",
           "label": "NDX advances",
-          "value": 45.0,
-          "asOf": "2026-12-28",
+          "value": 29.0,
+          "asOf": "2026-12-29",
           "source": "Yahoo/Nasdaq breadth",
           "unit": "%",
           "usable": true
@@ -164,8 +164,8 @@
           "ids": [
             "breadth"
           ],
-          "text": "Participare echilibrată la ultima închidere.",
-          "direction": "neutral"
+          "text": "Participare slabă la ultima închidere.",
+          "direction": "negative"
         },
         {
           "id": "leadership",
@@ -313,8 +313,7 @@
         }
       ],
       "status": "ready",
-      "mode": "rules_fallback",
-      "aiError": "ValueError"
+      "mode": "llm_selected"
     },
     {
       "id": "official",
@@ -496,7 +495,8 @@
       "Market Agent: Tehnologia are avans lunar."
     ],
     "negative": [
-      "Institutional Agent: Poziționarea netă nu s-a îmbunătățit. CFTC este săptămânal, nu intraday."
+      "Institutional Agent: Poziționarea netă nu s-a îmbunătățit. CFTC este săptămânal, nu intraday.",
+      "Market Agent: Participare slabă la ultima închidere."
     ],
     "ready": 13,
     "total": 15,
