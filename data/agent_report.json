@@ -42,7 +42,7 @@
       "method": "Pearson of changes over common observation dates"
     }
   ],
-  "generatedAt": "2026-12-29T18:06:27.052254+00:00",
+  "generatedAt": "2026-12-29T18:16:26.315193+00:00",
   "agents": [
     {
       "id": "macro",
@@ -151,8 +151,8 @@
         {
           "id": "tech",
           "label": "XLK 1M",
-          "value": 6.663,
-          "asOf": "2026-12-24",
+          "value": 7.424,
+          "asOf": "2026-12-28",
           "source": "State Street NAV",
           "unit": "%",
           "usable": true
@@ -254,21 +254,12 @@
           "asOf": "2026-12-29T16:30:00+00:00",
           "source": "GDELT",
           "unit": "%",
-          "usable": true
+          "usable": false
         }
       ],
-      "notes": [
-        {
-          "id": "coverage",
-          "ids": [
-            "news"
-          ],
-          "text": "Intensitatea știrilor monitorizate nu măsoară sentimentul și nu stabilește direcția Nasdaq.",
-          "direction": "neutral"
-        }
-      ],
-      "status": "ready",
-      "mode": "llm_selected"
+      "notes": [],
+      "status": "unavailable",
+      "mode": "rules"
     },
     {
       "id": "weather",
@@ -278,7 +269,7 @@
           "id": "weather",
           "label": "Active severe/extreme US alerts",
           "value": 193,
-          "asOf": "2026-12-29T18:05:37+00:00",
+          "asOf": "2026-12-29T18:15:35+00:00",
           "source": "NOAA/NWS active severe/extreme alerts, US",
           "unit": "alerts",
           "usable": true
@@ -322,7 +313,8 @@
         }
       ],
       "status": "ready",
-      "mode": "llm_selected"
+      "mode": "rules_fallback",
+      "aiError": "ValueError"
     },
     {
       "id": "official",
@@ -332,7 +324,7 @@
           "id": "official",
           "label": "Fed press releases 24h",
           "value": 0,
-          "asOf": "2026-12-29T18:05:35+00:00",
+          "asOf": "2026-12-29T18:15:35+00:00",
           "source": "Federal Reserve official press RSS",
           "unit": "releases",
           "usable": true
@@ -376,8 +368,7 @@
         }
       ],
       "status": "ready",
-      "mode": "rules_fallback",
-      "aiError": "HTTP 429"
+      "mode": "llm_selected"
     },
     {
       "id": "maritime",
@@ -507,7 +498,7 @@
     "negative": [
       "Institutional Agent: Poziționarea netă nu s-a îmbunătățit. CFTC este săptămânal, nu intraday."
     ],
-    "ready": 14,
+    "ready": 13,
     "total": 15,
     "execution": "Fără confirmare CFD live. Nu este semnal de intrare și nu reprezintă probabilitate predictivă."
   },
