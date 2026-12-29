@@ -31,10 +31,10 @@
     {
       "a": "DXY indicativ",
       "b": "Nasdaq-100 cash index",
-      "r": 0.122,
+      "r": 0.119,
       "n": 60,
-      "start": "2026-09-30",
-      "end": "2026-12-24",
+      "start": "2026-10-01",
+      "end": "2026-12-28",
       "sources": [
         "ECB/FRED",
         "Yahoo Finance ^NDX daily close (log change)"
@@ -42,7 +42,7 @@
       "method": "Pearson of changes over common observation dates"
     }
   ],
-  "generatedAt": "2026-12-28T22:57:00.577927+00:00",
+  "generatedAt": "2026-12-29T03:46:49.203081+00:00",
   "agents": [
     {
       "id": "macro",
@@ -61,7 +61,7 @@
           "id": "fed",
           "label": "Fed target upper",
           "value": 4.25,
-          "asOf": "2026-12-23",
+          "asOf": "2026-12-24",
           "source": "NY Fed/FRED",
           "unit": "%",
           "usable": true
@@ -69,8 +69,8 @@
         {
           "id": "dxy",
           "label": "DXY indicative 5D",
-          "value": 0.06,
-          "asOf": "2026-12-24",
+          "value": 0.18,
+          "asOf": "2026-12-28",
           "source": "ECB/FRED",
           "unit": "pts",
           "usable": true
@@ -155,7 +155,7 @@
           "asOf": "2026-12-23",
           "source": "State Street NAV",
           "unit": "%",
-          "usable": true
+          "usable": false
         }
       ],
       "notes": [
@@ -165,14 +165,6 @@
             "breadth"
           ],
           "text": "Participare largă la ultima închidere.",
-          "direction": "positive"
-        },
-        {
-          "id": "leadership",
-          "ids": [
-            "tech"
-          ],
-          "text": "Tehnologia are avans lunar.",
           "direction": "positive"
         }
       ],
@@ -268,8 +260,8 @@
         {
           "id": "weather",
           "label": "Active severe/extreme US alerts",
-          "value": 234,
-          "asOf": "2026-12-28T20:53:35+00:00",
+          "value": 205,
+          "asOf": "2026-12-29T03:46:01+00:00",
           "source": "NOAA/NWS active severe/extreme alerts, US",
           "unit": "alerts",
           "usable": true
@@ -295,8 +287,8 @@
         {
           "id": "orbit",
           "label": "VIIRS detections 24h",
-          "value": 26582,
-          "asOf": "2026-12-28T20:02:00+00:00",
+          "value": 31,
+          "asOf": "2026-12-29T00:43:00+00:00",
           "source": "NASA FIRMS VIIRS NOAA-20 NRT, nominal/high confidence, 24h",
           "unit": "detections",
           "usable": true
@@ -323,7 +315,7 @@
           "id": "official",
           "label": "Fed press releases 24h",
           "value": 0,
-          "asOf": "2026-12-28T20:53:35+00:00",
+          "asOf": "2026-12-29T03:46:00+00:00",
           "source": "Federal Reserve official press RSS",
           "unit": "releases",
           "usable": true
@@ -349,8 +341,8 @@
         {
           "id": "energy",
           "label": "US48 hourly reported demand",
-          "value": 499083.0,
-          "asOf": "2026-12-28T20:00:00+00:00",
+          "value": 524237.0,
+          "asOf": "2026-12-29T02:00:00+00:00",
           "source": "EIA-930 US48 hourly reported demand",
           "unit": "MWh",
           "usable": true
@@ -380,21 +372,12 @@
           "asOf": "2026-12-18",
           "source": "IMF PortWatch daily reported-port aggregate",
           "unit": "calls",
-          "usable": true
+          "usable": false
         }
       ],
-      "notes": [
-        {
-          "id": "context",
-          "ids": [
-            "maritime"
-          ],
-          "text": "Traficul portuar agregat este publicat cu întârziere; nu măsoară direct producția industrială sau fluxul de capital.",
-          "direction": "neutral"
-        }
-      ],
-      "status": "ready",
-      "mode": "llm_selected"
+      "notes": [],
+      "status": "unavailable",
+      "mode": "rules"
     },
     {
       "id": "volcurve",
@@ -403,8 +386,8 @@
         {
           "id": "volcurve",
           "label": "VIX3M minus VIX",
-          "value": 3.89,
-          "asOf": "2026-12-24",
+          "value": 2.82,
+          "asOf": "2026-12-28",
           "source": "Cboe daily volatility index closes",
           "unit": "pts",
           "usable": true
@@ -421,8 +404,7 @@
         }
       ],
       "status": "ready",
-      "mode": "rules_fallback",
-      "aiError": "HTTP 429"
+      "mode": "llm_selected"
     },
     {
       "id": "shortvolume",
@@ -457,8 +439,7 @@
         }
       ],
       "status": "ready",
-      "mode": "rules_fallback",
-      "aiError": "HTTP 429"
+      "mode": "llm_selected"
     },
     {
       "id": "contracts",
@@ -493,13 +474,12 @@
     "summary": "Context mixt; există factori favorabili și nefavorabili.",
     "positive": [
       "Market Agent: Participare largă la ultima închidere.",
-      "Market Agent: Tehnologia are avans lunar.",
       "Risk Agent: Volatilitatea implicită a scăzut, dar nu garantează creșterea Nasdaq."
     ],
     "negative": [
       "Institutional Agent: Poziționarea netă nu s-a îmbunătățit. CFTC este săptămânal, nu intraday."
     ],
-    "ready": 13,
+    "ready": 12,
     "total": 15,
     "execution": "Fără confirmare CFD live. Nu este semnal de intrare și nu reprezintă probabilitate predictivă."
   },
