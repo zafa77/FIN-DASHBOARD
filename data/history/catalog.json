@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-29T04:43:31+00:00",
+ "updatedAt": "2026-12-30T03:35:10+00:00",
  "columns": {
   "date": "observation date",
   "value": "value as published",
@@ -206,10 +206,10 @@
    "lagDays": 0,
    "note": "",
    "file": "fed_target_upper.csv",
-   "rows": 4380,
+   "rows": 4381,
    "first": "2015-01-01",
-   "last": "2026-12-28",
-   "lastKnownFrom": "2026-12-28",
+   "last": "2026-12-29",
+   "lastKnownFrom": "2026-12-29",
    "revisedDates": 0
   },
   {
@@ -223,10 +223,10 @@
    "lagDays": 0,
    "note": "",
    "file": "fed_target_lower.csv",
-   "rows": 4380,
+   "rows": 4381,
    "first": "2015-01-01",
-   "last": "2026-12-28",
-   "lastKnownFrom": "2026-12-28",
+   "last": "2026-12-29",
+   "lastKnownFrom": "2026-12-29",
    "revisedDates": 0
   },
   {
@@ -240,10 +240,10 @@
    "lagDays": 1,
    "note": "",
    "file": "fed_funds_effective.csv",
-   "rows": 4377,
+   "rows": 4380,
    "first": "2015-01-01",
-   "last": "2026-12-25",
-   "lastKnownFrom": "2026-12-26",
+   "last": "2026-12-28",
+   "lastKnownFrom": "2026-12-29",
    "revisedDates": 0
   },
   {
@@ -257,10 +257,10 @@
    "lagDays": 1,
    "note": "Starts April 2018.",
    "file": "sofr.csv",
-   "rows": 2180,
+   "rows": 2181,
    "first": "2018-04-03",
-   "last": "2026-12-24",
-   "lastKnownFrom": "2026-12-25",
+   "last": "2026-12-28",
+   "lastKnownFrom": "2026-12-29",
    "revisedDates": 0
   },
   {
@@ -274,10 +274,10 @@
    "lagDays": 1,
    "note": "",
    "file": "ust_3m.csv",
-   "rows": 2996,
+   "rows": 2997,
    "first": "2015-01-02",
-   "last": "2026-12-24",
-   "lastKnownFrom": "2026-12-25",
+   "last": "2026-12-28",
+   "lastKnownFrom": "2026-12-29",
    "revisedDates": 0
   },
   {
@@ -291,10 +291,10 @@
    "lagDays": 1,
    "note": "",
    "file": "ust_2y.csv",
-   "rows": 2996,
+   "rows": 2997,
    "first": "2015-01-02",
-   "last": "2026-12-24",
-   "lastKnownFrom": "2026-12-25",
+   "last": "2026-12-28",
+   "lastKnownFrom": "2026-12-29",
    "revisedDates": 0
   },
   {
@@ -308,10 +308,10 @@
    "lagDays": 1,
    "note": "",
    "file": "ust_10y.csv",
-   "rows": 2996,
+   "rows": 2997,
    "first": "2015-01-02",
-   "last": "2026-12-24",
-   "lastKnownFrom": "2026-12-25",
+   "last": "2026-12-28",
+   "lastKnownFrom": "2026-12-29",
    "revisedDates": 0
   },
   {
@@ -325,10 +325,10 @@
    "lagDays": 1,
    "note": "",
    "file": "ust_30y.csv",
-   "rows": 2996,
+   "rows": 2997,
    "first": "2015-01-02",
-   "last": "2026-12-24",
-   "lastKnownFrom": "2026-12-25",
+   "last": "2026-12-28",
+   "lastKnownFrom": "2026-12-29",
    "revisedDates": 0
   },
   {
@@ -342,10 +342,10 @@
    "lagDays": 1,
    "note": "",
    "file": "ust_10y_2y.csv",
-   "rows": 2997,
+   "rows": 2998,
    "first": "2015-01-02",
-   "last": "2026-12-28",
-   "lastKnownFrom": "2026-12-29",
+   "last": "2026-12-29",
+   "lastKnownFrom": "2026-12-30",
    "revisedDates": 0
   },
   {
@@ -359,10 +359,10 @@
    "lagDays": 1,
    "note": "",
    "file": "ust_10y_3m.csv",
-   "rows": 2997,
+   "rows": 2998,
    "first": "2015-01-02",
-   "last": "2026-12-28",
-   "lastKnownFrom": "2026-12-29",
+   "last": "2026-12-29",
+   "lastKnownFrom": "2026-12-30",
    "revisedDates": 0
   },
   {
@@ -376,10 +376,10 @@
    "lagDays": 1,
    "note": "",
    "file": "ust_10y_real.csv",
-   "rows": 2996,
+   "rows": 2997,
    "first": "2015-01-02",
-   "last": "2026-12-24",
-   "lastKnownFrom": "2026-12-25",
+   "last": "2026-12-28",
+   "lastKnownFrom": "2026-12-29",
    "revisedDates": 0
   },
   {
@@ -393,10 +393,10 @@
    "lagDays": 1,
    "note": "",
    "file": "breakeven_10y.csv",
-   "rows": 2997,
+   "rows": 2998,
    "first": "2015-01-02",
-   "last": "2026-12-28",
-   "lastKnownFrom": "2026-12-29",
+   "last": "2026-12-29",
+   "lastKnownFrom": "2026-12-30",
    "revisedDates": 0
   },
   {
@@ -410,10 +410,10 @@
    "lagDays": 0,
    "note": "",
    "file": "fed_reverse_repo.csv",
-   "rows": 2987,
+   "rows": 2988,
    "first": "2015-01-02",
-   "last": "2026-12-28",
-   "lastKnownFrom": "2026-12-28",
+   "last": "2026-12-29",
+   "lastKnownFrom": "2026-12-29",
    "revisedDates": 0
   },
   {
@@ -529,10 +529,10 @@
    "lagDays": 0,
    "note": "Daily close.",
    "file": "vix.csv",
-   "rows": 3048,
+   "rows": 3049,
    "first": "2015-01-02",
-   "last": "2026-12-28",
-   "lastKnownFrom": "2026-12-28",
+   "last": "2026-12-29",
+   "lastKnownFrom": "2026-12-29",
    "revisedDates": 0
   },
   {
@@ -546,10 +546,10 @@
    "lagDays": 0,
    "note": "Daily close.",
    "file": "vix9d.csv",
-   "rows": 3014,
+   "rows": 3015,
    "first": "2015-01-02",
-   "last": "2026-12-28",
-   "lastKnownFrom": "2026-12-28",
+   "last": "2026-12-29",
+   "lastKnownFrom": "2026-12-29",
    "revisedDates": 0
   },
   {
@@ -563,10 +563,10 @@
    "lagDays": 0,
    "note": "Daily close.",
    "file": "vix3m.csv",
-   "rows": 3014,
+   "rows": 3015,
    "first": "2015-01-02",
-   "last": "2026-12-28",
-   "lastKnownFrom": "2026-12-28",
+   "last": "2026-12-29",
+   "lastKnownFrom": "2026-12-29",
    "revisedDates": 0
   },
   {
@@ -580,10 +580,10 @@
    "lagDays": 0,
    "note": "Daily close.",
    "file": "vix6m.csv",
-   "rows": 3014,
+   "rows": 3015,
    "first": "2015-01-02",
-   "last": "2026-12-28",
-   "lastKnownFrom": "2026-12-28",
+   "last": "2026-12-29",
+   "lastKnownFrom": "2026-12-29",
    "revisedDates": 0
   },
   {
@@ -597,10 +597,10 @@
    "lagDays": 0,
    "note": "Daily close.",
    "file": "vvix.csv",
-   "rows": 3014,
+   "rows": 3015,
    "first": "2015-01-02",
-   "last": "2026-12-28",
-   "lastKnownFrom": "2026-12-28",
+   "last": "2026-12-29",
+   "lastKnownFrom": "2026-12-29",
    "revisedDates": 0
   },
   {
@@ -614,10 +614,10 @@
    "lagDays": 0,
    "note": "Daily close.",
    "file": "ovx.csv",
-   "rows": 3012,
+   "rows": 3013,
    "first": "2015-01-02",
-   "last": "2026-12-28",
-   "lastKnownFrom": "2026-12-28",
+   "last": "2026-12-29",
+   "lastKnownFrom": "2026-12-29",
    "revisedDates": 0
   },
   {
@@ -631,10 +631,10 @@
    "lagDays": 0,
    "note": "Daily close.",
    "file": "skew.csv",
-   "rows": 3010,
+   "rows": 3011,
    "first": "2015-01-02",
-   "last": "2026-12-28",
-   "lastKnownFrom": "2026-12-28",
+   "last": "2026-12-29",
+   "lastKnownFrom": "2026-12-29",
    "revisedDates": 0
   },
   {
