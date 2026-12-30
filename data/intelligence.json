@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-30T17:42:16+00:00",
+  "checkedAt": "2026-12-30T17:45:30+00:00",
   "lastAttemptAt": {
     "orbit": "2026-12-30T17:41:55+00:00"
   },
@@ -48,8 +48,8 @@
     },
     "weather": {
       "source": "NOAA/NWS active severe/extreme alerts, US",
-      "asOf": "2026-12-30T17:41:56+00:00",
-      "value": 217,
+      "asOf": "2026-12-30T17:45:16+00:00",
+      "value": 218,
       "items": [
         {
           "name": "Flood Warning",
@@ -65,7 +65,7 @@
         },
         {
           "name": "Flood Watch",
-          "count": 24
+          "count": 25
         },
         {
           "name": "Heavy Freezing Spray Warning",
@@ -88,7 +88,7 @@
     },
     "official": {
       "source": "Federal Reserve official press RSS",
-      "asOf": "2026-12-30T17:41:55+00:00",
+      "asOf": "2026-12-30T17:45:15+00:00",
       "latestPublication": "2026-12-29T19:00:00+00:00",
       "value": 1,
       "items": [
