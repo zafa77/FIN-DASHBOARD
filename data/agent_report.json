@@ -31,10 +31,10 @@
     {
       "a": "DXY indicativ",
       "b": "Nasdaq-100 cash index",
-      "r": 0.119,
+      "r": 0.111,
       "n": 60,
-      "start": "2026-10-01",
-      "end": "2026-12-28",
+      "start": "2026-10-02",
+      "end": "2026-12-29",
       "sources": [
         "ECB/FRED",
         "Yahoo Finance ^NDX daily close (log change)"
@@ -42,7 +42,7 @@
       "method": "Pearson of changes over common observation dates"
     }
   ],
-  "generatedAt": "2026-12-29T20:52:19.924806+00:00",
+  "generatedAt": "2026-12-30T01:56:06.615314+00:00",
   "agents": [
     {
       "id": "macro",
@@ -61,7 +61,7 @@
           "id": "fed",
           "label": "Fed target upper",
           "value": 4.25,
-          "asOf": "2026-12-24",
+          "asOf": "2026-12-28",
           "source": "NY Fed/FRED",
           "unit": "%",
           "usable": true
@@ -69,8 +69,8 @@
         {
           "id": "dxy",
           "label": "DXY indicative 5D",
-          "value": 0.18,
-          "asOf": "2026-12-28",
+          "value": 0.36,
+          "asOf": "2026-12-29",
           "source": "ECB/FRED",
           "unit": "pts",
           "usable": true
@@ -160,14 +160,6 @@
       ],
       "notes": [
         {
-          "id": "participation",
-          "ids": [
-            "breadth"
-          ],
-          "text": "Participare slabă la ultima închidere.",
-          "direction": "negative"
-        },
-        {
           "id": "leadership",
           "ids": [
             "tech"
@@ -254,21 +246,12 @@
           "asOf": "2026-12-29T19:45:00+00:00",
           "source": "GDELT",
           "unit": "%",
-          "usable": true
+          "usable": false
         }
       ],
-      "notes": [
-        {
-          "id": "coverage",
-          "ids": [
-            "news"
-          ],
-          "text": "Intensitatea știrilor monitorizate nu măsoară sentimentul și nu stabilește direcția Nasdaq.",
-          "direction": "neutral"
-        }
-      ],
-      "status": "ready",
-      "mode": "llm_selected"
+      "notes": [],
+      "status": "unavailable",
+      "mode": "rules"
     },
     {
       "id": "weather",
@@ -277,8 +260,8 @@
         {
           "id": "weather",
           "label": "Active severe/extreme US alerts",
-          "value": 190,
-          "asOf": "2026-12-29T20:51:30+00:00",
+          "value": 216,
+          "asOf": "2026-12-30T01:55:22+00:00",
           "source": "NOAA/NWS active severe/extreme alerts, US",
           "unit": "alerts",
           "usable": true
@@ -308,33 +291,6 @@
           "asOf": "2026-12-29T19:43:00+00:00",
           "source": "NASA FIRMS VIIRS NOAA-20 NRT, nominal/high confidence, 24h",
           "unit": "detections",
-          "usable": true
-        }
-      ],
-      "notes": [
-        {
-          "id": "context",
-          "ids": [
-            "orbit"
-          ],
-          "text": "Anomaliile termice pot include incendii și activitate industrială; nu reprezintă direct producție de petrol sau gaze.",
-          "direction": "neutral"
-        }
-      ],
-      "status": "ready",
-      "mode": "llm_selected"
-    },
-    {
-      "id": "official",
-      "name": "Fed Watch",
-      "facts": [
-        {
-          "id": "official",
-          "label": "Fed press releases 24h",
-          "value": 0,
-          "asOf": "2026-12-29T18:15:35+00:00",
-          "source": "Federal Reserve official press RSS",
-          "unit": "releases",
           "usable": false
         }
       ],
@@ -343,14 +299,41 @@
       "mode": "rules"
     },
     {
+      "id": "official",
+      "name": "Fed Watch",
+      "facts": [
+        {
+          "id": "official",
+          "label": "Fed press releases 24h",
+          "value": 1,
+          "asOf": "2026-12-30T01:55:21+00:00",
+          "source": "Federal Reserve official press RSS",
+          "unit": "releases",
+          "usable": true
+        }
+      ],
+      "notes": [
+        {
+          "id": "context",
+          "ids": [
+            "official"
+          ],
+          "text": "Monitorizare a comunicatelor oficiale; numărul comunicatelor nu reprezintă sentiment sau surpriză monetară.",
+          "direction": "neutral"
+        }
+      ],
+      "status": "ready",
+      "mode": "llm_selected"
+    },
+    {
       "id": "energy",
       "name": "Energy Agent",
       "facts": [
         {
           "id": "energy",
           "label": "US48 hourly reported demand",
-          "value": 493179.0,
-          "asOf": "2026-12-29T20:00:00+00:00",
+          "value": 525226.0,
+          "asOf": "2026-12-30T01:00:00+00:00",
           "source": "EIA-930 US48 hourly reported demand",
           "unit": "MWh",
           "usable": true
@@ -483,8 +466,7 @@
         }
       ],
       "status": "ready",
-      "mode": "rules_fallback",
-      "aiError": "HTTP 429"
+      "mode": "llm_selected"
     }
   ],
   "supervisor": {
@@ -493,10 +475,9 @@
       "Market Agent: Tehnologia are avans lunar."
     ],
     "negative": [
-      "Institutional Agent: Poziționarea netă nu s-a îmbunătățit. CFTC este săptămânal, nu intraday.",
-      "Market Agent: Participare slabă la ultima închidere."
+      "Institutional Agent: Poziționarea netă nu s-a îmbunătățit. CFTC este săptămânal, nu intraday."
     ],
-    "ready": 13,
+    "ready": 12,
     "total": 15,
     "execution": "Fără confirmare CFD live. Nu este semnal de intrare și nu reprezintă probabilitate predictivă."
   },
