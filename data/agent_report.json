@@ -42,7 +42,7 @@
       "method": "Pearson of changes over common observation dates"
     }
   ],
-  "generatedAt": "2026-12-30T19:53:01.693278+00:00",
+  "generatedAt": "2026-12-30T23:45:45.051956+00:00",
   "agents": [
     {
       "id": "macro",
@@ -61,7 +61,7 @@
           "id": "fed",
           "label": "Fed target upper",
           "value": 4.25,
-          "asOf": "2026-12-28",
+          "asOf": "2026-12-29",
           "source": "NY Fed/FRED",
           "unit": "%",
           "usable": true
@@ -69,8 +69,8 @@
         {
           "id": "dxy",
           "label": "DXY indicative 5D",
-          "value": 0.36,
-          "asOf": "2026-12-29",
+          "value": 0.8,
+          "asOf": "2026-12-30",
           "source": "ECB/FRED",
           "unit": "pts",
           "usable": true
@@ -268,8 +268,8 @@
         {
           "id": "weather",
           "label": "Active severe/extreme US alerts",
-          "value": 218,
-          "asOf": "2026-12-30T17:55:51+00:00",
+          "value": 212,
+          "asOf": "2026-12-30T23:44:44+00:00",
           "source": "NOAA/NWS active severe/extreme alerts, US",
           "unit": "alerts",
           "usable": true
@@ -295,8 +295,8 @@
         {
           "id": "orbit",
           "label": "VIIRS detections 24h",
-          "value": 34413,
-          "asOf": "2026-12-30T17:37:00+00:00",
+          "value": 39480,
+          "asOf": "2026-12-30T21:03:00+00:00",
           "source": "NASA FIRMS VIIRS NOAA-20 NRT, nominal/high confidence, 24h",
           "unit": "detections",
           "usable": true
@@ -323,7 +323,7 @@
           "id": "official",
           "label": "Fed press releases 24h",
           "value": 1,
-          "asOf": "2026-12-30T17:55:50+00:00",
+          "asOf": "2026-12-30T23:44:43+00:00",
           "source": "Federal Reserve official press RSS",
           "unit": "releases",
           "usable": true
@@ -447,8 +447,7 @@
         }
       ],
       "status": "ready",
-      "mode": "rules_fallback",
-      "aiError": "HTTP 429"
+      "mode": "llm_selected"
     },
     {
       "id": "contracts",
@@ -475,7 +474,8 @@
         }
       ],
       "status": "ready",
-      "mode": "llm_selected"
+      "mode": "rules_fallback",
+      "aiError": "HTTP 429"
     }
   ],
   "supervisor": {
