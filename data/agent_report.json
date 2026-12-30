@@ -42,7 +42,7 @@
       "method": "Pearson of changes over common observation dates"
     }
   ],
-  "generatedAt": "2026-12-30T17:56:53.911329+00:00",
+  "generatedAt": "2026-12-30T19:53:01.693278+00:00",
   "agents": [
     {
       "id": "macro",
@@ -142,8 +142,8 @@
         {
           "id": "breadth",
           "label": "NDX advances",
-          "value": 38.0,
-          "asOf": "2026-12-29",
+          "value": 15.1515,
+          "asOf": "2026-12-30",
           "source": "Yahoo/Nasdaq breadth",
           "unit": "%",
           "usable": true
@@ -447,7 +447,8 @@
         }
       ],
       "status": "ready",
-      "mode": "llm_selected"
+      "mode": "rules_fallback",
+      "aiError": "HTTP 429"
     },
     {
       "id": "contracts",
@@ -474,8 +475,7 @@
         }
       ],
       "status": "ready",
-      "mode": "rules_fallback",
-      "aiError": "HTTP 429"
+      "mode": "llm_selected"
     }
   ],
   "supervisor": {
