@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T00:57:11+00:00",
+  "updatedAt": "2026-12-30T20:27:24+00:00",
   "source": "Official BLS / NY Fed / U.S. Treasury / ECB / FRED",
   "sourceUrls": [
     "https://api.bls.gov/publicAPI/v2/timeseries/data/CUUR0000SA0",
@@ -168,7 +168,7 @@
     "source": "U.S. Bureau of Labor Statistics"
   },
   "fed": {
-    "asOf": "2026-12-28",
+    "asOf": "2026-12-29",
     "lower": 4.0,
     "upper": 4.25,
     "deltaUpper12mPp": 0.5,
@@ -204,7 +204,7 @@
         "upper": 4.25
       },
       {
-        "date": "2026-12-28",
+        "date": "2026-12-29",
         "lower": 4.0,
         "upper": 4.25
       }
@@ -223,15 +223,11 @@
     "source": "Federal Reserve Bank of New York – published target range"
   },
   "dxy": {
-    "asOf": "2026-12-29",
-    "value": 106.5,
-    "oneDayPts": 0.14,
-    "fiveDayPts": 0.36,
+    "asOf": "2026-12-30",
+    "value": 107.01,
+    "oneDayPts": 0.51,
+    "fiveDayPts": 0.8,
     "history": [
-      {
-        "date": "2026-09-29",
-        "value": 101.27
-      },
       {
         "date": "2026-09-30",
         "value": 101.23
@@ -487,6 +483,10 @@
       {
         "date": "2026-12-29",
         "value": 106.5
+      },
+      {
+        "date": "2026-12-30",
+        "value": 107.01
       }
     ],
     "source": "ECB daily reference FX rates; ICE basket formula (indicative, not official DXY)",
