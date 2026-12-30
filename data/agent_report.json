@@ -42,7 +42,7 @@
       "method": "Pearson of changes over common observation dates"
     }
   ],
-  "generatedAt": "2026-12-30T17:46:05.566230+00:00",
+  "generatedAt": "2026-12-30T17:56:53.911329+00:00",
   "agents": [
     {
       "id": "macro",
@@ -151,8 +151,8 @@
         {
           "id": "tech",
           "label": "XLK 1M",
-          "value": 7.424,
-          "asOf": "2026-12-28",
+          "value": 3.925,
+          "asOf": "2026-12-29",
           "source": "State Street NAV",
           "unit": "%",
           "usable": true
@@ -269,7 +269,7 @@
           "id": "weather",
           "label": "Active severe/extreme US alerts",
           "value": 218,
-          "asOf": "2026-12-30T17:45:16+00:00",
+          "asOf": "2026-12-30T17:55:51+00:00",
           "source": "NOAA/NWS active severe/extreme alerts, US",
           "unit": "alerts",
           "usable": true
@@ -323,7 +323,7 @@
           "id": "official",
           "label": "Fed press releases 24h",
           "value": 1,
-          "asOf": "2026-12-30T17:45:15+00:00",
+          "asOf": "2026-12-30T17:55:50+00:00",
           "source": "Federal Reserve official press RSS",
           "unit": "releases",
           "usable": true
@@ -353,21 +353,12 @@
           "asOf": "2026-12-30T16:00:00+00:00",
           "source": "EIA-930 US48 hourly reported demand",
           "unit": "MWh",
-          "usable": true
+          "usable": false
         }
       ],
-      "notes": [
-        {
-          "id": "context",
-          "ids": [
-            "energy"
-          ],
-          "text": "Cererea de energie depinde de vreme, oră și industrie; nu este semnal direcțional Nasdaq.",
-          "direction": "neutral"
-        }
-      ],
-      "status": "ready",
-      "mode": "llm_selected"
+      "notes": [],
+      "status": "unavailable",
+      "mode": "rules"
     },
     {
       "id": "maritime",
@@ -421,8 +412,7 @@
         }
       ],
       "status": "ready",
-      "mode": "rules_fallback",
-      "aiError": "HTTP 429"
+      "mode": "llm_selected"
     },
     {
       "id": "shortvolume",
@@ -457,8 +447,7 @@
         }
       ],
       "status": "ready",
-      "mode": "rules_fallback",
-      "aiError": "HTTP 429"
+      "mode": "llm_selected"
     },
     {
       "id": "contracts",
@@ -498,7 +487,7 @@
       "Institutional Agent: Poziționarea netă nu s-a îmbunătățit. CFTC este săptămânal, nu intraday.",
       "Market Agent: Participare slabă la ultima închidere."
     ],
-    "ready": 13,
+    "ready": 12,
     "total": 15,
     "execution": "Fără confirmare CFD live. Nu este semnal de intrare și nu reprezintă probabilitate predictivă."
   },
