@@ -42,7 +42,7 @@
       "method": "Pearson of changes over common observation dates"
     }
   ],
-  "generatedAt": "2026-12-31T15:27:43.554597+00:00",
+  "generatedAt": "2026-12-31T17:56:26.251943+00:00",
   "agents": [
     {
       "id": "macro",
@@ -254,21 +254,12 @@
           "asOf": "2026-12-31T14:15:00+00:00",
           "source": "GDELT",
           "unit": "%",
-          "usable": true
+          "usable": false
         }
       ],
-      "notes": [
-        {
-          "id": "coverage",
-          "ids": [
-            "news"
-          ],
-          "text": "Intensitatea știrilor monitorizate nu măsoară sentimentul și nu stabilește direcția Nasdaq.",
-          "direction": "neutral"
-        }
-      ],
-      "status": "ready",
-      "mode": "llm_selected"
+      "notes": [],
+      "status": "unavailable",
+      "mode": "rules"
     },
     {
       "id": "weather",
@@ -277,8 +268,8 @@
         {
           "id": "weather",
           "label": "Active severe/extreme US alerts",
-          "value": 187,
-          "asOf": "2026-12-31T15:26:49+00:00",
+          "value": 182,
+          "asOf": "2026-12-31T17:55:49+00:00",
           "source": "NOAA/NWS active severe/extreme alerts, US",
           "unit": "alerts",
           "usable": true
@@ -304,8 +295,8 @@
         {
           "id": "orbit",
           "label": "VIIRS detections 24h",
-          "value": 26485,
-          "asOf": "2026-12-31T12:57:00+00:00",
+          "value": 33840,
+          "asOf": "2026-12-31T17:19:00+00:00",
           "source": "NASA FIRMS VIIRS NOAA-20 NRT, nominal/high confidence, 24h",
           "unit": "detections",
           "usable": true
@@ -332,7 +323,7 @@
           "id": "official",
           "label": "Fed press releases 24h",
           "value": 1,
-          "asOf": "2026-12-31T15:26:47+00:00",
+          "asOf": "2026-12-31T17:55:48+00:00",
           "source": "Federal Reserve official press RSS",
           "unit": "releases",
           "usable": true
@@ -358,8 +349,8 @@
         {
           "id": "energy",
           "label": "US48 hourly reported demand",
-          "value": 536829.0,
-          "asOf": "2026-12-31T14:00:00+00:00",
+          "value": 519132.0,
+          "asOf": "2026-12-31T16:00:00+00:00",
           "source": "EIA-930 US48 hourly reported demand",
           "unit": "MWh",
           "usable": true
@@ -431,8 +422,7 @@
         }
       ],
       "status": "ready",
-      "mode": "rules_fallback",
-      "aiError": "HTTP 429"
+      "mode": "llm_selected"
     },
     {
       "id": "shortvolume",
@@ -507,7 +497,7 @@
     "negative": [
       "Market Agent: Participare slabă la ultima închidere."
     ],
-    "ready": 14,
+    "ready": 13,
     "total": 15,
     "execution": "Fără confirmare CFD live. Nu este semnal de intrare și nu reprezintă probabilitate predictivă."
   },
