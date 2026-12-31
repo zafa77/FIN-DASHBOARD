@@ -42,7 +42,7 @@
       "method": "Pearson of changes over common observation dates"
     }
   ],
-  "generatedAt": "2026-12-31T20:11:19.714023+00:00",
+  "generatedAt": "2026-12-31T21:56:55.022100+00:00",
   "agents": [
     {
       "id": "macro",
@@ -61,7 +61,7 @@
           "id": "fed",
           "label": "Fed target upper",
           "value": 4.25,
-          "asOf": "2026-12-29",
+          "asOf": "2026-12-30",
           "source": "NY Fed/FRED",
           "unit": "%",
           "usable": true
@@ -69,8 +69,8 @@
         {
           "id": "dxy",
           "label": "DXY indicative 5D",
-          "value": 0.8,
-          "asOf": "2026-12-30",
+          "value": 0.76,
+          "asOf": "2026-12-31",
           "source": "ECB/FRED",
           "unit": "pts",
           "usable": true
@@ -268,8 +268,8 @@
         {
           "id": "weather",
           "label": "Active severe/extreme US alerts",
-          "value": 173,
-          "asOf": "2026-12-31T18:04:04+00:00",
+          "value": 181,
+          "asOf": "2026-12-31T21:56:17+00:00",
           "source": "NOAA/NWS active severe/extreme alerts, US",
           "unit": "alerts",
           "usable": true
@@ -295,8 +295,8 @@
         {
           "id": "orbit",
           "label": "VIIRS detections 24h",
-          "value": 33840,
-          "asOf": "2026-12-31T17:19:00+00:00",
+          "value": 37067,
+          "asOf": "2026-12-31T20:44:00+00:00",
           "source": "NASA FIRMS VIIRS NOAA-20 NRT, nominal/high confidence, 24h",
           "unit": "detections",
           "usable": true
@@ -322,8 +322,8 @@
         {
           "id": "official",
           "label": "Fed press releases 24h",
-          "value": 1,
-          "asOf": "2026-12-31T18:04:03+00:00",
+          "value": 0,
+          "asOf": "2026-12-31T21:56:17+00:00",
           "source": "Federal Reserve official press RSS",
           "unit": "releases",
           "usable": true
@@ -349,8 +349,8 @@
         {
           "id": "energy",
           "label": "US48 hourly reported demand",
-          "value": 494470.0,
-          "asOf": "2026-12-31T17:00:00+00:00",
+          "value": 469447.0,
+          "asOf": "2026-12-31T21:00:00+00:00",
           "source": "EIA-930 US48 hourly reported demand",
           "unit": "MWh",
           "usable": true
@@ -421,7 +421,8 @@
         }
       ],
       "status": "ready",
-      "mode": "llm_selected"
+      "mode": "rules_fallback",
+      "aiError": "HTTP 429"
     },
     {
       "id": "shortvolume",
