@@ -42,7 +42,7 @@
       "method": "Pearson of changes over common observation dates"
     }
   ],
-  "generatedAt": "2026-12-31T03:43:23.233703+00:00",
+  "generatedAt": "2026-12-31T06:47:33.088185+00:00",
   "agents": [
     {
       "id": "macro",
@@ -268,8 +268,8 @@
         {
           "id": "weather",
           "label": "Active severe/extreme US alerts",
-          "value": 193,
-          "asOf": "2026-12-31T03:42:18+00:00",
+          "value": 196,
+          "asOf": "2026-12-31T06:46:32+00:00",
           "source": "NOAA/NWS active severe/extreme alerts, US",
           "unit": "alerts",
           "usable": true
@@ -286,8 +286,7 @@
         }
       ],
       "status": "ready",
-      "mode": "rules_fallback",
-      "aiError": "ValueError"
+      "mode": "llm_selected"
     },
     {
       "id": "orbit",
@@ -296,8 +295,8 @@
         {
           "id": "orbit",
           "label": "VIIRS detections 24h",
-          "value": 2998,
-          "asOf": "2026-12-31T01:02:00+00:00",
+          "value": 4635,
+          "asOf": "2026-12-31T05:55:00+00:00",
           "source": "NASA FIRMS VIIRS NOAA-20 NRT, nominal/high confidence, 24h",
           "unit": "detections",
           "usable": true
@@ -324,7 +323,7 @@
           "id": "official",
           "label": "Fed press releases 24h",
           "value": 1,
-          "asOf": "2026-12-31T03:42:18+00:00",
+          "asOf": "2026-12-31T06:46:31+00:00",
           "source": "Federal Reserve official press RSS",
           "unit": "releases",
           "usable": true
@@ -350,16 +349,25 @@
         {
           "id": "energy",
           "label": "US48 hourly reported demand",
-          "value": 530912.0,
-          "asOf": "2026-12-30T16:00:00+00:00",
+          "value": 517681.0,
+          "asOf": "2026-12-31T04:00:00+00:00",
           "source": "EIA-930 US48 hourly reported demand",
           "unit": "MWh",
-          "usable": false
+          "usable": true
         }
       ],
-      "notes": [],
-      "status": "unavailable",
-      "mode": "rules"
+      "notes": [
+        {
+          "id": "context",
+          "ids": [
+            "energy"
+          ],
+          "text": "Cererea de energie depinde de vreme, oră și industrie; nu este semnal direcțional Nasdaq.",
+          "direction": "neutral"
+        }
+      ],
+      "status": "ready",
+      "mode": "llm_selected"
     },
     {
       "id": "maritime",
@@ -413,7 +421,8 @@
         }
       ],
       "status": "ready",
-      "mode": "llm_selected"
+      "mode": "rules_fallback",
+      "aiError": "HTTP 429"
     },
     {
       "id": "shortvolume",
@@ -448,7 +457,8 @@
         }
       ],
       "status": "ready",
-      "mode": "llm_selected"
+      "mode": "rules_fallback",
+      "aiError": "HTTP 429"
     },
     {
       "id": "contracts",
@@ -487,7 +497,7 @@
     "negative": [
       "Market Agent: Participare slabă la ultima închidere."
     ],
-    "ready": 12,
+    "ready": 13,
     "total": 15,
     "execution": "Fără confirmare CFD live. Nu este semnal de intrare și nu reprezintă probabilitate predictivă."
   },
