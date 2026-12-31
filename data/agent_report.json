@@ -42,7 +42,7 @@
       "method": "Pearson of changes over common observation dates"
     }
   ],
-  "generatedAt": "2026-12-31T03:00:17.628886+00:00",
+  "generatedAt": "2026-12-31T03:43:23.233703+00:00",
   "agents": [
     {
       "id": "macro",
@@ -223,8 +223,8 @@
         {
           "id": "attention",
           "label": "Wikipedia attention ratio",
-          "value": 1.0,
-          "asOf": "2026-12-29",
+          "value": 1.18,
+          "asOf": "2026-12-30",
           "source": "Wikimedia",
           "unit": "x",
           "usable": true
@@ -254,21 +254,12 @@
           "asOf": "2026-12-31T02:00:00+00:00",
           "source": "GDELT",
           "unit": "%",
-          "usable": true
+          "usable": false
         }
       ],
-      "notes": [
-        {
-          "id": "coverage",
-          "ids": [
-            "news"
-          ],
-          "text": "Intensitatea știrilor monitorizate nu măsoară sentimentul și nu stabilește direcția Nasdaq.",
-          "direction": "neutral"
-        }
-      ],
-      "status": "ready",
-      "mode": "llm_selected"
+      "notes": [],
+      "status": "unavailable",
+      "mode": "rules"
     },
     {
       "id": "weather",
@@ -277,8 +268,8 @@
         {
           "id": "weather",
           "label": "Active severe/extreme US alerts",
-          "value": 199,
-          "asOf": "2026-12-31T02:59:19+00:00",
+          "value": 193,
+          "asOf": "2026-12-31T03:42:18+00:00",
           "source": "NOAA/NWS active severe/extreme alerts, US",
           "unit": "alerts",
           "usable": true
@@ -295,7 +286,8 @@
         }
       ],
       "status": "ready",
-      "mode": "llm_selected"
+      "mode": "rules_fallback",
+      "aiError": "ValueError"
     },
     {
       "id": "orbit",
@@ -304,8 +296,8 @@
         {
           "id": "orbit",
           "label": "VIIRS detections 24h",
-          "value": 10,
-          "asOf": "2026-12-31T00:15:00+00:00",
+          "value": 2998,
+          "asOf": "2026-12-31T01:02:00+00:00",
           "source": "NASA FIRMS VIIRS NOAA-20 NRT, nominal/high confidence, 24h",
           "unit": "detections",
           "usable": true
@@ -322,8 +314,7 @@
         }
       ],
       "status": "ready",
-      "mode": "rules_fallback",
-      "aiError": "ValueError"
+      "mode": "llm_selected"
     },
     {
       "id": "official",
@@ -333,7 +324,7 @@
           "id": "official",
           "label": "Fed press releases 24h",
           "value": 1,
-          "asOf": "2026-12-31T02:59:17+00:00",
+          "asOf": "2026-12-31T03:42:18+00:00",
           "source": "Federal Reserve official press RSS",
           "unit": "releases",
           "usable": true
@@ -422,8 +413,7 @@
         }
       ],
       "status": "ready",
-      "mode": "rules_fallback",
-      "aiError": "HTTP 429"
+      "mode": "llm_selected"
     },
     {
       "id": "shortvolume",
@@ -458,8 +448,7 @@
         }
       ],
       "status": "ready",
-      "mode": "rules_fallback",
-      "aiError": "HTTP 429"
+      "mode": "llm_selected"
     },
     {
       "id": "contracts",
@@ -498,7 +487,7 @@
     "negative": [
       "Market Agent: Participare slabă la ultima închidere."
     ],
-    "ready": 13,
+    "ready": 12,
     "total": 15,
     "execution": "Fără confirmare CFD live. Nu este semnal de intrare și nu reprezintă probabilitate predictivă."
   },
