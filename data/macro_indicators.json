@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T21:31:37+00:00",
+  "updatedAt": "2027-01-01T00:54:36+00:00",
   "source": "Official BLS / NY Fed / U.S. Treasury / ECB / FRED",
   "sourceUrls": [
     "https://api.bls.gov/publicAPI/v2/timeseries/data/CUUR0000SA0",
@@ -26,6 +26,7 @@
     "https://data-api.ecb.europa.eu/service/data/EXR/D.USD+JPY+GBP+CAD+SEK+CHF.EUR.SP00.A?startPeriod=2026-05-08&format=csvdata",
     "https://data-api.ecb.europa.eu/service/data/EXR/D.USD+JPY+GBP+CAD+SEK+CHF.EUR.SP00.A?startPeriod=2026-05-09&format=csvdata",
     "https://data-api.ecb.europa.eu/service/data/EXR/D.USD+JPY+GBP+CAD+SEK+CHF.EUR.SP00.A?startPeriod=2026-05-10&format=csvdata",
+    "https://data-api.ecb.europa.eu/service/data/EXR/D.USD+JPY+GBP+CAD+SEK+CHF.EUR.SP00.A?startPeriod=2026-05-11&format=csvdata",
     "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPIAUCNS&cosd=2021-01-01",
     "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXCAUS&cosd=2026-04-07",
     "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXJPUS&cosd=2026-04-07",
@@ -59,7 +60,8 @@
     "https://markets.newyorkfed.org/api/rates/unsecured/effr/search.json?startDate=2023-12-04&endDate=2026-12-28",
     "https://markets.newyorkfed.org/api/rates/unsecured/effr/search.json?startDate=2023-12-05&endDate=2026-12-29",
     "https://markets.newyorkfed.org/api/rates/unsecured/effr/search.json?startDate=2023-12-06&endDate=2026-12-30",
-    "https://markets.newyorkfed.org/api/rates/unsecured/effr/search.json?startDate=2023-12-07&endDate=2026-12-31"
+    "https://markets.newyorkfed.org/api/rates/unsecured/effr/search.json?startDate=2023-12-07&endDate=2026-12-31",
+    "https://markets.newyorkfed.org/api/rates/unsecured/effr/search.json?startDate=2023-12-08&endDate=2027-01-01"
   ],
   "cpi": {
     "asOf": "2026-11",
