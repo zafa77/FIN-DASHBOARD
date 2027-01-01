@@ -42,7 +42,7 @@
       "method": "Pearson of changes over common observation dates"
     }
   ],
-  "generatedAt": "2027-01-01T18:16:59.468393+00:00",
+  "generatedAt": "2027-01-01T18:28:34.904768+00:00",
   "agents": [
     {
       "id": "macro",
@@ -269,7 +269,7 @@
           "id": "weather",
           "label": "Active severe/extreme US alerts",
           "value": 142,
-          "asOf": "2027-01-01T18:16:19+00:00",
+          "asOf": "2027-01-01T18:27:56+00:00",
           "source": "NOAA/NWS active severe/extreme alerts, US",
           "unit": "alerts",
           "usable": true
@@ -323,7 +323,7 @@
           "id": "official",
           "label": "Fed press releases 24h",
           "value": 0,
-          "asOf": "2027-01-01T18:16:19+00:00",
+          "asOf": "2027-01-01T18:27:56+00:00",
           "source": "Federal Reserve official press RSS",
           "unit": "releases",
           "usable": true
