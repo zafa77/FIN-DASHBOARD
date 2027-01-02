@@ -42,7 +42,7 @@
       "method": "Pearson of changes over common observation dates"
     }
   ],
-  "generatedAt": "2027-01-01T20:26:55.111130+00:00",
+  "generatedAt": "2027-01-02T01:17:51.774014+00:00",
   "agents": [
     {
       "id": "macro",
@@ -177,7 +177,8 @@
         }
       ],
       "status": "ready",
-      "mode": "llm_selected"
+      "mode": "rules_fallback",
+      "aiError": "ValueError"
     },
     {
       "id": "risk",
@@ -227,12 +228,21 @@
           "asOf": "2026-12-31",
           "source": "Wikimedia",
           "unit": "x",
-          "usable": false
+          "usable": true
         }
       ],
-      "notes": [],
-      "status": "unavailable",
-      "mode": "rules"
+      "notes": [
+        {
+          "id": "interest",
+          "ids": [
+            "attention"
+          ],
+          "text": "Interesul public față de subiectul monitorizat este contextual; nu măsoară ordine sau fluxuri de capital.",
+          "direction": "neutral"
+        }
+      ],
+      "status": "ready",
+      "mode": "llm_selected"
     },
     {
       "id": "news",
@@ -241,16 +251,25 @@
         {
           "id": "news",
           "label": "News coverage share",
-          "value": 4.2675,
-          "asOf": "2026-12-31T14:15:00+00:00",
+          "value": 2.9218,
+          "asOf": "2027-01-02T00:45:00+00:00",
           "source": "GDELT",
           "unit": "%",
-          "usable": false
+          "usable": true
         }
       ],
-      "notes": [],
-      "status": "unavailable",
-      "mode": "rules"
+      "notes": [
+        {
+          "id": "coverage",
+          "ids": [
+            "news"
+          ],
+          "text": "Intensitatea știrilor monitorizate nu măsoară sentimentul și nu stabilește direcția Nasdaq.",
+          "direction": "neutral"
+        }
+      ],
+      "status": "ready",
+      "mode": "llm_selected"
     },
     {
       "id": "weather",
@@ -260,7 +279,7 @@
           "id": "weather",
           "label": "Active severe/extreme US alerts",
           "value": 154,
-          "asOf": "2027-01-01T19:59:58+00:00",
+          "asOf": "2027-01-02T01:16:47+00:00",
           "source": "NOAA/NWS active severe/extreme alerts, US",
           "unit": "alerts",
           "usable": true
@@ -290,21 +309,12 @@
           "asOf": "2027-01-01T18:40:00+00:00",
           "source": "NASA FIRMS VIIRS NOAA-20 NRT, nominal/high confidence, 24h",
           "unit": "detections",
-          "usable": true
+          "usable": false
         }
       ],
-      "notes": [
-        {
-          "id": "context",
-          "ids": [
-            "orbit"
-          ],
-          "text": "Anomaliile termice pot include incendii și activitate industrială; nu reprezintă direct producție de petrol sau gaze.",
-          "direction": "neutral"
-        }
-      ],
-      "status": "ready",
-      "mode": "llm_selected"
+      "notes": [],
+      "status": "unavailable",
+      "mode": "rules"
     },
     {
       "id": "official",
@@ -314,7 +324,7 @@
           "id": "official",
           "label": "Fed press releases 24h",
           "value": 0,
-          "asOf": "2027-01-01T19:59:56+00:00",
+          "asOf": "2027-01-02T01:16:46+00:00",
           "source": "Federal Reserve official press RSS",
           "unit": "releases",
           "usable": true
@@ -340,8 +350,8 @@
         {
           "id": "energy",
           "label": "US48 hourly reported demand",
-          "value": 442521.0,
-          "asOf": "2027-01-01T19:00:00+00:00",
+          "value": 473644.0,
+          "asOf": "2027-01-02T00:00:00+00:00",
           "source": "EIA-930 US48 hourly reported demand",
           "unit": "MWh",
           "usable": true
@@ -413,7 +423,7 @@
       ],
       "status": "ready",
       "mode": "rules_fallback",
-      "aiError": "ValueError"
+      "aiError": "HTTP 429"
     },
     {
       "id": "shortvolume",
@@ -489,7 +499,7 @@
       "Market Agent: Participare slabă la ultima închidere.",
       "Risk Agent: Volatilitatea implicită a crescut; atenție la risc."
     ],
-    "ready": 12,
+    "ready": 13,
     "total": 15,
     "execution": "Fără confirmare CFD live. Nu este semnal de intrare și nu reprezintă probabilitate predictivă."
   },
