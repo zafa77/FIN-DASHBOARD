@@ -42,7 +42,7 @@
       "method": "Pearson of changes over common observation dates"
     }
   ],
-  "generatedAt": "2027-01-02T01:17:51.774014+00:00",
+  "generatedAt": "2027-01-02T02:53:18.130544+00:00",
   "agents": [
     {
       "id": "macro",
@@ -177,8 +177,7 @@
         }
       ],
       "status": "ready",
-      "mode": "rules_fallback",
-      "aiError": "ValueError"
+      "mode": "llm_selected"
     },
     {
       "id": "risk",
@@ -224,8 +223,8 @@
         {
           "id": "attention",
           "label": "Wikipedia attention ratio",
-          "value": 1.01,
-          "asOf": "2026-12-31",
+          "value": 1.02,
+          "asOf": "2027-01-01",
           "source": "Wikimedia",
           "unit": "x",
           "usable": true
@@ -255,21 +254,12 @@
           "asOf": "2027-01-02T00:45:00+00:00",
           "source": "GDELT",
           "unit": "%",
-          "usable": true
+          "usable": false
         }
       ],
-      "notes": [
-        {
-          "id": "coverage",
-          "ids": [
-            "news"
-          ],
-          "text": "Intensitatea știrilor monitorizate nu măsoară sentimentul și nu stabilește direcția Nasdaq.",
-          "direction": "neutral"
-        }
-      ],
-      "status": "ready",
-      "mode": "llm_selected"
+      "notes": [],
+      "status": "unavailable",
+      "mode": "rules"
     },
     {
       "id": "weather",
@@ -278,8 +268,8 @@
         {
           "id": "weather",
           "label": "Active severe/extreme US alerts",
-          "value": 154,
-          "asOf": "2027-01-02T01:16:47+00:00",
+          "value": 146,
+          "asOf": "2027-01-02T02:52:44+00:00",
           "source": "NOAA/NWS active severe/extreme alerts, US",
           "unit": "alerts",
           "usable": true
@@ -296,7 +286,8 @@
         }
       ],
       "status": "ready",
-      "mode": "llm_selected"
+      "mode": "rules_fallback",
+      "aiError": "ValueError"
     },
     {
       "id": "orbit",
@@ -305,16 +296,25 @@
         {
           "id": "orbit",
           "label": "VIIRS detections 24h",
-          "value": 26117,
-          "asOf": "2027-01-01T18:40:00+00:00",
+          "value": 2246,
+          "asOf": "2027-01-02T00:34:00+00:00",
           "source": "NASA FIRMS VIIRS NOAA-20 NRT, nominal/high confidence, 24h",
           "unit": "detections",
-          "usable": false
+          "usable": true
         }
       ],
-      "notes": [],
-      "status": "unavailable",
-      "mode": "rules"
+      "notes": [
+        {
+          "id": "context",
+          "ids": [
+            "orbit"
+          ],
+          "text": "Anomaliile termice pot include incendii și activitate industrială; nu reprezintă direct producție de petrol sau gaze.",
+          "direction": "neutral"
+        }
+      ],
+      "status": "ready",
+      "mode": "llm_selected"
     },
     {
       "id": "official",
@@ -324,7 +324,7 @@
           "id": "official",
           "label": "Fed press releases 24h",
           "value": 0,
-          "asOf": "2027-01-02T01:16:46+00:00",
+          "asOf": "2027-01-02T02:52:43+00:00",
           "source": "Federal Reserve official press RSS",
           "unit": "releases",
           "usable": true
@@ -350,8 +350,8 @@
         {
           "id": "energy",
           "label": "US48 hourly reported demand",
-          "value": 473644.0,
-          "asOf": "2027-01-02T00:00:00+00:00",
+          "value": 475926.0,
+          "asOf": "2027-01-02T01:00:00+00:00",
           "source": "EIA-930 US48 hourly reported demand",
           "unit": "MWh",
           "usable": true
