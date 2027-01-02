@@ -42,7 +42,7 @@
       "method": "Pearson of changes over common observation dates"
     }
   ],
-  "generatedAt": "2027-01-02T03:27:40.134122+00:00",
+  "generatedAt": "2027-01-02T07:01:57.152277+00:00",
   "agents": [
     {
       "id": "macro",
@@ -160,6 +160,14 @@
       ],
       "notes": [
         {
+          "id": "participation",
+          "ids": [
+            "breadth"
+          ],
+          "text": "Participare slabă la ultima închidere.",
+          "direction": "negative"
+        },
+        {
           "id": "leadership",
           "ids": [
             "tech"
@@ -233,8 +241,7 @@
         }
       ],
       "status": "ready",
-      "mode": "rules_fallback",
-      "aiError": "ValueError"
+      "mode": "llm_selected"
     },
     {
       "id": "news",
@@ -265,21 +272,12 @@
           "asOf": "2027-01-02T03:26:45+00:00",
           "source": "NOAA/NWS active severe/extreme alerts, US",
           "unit": "alerts",
-          "usable": true
+          "usable": false
         }
       ],
-      "notes": [
-        {
-          "id": "context",
-          "ids": [
-            "weather"
-          ],
-          "text": "Alertele meteo sunt context operațional; numărul lor nu măsoară pierderi economice sau direcția Nasdaq.",
-          "direction": "neutral"
-        }
-      ],
-      "status": "ready",
-      "mode": "llm_selected"
+      "notes": [],
+      "status": "unavailable",
+      "mode": "rules"
     },
     {
       "id": "orbit",
@@ -319,21 +317,12 @@
           "asOf": "2027-01-02T03:26:44+00:00",
           "source": "Federal Reserve official press RSS",
           "unit": "releases",
-          "usable": true
+          "usable": false
         }
       ],
-      "notes": [
-        {
-          "id": "context",
-          "ids": [
-            "official"
-          ],
-          "text": "Monitorizare a comunicatelor oficiale; numărul comunicatelor nu reprezintă sentiment sau surpriză monetară.",
-          "direction": "neutral"
-        }
-      ],
-      "status": "ready",
-      "mode": "llm_selected"
+      "notes": [],
+      "status": "unavailable",
+      "mode": "rules"
     },
     {
       "id": "energy",
@@ -415,7 +404,7 @@
       ],
       "status": "ready",
       "mode": "rules_fallback",
-      "aiError": "HTTP 429"
+      "aiError": "ValueError"
     },
     {
       "id": "shortvolume",
@@ -450,8 +439,7 @@
         }
       ],
       "status": "ready",
-      "mode": "rules_fallback",
-      "aiError": "HTTP 429"
+      "mode": "llm_selected"
     },
     {
       "id": "contracts",
@@ -488,9 +476,10 @@
       "Market Agent: Tehnologia are avans lunar."
     ],
     "negative": [
+      "Market Agent: Participare slabă la ultima închidere.",
       "Risk Agent: Volatilitatea implicită a crescut; atenție la risc."
     ],
-    "ready": 13,
+    "ready": 11,
     "total": 15,
     "execution": "Fără confirmare CFD live. Nu este semnal de intrare și nu reprezintă probabilitate predictivă."
   },
