@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "checkedAt": "2027-01-01T17:38:16.703248+00:00",
+  "checkedAt": "2027-01-02T02:46:53.907349+00:00",
   "source": "Yahoo Finance via yfinance; daily price-only research data, no live guarantee or commercial redistribution licence",
   "method": "1D previous local close; 1M and 1Y previous close on or before 30/365 calendar days earlier; local index units.",
   "markets": [
@@ -292,7 +292,7 @@
       "lon": -79.38,
       "lat": 43.65,
       "asOf": "2026-12-31",
-      "close": 35173.121,
+      "close": 35173.102,
       "1D": -0.413,
       "1M": 0.518,
       "1Y": 10.911,
@@ -560,7 +560,7 @@
         ],
         [
           "2026-12-31",
-          35173.121
+          35173.102
         ]
       ]
     },
@@ -6446,7 +6446,7 @@
     }
   ],
   "errors": {
-    "CAN": "Close unavailable or stale"
+    "USA": "Close unavailable or stale"
   },
   "expected": 23
 }
